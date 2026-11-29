@@ -902,7 +902,7 @@
       <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <div class="pt-4 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
-        <span>BRIEFING WINDOW: FRI 27 NOV 2026 &bull; KEYS 1–6 SWITCH TABS</span>
+        <span id="briefing-window-label">BRIEFING WINDOW: LIVE &bull; KEYS 1–6 SWITCH TABS</span>
         <span id="news-count-label" class="txt-secondary font-semibold">Showing 16 briefs</span>
       </div>
     </section>
@@ -2703,6 +2703,14 @@
           hour: '2-digit', minute: '2-digit', hour12: false
         });
         el.textContent = `${fmt.format(now).toUpperCase().replace(',', '')} IST`;
+        const bw = document.getElementById('briefing-window-label');
+        if (bw) {
+          const dateFmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+          });
+          bw.textContent = `BRIEFING WINDOW: ${dateFmt.format(now).toUpperCase().replace(',', '')} • KEYS 1–6 SWITCH TABS`;
+        }
       } catch (e) { /* keep static fallback */ }
     }
 
