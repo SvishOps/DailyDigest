@@ -877,6 +877,19 @@
         if (cardKey !== 'crypto') renderCurrent();
       }, 60000);
     }
+    setInterval(async () => {
+      try {
+        const res = await fetch('../data/live-brief.json', { cache: 'no-store' });
+        if (res.ok) {
+          const fresh = await res.json();
+          if (cardKey === 'crypto' && brief?.crypto?.assets && fresh?.crypto?.assets) {
+            fresh.crypto.assets = { ...fresh.crypto.assets, ...brief.crypto.assets };
+          }
+          brief = fresh;
+          renderCurrent();
+        }
+      } catch {}
+    }, 120000);
     window.addEventListener('resize', () => {
       const el = document.getElementById('card-chart-container');
       if (chartInstance && el && el.clientWidth > 0) {

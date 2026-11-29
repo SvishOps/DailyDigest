@@ -411,13 +411,17 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
       summary = `${summary.slice(0, 197).trim()}...`;
     }
 
+    const pubDecoded = decodeXmlEntities(pubRaw);
+    const pubTs = Date.parse(pubDecoded) || 0;
+
     items.push({
       cat,
       tag: tag.slice(0, 22),
       title,
       summary,
-      time: relativeTimeLabel(decodeXmlEntities(pubRaw)),
+      time: relativeTimeLabel(pubDecoded),
       link: decodeXmlEntities(linkRaw),
+      pubTs,
     });
   }
   return items;
@@ -434,11 +438,18 @@ function scoreNewsText(text, re) {
 
 function scoreAndPickNews(pool, scoreRe, limit = 4) {
   const clean = pool.filter((item) => !NOISE_NEWS_RE.test(`${item.title} ${item.summary}`));
-  const source = clean.length >= limit ? clean : pool;
+  const base = clean.length >= limit ? clean : pool;
+  const now = Date.now();
+  const recent = base.filter((item) => item.pubTs && (now - item.pubTs) <= 36 * 3600 * 1000);
+  const source = recent.length >= limit ? recent : [...base];
+
   source.sort((a, b) => {
-    const sa = scoreNewsText(`${a.title} ${a.summary}`, scoreRe);
-    const sb = scoreNewsText(`${b.title} ${b.summary}`, scoreRe);
-    return sb - sa;
+    const ageHrsA = a.pubTs ? Math.max(0, (now - a.pubTs) / 3600000) : 72;
+    const ageHrsB = b.pubTs ? Math.max(0, (now - b.pubTs) / 3600000) : 72;
+    const rankA = scoreNewsText(`${a.title} ${a.summary}`, scoreRe) * 2 - ageHrsA * 0.5;
+    const rankB = scoreNewsText(`${b.title} ${b.summary}`, scoreRe) * 2 - ageHrsB * 0.5;
+    if (rankB !== rankA) return rankB - rankA;
+    return (b.pubTs || 0) - (a.pubTs || 0);
   });
   const seen = new Set();
   const out = [];
@@ -446,7 +457,8 @@ function scoreAndPickNews(pool, scoreRe, limit = 4) {
     if (out.length >= limit) break;
     if (seen.has(item.title)) continue;
     seen.add(item.title);
-    out.push(item);
+    const { pubTs, ...rest } = item;
+    out.push(rest);
   }
   return out;
 }

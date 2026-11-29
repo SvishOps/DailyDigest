@@ -2906,6 +2906,7 @@
       setInterval(() => { updateClock(); renderMarketBadges(); }, 30000);
       setActiveTab(qTab || 'us');
       tryLoadLiveBrief();
+      setInterval(tryLoadLiveBrief, 120000);
       tryFetchLiveFx();
       setInterval(tryFetchLiveFx, 60000);
       tryFetchLiveCrypto();
