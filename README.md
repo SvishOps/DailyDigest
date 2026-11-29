@@ -2,7 +2,7 @@
 
 # 📊 Daily Digest
 
-**Multi-Asset Market Terminal • U.S. & Indian Equities • Commodities • Crypto • Astro • World News**
+U.S. Markets • Indian Markets • Commodities • Crypto • Astro • World News**
 
 **[Launch Daily Digest →](https://svishops.github.io/DailyDigest/)**
 
