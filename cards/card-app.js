@@ -460,6 +460,95 @@
     let currentDay = 'TODAY';
     let currentNewsCat = 'ALL';
 
+    function getMarketStatus(market) {
+      if (market === 'crypto') return { open: true, label: 'OPEN • 24/7' };
+      const now = new Date();
+      const parts = (tz) => {
+        const d = new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const get = (t) => d.find((p) => p.type === t)?.value || '';
+        return { day: get('weekday'), mins: parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10) };
+      };
+      if (market === 'india') {
+        const { day, mins } = parts('Asia/Kolkata');
+        const isOpen = !['Sat', 'Sun'].includes(day) && mins >= 9 * 60 + 15 && mins < 15 * 60 + 30;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      if (market === 'us') {
+        const { day, mins } = parts('America/New_York');
+        const isOpen = !['Sat', 'Sun'].includes(day) && mins >= 9 * 60 + 30 && mins < 16 * 60;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      if (market === 'commodities') {
+        const { day, mins } = parts('America/New_York');
+        const closedWeekend = day === 'Sat' || (day === 'Fri' && mins >= 17 * 60) || (day === 'Sun' && mins < 18 * 60);
+        const dailyBreak = mins >= 17 * 60 && mins < 18 * 60;
+        const isOpen = !closedWeekend && !dailyBreak;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      return { open: false, label: 'CLOSED' };
+    }
+
+    async function tryFetchLiveCrypto() {
+      if (cardKey !== 'crypto') return;
+      let updated = false;
+      const cgIds = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', BNB: 'binancecoin', XRP: 'ripple', DOGE: 'dogecoin', ADA: 'cardano', LINK: 'chainlink' };
+      try {
+        const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${Object.values(cgIds).join(',')}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
+        if (r.ok) {
+          const data = await r.json();
+          if (!brief) brief = {};
+          if (!brief.crypto) brief.crypto = {};
+          if (!brief.crypto.assets) brief.crypto.assets = {};
+          Object.keys(cgIds).forEach((k) => {
+            const d = data[cgIds[k]];
+            if (d?.usd) {
+              brief.crypto.assets[k] = {
+                ...(brief.crypto.assets[k] || {}),
+                price: d.usd,
+                changePct: typeof d.usd_24h_change === 'number' ? d.usd_24h_change : (brief.crypto.assets[k]?.changePct ?? 0)
+              };
+              updated = true;
+            }
+          });
+        }
+      } catch {}
+      if (!updated) {
+        try {
+          const bMap = { BTC: 'BTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT', BNB: 'BNBUSDT', XRP: 'XRPUSDT', DOGE: 'DOGEUSDT', ADA: 'ADAUSDT', LINK: 'LINKUSDT' };
+          const syms = encodeURIComponent(JSON.stringify(Object.values(bMap)));
+          const r2 = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${syms}`, { cache: 'no-store' });
+          if (r2.ok) {
+            const rows = await r2.json();
+            if (Array.isArray(rows)) {
+              if (!brief) brief = {};
+              if (!brief.crypto) brief.crypto = {};
+              if (!brief.crypto.assets) brief.crypto.assets = {};
+              rows.forEach((row) => {
+                const k = Object.keys(bMap).find((key) => bMap[key] === row.symbol);
+                const p = parseFloat(row.lastPrice);
+                const pct = parseFloat(row.priceChangePercent);
+                if (k && Number.isFinite(p)) {
+                  brief.crypto.assets[k] = {
+                    ...(brief.crypto.assets[k] || {}),
+                    price: p,
+                    changePct: Number.isFinite(pct) ? pct : (brief.crypto.assets[k]?.changePct ?? 0)
+                  };
+                  updated = true;
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      if (updated) renderCurrent();
+    }
+
     function renderCurrent() {
       if (['india', 'us', 'crypto', 'commodities'].includes(cardKey)) {
         const assets = JSON.parse(JSON.stringify(FALLBACK_MARKETS[cardKey]));
@@ -523,12 +612,21 @@
             ? { label: 'LOW', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
             : { label: 'FLAT', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
 
+        const mStatus = getMarketStatus(cardKey);
+        const mBadgeCls = mStatus.open
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35'
+          : 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/25';
+        const mDotCls = mStatus.open ? 'bg-emerald-500' : 'bg-slate-400';
+
         root.innerHTML = `
           <div class="space-y-6">
             <div class="space-y-4 pb-5 border-b divider-line">
               <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">${CARD_META[cardKey].kicker}</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">${CARD_META[cardKey].kicker}</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${mBadgeCls}"><span class="w-1.5 h-1.5 rounded-full ${mDotCls}"></span>${mStatus.label}</span>
+                  </div>
                   <h2 class="text-lg sm:text-xl font-bold txt-primary mt-0.5">${d.name}</h2>
                 </div>
                 <div class="relative w-full md:w-72" id="standalone-search-wrap">
@@ -770,6 +868,15 @@
     }
 
     renderCurrent();
+    if (cardKey === 'crypto') {
+      tryFetchLiveCrypto();
+      setInterval(tryFetchLiveCrypto, 20000);
+    }
+    if (['india', 'us', 'crypto', 'commodities'].includes(cardKey)) {
+      setInterval(() => {
+        if (cardKey !== 'crypto') renderCurrent();
+      }, 60000);
+    }
     window.addEventListener('resize', () => {
       const el = document.getElementById('card-chart-container');
       if (chartInstance && el && el.clientWidth > 0) {

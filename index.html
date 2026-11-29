@@ -306,7 +306,10 @@
               <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.65" />
             </svg>
             <div>
-              <span class="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">NSE / BSE &bull; INDIAN MARKETS</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">NSE / BSE &bull; INDIAN MARKETS</span>
+                <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+              </div>
               <h2 id="india-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Nippon India ETF Nifty 50 BeES</h2>
             </div>
           </div>
@@ -429,7 +432,10 @@
               <rect width="10.5" height="9.14" fill="#3C3B6E" />
             </svg>
             <div>
-              <span class="text-xs font-mono uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">NYSE / NASDAQ &bull; U.S. MARKETS</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">NYSE / NASDAQ &bull; U.S. MARKETS</span>
+                <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+              </div>
               <h2 id="us-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">SPDR S&amp;P 500 ETF Trust</h2>
             </div>
           </div>
@@ -561,7 +567,10 @@
           <div class="flex items-center gap-3.5">
             <div id="crypto-coin-icon" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0"></div>
             <div>
-              <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">24/7 GLOBAL SPOT (USD) &bull; CRYPTO MARKETS</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">24/7 GLOBAL SPOT (USD) &bull; CRYPTO MARKETS</span>
+                <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+              </div>
               <h2 id="crypto-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Bitcoin (BTC / USD)</h2>
             </div>
           </div>
@@ -693,7 +702,10 @@
           <div class="flex items-center gap-3.5">
             <div id="comm-icon" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-lg shrink-0">🥇</div>
             <div>
-              <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">GLOBAL FUTURES &amp; SPOT &bull; COMMODITIES</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">GLOBAL FUTURES &amp; SPOT &bull; COMMODITIES</span>
+                <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+              </div>
               <h2 id="comm-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Gold Spot (XAU / USD)</h2>
             </div>
           </div>
@@ -2507,10 +2519,61 @@
       } catch (e) { /* retain built-in fallback */ }
     }
 
+    function getMarketStatus(market) {
+      if (market === 'crypto') return { open: true, label: 'OPEN • 24/7' };
+      const now = new Date();
+      const parts = (tz) => {
+        const d = new Intl.DateTimeFormat('en-US', {
+          timeZone: tz,
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const get = (t) => d.find((p) => p.type === t)?.value || '';
+        return { day: get('weekday'), mins: parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10) };
+      };
+      if (market === 'india') {
+        const { day, mins } = parts('Asia/Kolkata');
+        const isWeekday = !['Sat', 'Sun'].includes(day);
+        const isOpen = isWeekday && mins >= 9 * 60 + 15 && mins < 15 * 60 + 30;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      if (market === 'us') {
+        const { day, mins } = parts('America/New_York');
+        const isWeekday = !['Sat', 'Sun'].includes(day);
+        const isOpen = isWeekday && mins >= 9 * 60 + 30 && mins < 16 * 60;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      if (market === 'commodities') {
+        const { day, mins } = parts('America/New_York');
+        const closedWeekend = day === 'Sat' || (day === 'Fri' && mins >= 17 * 60) || (day === 'Sun' && mins < 18 * 60);
+        const dailyBreak = mins >= 17 * 60 && mins < 18 * 60;
+        const isOpen = !closedWeekend && !dailyBreak;
+        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
+      }
+      return { open: false, label: 'CLOSED' };
+    }
+
+    function renderMarketBadges() {
+      ['india', 'us', 'crypto', 'commodities'].forEach((m) => {
+        const el = document.getElementById(`${m}-market-badge`);
+        if (!el) return;
+        const st = getMarketStatus(m);
+        el.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${
+          st.open
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35'
+            : 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/25'
+        }`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${st.open ? 'bg-emerald-500 pulse-live' : 'bg-slate-400'}"></span>${st.label}`;
+      });
+    }
+
     async function tryFetchLiveCrypto() {
+      let updated = false;
       try {
         const ids = Object.values(CRYPTO_ASSETS).map((c) => c.id).filter(Boolean).join(',');
-        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           Object.keys(CRYPTO_ASSETS).forEach((k) => {
@@ -2520,11 +2583,36 @@
               if (typeof data[id].usd_24h_change === 'number') {
                 CRYPTO_ASSETS[k].changePct = data[id].usd_24h_change;
               }
+              updated = true;
             }
           });
-          if (activeTab === 'crypto') renderCryptoCard(activeTickers.crypto);
         }
-      } catch (e) { /* retain fallback */ }
+      } catch (e) { /* try Binance fallback */ }
+
+      if (!updated) {
+        try {
+          const bMap = { BTC: 'BTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT', BNB: 'BNBUSDT', XRP: 'XRPUSDT', DOGE: 'DOGEUSDT', ADA: 'ADAUSDT', LINK: 'LINKUSDT' };
+          const syms = encodeURIComponent(JSON.stringify(Object.values(bMap)));
+          const bRes = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${syms}`, { cache: 'no-store' });
+          if (bRes.ok) {
+            const rows = await bRes.json();
+            if (Array.isArray(rows)) {
+              rows.forEach((r) => {
+                const k = Object.keys(bMap).find((key) => bMap[key] === r.symbol);
+                if (k && CRYPTO_ASSETS[k]) {
+                  const p = parseFloat(r.lastPrice);
+                  const pct = parseFloat(r.priceChangePercent);
+                  if (Number.isFinite(p)) CRYPTO_ASSETS[k].usdPrice = p;
+                  if (Number.isFinite(pct)) CRYPTO_ASSETS[k].changePct = pct;
+                  updated = true;
+                }
+              });
+            }
+          }
+        } catch (e) { /* retain fallback */ }
+      }
+
+      if (updated && activeTab === 'crypto') renderCryptoCard(activeTickers.crypto);
 
       try {
         const fgRes = await fetch('https://api.alternative.me/fng/?limit=1');
@@ -2813,13 +2901,15 @@
 
       // Initial renders
       renderFxBadge();
+      renderMarketBadges();
       updateClock();
-      setInterval(updateClock, 30000);
+      setInterval(() => { updateClock(); renderMarketBadges(); }, 30000);
       setActiveTab(qTab || 'us');
       tryLoadLiveBrief();
       tryFetchLiveFx();
       setInterval(tryFetchLiveFx, 60000);
       tryFetchLiveCrypto();
+      setInterval(tryFetchLiveCrypto, 20000);
     });
   </script>
 </body>
