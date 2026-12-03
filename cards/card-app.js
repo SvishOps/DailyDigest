@@ -901,21 +901,11 @@
         root.querySelectorAll('[data-sys]').forEach((b) => b.addEventListener('click', () => { currentSys = b.getAttribute('data-sys'); renderCurrent(); }));
         root.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { currentDay = b.getAttribute('data-day'); renderCurrent(); }));
       } else if (cardKey === 'news') {
-        const normCat = (c) => (c === 'US' ? 'U.S.' : c);
-        const rawNews = Array.isArray(brief?.news) && brief.news.length ? brief.news : FALLBACK_NEWS;
-        const allNews = window.DailyDigestMetrics.deduplicateNews(
-          rawNews.map((n) => ({
-            ...n,
-            cat: n.cat === 'STEM' ? 'STEM' : window.DailyDigestMetrics.classifyNewsTopic(n.title, n.summary)
-          })),
-          0.42
-        );
-        const targetCat = normCat(currentNewsCat);
-        const items = targetCat === 'ALL' ? allNews : allNews.filter((n) => normCat(n.cat) === targetCat);
+        const allNews = Array.isArray(brief?.news) && brief.news.length ? brief.news : FALLBACK_NEWS;
+        const items = currentNewsCat === 'ALL' ? allNews : allNews.filter((n) => n.cat === currentNewsCat);
         const catColors = {
           WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
           US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-          'U.S.': 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
           INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
           STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
         };
@@ -927,25 +917,20 @@
                 <h2 class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Global Headlines (${items.length})</h2>
               </div>
               <div class="inline-flex rounded-xl pill-track p-1 text-xs font-mono">
-                ${['ALL', 'WORLD', 'U.S.', 'INDIA', 'STEM'].map((c) => `<button type="button" data-nc="${c}" class="seg-btn ${normCat(c) === targetCat ? 'active' : ''} px-3 py-1 rounded-lg cursor-pointer">${c}</button>`).join('')}
+                ${['ALL', 'WORLD', 'US', 'INDIA', 'STEM'].map((c) => `<button type="button" data-nc="${c}" class="seg-btn ${c === currentNewsCat ? 'active' : ''} px-3 py-1 rounded-lg cursor-pointer">${c}</button>`).join('')}
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${items.map((n) => {
-                const dispCat = normCat(n.cat);
-                const href = n.link && /^https?:\/\//i.test(n.link) ? n.link : `https://news.google.com/search?q=${encodeURIComponent(n.title)}`;
-                return `
-                <a href="${href}" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl inner-panel hover:border-emerald-500/40 transition space-y-2 group">
+              ${items.map((n) => `
+                <article class="p-5 rounded-2xl inner-panel space-y-2">
                   <div class="flex items-center justify-between text-[11px] font-mono">
-                    <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[dispCat] || catColors.STEM}">${dispCat} &bull; ${n.tag}</span>
+                    <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || catColors.STEM}">${n.cat} &bull; ${n.tag}</span>
                     <span class="txt-muted">${n.time}</span>
                   </div>
-                  <h3 class="text-base font-bold txt-primary leading-snug group-hover:text-emerald-500 transition">${n.title}</h3>
+                  <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${n.link}" target="_blank" rel="noopener noreferrer" class="hover:underline">${n.title}</a>` : n.title}</h3>
                   <p class="text-sm txt-secondary leading-relaxed">${n.summary}</p>
-                  <div class="text-[11px] font-mono txt-muted group-hover:text-emerald-500">Read full story &rarr;</div>
-                </a>
-              `;
-              }).join('')}
+                </article>
+              `).join('')}
             </div>
           </div>
         `;

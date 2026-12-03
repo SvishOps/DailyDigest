@@ -2183,53 +2183,26 @@
     }
 
     function renderNewsCard() {
-      const normCat = (c) => (c === 'US' ? 'U.S.' : c);
-      const deduped = DailyDigestMetrics.deduplicateNews(
-        NEWS_ITEMS.map((n) => ({
-          ...n,
-          cat: n.cat === 'STEM' ? 'STEM' : DailyDigestMetrics.classifyNewsTopic(n.title, n.summary)
-        })),
-        0.42
-      );
-      const counts = { ALL: deduped.length, WORLD: 0, 'U.S.': 0, INDIA: 0, STEM: 0 };
-      deduped.forEach((n) => {
-        const c = normCat(n.cat);
-        if (counts[c] !== undefined) counts[c] += 1;
-      });
-      document.querySelectorAll('.news-tab').forEach((btn) => {
-        const key = normCat(btn.getAttribute('data-news-cat'));
-        if (counts[key] !== undefined) {
-          btn.textContent = `${key} (${counts[key]})`;
-        }
-      });
-
-      const targetCat = normCat(activeNewsCat);
-      const items = targetCat === 'ALL' ? deduped : deduped.filter((n) => normCat(n.cat) === targetCat);
+      const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
       const catColors = {
         WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
         US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-        'U.S.': 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
         INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
         STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
       };
 
-      document.getElementById('news-grid').innerHTML = items.map((n) => {
-        const displayCat = normCat(n.cat);
-        const href = n.link && /^https?:\/\//i.test(n.link) ? n.link : `https://news.google.com/search?q=${encodeURIComponent(n.title)}`;
-        return `
-        <a href="${href}" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl inner-panel hover:border-emerald-500/40 transition flex flex-col justify-between gap-3 group">
+      document.getElementById('news-grid').innerHTML = items.map((n) => `
+        <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
-              <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[displayCat] || ''}">${displayCat} &bull; ${n.tag}</span>
+              <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || ''}">${n.cat} &bull; ${n.tag}</span>
               <span class="txt-muted">${n.time}</span>
             </div>
-            <h3 class="text-base font-bold txt-primary leading-snug group-hover:text-emerald-500 transition">${n.title}</h3>
+            <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${n.link}" target="_blank" rel="noopener noreferrer" class="hover:underline">${n.title}</a>` : n.title}</h3>
             <p class="text-sm txt-secondary leading-relaxed">${n.summary}</p>
           </div>
-          <div class="text-[11px] font-mono txt-muted group-hover:text-emerald-500 flex items-center gap-1">Read full story &rarr;</div>
-        </a>
-      `;
-      }).join('');
+        </article>
+      `).join('');
 
       document.getElementById('news-count-label').textContent = `Showing ${items.length} brief${items.length === 1 ? '' : 's'}`;
     }

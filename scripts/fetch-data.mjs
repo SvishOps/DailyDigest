@@ -438,10 +438,9 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
     const pubDecoded = decodeXmlEntities(pubRaw);
     const pubTs = Date.parse(pubDecoded) || 0;
-    const topicCat = cat === 'STEM' ? 'STEM' : metrics.classifyNewsTopic(title, summary);
 
     items.push({
-      cat: topicCat,
+      cat,
       tag: tag.slice(0, 22),
       title,
       summary,
@@ -519,23 +518,18 @@ async function fetchNews() {
   ];
 
   const allItems = [];
-  const rawPool = [];
 
   for (const group of categoryFeeds) {
+    const pool = [];
     for (const src of group.sources) {
       try {
         const xml = await fetchText(src.url);
-        rawPool.push(...parseRssItems(xml, group.cat, src.tag, 12));
+        pool.push(...parseRssItems(xml, group.cat, src.tag, 12));
       } catch (err) {
         console.warn(`[warn] RSS fetch failed (${src.url}): ${err.message}`);
       }
     }
-  }
-
-  const dedupedMacro = metrics.deduplicateNews(rawPool, 0.42);
-  for (const topic of ['WORLD', 'U.S.', 'INDIA']) {
-    const topicPool = dedupedMacro.filter((item) => item.cat === topic);
-    allItems.push(...scoreAndPickNews(topicPool, MACRO_GEO_RE, 4));
+    allItems.push(...scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 4));
   }
 
   // STEM: MIT News Research, NASA Breaking News, Ars Technica Science, ScienceDaily
