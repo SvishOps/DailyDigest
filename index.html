@@ -234,11 +234,11 @@
         <div id="fx-selector-container" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl inner-panel">
           <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Live Forex"></span>
           <span class="text-xs sm:text-sm font-mono font-bold txt-primary">1 USD =</span>
-          <span id="fx-rate-value" class="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">₹92.96</span>
+          <span id="fx-rate-value" class="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">$1.00</span>
           <label for="fx-target-select" class="sr-only">Select Target Currency</label>
           <select id="fx-target-select" class="bg-transparent text-xs sm:text-sm font-mono font-bold txt-secondary focus:outline-none cursor-pointer border-l divider-line pl-2">
+            <option value="USD" selected class="text-slate-900">USD ($)</option>
             <option value="INR" class="text-slate-900">INR (₹)</option>
-            <option value="USD" class="text-slate-900">USD ($)</option>
             <option value="EUR" class="text-slate-900">EUR (€)</option>
             <option value="GBP" class="text-slate-900">GBP (£)</option>
             <option value="JPY" class="text-slate-900">JPY (¥)</option>
@@ -961,7 +961,7 @@
       AUD: { prefix: 'A$', value: 1.536, decimals: 3 }
     };
 
-    let activeFxTarget = 'INR';
+    let activeFxTarget = 'USD';
     let activeTab = 'us';
     let isLightMode = false;
 
