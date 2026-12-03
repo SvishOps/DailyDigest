@@ -34,7 +34,7 @@
         <div id="card-header-icon" class="w-9 h-9 rounded-xl inner-panel flex items-center justify-center"><svg class="w-5 h-3.5 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/></svg></div>
         <div>
           <h1 id="card-header-title" class="font-bold text-base sm:text-lg txt-primary leading-none">Indian Markets</h1>
-          <div id="live-clock" class="mt-1 text-[11px] font-mono txt-muted tabular-nums">IST</div>
+          <div class="mt-1 flex items-center gap-2 flex-wrap"><span id="live-clock" class="text-[11px] font-mono txt-muted tabular-nums">IST</span><span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold inner-panel txt-muted">Updated --</span></div>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
@@ -43,7 +43,7 @@
           <span class="text-xs font-mono font-bold txt-primary">1 USD =</span>
           <span id="fx-rate-value" class="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">₹92.96</span>
           <select id="fx-target-select" class="bg-transparent text-xs font-mono font-bold txt-secondary focus:outline-none cursor-pointer border-l divider-line pl-2">
-            <option value="INR" class="text-slate-900">INR</option><option value="EUR" class="text-slate-900">EUR</option><option value="GBP" class="text-slate-900">GBP</option><option value="JPY" class="text-slate-900">JPY</option><option value="AED" class="text-slate-900">AED</option><option value="CHF" class="text-slate-900">CHF</option><option value="CAD" class="text-slate-900">CAD</option><option value="AUD" class="text-slate-900">AUD</option>
+            <option value="INR" class="text-slate-900">INR</option><option value="USD" class="text-slate-900">USD</option><option value="EUR" class="text-slate-900">EUR</option><option value="GBP" class="text-slate-900">GBP</option><option value="JPY" class="text-slate-900">JPY</option><option value="AED" class="text-slate-900">AED</option><option value="CHF" class="text-slate-900">CHF</option><option value="CAD" class="text-slate-900">CAD</option><option value="AUD" class="text-slate-900">AUD</option>
           </select>
         </div>
         <button type="button" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary cursor-pointer"><span class="theme-icon text-amber-500">☀</span><span class="theme-label hidden sm:inline">Light Mode</span></button>
@@ -54,6 +54,7 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
     <section id="card-root" class="terminal-card rounded-3xl p-5 sm:p-7"></section>
   </main>
+  <script src="../shared/metrics.js"></script>
   <script src="./card-app.js"></script>
   <script>document.addEventListener('DOMContentLoaded', () => window.initStandaloneCard('india'));</script>
 </body>

@@ -9,10 +9,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import metrics from '../shared/metrics.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUT_FILE = path.join(ROOT_DIR, 'data', 'live-brief.json');
+const OUT_FILE = path.join(ROOT_DIR, 'data', 'digest.json');
+const LEGACY_FILE = path.join(ROOT_DIR, 'data', 'live-brief.json');
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -181,14 +183,18 @@ async function fetchYahooChart(symbol, decimals = 2) {
   const changePct =
     prevClose && prevClose !== 0 ? (change / prevClose) * 100 : 0;
 
-  const dayLow =
+  const rawDayLow =
     typeof meta.regularMarketDayLow === 'number'
       ? meta.regularMarketDayLow
       : lastCandle?.low ?? price;
-  const dayHigh =
+  const rawDayHigh =
     typeof meta.regularMarketDayHigh === 'number'
       ? meta.regularMarketDayHigh
       : lastCandle?.high ?? price;
+
+  const clamped = metrics.clampSessionRange(price, rawDayLow, rawDayHigh);
+  const dayLow = clamped.low;
+  const dayHigh = clamped.high;
 
   const w52Low =
     typeof meta.fiftyTwoWeekLow === 'number'
@@ -310,9 +316,10 @@ async function fetchCrypto() {
           candles: q.candles,
         };
       } else {
+        const clamped = metrics.clampSessionRange(result.assets[coin.key].price, q.dayLow, q.dayHigh);
         result.assets[coin.key].candles = q.candles;
-        result.assets[coin.key].dayLow = q.dayLow;
-        result.assets[coin.key].dayHigh = q.dayHigh;
+        result.assets[coin.key].dayLow = clamped.low;
+        result.assets[coin.key].dayHigh = clamped.high;
       }
     }
   }
@@ -352,7 +359,25 @@ async function fetchForex() {
       };
     }
   } catch (err) {
-    console.warn(`[warn] Forex fetch failed: ${err.message}`);
+    console.warn(`[warn] Forex primary fetch failed: ${err.message}`);
+  }
+  try {
+    const data2 = await fetchJson('https://api.frankfurter.app/latest?from=USD');
+    if (data2?.rates) {
+      const rates = {};
+      for (const code of FX_CODES) {
+        if (typeof data2.rates[code] === 'number') {
+          rates[code] = data2.rates[code];
+        }
+      }
+      return {
+        base: 'USD',
+        updatedUtc: data2.date || new Date().toUTCString(),
+        rates,
+      };
+    }
+  } catch (err) {
+    console.warn(`[warn] Forex Frankfurter fallback failed: ${err.message}`);
   }
   return null;
 }
@@ -413,9 +438,10 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
     const pubDecoded = decodeXmlEntities(pubRaw);
     const pubTs = Date.parse(pubDecoded) || 0;
+    const topicCat = cat === 'STEM' ? 'STEM' : metrics.classifyNewsTopic(title, summary);
 
     items.push({
-      cat,
+      cat: topicCat,
       tag: tag.slice(0, 22),
       title,
       summary,
@@ -493,18 +519,23 @@ async function fetchNews() {
   ];
 
   const allItems = [];
+  const rawPool = [];
 
   for (const group of categoryFeeds) {
-    const pool = [];
     for (const src of group.sources) {
       try {
         const xml = await fetchText(src.url);
-        pool.push(...parseRssItems(xml, group.cat, src.tag, 12));
+        rawPool.push(...parseRssItems(xml, group.cat, src.tag, 12));
       } catch (err) {
         console.warn(`[warn] RSS fetch failed (${src.url}): ${err.message}`);
       }
     }
-    allItems.push(...scoreAndPickNews(pool, MACRO_GEO_RE, 4));
+  }
+
+  const dedupedMacro = metrics.deduplicateNews(rawPool, 0.42);
+  for (const topic of ['WORLD', 'U.S.', 'INDIA']) {
+    const topicPool = dedupedMacro.filter((item) => item.cat === topic);
+    allItems.push(...scoreAndPickNews(topicPool, MACRO_GEO_RE, 4));
   }
 
   // STEM: MIT News Research, NASA Breaking News, Ars Technica Science, ScienceDaily
@@ -523,24 +554,81 @@ async function fetchNews() {
       console.warn(`[warn] STEM RSS fetch failed (${sf.url}): ${err.message}`);
     }
   }
-  allItems.push(...scoreAndPickNews(stemPool, BREAKTHROUGH_RE, 4));
-  return allItems;
+  const dedupedStem = metrics.deduplicateNews(stemPool, 0.42);
+  allItems.push(...scoreAndPickNews(dedupedStem, BREAKTHROUGH_RE, 4));
+  return metrics.deduplicateNews(allItems, 0.42);
+}
+
+function computeRegimeProbabilities({ changePct, fgScore, vol1dPct }) {
+  const res = metrics.computeRegimeProbabilities({ changePct, fgScore, vol1dPct });
+  return {
+    regimeProbs: res.regimeProbs,
+    regimeType: res.regimeType,
+  };
+}
+
+function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2) {
+  if (!assetMap || typeof assetMap !== 'object') return {};
+  const currency = market === 'india' ? '₹' : '$';
+  const isCrypto = market === 'crypto';
+  const out = {};
+  for (const [key, q] of Object.entries(assetMap)) {
+    if (!q || typeof q.price !== 'number') {
+      out[key] = q;
+      continue;
+    }
+    const dec = decimalsFn(key, q);
+    const computed = metrics.computeAssetMetrics({
+      market,
+      key,
+      symbol: q.symbol || key,
+      spotPrice: q.price,
+      changePct: q.changePct || 0,
+      sessionLow: q.dayLow,
+      sessionHigh: q.dayHigh,
+      vix: vixVal,
+      fearGreed: fearGreedVal,
+      tradingDays: isCrypto ? 365 : 252,
+      currency,
+      decimals: dec,
+      isCrypto,
+    });
+    const regime = computeRegimeProbabilities({
+      changePct: q.changePct || 0,
+      fgScore: fearGreedVal,
+      vol1dPct: computed.vol?.vol1dPct || 1.1,
+    });
+    out[key] = {
+      ...q,
+      dayLow: computed.sessionLow,
+      dayHigh: computed.sessionHigh,
+      regimeType: regime.regimeType,
+      regimeProbs: regime.regimeProbs,
+      regimeProbabilities: computed.regimeProbabilities,
+      vol: computed.vol,
+      drivers: computed.drivers,
+    };
+  }
+  return out;
 }
 
 async function readExistingBrief() {
-  try {
-    const raw = await readFile(OUT_FILE, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    return null;
+  for (const filePath of [OUT_FILE, LEGACY_FILE]) {
+    try {
+      const raw = await readFile(filePath, 'utf8');
+      return JSON.parse(raw);
+    } catch {
+      // try next fallback
+    }
   }
+  return null;
 }
 
 async function main() {
-  console.log('Fetching live markets, crypto, forex, and news...');
+  console.log('Fetching live markets, crypto, forex, news, and panchang...');
   const prev = await readExistingBrief();
 
-  const [india, us, commodities, crypto, forex, news] = await Promise.all([
+  const [indiaRaw, usRaw, commoditiesRaw, cryptoRaw, forex, news] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
     fetchYahooBatch(US_SYMBOLS, () => 2),
     fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2)),
@@ -549,20 +637,51 @@ async function main() {
     fetchNews(),
   ]);
 
+  const indiaSource = Object.keys(indiaRaw).length ? indiaRaw : prev?.india || {};
+  const usSource = Object.keys(usRaw).length ? usRaw : prev?.us || {};
+  const commSource = Object.keys(commoditiesRaw).length ? commoditiesRaw : prev?.commodities || {};
+  const cryptoSource = Object.keys(cryptoRaw.assets).length
+    ? cryptoRaw
+    : prev?.crypto || { assets: {}, fearGreed: null };
+
+  const indiaVix = indiaSource?.INDIAVIX?.price || 16.5;
+  const usVix = usSource?.VIX?.price || 18.0;
+  const cryptoFg = cryptoSource?.fearGreed?.value ?? 50;
+
+  const india = enrichAssetMap(indiaSource, 'india', indiaVix, 55, () => 2);
+  const us = enrichAssetMap(usSource, 'us', usVix, 45, () => 2);
+  const commodities = enrichAssetMap(commSource, 'commodities', usVix, 55, (k) => (k === 'NATGAS' ? 3 : 2));
+  const crypto = {
+    ...cryptoSource,
+    assets: enrichAssetMap(
+      cryptoSource.assets,
+      'crypto',
+      55,
+      cryptoFg,
+      (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || (q.price && q.price < 10) ? 4 : 2)
+    ),
+  };
+
+  const panchang = {
+    today: metrics.computePanchang(new Date()),
+    tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000)),
+  };
+
   const payload = {
     generatedAt: new Date().toISOString(),
-    india: Object.keys(india).length ? india : prev?.india || {},
-    us: Object.keys(us).length ? us : prev?.us || {},
-    commodities: Object.keys(commodities).length ? commodities : prev?.commodities || {},
-    crypto: Object.keys(crypto.assets).length
-      ? crypto
-      : prev?.crypto || { assets: {}, fearGreed: null },
+    india,
+    us,
+    commodities,
+    crypto,
     forex: forex || prev?.forex || null,
+    panchang,
     news: news.length ? news : prev?.news || [],
   };
 
+  const jsonOut = JSON.stringify(payload, null, 2) + '\n';
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
-  await writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  await writeFile(OUT_FILE, jsonOut, 'utf8');
+  await writeFile(LEGACY_FILE, jsonOut, 'utf8');
 
   console.log(
     `Wrote ${OUT_FILE} — India: ${Object.keys(payload.india).length}, US: ${Object.keys(payload.us).length}, Commodities: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, News: ${payload.news.length}`

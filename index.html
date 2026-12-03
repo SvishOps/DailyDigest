@@ -9,6 +9,7 @@
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="./shared/metrics.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -213,9 +214,10 @@
           <div id="header-active-icon" class="w-10 h-10 rounded-xl inner-panel flex items-center justify-center shrink-0"><svg class="w-6 h-4 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg></div>
           <div>
             <h1 id="header-active-title" class="font-bold text-lg sm:text-xl tracking-tight txt-primary leading-none">U.S. Markets</h1>
-            <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums">
+            <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums flex-wrap">
               <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
               <span id="live-clock">FRI 27 NOV 2026 &bull; 19:44 IST</span>
+              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold inner-panel txt-muted">Updated --</span>
             </div>
           </div>
         </div>
@@ -229,13 +231,14 @@
 
       <!-- USD-Base Live Forex Switcher + Desktop Theme Toggle -->
       <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl inner-panel">
+        <div id="fx-selector-container" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl inner-panel">
           <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Live Forex"></span>
           <span class="text-xs sm:text-sm font-mono font-bold txt-primary">1 USD =</span>
           <span id="fx-rate-value" class="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">₹92.96</span>
           <label for="fx-target-select" class="sr-only">Select Target Currency</label>
           <select id="fx-target-select" class="bg-transparent text-xs sm:text-sm font-mono font-bold txt-secondary focus:outline-none cursor-pointer border-l divider-line pl-2">
             <option value="INR" class="text-slate-900">INR (₹)</option>
+            <option value="USD" class="text-slate-900">USD ($)</option>
             <option value="EUR" class="text-slate-900">EUR (€)</option>
             <option value="GBP" class="text-slate-900">GBP (£)</option>
             <option value="JPY" class="text-slate-900">JPY (¥)</option>
@@ -343,6 +346,7 @@
             <span id="india-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 tabular-nums">-₹3.33 (-1.13%)</span>
             <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span>
           </div>
+          <div id="india-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
           <div id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">27 Nov Close &bull; Vol: 7.65M &bull; Next Open Mon 09:15 IST</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -396,15 +400,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Loss</span><span id="india-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.30%</span></div>
+            <div class="flex items-center gap-2"><span id="india-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="india-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
             <span id="india-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">₹288.20</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base</span><span id="india-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.51%</span></div>
+            <div class="flex items-center gap-2"><span id="india-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="india-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="india-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">₹293.50</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull</span><span id="india-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.23%</span></div>
+            <div class="flex items-center gap-2"><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="india-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.00%</span></div>
             <span id="india-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">₹298.50</span>
           </div>
         </div>
@@ -468,6 +472,7 @@
             <span id="us-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$10.09 (+1.40%)</span>
             <span id="us-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
+          <div id="us-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
           <div id="us-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Prev Close: $718.78 &bull; Short Session: 20:00–23:30 IST</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -521,15 +526,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Loss</span><span id="us-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
+            <div class="flex items-center gap-2"><span id="us-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="us-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
             <span id="us-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$718.78</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base</span><span id="us-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
+            <div class="flex items-center gap-2"><span id="us-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="us-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="us-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$728.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull</span><span id="us-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
+            <div class="flex items-center gap-2"><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="us-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
             <span id="us-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$736.50</span>
           </div>
         </div>
@@ -603,6 +608,7 @@
             <span id="crypto-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+1.63%</span>
             <span id="crypto-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
+          <div id="crypto-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
           <div id="crypto-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Nov Performance: -22.85%</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -656,15 +662,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Loss</span><span id="crypto-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -6.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="crypto-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -6.00%</span></div>
             <span id="crypto-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$56,830</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base</span><span id="crypto-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +1.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="crypto-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +1.00%</span></div>
             <span id="crypto-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$61,750</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull</span><span id="crypto-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="crypto-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
             <span id="crypto-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$64,650</span>
           </div>
         </div>
@@ -715,7 +721,7 @@
               <svg class="w-4 h-4 txt-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
               </svg>
-              <input id="comm-search-input" type="text" placeholder="Search commodity (GOLD, BRENT)..." class="search-input w-full pl-10 pr-10 py-2.5 rounded-xl text-sm font-mono" autocomplete="off" />
+              <input id="comm-search-input" type="text" placeholder="Search commodity..." class="search-input w-full pl-10 pr-10 py-2.5 rounded-xl text-sm font-mono" autocomplete="off" />
               <button type="button" id="comm-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle commodities dropdown">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
@@ -738,6 +744,7 @@
             <span id="comm-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$44.20 (+1.16%)</span>
             <span id="comm-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
+          <div id="comm-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
           <div id="comm-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">MCX Equivalent: ~₹1,25,400 / 10g</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -791,15 +798,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Loss</span><span id="comm-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -2.50%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="comm-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -2.50%</span></div>
             <span id="comm-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$3,765.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base</span><span id="comm-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="comm-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="comm-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$3,845.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull</span><span id="comm-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="comm-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
             <span id="comm-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$3,925.00</span>
           </div>
         </div>
@@ -943,6 +950,7 @@
     };
 
     const USD_FX = {
+      USD: { prefix: '$', value: 1, decimals: 2 },
       INR: { prefix: '₹', value: 92.96, decimals: 2 },
       EUR: { prefix: '€', value: 0.947, decimals: 3 },
       GBP: { prefix: '£', value: 0.791, decimals: 3 },
@@ -954,7 +962,7 @@
     };
 
     let activeFxTarget = 'INR';
-    let activeTab = 'india';
+    let activeTab = 'us';
     let isLightMode = false;
 
     const activeTickers = {
@@ -973,6 +981,28 @@
 
     const chartInstances = {};
 
+    function getTargetFx() {
+      return USD_FX[activeFxTarget] || USD_FX.INR;
+    }
+
+    function convertUsdToTarget(usdAmount) {
+      const fx = getTargetFx();
+      return Number(usdAmount) * (fx ? fx.value : 1);
+    }
+
+    function formatTargetUsd(usdAmount, baseDecimals = 2) {
+      const fx = getTargetFx();
+      const converted = convertUsdToTarget(usdAmount);
+      const dec = activeFxTarget === 'JPY' ? 0 : activeFxTarget === 'USD' ? baseDecimals : Math.max(baseDecimals, 2);
+      return DailyDigestMetrics.formatCurrencyValue(converted, fx.prefix, dec);
+    }
+
+    function updateFreshnessPill() {
+      const el = document.getElementById('freshness-pill');
+      if (!el) return;
+      el.textContent = DailyDigestMetrics.formatRelativeFreshness(window.__digestGeneratedAt);
+    }
+
     function renderFxBadge() {
       const fx = USD_FX[activeFxTarget];
       const el = document.getElementById('fx-rate-value');
@@ -982,35 +1012,43 @@
     }
 
     async function tryFetchLiveFx() {
+      let updated = false;
+      // Primary CORS-open feed: Frankfurter API
       try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        const res = await fetch('https://api.frankfurter.app/latest?from=USD', { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (data && data.rates) {
             Object.keys(USD_FX).forEach((code) => {
               if (typeof data.rates[code] === 'number') {
                 USD_FX[code].value = data.rates[code];
+                updated = true;
               }
             });
-            renderFxBadge();
-            return;
           }
         }
       } catch (e) { /* try secondary live source */ }
+      // Secondary CORS-open feed for additional currencies (e.g. AED)
       try {
-        const res2 = await fetch('https://api.frankfurter.app/latest?from=USD', { cache: 'no-store' });
+        const res2 = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
         if (res2.ok) {
           const data2 = await res2.json();
           if (data2 && data2.rates) {
             Object.keys(USD_FX).forEach((code) => {
-              if (typeof data2.rates[code] === 'number') {
+              if (code !== 'USD' && typeof data2.rates[code] === 'number' && (!updated || code === 'AED')) {
                 USD_FX[code].value = data2.rates[code];
+                updated = true;
               }
             });
-            renderFxBadge();
           }
         }
       } catch (e) { /* retain fallback */ }
+      if (updated) {
+        renderFxBadge();
+        if (['us', 'crypto', 'commodities'].includes(activeTab)) {
+          setActiveTab(activeTab);
+        }
+      }
     }
 
     /**
@@ -1537,127 +1575,17 @@
      * 3. ASTRO DAILY (12 SIGNS, VEDIC MOON & WESTERN SUN)
      * =========================================================================
      */
-    const ASTRO_SIGNS = [
-      { key: 'ARIES', glyph: '♈', vedic: 'Mesha (Aries)', western: 'Aries', element: 'Fire', ruler: 'Mars (Mangal)', color: 'Coral Red', hex: '#ef4444', num: 9 },
-      { key: 'TAURUS', glyph: '♉', vedic: 'Vrishabha (Taurus)', western: 'Taurus', element: 'Earth', ruler: 'Venus (Shukra)', color: 'Light Cream', hex: '#f5f0dc', num: 8 },
-      { key: 'GEMINI', glyph: '♊', vedic: 'Mithuna (Gemini)', western: 'Gemini', element: 'Air', ruler: 'Mercury (Budha)', color: 'Mint Green', hex: '#34d399', num: 5 },
-      { key: 'CANCER', glyph: '♋', vedic: 'Karka (Cancer)', western: 'Cancer', element: 'Water', ruler: 'Moon (Chandra)', color: 'Pearl White', hex: '#f1f5f9', num: 2 },
-      { key: 'LEO', glyph: '♌', vedic: 'Simha (Leo)', western: 'Leo', element: 'Fire', ruler: 'Sun (Surya)', color: 'Warm Gold', hex: '#f59e0b', num: 1 },
-      { key: 'VIRGO', glyph: '♍', vedic: 'Kanya (Virgo)', western: 'Virgo', element: 'Earth', ruler: 'Mercury (Budha)', color: 'Sage Green', hex: '#84cc16', num: 5 },
-      { key: 'LIBRA', glyph: '♎', vedic: 'Tula (Libra)', western: 'Libra', element: 'Air', ruler: 'Venus (Shukra)', color: 'Sky Blue', hex: '#38bdf8', num: 6 },
-      { key: 'SCORPIO', glyph: '♏', vedic: 'Vrishchika (Scorpio)', western: 'Scorpio', element: 'Water', ruler: 'Mars (Mangal)', color: 'Deep Crimson', hex: '#be123c', num: 9 },
-      { key: 'SAGITTARIUS', glyph: '♐', vedic: 'Dhanus (Sagittarius)', western: 'Sagittarius', element: 'Fire', ruler: 'Jupiter (Guru)', color: 'Saffron Yellow', hex: '#eab308', num: 3 },
-      { key: 'CAPRICORN', glyph: '♑', vedic: 'Makara (Capricorn)', western: 'Capricorn', element: 'Earth', ruler: 'Saturn (Shani)', color: 'Slate Blue', hex: '#475569', num: 8 },
-      { key: 'AQUARIUS', glyph: '♒', vedic: 'Kumbha (Aquarius)', western: 'Aquarius', element: 'Air', ruler: 'Saturn (Shani)', color: 'Electric Indigo', hex: '#6366f1', num: 4 },
-      { key: 'PISCES', glyph: '♓', vedic: 'Meena (Pisces)', western: 'Pisces', element: 'Water', ruler: 'Jupiter (Guru)', color: 'Seafoam', hex: '#2dd4bf', num: 3 }
-    ];
+    const ASTRO_SIGNS = DailyDigestMetrics.ASTRO_SIGNS;
 
     let activeAstroSys = 'VEDIC';
     let activeAstroSign = 'TAURUS';
     let activeAstroDay = 'TODAY';
 
-    function getAstroDateLabel(isToday) {
-      const dt = new Date(Date.now() + (isToday ? 0 : 86400000));
-      try {
-        return new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
-        }).format(dt);
-      } catch (e) {
-        return dt.toDateString();
-      }
-    }
-
-    const NAKSHATRAS = [
-      'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
-      'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-      'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
-    ];
-    const TITHIS = [
-      'Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami',
-      'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Purnima',
-      'Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami',
-      'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Amavasya'
-    ];
-    const VARA_LORDS = ['Surya (Sun)', 'Chandra (Moon)', 'Mangala (Mars)', 'Budha (Mercury)', 'Guru (Jupiter)', 'Shukra (Venus)', 'Shani (Saturn)'];
-
-    function computeDailyAstroMeta(isToday) {
-      const dt = new Date(Date.now() + (isToday ? 0 : 86400000));
-      const istParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
-      const dayLabel = getAstroDateLabel(isToday);
-      const daysJ2k = (dt.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
-      const siderealMoonDeg = ((218.316 + 13.176396 * daysJ2k - 23.85) % 360 + 360) % 360;
-      const nakIdx = Math.floor(siderealMoonDeg / (360 / 27)) % 27;
-      const pada = (Math.floor((siderealMoonDeg % (360 / 27)) / (360 / 108)) % 4) + 1;
-      const synodicDays = (dt.getTime() - Date.UTC(2000, 0, 6, 18, 14, 0)) / 86400000;
-      const lunarPhase = ((synodicDays % 29.53058867) + 29.53058867) % 29.53058867;
-      const tithiIdx = Math.floor((lunarPhase / 29.53058867) * 30) % 30;
-      const paksha = tithiIdx < 15 ? 'Shukla' : 'Krishna';
-      const vara = VARA_LORDS[dt.getDay()];
-      return { iso: istParts, dayLabel, nakshatra: NAKSHATRAS[nakIdx], pada, tithi: `${paksha} ${TITHIS[tithiIdx]}`, vara };
-    }
-
     function getAstroContent(signKey, sys, day) {
-      const sign = ASTRO_SIGNS.find((s) => s.key === signKey) || ASTRO_SIGNS[1];
-      const isToday = day === 'TODAY';
-      const meta = computeDailyAstroMeta(isToday);
-      const seedStr = `${meta.iso}:${signKey}:${sys}`;
-      let h = 2166136261;
-      for (let i = 0; i < seedStr.length; i += 1) {
-        h ^= seedStr.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      const pick = (arr, offset = 0) => arr[Math.abs(h + offset * 7919) % arr.length];
-
-      const overallPool = [
-        { tag: 'STEADY FOCUS', color: 'emerald', body: `Under ${meta.nakshatra} (Pada ${meta.pada}) and ${meta.vara} rulership, methodical execution outpaces rushed action. Lock in your top priority early.` },
-        { tag: 'CONSTRUCTIVE', color: 'emerald', body: `${meta.tithi} brings grounded clarity for ${sign.western} placements. Simplify your schedule and let preparation guide every commitment.` },
-        { tag: 'MEASURED', color: 'amber', body: `Pacing matters today—avoid reacting to short-term noise and lean on proven routines through midday.` },
-        { tag: 'MOMENTUM', color: 'emerald', body: `Strong alignment for ${sign.element} energy today. Clear communication and decisive follow-through open productive doors.` }
-      ];
-      const careerPool = [
-        { tag: 'HIGH CLARITY', color: 'emerald', body: 'Ideal window for deep analytical work, technical problem-solving, and clearing pending deliverables cleanly.' },
-        { tag: 'PRODUCTIVE', color: 'emerald', body: 'Structured planning and tool/workflow upgrades yield outsized returns. Keep meetings concise and outcome-driven.' },
-        { tag: 'STEADY', color: 'amber', body: 'Focus on quality control and finishing existing tasks before taking on new obligations.' }
-      ];
-      const financePool = [
-        { tag: 'DISCIPLINED', color: 'amber', body: 'Favor pre-planned allocations and strict risk limits rather than chasing intraday swings.' },
-        { tag: 'CAUTIOUS', color: 'rose', body: 'Double-check numbers, contracts, and position sizing before committing fresh capital today.' },
-        { tag: 'BALANCED', color: 'emerald', body: 'Good day to audit recurring expenses, rebalance long-term holdings, and protect liquidity.' }
-      ];
-      const healthPool = [
-        { tag: 'GROUNDED', color: 'emerald', body: 'Prioritize hydration, steady posture breaks, and a calm screen-free wind-down before sleep.' },
-        { tag: 'HARMONIOUS', color: 'emerald', body: 'Patience and active listening strengthen close relationships; light evening movement restores energy.' },
-        { tag: 'RESTORATIVE', color: 'amber', body: 'Conserve mental bandwidth by skipping unproductive debates and keeping meals light and regular.' }
-      ];
-
-      const palette = [
-        { name: 'Light Cream', hex: '#f5f0dc' }, { name: 'Emerald Green', hex: '#10b981' },
-        { name: 'Warm Gold', hex: '#f59e0b' }, { name: 'Sky Blue', hex: '#38bdf8' },
-        { name: 'Coral Red', hex: '#ef4444' }, { name: 'Pearl White', hex: '#f1f5f9' }
-      ];
-      const colObj = pick(palette, 5);
-      const luckyNum = ((Math.abs(h) + sign.num) % 9) + 1;
-      const sysLabel = sys === 'VEDIC' ? `VEDIC MOON • ${meta.nakshatra.toUpperCase()} (PADA ${meta.pada})` : `WESTERN SUN • ${sign.element.toUpperCase()} ELEMENT`;
-
-      return {
-        kicker: `${sysLabel} • ${meta.dayLabel.toUpperCase()}`,
-        title: sys === 'VEDIC' ? `${sign.vedic} Rashi` : `${sign.western} (Sun Sign)`,
-        luckyNum,
-        luckyColor: colObj.name,
-        swatch: colObj.hex,
-        telemetry: [
-          { label: sys === 'VEDIC' ? 'Nakshatra & Pada' : 'Day Ruler', value: sys === 'VEDIC' ? `${meta.nakshatra} (Pada ${meta.pada})` : meta.vara },
-          { label: 'Panchang Tithi', value: meta.tithi },
-          { label: 'Planetary Ruler', value: sign.ruler }
-        ],
-        blocks: [
-          { title: 'Overall Outlook', ...pick(overallPool, 1) },
-          { title: 'Career & Work', ...pick(careerPool, 2) },
-          { title: 'Finance & Markets', ...pick(financePool, 3) },
-          { title: 'Relationships & Health', ...pick(healthPool, 4) }
-        ],
-        footer: `${isToday ? 'Daily' : 'Tomorrow'} ${sys === 'VEDIC' ? 'Vedic' : 'Western'} Brief • ${meta.tithi} • ${meta.nakshatra} (${meta.dayLabel}).`
-      };
+      const panchangOverride = window.__panchang
+        ? (day === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today)
+        : null;
+      return DailyDigestMetrics.getAstroBrief(signKey, sys, day, panchangOverride);
     }
 
     /**
@@ -1749,7 +1677,7 @@
       const candles = [];
       const vol = basePrice > 10000 ? 0.022 : 0.014;
       let price = basePrice * (0.94 + rand() * 0.08);
-      const endDate = new Date(2026, 10, 27); // Nov 27, 2026
+      const endDate = new Date();
 
       for (let i = count - 1; i >= 0; i--) {
         const dt = new Date(endDate.getTime() - i * 86400000);
@@ -1807,8 +1735,11 @@
       return null;
     }
 
-    function renderTradingViewWidget(container, tvSymbol, tf) {
-      const intervalMap = { '1W': '60', '1M': 'D', '3M': 'D', '1Y': 'W' };
+    function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
+      const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
+      const isClosed = !mStatus.open;
+      const intervalMap = { '1D': isClosed ? '60' : '15', '1W': '60', '1M': 'D', '3M': 'D', '1Y': 'W' };
+      const rangeVal = isClosed && (!tf || tf === '1D' || tf === '1W') ? '5D' : (tf === '1D' ? '1D' : undefined);
       const theme = isLightMode ? 'light' : 'dark';
       const bg = isLightMode ? '#f0e9db' : '#0c121e';
       container.innerHTML = '';
@@ -1820,7 +1751,7 @@
       script.type = 'text/javascript';
       script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
       script.async = true;
-      script.text = JSON.stringify({
+      const widgetCfg = {
         autosize: true,
         symbol: tvSymbol,
         interval: intervalMap[tf] || 'D',
@@ -1836,13 +1767,14 @@
         save_image: false,
         calendar: false,
         support_host: 'https://www.tradingview.com'
-      });
+      };
+      if (rangeVal) widgetCfg.range = rangeVal;
+      script.text = JSON.stringify(widgetCfg);
       wrap.appendChild(widgetDiv);
       wrap.appendChild(script);
       container.appendChild(wrap);
     }
 
-    const chartModes = { india: 'TRADINGVIEW', us: 'TRADINGVIEW', crypto: 'TRADINGVIEW', commodities: 'TRADINGVIEW' };
 
     function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, basePrice, tf, realCandles, levels, tickerKey) {
       const container = document.getElementById(containerId);
@@ -1862,151 +1794,9 @@
         return;
       }
       if (chartBox) chartBox.classList.remove('hidden');
-      if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView Live Terminal`;
-      renderTradingViewWidget(container, tvSym, tf);
-      return;
-
-      const tfSlice = { '1W': 10, '1M': 24, '3M': 60, '1Y': 90 };
-      const allCandles = Array.isArray(realCandles) && realCandles.length >= 5
-        ? [...realCandles].sort((a, b) => a.time.localeCompare(b.time))
-        : generateCandles(basePrice, symbolLabel, '1Y');
-      const candles = allCandles;
-      const visibleCount = tfSlice[tf] || 24;
-      const bg = isLightMode ? '#f0e9db' : '#0c121e';
-      const txt = isLightMode ? '#3d3832' : '#94a3b8';
-      const grid = isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)';
-
-      if (window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
-        const chart = window.LightweightCharts.createChart(container, {
-          width: container.clientWidth || 680,
-          height: container.clientHeight || 380,
-          layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'JetBrains Mono, monospace', fontSize: 11 },
-          grid: { vertLines: { color: grid }, horzLines: { color: grid } },
-          rightPriceScale: { borderColor: grid, scaleMargins: { top: 0.08, bottom: 0.22 } },
-          timeScale: { borderColor: grid, timeVisible: false, rightOffset: 2, barSpacing: 12 },
-          crosshair: { mode: 1 }
-        });
-
-        const areaSeries = chart.addAreaSeries({
-          topColor: 'rgba(16, 185, 129, 0.14)',
-          bottomColor: 'rgba(16, 185, 129, 0.0)',
-          lineColor: 'rgba(16, 185, 129, 0.35)',
-          lineWidth: 1,
-          priceLineVisible: false,
-          lastValueVisible: false
-        });
-        areaSeries.setData(candles.map((c) => ({ time: c.time, value: c.close })));
-
-        const series = chart.addCandlestickSeries({
-          upColor: '#10b981',
-          downColor: '#f43f5e',
-          borderVisible: false,
-          wickUpColor: '#10b981',
-          wickDownColor: '#f43f5e'
-        });
-
-        series.setData(candles);
-
-        // Forward 5-day market projection cone (Green Gain, Yellow Base, Red Loss)
-        const lastCandle = candles[candles.length - 1];
-        if (levels && lastCandle) {
-          const buildProjection = (targetVal) => {
-            if (targetVal === null) return null;
-            const pts = [{ time: lastCandle.time, value: lastCandle.close }];
-            let curDate = new Date(lastCandle.time + 'T00:00:00Z');
-            for (let step = 1; step <= 5; step += 1) {
-              curDate = new Date(curDate.getTime() + 86400000);
-              while (curDate.getUTCDay() === 0 || curDate.getUTCDay() === 6) {
-                curDate = new Date(curDate.getTime() + 86400000);
-              }
-              const t = step / 5;
-              const val = lastCandle.close + (targetVal - lastCandle.close) * t;
-              pts.push({ time: curDate.toISOString().slice(0, 10), value: Number(val.toFixed(2)) });
-            }
-            return pts;
-          };
-
-          const addProjLine = (targetVal, color) => {
-            const pts = buildProjection(targetVal);
-            if (!pts) return;
-            const ls = chart.addLineSeries({
-              color,
-              lineWidth: 2,
-              lineStyle: 2,
-              priceLineVisible: false,
-              lastValueVisible: false
-            });
-            ls.setData(pts);
-          };
-
-          addProjLine(parseNumericLevel(levels.bull), '#10b981');
-          addProjLine(parseNumericLevel(levels.base), '#f59e0b');
-          addProjLine(parseNumericLevel(levels.bear), '#f43f5e');
-        }
-
-        // 10-period EMA overlay
-        if (candles.length >= 3) {
-          const k = 2 / (Math.min(10, candles.length) + 1);
-          let ema = candles[0].close;
-          const emaData = candles.map((c, idx) => {
-            ema = idx === 0 ? c.close : c.close * k + ema * (1 - k);
-            return { time: c.time, value: Number(ema.toFixed(2)) };
-          });
-          const emaSeries = chart.addLineSeries({
-            color: '#f59e0b',
-            lineWidth: 1.5,
-            priceLineVisible: false,
-            lastValueVisible: false
-          });
-          emaSeries.setData(emaData);
-        }
-
-        // Volume / range activity histogram
-        const volSeries = chart.addHistogramSeries({
-          priceFormat: { type: 'volume' },
-          priceScaleId: '',
-          scaleMargins: { top: 0.78, bottom: 0 }
-        });
-        volSeries.setData(candles.map((c) => ({
-          time: c.time,
-          value: Math.max(0.01, Number(((c.high - c.low) / Math.max(1, c.open) * 1000).toFixed(2))),
-          color: c.close >= c.open ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 63, 94, 0.28)'
-        })));
-
-        chart.timeScale().setVisibleLogicalRange({
-          from: Math.max(0, candles.length - visibleCount),
-          to: candles.length + 5
-        });
-
-        const last = candles[candles.length - 1];
-        if (ohlcEl && last) {
-          ohlcEl.textContent = `O ${last.open}  H ${last.high}  L ${last.low}  C ${last.close}`;
-        }
-
-        chart.subscribeCrosshairMove((param) => {
-          if (!ohlcEl || !param || !param.seriesData) return;
-          const pt = param.seriesData.get(series);
-          if (pt) {
-            ohlcEl.textContent = `O ${pt.open}  H ${pt.high}  L ${pt.low}  C ${pt.close}`;
-          } else if (last) {
-            ohlcEl.textContent = `O ${last.open}  H ${last.high}  L ${last.low}  C ${last.close}`;
-          }
-        });
-
-        chartInstances[marketKey] = chart;
-      } else {
-        // Fallback crisp SVG sparkline if external chart script is offline
-        const closes = candles.map((c) => c.close);
-        const min = Math.min(...closes);
-        const max = Math.max(...closes);
-        const range = max - min || 1;
-        const pts = closes.map((v, i) => {
-          const x = (i / Math.max(1, closes.length - 1)) * 600;
-          const y = 180 - ((v - min) / range) * 150;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        container.innerHTML = `<svg viewBox="0 0 600 200" class="w-full h-full p-4"><polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${pts}" /></svg>`;
-      }
+      const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
+      if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
+      renderTradingViewWidget(container, tvSym, tf, marketKey);
     }
 
     function setupSearchDropdown(marketKey, assetsObj, onSelect, createCustom) {
@@ -2136,6 +1926,44 @@
       set(`${prefix}-bull-pct`, bullVal);
     }
 
+    function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
+      const probs = DailyDigestMetrics.resolveRegimeProbs(d, fallbackPct, fearGreed);
+      const pill = document.getElementById(pillId);
+      if (pill) {
+        if (probs.primaryRegime === 'BULLISH') {
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+          pill.textContent = `▲ BULLISH ${probs.primaryProb}%`;
+        } else if (probs.primaryRegime === 'FLAT' || probs.primaryRegime === 'NEUTRAL') {
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+          pill.textContent = `◆ FLAT ${probs.primaryProb}%`;
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+          pill.textContent = `▼ BEARISH ${probs.primaryProb}%`;
+        }
+      }
+      if (prefix) {
+        const bearLbl = document.getElementById(`${prefix}-bear-label`);
+        const baseLbl = document.getElementById(`${prefix}-base-label`);
+        const bullLbl = document.getElementById(`${prefix}-bull-label`);
+        if (bearLbl) bearLbl.textContent = `▼ Bear ${probs.bearish}%`;
+        if (baseLbl) baseLbl.textContent = `◆ Base ${probs.flat}%`;
+        if (bullLbl) bullLbl.textContent = `▲ Bull ${probs.bullish}%`;
+      }
+      const metaEl = document.getElementById(metaId);
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span>Bull ${probs.bullish}% &middot; Flat ${probs.flat}% &middot; Bear ${probs.bearish}%</span>
+          </div>
+          <div class="mt-1 w-full max-w-xs h-1.5 rounded-full overflow-hidden flex bg-slate-500/20">
+            <div style="width:${probs.bullish}%" class="bg-emerald-500 h-full"></div>
+            <div style="width:${probs.flat}%" class="bg-amber-500 h-full"></div>
+            <div style="width:${probs.bearish}%" class="bg-rose-500 h-full"></div>
+          </div>
+        `;
+      }
+    }
+
     function renderIndiaCard(key) {
       const d = INDIA_ASSETS[key] || INDIA_ASSETS.NIFTYBEES;
       activeTickers.india = key;
@@ -2149,19 +1977,7 @@
       chEl.textContent = d.changeStr;
       chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
-      const pill = document.getElementById('india-regime-pill');
-      if (pill) {
-        if (d.regimeType === 'BULLISH') {
-          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
-          pill.textContent = '▲ BULLISH';
-        } else if (d.regimeType === 'NEUTRAL') {
-          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
-          pill.textContent = '◆ NEUTRAL';
-        } else {
-          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-          pill.textContent = '▼ BEARISH';
-        }
-      }
+      renderRegimeBadge('india-regime-pill', 'india-regime-meta', d, d.isPositive ? 0.8 : -0.8, window.__indiaFgScore || 56, 'india');
 
       document.getElementById('india-subprice').textContent = d.subprice;
       document.getElementById('india-day-range').textContent = d.dayRange;
@@ -2190,33 +2006,40 @@
 
       document.getElementById('us-etf-name').textContent = d.name;
       document.getElementById('us-index-readout').innerHTML = d.indexReadout;
-      document.getElementById('us-price').textContent = `$${d.price.toFixed(2)}`;
+      document.getElementById('us-price').textContent = formatTargetUsd(d.price, 2);
 
       const chEl = document.getElementById('us-change');
-      chEl.textContent = d.changeStr;
+      if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
+        const sign = d.rawChange >= 0 ? '+' : '-';
+        chEl.textContent = `${sign}${formatTargetUsd(Math.abs(d.rawChange), 2)} (${d.rawChange >= 0 ? '+' : ''}${d.rawChangePct.toFixed(2)}%)`;
+      } else {
+        chEl.textContent = d.changeStr;
+      }
       chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
-      const usPill = document.getElementById('us-regime-pill');
-      if (usPill) {
-        usPill.className = d.isPositive
-          ? 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
-          : 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-        usPill.textContent = d.isPositive ? '▲ BULLISH' : '▼ BEARISH';
-      }
+      renderRegimeBadge('us-regime-pill', 'us-regime-meta', d, d.isPositive ? 0.9 : -0.9, window.__usFgScore || 34, 'us');
 
       document.getElementById('us-subprice').textContent = d.subprice;
-      document.getElementById('us-range').textContent = d.range;
+      document.getElementById('us-range').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+        ? `${formatTargetUsd(d.rawLow, 2)} – ${formatTargetUsd(d.rawHigh, 2)}`
+        : d.range;
       document.getElementById('us-vix-badge').textContent = d.vixBadge;
       renderVolStatePill('us-vol-state', d.vol1d);
       document.getElementById('us-vol-1d').textContent = d.vol1d;
-      document.getElementById('us-vol-1d-sub').textContent = d.vol1dSub;
+      document.getElementById('us-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, 2)}` : d.vol1dSub;
       document.getElementById('us-vol-1w').textContent = d.vol1w;
-      document.getElementById('us-vol-1w-sub').textContent = d.vol1wSub;
-      document.getElementById('us-vol-band').textContent = d.volBand;
-      document.getElementById('us-bear').textContent = d.bear;
-      document.getElementById('us-base').textContent = d.base;
-      document.getElementById('us-bull').textContent = d.bull;
-      renderExpectedPct('us', d.price, d.bear, d.base, d.bull);
+      document.getElementById('us-vol-1w-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, 2)}` : d.vol1wSub;
+      document.getElementById('us-vol-band').textContent = (typeof d.rawBandLow === 'number' && typeof d.rawBandHigh === 'number')
+        ? `${formatTargetUsd(d.rawBandLow, 2)} – ${formatTargetUsd(d.rawBandHigh, 2)}`
+        : d.volBand;
+
+      const bearVal = typeof d.rawBear === 'number' ? d.rawBear : parseNumericLevel(d.bear);
+      const baseVal = typeof d.rawBase === 'number' ? d.rawBase : parseNumericLevel(d.base);
+      const bullVal = typeof d.rawBull === 'number' ? d.rawBull : parseNumericLevel(d.bull);
+      document.getElementById('us-bear').textContent = bearVal !== null ? formatTargetUsd(bearVal, 2) : d.bear;
+      document.getElementById('us-base').textContent = baseVal !== null ? formatTargetUsd(baseVal, 2) : d.base;
+      document.getElementById('us-bull').textContent = bullVal !== null ? formatTargetUsd(bullVal, 2) : d.bull;
+      renderExpectedPct('us', d.price, bearVal ?? d.bear, baseVal ?? d.base, bullVal ?? d.bull);
       document.getElementById('us-chart-label').textContent = d.symbol;
 
       document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
@@ -2226,7 +2049,7 @@
     }
 
     function formatUsd(val, decimals) {
-      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      return formatTargetUsd(val, decimals);
     }
 
     function renderCryptoCard(key) {
@@ -2243,23 +2066,19 @@
       chEl.textContent = `${isPos ? '+' : ''}${d.changePct.toFixed(2)}%`;
       chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
-      const cPill = document.getElementById('crypto-regime-pill');
-      if (cPill) {
-        cPill.className = isPos
-          ? 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
-          : 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-        cPill.textContent = isPos ? '▲ BULLISH' : '▼ BEARISH';
-      }
+      renderRegimeBadge('crypto-regime-pill', 'crypto-regime-meta', d, d.changePct, window.__cryptoFgScore || 12, 'crypto');
 
       document.getElementById('crypto-subprice').textContent = d.novPerf;
-      document.getElementById('crypto-band').textContent = d.band;
+      document.getElementById('crypto-band').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+        ? `${formatTargetUsd(d.rawLow, d.decimals)} – ${formatTargetUsd(d.rawHigh, d.decimals)}`
+        : d.band;
       document.getElementById('crypto-dominance').textContent = d.dominance;
       document.getElementById('crypto-dvol-badge').textContent = d.dvol;
       renderVolStatePill('crypto-vol-state', d.vol1d);
       document.getElementById('crypto-vol-1d').textContent = d.vol1d;
-      document.getElementById('crypto-vol-1d-sub').textContent = d.vol1dSub;
+      document.getElementById('crypto-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
       document.getElementById('crypto-vol-7d').textContent = d.vol7d;
-      document.getElementById('crypto-vol-7d-sub').textContent = d.vol7dSub;
+      document.getElementById('crypto-vol-7d-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol7dSub;
       document.getElementById('crypto-bear').textContent = formatUsd(d.bear, d.decimals);
       document.getElementById('crypto-base').textContent = formatUsd(d.base, d.decimals);
       document.getElementById('crypto-bull').textContent = formatUsd(d.bull, d.decimals);
@@ -2283,38 +2102,41 @@
       document.getElementById('comm-price').textContent = formatUsd(d.price, d.decimals);
 
       const chEl = document.getElementById('comm-change');
-      chEl.textContent = d.changeStr;
+      if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
+        const sign = d.rawChange >= 0 ? '+' : '-';
+        chEl.textContent = `${sign}${formatTargetUsd(Math.abs(d.rawChange), d.decimals)} (${d.rawChange >= 0 ? '+' : ''}${d.rawChangePct.toFixed(2)}%)`;
+      } else {
+        chEl.textContent = d.changeStr;
+      }
       chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
-      const commPill = document.getElementById('comm-regime-pill');
-      if (commPill) {
-        if (d.regimeType === 'BULLISH') {
-          commPill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
-          commPill.textContent = '▲ BULLISH';
-        } else if (d.regimeType === 'NEUTRAL') {
-          commPill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
-          commPill.textContent = '◆ NEUTRAL';
-        } else {
-          commPill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-          commPill.textContent = '▼ BEARISH';
-        }
-      }
+      renderRegimeBadge('comm-regime-pill', 'comm-regime-meta', d, d.isPositive ? 0.9 : -0.9, d.fgScore || 55, 'comm');
 
       document.getElementById('comm-subprice').textContent = d.subprice;
-      document.getElementById('comm-day-range').textContent = d.dayRange;
-      document.getElementById('comm-52w-range').textContent = d.w52Range;
+      document.getElementById('comm-day-range').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+        ? `${formatTargetUsd(d.rawLow, d.decimals)} – ${formatTargetUsd(d.rawHigh, d.decimals)}`
+        : d.dayRange;
+      document.getElementById('comm-52w-range').textContent = (typeof d.raw52Low === 'number' && typeof d.raw52High === 'number')
+        ? `${formatTargetUsd(d.raw52Low, d.decimals)} – ${formatTargetUsd(d.raw52High, d.decimals)}`
+        : d.w52Range;
       document.getElementById('comm-fg-label').textContent = d.fgLabel;
       document.getElementById('comm-iv-badge').textContent = d.ivBadge;
       renderVolStatePill('comm-vol-state', d.vol1d);
       document.getElementById('comm-vol-1d').textContent = d.vol1d;
-      document.getElementById('comm-vol-1d-sub').textContent = d.vol1dSub;
+      document.getElementById('comm-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
       document.getElementById('comm-vol-1w').textContent = d.vol1w;
-      document.getElementById('comm-vol-1w-sub').textContent = d.vol1wSub;
-      document.getElementById('comm-vol-band').textContent = d.volBand;
-      document.getElementById('comm-bear').textContent = d.bear;
-      document.getElementById('comm-base').textContent = d.base;
-      document.getElementById('comm-bull').textContent = d.bull;
-      renderExpectedPct('comm', d.price, d.bear, d.base, d.bull);
+      document.getElementById('comm-vol-1w-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol1wSub;
+      document.getElementById('comm-vol-band').textContent = (typeof d.rawBandLow === 'number' && typeof d.rawBandHigh === 'number')
+        ? `${formatTargetUsd(d.rawBandLow, d.decimals)} – ${formatTargetUsd(d.rawBandHigh, d.decimals)}`
+        : d.volBand;
+
+      const cBearVal = typeof d.rawBear === 'number' ? d.rawBear : parseNumericLevel(d.bear);
+      const cBaseVal = typeof d.rawBase === 'number' ? d.rawBase : parseNumericLevel(d.base);
+      const cBullVal = typeof d.rawBull === 'number' ? d.rawBull : parseNumericLevel(d.bull);
+      document.getElementById('comm-bear').textContent = cBearVal !== null ? formatTargetUsd(cBearVal, d.decimals) : d.bear;
+      document.getElementById('comm-base').textContent = cBaseVal !== null ? formatTargetUsd(cBaseVal, d.decimals) : d.base;
+      document.getElementById('comm-bull').textContent = cBullVal !== null ? formatTargetUsd(cBullVal, d.decimals) : d.bull;
+      renderExpectedPct('comm', d.price, cBearVal ?? d.bear, cBaseVal ?? d.base, cBullVal ?? d.bull);
       document.getElementById('comm-chart-label').textContent = d.symbol;
 
       document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
@@ -2361,26 +2183,53 @@
     }
 
     function renderNewsCard() {
-      const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
+      const normCat = (c) => (c === 'US' ? 'U.S.' : c);
+      const deduped = DailyDigestMetrics.deduplicateNews(
+        NEWS_ITEMS.map((n) => ({
+          ...n,
+          cat: n.cat === 'STEM' ? 'STEM' : DailyDigestMetrics.classifyNewsTopic(n.title, n.summary)
+        })),
+        0.42
+      );
+      const counts = { ALL: deduped.length, WORLD: 0, 'U.S.': 0, INDIA: 0, STEM: 0 };
+      deduped.forEach((n) => {
+        const c = normCat(n.cat);
+        if (counts[c] !== undefined) counts[c] += 1;
+      });
+      document.querySelectorAll('.news-tab').forEach((btn) => {
+        const key = normCat(btn.getAttribute('data-news-cat'));
+        if (counts[key] !== undefined) {
+          btn.textContent = `${key} (${counts[key]})`;
+        }
+      });
+
+      const targetCat = normCat(activeNewsCat);
+      const items = targetCat === 'ALL' ? deduped : deduped.filter((n) => normCat(n.cat) === targetCat);
       const catColors = {
         WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
         US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+        'U.S.': 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
         INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
         STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
       };
 
-      document.getElementById('news-grid').innerHTML = items.map((n) => `
-        <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
+      document.getElementById('news-grid').innerHTML = items.map((n) => {
+        const displayCat = normCat(n.cat);
+        const href = n.link && /^https?:\/\//i.test(n.link) ? n.link : `https://news.google.com/search?q=${encodeURIComponent(n.title)}`;
+        return `
+        <a href="${href}" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl inner-panel hover:border-emerald-500/40 transition flex flex-col justify-between gap-3 group">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
-              <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || ''}">${n.cat} &bull; ${n.tag}</span>
+              <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[displayCat] || ''}">${displayCat} &bull; ${n.tag}</span>
               <span class="txt-muted">${n.time}</span>
             </div>
-            <h3 class="text-base font-bold txt-primary leading-snug">${n.title}</h3>
+            <h3 class="text-base font-bold txt-primary leading-snug group-hover:text-emerald-500 transition">${n.title}</h3>
             <p class="text-sm txt-secondary leading-relaxed">${n.summary}</p>
           </div>
-        </article>
-      `).join('');
+          <div class="text-[11px] font-mono txt-muted group-hover:text-emerald-500 flex items-center gap-1">Read full story &rarr;</div>
+        </a>
+      `;
+      }).join('');
 
       document.getElementById('news-count-label').textContent = `Showing ${items.length} brief${items.length === 1 ? '' : 's'}`;
     }
@@ -2392,16 +2241,21 @@
      */
     async function tryLoadLiveBrief() {
       try {
-        const res = await fetch('./data/live-brief.json', { cache: 'no-store' });
+        let res = await fetch('./data/digest.json', { cache: 'no-store' });
+        if (!res.ok) res = await fetch('./data/live-brief.json', { cache: 'no-store' });
         if (!res.ok) return;
         const brief = await res.json();
 
-        const fmtInr = (n) => `₹${Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        const fmtUsdVal = (n, d = 2) => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+        window.__digestGeneratedAt = brief.generatedAt || new Date().toISOString();
+        updateFreshnessPill();
+        if (brief.panchang) window.__panchang = brief.panchang;
+
+        const fmtInr = (n) => DailyDigestMetrics.formatCurrencyValue(n, '₹', 2);
+        const fmtUsdVal = (n, d = 2) => DailyDigestMetrics.formatCurrencyValue(n, '$', d);
 
         if (brief.forex && brief.forex.rates) {
           Object.keys(USD_FX).forEach((code) => {
-            if (typeof brief.forex.rates[code] === 'number') {
+            if (code !== 'USD' && typeof brief.forex.rates[code] === 'number') {
               USD_FX[code].value = brief.forex.rates[code];
             }
           });
@@ -2411,24 +2265,42 @@
         if (brief.india) {
           const nifty = brief.india.NIFTY50;
           const sensex = brief.india.SENSEX;
-          const vix = brief.india.INDIAVIX;
+          const vixVal = brief.india.INDIAVIX?.price || 16.5;
           Object.keys(INDIA_ASSETS).forEach((k) => {
             const q = brief.india[k];
             if (!q || typeof q.price !== 'number') return;
             const d = INDIA_ASSETS[k];
+            const computed = q.vol && q.drivers && q.regimeProbabilities
+              ? { sessionLow: q.dayLow, sessionHigh: q.dayHigh, regimeType: q.regimeType, regimeProbabilities: q.regimeProbabilities, vol: q.vol, drivers: q.drivers }
+              : DailyDigestMetrics.computeAssetMetrics({
+                  market: 'india', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
+                  sessionLow: q.dayLow, sessionHigh: q.dayHigh, vix: vixVal, fearGreed: window.__indiaFgScore || 56,
+                  tradingDays: 252, currency: '₹', decimals: 2
+                });
             d.price = q.price;
+            d.rawChangePct = q.changePct;
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
-            d.regimeType = q.changePct > 0.35 ? 'BULLISH' : q.changePct < -0.35 ? 'BEARISH' : 'NEUTRAL';
+            d.regimeType = computed.regimeType;
+            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbabilities = computed.regimeProbabilities;
             d.changeStr = `${sign}₹${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
-            if (q.dayLow && q.dayHigh) d.dayRange = `${fmtInr(q.dayLow)} – ${fmtInr(q.dayHigh)}`;
+            d.dayRange = `${fmtInr(computed.sessionLow)} – ${fmtInr(computed.sessionHigh)}`;
             if (q.w52Low && q.w52High) d.w52Range = `${fmtInr(q.w52Low)} – ${fmtInr(q.w52High)}`;
             if (k === 'NIFTYBEES' && nifty?.price) d.indexReadout = `Nifty 50: <strong class="txt-primary">${nifty.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
             if (k === 'SENSEXIETF' && sensex?.price) d.indexReadout = `Sensex: <strong class="txt-primary">${sensex.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
-            if (vix?.price && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(k)) d.vixBadge = `INDIA VIX ${vix.price.toFixed(2)}`;
-            d.bear = fmtInr(q.price * 0.985);
-            d.base = fmtInr(q.price * 1.003);
-            d.bull = fmtInr(q.price * 1.02);
+            if (vixVal && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(k)) d.vixBadge = `INDIA VIX ${vixVal.toFixed(2)}`;
+            if (computed.vol) {
+              d.vol1d = computed.vol.vol1dStr;
+              d.vol1dSub = computed.vol.vol1dSub;
+              d.vol1w = computed.vol.vol1wStr;
+              d.vol1wSub = computed.vol.vol1wSub;
+              d.volBand = computed.vol.volBandStr;
+              d.bear = computed.vol.bearStr;
+              d.base = computed.vol.baseStr;
+              d.bull = computed.vol.bullStr;
+            }
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2439,21 +2311,50 @@
 
         if (brief.us) {
           const sp500 = brief.us.SP500;
-          const vix = brief.us.VIX;
+          const vixVal = brief.us.VIX?.price || 18.0;
           Object.keys(US_ASSETS).forEach((k) => {
             const q = brief.us[k];
             if (!q || typeof q.price !== 'number') return;
             const d = US_ASSETS[k];
+            const computed = q.vol && q.drivers && q.regimeProbabilities
+              ? { sessionLow: q.dayLow, sessionHigh: q.dayHigh, regimeType: q.regimeType, regimeProbabilities: q.regimeProbabilities, vol: q.vol, drivers: q.drivers }
+              : DailyDigestMetrics.computeAssetMetrics({
+                  market: 'us', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
+                  sessionLow: q.dayLow, sessionHigh: q.dayHigh, vix: vixVal, fearGreed: window.__usFgScore || 45,
+                  tradingDays: 252, currency: '$', decimals: 2
+                });
             d.price = q.price;
+            d.rawChange = q.change;
+            d.rawChangePct = q.changePct;
+            d.regimeType = computed.regimeType;
+            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbabilities = computed.regimeProbabilities;
+            d.rawLow = computed.sessionLow;
+            d.rawHigh = computed.sessionHigh;
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
             d.changeStr = `${sign}$${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
-            if (q.dayLow && q.dayHigh) d.range = `${fmtUsdVal(q.dayLow)} – ${fmtUsdVal(q.dayHigh)}`;
+            d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
             if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
-            if (vix?.price && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vix.price.toFixed(2)}`;
-            d.bear = fmtUsdVal(q.price * 0.982);
-            d.base = fmtUsdVal(q.price * 1.004);
-            d.bull = fmtUsdVal(q.price * 1.022);
+            if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+            if (computed.vol) {
+              d.vol1d = computed.vol.vol1dStr;
+              d.vol1dSub = computed.vol.vol1dSub;
+              d.rawMove1d = computed.vol.move1d;
+              d.vol1w = computed.vol.vol1wStr;
+              d.vol1wSub = computed.vol.vol1wSub;
+              d.rawMove1w = computed.vol.move1w;
+              d.volBand = computed.vol.volBandStr;
+              d.rawBandLow = computed.vol.bandLow;
+              d.rawBandHigh = computed.vol.bandHigh;
+              d.bear = computed.vol.bearStr;
+              d.base = computed.vol.baseStr;
+              d.bull = computed.vol.bullStr;
+              d.rawBear = computed.vol.bear;
+              d.rawBase = computed.vol.base;
+              d.rawBull = computed.vol.bull;
+            }
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2463,46 +2364,103 @@
         }
 
         if (brief.crypto) {
-          if (brief.crypto.assets) {
-            Object.keys(CRYPTO_ASSETS).forEach((k) => {
-              const q = brief.crypto.assets[k];
-              if (!q || typeof q.price !== 'number') return;
-              const d = CRYPTO_ASSETS[k];
-              d.usdPrice = q.price;
-              if (typeof q.changePct === 'number') d.changePct = q.changePct;
-              d.bear = q.price * 0.94;
-              d.base = q.price * 1.01;
-              d.bull = q.price * 1.06;
-              if (q.marketTime) {
-              const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
-              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
-            }
-            if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
-            });
-          }
           if (brief.crypto.fearGreed && typeof brief.crypto.fearGreed.value === 'number') {
             window.__cryptoFgScore = brief.crypto.fearGreed.value;
             const lbl = document.getElementById('crypto-fg-label');
             if (lbl) lbl.textContent = `${brief.crypto.fearGreed.classification} (${brief.crypto.fearGreed.value}/100)`;
           }
+          if (brief.crypto.assets) {
+            const fgVal = window.__cryptoFgScore || 50;
+            Object.keys(CRYPTO_ASSETS).forEach((k) => {
+              const q = brief.crypto.assets[k];
+              if (!q || typeof q.price !== 'number') return;
+              const d = CRYPTO_ASSETS[k];
+              const dec = d.decimals || 2;
+              const computed = q.vol && q.drivers && q.regimeProbabilities
+                ? { sessionLow: q.dayLow, sessionHigh: q.dayHigh, regimeType: q.regimeType, regimeProbabilities: q.regimeProbabilities, vol: q.vol, drivers: q.drivers }
+                : DailyDigestMetrics.computeAssetMetrics({
+                    market: 'crypto', symbol: k, spotPrice: q.price, changePct: q.changePct || 0,
+                    sessionLow: q.dayLow, sessionHigh: q.dayHigh, vix: 55, fearGreed: fgVal,
+                    tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
+                  });
+              d.usdPrice = q.price;
+              d.rawLow = computed.sessionLow;
+              d.rawHigh = computed.sessionHigh;
+              if (typeof q.changePct === 'number') d.changePct = q.changePct;
+              d.regimeType = computed.regimeType;
+              d.regimeProbabilities = computed.regimeProbabilities;
+              if (computed.vol) {
+                d.vol1d = computed.vol.vol1dStr;
+                d.vol1dSub = computed.vol.vol1dSub;
+                d.rawMove1d = computed.vol.move1d;
+                d.vol7d = computed.vol.vol1wStr;
+                d.vol7dSub = computed.vol.vol1wSub;
+                d.rawMove1w = computed.vol.move1w;
+                d.band = computed.vol.volBandStr;
+                d.bear = computed.vol.bear;
+                d.base = computed.vol.base;
+                d.bull = computed.vol.bull;
+              }
+              if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+              if (q.marketTime) {
+                const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
+                d.novPerf = `${dtStr} Spot${q.volume24h ? ` • 24h Vol: $${(q.volume24h / 1e9).toFixed(2)}B` : ''}`;
+              }
+              if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
+            });
+          }
         }
 
         if (brief.commodities) {
+          const vixVal = brief.us?.VIX?.price || 18.0;
           Object.keys(COMMODITIES_ASSETS).forEach((k) => {
             const q = brief.commodities[k];
             if (!q || typeof q.price !== 'number') return;
             const d = COMMODITIES_ASSETS[k];
-            d.price = q.price;
             const dec = d.decimals || 2;
+            const computed = q.vol && q.drivers && q.regimeProbabilities
+              ? { sessionLow: q.dayLow, sessionHigh: q.dayHigh, regimeType: q.regimeType, regimeProbabilities: q.regimeProbabilities, vol: q.vol, drivers: q.drivers }
+              : DailyDigestMetrics.computeAssetMetrics({
+                  market: 'commodities', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
+                  sessionLow: q.dayLow, sessionHigh: q.dayHigh, vix: vixVal, fearGreed: d.fgScore || 55,
+                  tradingDays: 252, currency: '$', decimals: dec
+                });
+            d.price = q.price;
+            d.rawChange = q.change;
+            d.rawChangePct = q.changePct;
+            d.regimeType = computed.regimeType;
+            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbabilities = computed.regimeProbabilities;
+            d.rawLow = computed.sessionLow;
+            d.rawHigh = computed.sessionHigh;
+            if (q.w52Low && q.w52High) {
+              d.raw52Low = q.w52Low;
+              d.raw52High = q.w52High;
+              d.w52Range = `${fmtUsdVal(q.w52Low, dec)} – ${fmtUsdVal(q.w52High, dec)}`;
+            }
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
-            d.regimeType = q.changePct > 0.35 ? 'BULLISH' : q.changePct < -0.35 ? 'BEARISH' : 'NEUTRAL';
+            d.regimeType = computed.regimeType;
             d.changeStr = `${sign}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
-            if (q.dayLow && q.dayHigh) d.dayRange = `${fmtUsdVal(q.dayLow, dec)} – ${fmtUsdVal(q.dayHigh, dec)}`;
-            if (q.w52Low && q.w52High) d.w52Range = `${fmtUsdVal(q.w52Low, dec)} – ${fmtUsdVal(q.w52High, dec)}`;
-            d.bear = fmtUsdVal(q.price * 0.975, dec);
-            d.base = fmtUsdVal(q.price * 1.003, dec);
-            d.bull = fmtUsdVal(q.price * 1.028, dec);
+            d.dayRange = `${fmtUsdVal(computed.sessionLow, dec)} – ${fmtUsdVal(computed.sessionHigh, dec)}`;
+            if (computed.vol) {
+              d.vol1d = computed.vol.vol1dStr;
+              d.vol1dSub = computed.vol.vol1dSub;
+              d.rawMove1d = computed.vol.move1d;
+              d.vol1w = computed.vol.vol1wStr;
+              d.vol1wSub = computed.vol.vol1wSub;
+              d.rawMove1w = computed.vol.move1w;
+              d.volBand = computed.vol.volBandStr;
+              d.rawBandLow = computed.vol.bandLow;
+              d.rawBandHigh = computed.vol.bandHigh;
+              d.bear = computed.vol.bearStr;
+              d.base = computed.vol.baseStr;
+              d.bull = computed.vol.bullStr;
+              d.rawBear = computed.vol.bear;
+              d.rawBase = computed.vol.base;
+              d.rawBull = computed.vol.bull;
+            }
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2520,39 +2478,7 @@
     }
 
     function getMarketStatus(market) {
-      if (market === 'crypto') return { open: true, label: 'OPEN • 24/7' };
-      const now = new Date();
-      const parts = (tz) => {
-        const d = new Intl.DateTimeFormat('en-US', {
-          timeZone: tz,
-          weekday: 'short',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).formatToParts(now);
-        const get = (t) => d.find((p) => p.type === t)?.value || '';
-        return { day: get('weekday'), mins: parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10) };
-      };
-      if (market === 'india') {
-        const { day, mins } = parts('Asia/Kolkata');
-        const isWeekday = !['Sat', 'Sun'].includes(day);
-        const isOpen = isWeekday && mins >= 9 * 60 + 15 && mins < 15 * 60 + 30;
-        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
-      }
-      if (market === 'us') {
-        const { day, mins } = parts('America/New_York');
-        const isWeekday = !['Sat', 'Sun'].includes(day);
-        const isOpen = isWeekday && mins >= 9 * 60 + 30 && mins < 16 * 60;
-        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
-      }
-      if (market === 'commodities') {
-        const { day, mins } = parts('America/New_York');
-        const closedWeekend = day === 'Sat' || (day === 'Fri' && mins >= 17 * 60) || (day === 'Sun' && mins < 18 * 60);
-        const dailyBreak = mins >= 17 * 60 && mins < 18 * 60;
-        const isOpen = !closedWeekend && !dailyBreak;
-        return { open: isOpen, label: isOpen ? 'OPEN' : 'CLOSED' };
-      }
-      return { open: false, label: 'CLOSED' };
+      return DailyDigestMetrics.getMarketStatus(market);
     }
 
     function renderMarketBadges() {
@@ -2560,59 +2486,97 @@
         const el = document.getElementById(`${m}-market-badge`);
         if (!el) return;
         const st = getMarketStatus(m);
-        el.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${
-          st.open
-            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35'
-            : 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/25'
-        }`;
-        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${st.open ? 'bg-emerald-500 pulse-live' : 'bg-slate-400'}"></span>${st.label}`;
+        const cls = st.open
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/35'
+          : st.isPre
+            ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/35'
+            : 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/25';
+        const dotCls = st.open ? 'bg-emerald-500 pulse-live' : st.isPre ? 'bg-amber-500 pulse-live' : 'bg-slate-400';
+        el.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${cls}`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>${st.label}`;
       });
     }
 
     async function tryFetchLiveCrypto() {
       let updated = false;
+      // Primary CORS-open live feed: Binance public API
       try {
-        const ids = Object.values(CRYPTO_ASSETS).map((c) => c.id).filter(Boolean).join(',');
-        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          Object.keys(CRYPTO_ASSETS).forEach((k) => {
-            const id = CRYPTO_ASSETS[k].id;
-            if (data[id] && data[id].usd) {
-              CRYPTO_ASSETS[k].usdPrice = data[id].usd;
-              if (typeof data[id].usd_24h_change === 'number') {
-                CRYPTO_ASSETS[k].changePct = data[id].usd_24h_change;
+        const bMap = { BTC: 'BTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT', BNB: 'BNBUSDT', XRP: 'XRPUSDT', DOGE: 'DOGEUSDT', ADA: 'ADAUSDT', LINK: 'LINKUSDT' };
+        const syms = encodeURIComponent(JSON.stringify(Object.values(bMap)));
+        const bRes = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${syms}`, { cache: 'no-store' });
+        if (bRes.ok) {
+          const rows = await bRes.json();
+          if (Array.isArray(rows)) {
+            rows.forEach((r) => {
+              const k = Object.keys(bMap).find((key) => bMap[key] === r.symbol);
+              if (k && CRYPTO_ASSETS[k]) {
+                const p = parseFloat(r.lastPrice);
+                const pct = parseFloat(r.priceChangePercent);
+                const low = parseFloat(r.lowPrice);
+                const high = parseFloat(r.highPrice);
+                if (Number.isFinite(p)) CRYPTO_ASSETS[k].usdPrice = p;
+                if (Number.isFinite(pct)) CRYPTO_ASSETS[k].changePct = pct;
+                if (Number.isFinite(low)) CRYPTO_ASSETS[k].rawLow = low;
+                if (Number.isFinite(high)) CRYPTO_ASSETS[k].rawHigh = high;
+                updated = true;
               }
-              updated = true;
-            }
-          });
+            });
+          }
         }
-      } catch (e) { /* try Binance fallback */ }
+      } catch (e) { /* try CoinGecko fallback */ }
 
       if (!updated) {
         try {
-          const bMap = { BTC: 'BTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT', BNB: 'BNBUSDT', XRP: 'XRPUSDT', DOGE: 'DOGEUSDT', ADA: 'ADAUSDT', LINK: 'LINKUSDT' };
-          const syms = encodeURIComponent(JSON.stringify(Object.values(bMap)));
-          const bRes = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${syms}`, { cache: 'no-store' });
-          if (bRes.ok) {
-            const rows = await bRes.json();
-            if (Array.isArray(rows)) {
-              rows.forEach((r) => {
-                const k = Object.keys(bMap).find((key) => bMap[key] === r.symbol);
-                if (k && CRYPTO_ASSETS[k]) {
-                  const p = parseFloat(r.lastPrice);
-                  const pct = parseFloat(r.priceChangePercent);
-                  if (Number.isFinite(p)) CRYPTO_ASSETS[k].usdPrice = p;
-                  if (Number.isFinite(pct)) CRYPTO_ASSETS[k].changePct = pct;
-                  updated = true;
+          const ids = Object.values(CRYPTO_ASSETS).map((c) => c.id).filter(Boolean).join(',');
+          const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            Object.keys(CRYPTO_ASSETS).forEach((k) => {
+              const id = CRYPTO_ASSETS[k].id;
+              if (data[id] && data[id].usd) {
+                CRYPTO_ASSETS[k].usdPrice = data[id].usd;
+                if (typeof data[id].usd_24h_change === 'number') {
+                  CRYPTO_ASSETS[k].changePct = data[id].usd_24h_change;
                 }
-              });
-            }
+                updated = true;
+              }
+            });
           }
         } catch (e) { /* retain fallback */ }
       }
 
-      if (updated && activeTab === 'crypto') renderCryptoCard(activeTickers.crypto);
+      if (updated) {
+        const fgVal = window.__cryptoFgScore || 50;
+        Object.keys(CRYPTO_ASSETS).forEach((k) => {
+          const d = CRYPTO_ASSETS[k];
+          const dec = d.decimals || 2;
+          const computed = DailyDigestMetrics.computeAssetMetrics({
+            market: 'crypto', symbol: k, spotPrice: d.usdPrice, changePct: d.changePct || 0,
+            sessionLow: d.rawLow, sessionHigh: d.rawHigh, vix: 55, fearGreed: fgVal,
+            tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
+          });
+          d.rawLow = computed.sessionLow;
+          d.rawHigh = computed.sessionHigh;
+          d.regimeType = computed.regimeType;
+          d.regimeProbabilities = computed.regimeProbabilities;
+          if (computed.vol) {
+            d.vol1d = computed.vol.vol1dStr;
+            d.vol1dSub = computed.vol.vol1dSub;
+            d.rawMove1d = computed.vol.move1d;
+            d.vol7d = computed.vol.vol1wStr;
+            d.vol7dSub = computed.vol.vol1wSub;
+            d.rawMove1w = computed.vol.move1w;
+            d.band = computed.vol.volBandStr;
+            d.bear = computed.vol.bear;
+            d.base = computed.vol.base;
+            d.bull = computed.vol.bull;
+          }
+          if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+        });
+        window.__digestGeneratedAt = new Date().toISOString();
+        updateFreshnessPill();
+        if (activeTab === 'crypto') renderCryptoCard(activeTickers.crypto);
+      }
 
       try {
         const fgRes = await fetch('https://api.alternative.me/fng/?limit=1');
@@ -2638,13 +2602,19 @@
      * =========================================================================
      */
     function setActiveTab(tabKey) {
-      if (!TAB_META[tabKey]) tabKey = 'india';
+      if (!TAB_META[tabKey]) tabKey = 'us';
       activeTab = tabKey;
+      try { localStorage.setItem('dd_active_tab', tabKey); } catch (e) {}
 
       const meta = TAB_META[tabKey];
       document.getElementById('header-active-title').textContent = meta.title;
       document.getElementById('header-active-icon').innerHTML = meta.icon;
       document.title = `${meta.title} — Daily Digest`;
+
+      const fxContainer = document.getElementById('fx-selector-container');
+      if (fxContainer) {
+        fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
+      }
 
       document.querySelectorAll('[data-card-tab]').forEach((btn) => {
         const match = btn.getAttribute('data-card-tab') === tabKey;
@@ -2715,7 +2685,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Populate Astro sign dropdown
+      // Populate Astro sign dropdown (restoring saved Rashi from localStorage)
+      const savedRashi = (() => { try { return localStorage.getItem('dd_astro_sign'); } catch (e) { return null; } })();
+      if (savedRashi && ASTRO_SIGNS.some((s) => s.key === savedRashi)) {
+        activeAstroSign = savedRashi;
+      }
       const signSelect = document.getElementById('astro-sign-select');
       if (signSelect) {
         signSelect.innerHTML = ASTRO_SIGNS.map((s) =>
@@ -2724,6 +2698,7 @@
         signSelect.value = activeAstroSign;
         signSelect.addEventListener('change', (e) => {
           activeAstroSign = e.target.value;
+          try { localStorage.setItem('dd_astro_sign', activeAstroSign); } catch (err) {}
           renderAstroCard();
         });
       }
@@ -2765,18 +2740,20 @@
         btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-card-tab')));
       });
 
-      // Theme toggles (auto-switch by local time unless overridden in session)
-      const savedTheme = sessionStorage.getItem('dd_theme_override');
+      // Theme toggles (persisted in localStorage, auto-switch by local time unless overridden)
+      const savedTheme = (() => { try { return localStorage.getItem('dd_theme'); } catch (e) { return null; } })();
       applyTheme(savedTheme ? savedTheme === 'light' : getAutoLightMode(), true);
       setInterval(() => {
-        if (!sessionStorage.getItem('dd_theme_override')) {
+        let hasSaved = false;
+        try { hasSaved = Boolean(localStorage.getItem('dd_theme')); } catch (e) {}
+        if (!hasSaved) {
           const shouldLight = getAutoLightMode();
           if (shouldLight !== isLightMode) applyTheme(shouldLight);
         }
       }, 60000);
       const toggleTheme = () => {
         const next = !isLightMode;
-        sessionStorage.setItem('dd_theme_override', next ? 'light' : 'dark');
+        try { localStorage.setItem('dd_theme', next ? 'light' : 'dark'); } catch (e) {}
         applyTheme(next);
       };
       const mobBtn = document.getElementById('theme-toggle-mobile');
@@ -2784,12 +2761,19 @@
       if (mobBtn) mobBtn.addEventListener('click', toggleTheme);
       if (deskBtn) deskBtn.addEventListener('click', toggleTheme);
 
-      // Forex selector
+      // Forex selector (persisted in localStorage + converts USD prices dynamically)
+      const savedFx = (() => { try { return localStorage.getItem('dd_fx_target'); } catch (e) { return null; } })();
+      if (savedFx && USD_FX[savedFx]) activeFxTarget = savedFx;
       const fxSelect = document.getElementById('fx-target-select');
       if (fxSelect) {
+        fxSelect.value = activeFxTarget;
         fxSelect.addEventListener('change', (e) => {
           activeFxTarget = e.target.value;
+          try { localStorage.setItem('dd_fx_target', activeFxTarget); } catch (err) {}
           renderFxBadge();
+          if (['us', 'crypto', 'commodities'].includes(activeTab)) {
+            setActiveTab(activeTab);
+          }
         });
       }
 
@@ -2908,11 +2892,14 @@
       }
 
       // Initial renders
+      const savedTab = (() => { try { return localStorage.getItem('dd_active_tab'); } catch (e) { return null; } })();
+      const initialTab = qTab || (savedTab && TAB_META[savedTab] ? savedTab : 'us');
       renderFxBadge();
       renderMarketBadges();
       updateClock();
-      setInterval(() => { updateClock(); renderMarketBadges(); }, 30000);
-      setActiveTab(qTab || 'us');
+      updateFreshnessPill();
+      setInterval(() => { updateClock(); renderMarketBadges(); updateFreshnessPill(); }, 30000);
+      setActiveTab(initialTab);
       tryLoadLiveBrief();
       setInterval(tryLoadLiveBrief, 120000);
       tryFetchLiveFx();

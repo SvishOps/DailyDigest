@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import metrics from '../shared/metrics.js';
+
+const SCENARIOS = [
+  { name: 'Strong Bullish', spotPrice: 605, changePct: 2.4, vol1dPct: 1.1, sessionLow: 595, sessionHigh: 606, fearGreed: 78 },
+  { name: 'Moderate Bullish', spotPrice: 598, changePct: 0.9, vol1dPct: 1.1, sessionLow: 592, sessionHigh: 600, fearGreed: 62 },
+  { name: 'Flat / Choppy', spotPrice: 500, changePct: 0.05, vol1dPct: 1.2, sessionLow: 497, sessionHigh: 503, fearGreed: 50 },
+  { name: 'Moderate Bearish', spotPrice: 292, changePct: -1.13, vol1dPct: 0.9, sessionLow: 291.75, sessionHigh: 295.44, fearGreed: 38 },
+  { name: 'Extreme Bearish', spotPrice: 60000, changePct: -8.5, vol1dPct: 3.0, sessionLow: 59800, sessionHigh: 65500, fearGreed: 12 },
+  { name: 'Extreme Bullish (Clamped)', spotPrice: 150, changePct: 12.0, vol1dPct: 1.5, sessionLow: 132, sessionHigh: 150, fearGreed: 95 },
+  { name: 'Missing Sentiment', spotPrice: 100, changePct: -0.4, vol1dPct: 1.0, sessionLow: 99, sessionHigh: 101 }
+];
+
+test('computeRegimeProbabilities always sums to 100, stays within [15, 80], and matches top regime', () => {
+  for (const s of SCENARIOS) {
+    const res = metrics.computeRegimeProbabilities(s);
+    assert.ok(res.regimeProbs && typeof res.regimeProbs.bullish === 'number');
+    assert.equal(res.regimeProbs.bullish + res.regimeProbs.flat + res.regimeProbs.bearish, 100);
+    assert.ok(['BULLISH', 'FLAT', 'BEARISH'].includes(res.regimeType));
+    const sum = res.bullishProb + res.flatProb + res.bearishProb;
+    assert.equal(sum, 100, `${s.name}: sum was ${sum}`);
+
+    for (const [label, val] of [['bullish', res.bullishProb], ['flat', res.flatProb], ['bearish', res.bearishProb]]) {
+      assert.ok(Number.isInteger(val), `${s.name}: ${label} should be integer, got ${val}`);
+      assert.ok(val >= 15 && val <= 80, `${s.name}: ${label} (${val}%) out of [15, 80] bounds`);
+    }
+
+    const maxProb = Math.max(res.bullishProb, res.flatProb, res.bearishProb);
+    assert.equal(res.primaryProb, maxProb, `${s.name}: primaryProb ${res.primaryProb} != max ${maxProb}`);
+
+    if (res.primaryRegime === 'BULLISH') {
+      assert.equal(res.primaryProb, res.bullishProb);
+      assert.equal(res.primaryLabel, 'Bullish');
+    } else if (res.primaryRegime === 'BEARISH') {
+      assert.equal(res.primaryProb, res.bearishProb);
+      assert.equal(res.primaryLabel, 'Bearish');
+    } else {
+      assert.equal(res.primaryProb, res.flatProb);
+      assert.equal(res.primaryLabel, 'Flat');
+    }
+
+    assert.ok(res.secondaryText.includes('%'), `${s.name}: missing secondary breakdown`);
+    assert.ok(res.driverLine.length > 10, `${s.name}: missing driver line`);
+  }
+});
+
+test('computeAssetMetrics clamps session range and attaches calibrated regimeProbabilities', () => {
+  const asset = metrics.computeAssetMetrics({
+    market: 'us',
+    symbol: 'SPY',
+    spotPrice: 602.5,
+    changePct: 1.35,
+    sessionLow: 603.0, // intentionally above spot to test clamping
+    sessionHigh: 601.0, // intentionally below spot to test clamping
+    vix: 18.0,
+    fearGreed: 66,
+    tradingDays: 252,
+    currency: '$',
+    decimals: 2
+  });
+
+  assert.ok(asset.sessionLow <= asset.spotPrice && asset.spotPrice <= asset.sessionHigh);
+  assert.equal(asset.regimeType, asset.regimeProbabilities.primaryRegime);
+  assert.equal(
+    asset.regimeProbabilities.bullishProb + asset.regimeProbabilities.flatProb + asset.regimeProbabilities.bearishProb,
+    100
+  );
+});

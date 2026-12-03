@@ -1,0 +1,42 @@
+name: Update Daily Digest Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 15 minutes on weekdays (Mon-Fri)
+    - cron: '*/15 * * * 1-5'
+    # Every 2 hours on weekends (Sat-Sun)
+    - cron: '0 */2 * * 0,6'
+
+permissions:
+  contents: write
+
+jobs:
+  update-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run metrics & probability calibration tests
+        run: node --test tests/metrics.test.mjs
+
+      - name: Fetch markets, crypto, FX, RSS news, and Panchang
+        run: node scripts/fetch-data.mjs
+
+      - name: Commit and push updated data/digest.json
+        run: |
+          git config user.name "SvishOps"
+          git config user.email "staticsundial@gmail.com"
+          if git diff --quiet data/digest.json; then
+            echo "No changes in data/digest.json"
+          else
+            git add data/digest.json
+            git commit -m "chore(data): refresh data/digest.json [skip ci]"
+            git push
+          fi
