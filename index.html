@@ -28,22 +28,22 @@
   </script>
   <style>
     :root {
-      --bg-page: #090d16;
-      --bg-header: rgba(9, 13, 22, 0.94);
-      --bg-card: #111827;
-      --bg-inner: #0c121e;
-      --bg-pill: #080c14;
-      --bg-dropdown: #111827;
-      --border-subtle: #1f2937;
-      --border-hover: #374151;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --bg-page: #070b14;
+      --bg-header: rgba(7, 11, 20, 0.96);
+      --bg-card: #131c2e;
+      --bg-inner: #0d1525;
+      --bg-pill: #09101d;
+      --bg-dropdown: #131c2e;
+      --border-subtle: #2b3950;
+      --border-hover: #475569;
+      --text-primary: #ffffff;
+      --text-secondary: #e2e8f0;
+      --text-muted: #cbd5e1;
       --seg-active-bg: #1e293b;
       --seg-active-text: #ffffff;
       --nav-active-bg: #10b981;
       --nav-active-text: #04130d;
-      --card-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+      --card-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
     }
 
     html.light-beige {
@@ -2386,7 +2386,8 @@
           renderFxBadge();
         }
 
-        if (brief.india) {
+        try {
+          if (brief.india) {
           const nifty = brief.india.NIFTY50;
           const sensex = brief.india.SENSEX;
           const vixVal = brief.india.INDIAVIX?.price || 16.5;
@@ -2433,9 +2434,11 @@
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
-        }
+          }
+        } catch (err) { console.warn('[DailyDigest] india hydration error:', err); }
 
-        if (brief.us) {
+        try {
+          if (brief.us) {
           const sp500 = brief.us.SP500;
           const vixVal = brief.us.VIX?.price || 18.0;
           Object.keys(US_ASSETS).forEach((k) => {
@@ -2489,9 +2492,11 @@
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
-        }
+          }
+        } catch (err) { console.warn('[DailyDigest] us hydration error:', err); }
 
-        if (brief.crypto) {
+        try {
+          if (brief.crypto) {
           if (brief.crypto.fearGreed && typeof brief.crypto.fearGreed.value === 'number') {
             window.__cryptoFgScore = brief.crypto.fearGreed.value;
             const lbl = document.getElementById('crypto-fg-label');
@@ -2516,6 +2521,7 @@
               d.rawHigh = computed.sessionHigh;
               if (typeof q.changePct === 'number') d.changePct = q.changePct;
               d.regimeType = computed.regimeType;
+              d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
               d.regimeProbabilities = computed.regimeProbabilities;
               if (computed.vol) {
                 d.vol1d = computed.vol.vol1dStr;
@@ -2539,9 +2545,11 @@
               if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
             });
           }
-        }
+          }
+        } catch (err) { console.warn('[DailyDigest] crypto hydration error:', err); }
 
-        if (brief.commodities) {
+        try {
+          if (brief.commodities) {
           const vixVal = brief.us?.VIX?.price || 18.0;
           Object.keys(COMMODITIES_ASSETS).forEach((k) => {
             const q = brief.commodities[k];
@@ -2599,17 +2607,22 @@
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
-        }
+          }
+        } catch (err) { console.warn('[DailyDigest] commodities hydration error:', err); }
 
-        if (brief.news && !Array.isArray(brief.news) && (brief.news.world || brief.news.us || brief.news.india || brief.news.stem)) {
-          window.__newsBuckets = brief.news;
-        } else if (Array.isArray(brief.news) && brief.news.length > 0) {
-          window.__newsBuckets = null;
-          NEWS_ITEMS.splice(0, NEWS_ITEMS.length, ...brief.news);
-        }
+        try {
+          if (brief.news && !Array.isArray(brief.news) && (brief.news.world || brief.news.us || brief.news.india || brief.news.stem)) {
+            window.__newsBuckets = brief.news;
+          } else if (Array.isArray(brief.news) && brief.news.length > 0) {
+            window.__newsBuckets = null;
+            NEWS_ITEMS.splice(0, NEWS_ITEMS.length, ...brief.news);
+          }
+        } catch (err) { console.warn('[DailyDigest] news hydration error:', err); }
 
-        setActiveTab(activeTab);
-      } catch (e) { /* retain built-in fallback */ }
+        try {
+          setActiveTab(activeTab);
+        } catch (err) { console.warn('[DailyDigest] render error:', err); }
+      } catch (e) { console.warn('[DailyDigest] live brief fetch failed:', e); }
     }
 
     function getMarketStatus(market) {

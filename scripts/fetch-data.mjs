@@ -95,23 +95,32 @@ async function fetchJson(url, timeoutMs = 12000) {
   }
 }
 
-async function fetchText(url, timeoutMs = 12000) {
+async function fetchTextWithMeta(url, timeoutMs = 12000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const headers = {
+      'User-Agent': USER_AGENT,
+      'Accept-Language': 'en-US,en;q=0.9',
+      Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,*/*',
+    };
+    if (url.includes('ganeshaspeaks.com')) {
+      headers.Referer = 'https://www.ganeshaspeaks.com/';
+    }
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: {
-        'User-Agent': USER_AGENT,
-        'Accept-Language': 'en-US,en;q=0.9',
-        Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,*/*',
-      },
+      headers,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return await res.text();
+    return { status: res.status, text: await res.text() };
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchText(url, timeoutMs = 12000) {
+  const { text } = await fetchTextWithMeta(url, timeoutMs);
+  return text;
 }
 
 async function fetchTextWithRetry(url, maxAttempts = 3, timeoutMs = 12000) {
@@ -119,7 +128,7 @@ async function fetchTextWithRetry(url, maxAttempts = 3, timeoutMs = 12000) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
-      return await fetchText(url, timeoutMs);
+      return await fetchTextWithMeta(url, timeoutMs);
     } catch (err) {
       lastErr = err;
       if (attempt < maxAttempts) {
@@ -638,8 +647,29 @@ function parseGaneshaSpeaksHtml(html, targetDate) {
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
 
   const text = stripHtmlClean(cleanHtml);
-  const luckyNumMatch = text.match(/Lucky\s*Number\s*[:\-]?\s*(\d{1,2})/i);
-  const luckyColMatch = text.match(/Lucky\s*Colou?r\s*[:\-]?\s*([A-Za-z][A-Za-z\s,&/-]{1,28}?)(?=\s+(?:Lucky|Remedy|Today|Tomorrow|Love|Career|Finance|Health|Overall|Taurus|Aries|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|$))/i);
+  const luckyNumDom = cleanHtml.match(/Lucky\s*Number[\s\S]{0,120}?<span[^>]*>\s*(\d{1,2})\s*<\/span>/i);
+  const luckyColDom = cleanHtml.match(/Lucky\s*Colou?r[\s\S]{0,120}?<span[^>]*>\s*([^<]{1,32}?)\s*<\/span>/i);
+  const luckyNumMatch = luckyNumDom || text.match(/Lucky\s*Number\s*[:\-]?\s*(\d{1,2})/i);
+  const luckyColMatch = luckyColDom || text.match(/Lucky\s*Colou?r\s*[:\-]?\s*([A-Za-z][A-Za-z\s,&/-]{1,28}?)(?=\s+(?:Lucky|Remedy|Today|Tomorrow|Love|Career|Finance|Health|Overall|Taurus|Aries|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|$))/i);
+
+  // Primary GaneshaSpeaks DOM: .horoscope-content main block + .area-list-content cards
+  let domOverall = null;
+  const mainBlockMatch = cleanHtml.match(/<div[^>]*class="[^"]*horoscope-description[^"]*"[^>]*>[\s\S]*?<\/div>\s*([\s\S]*?)(?=<div[^>]*class="[^"]*(?:horoscope-strip|lucky-color-number|daily-horoscopes-by-areas-of-life-block)[^"]*")/i);
+  if (mainBlockMatch && mainBlockMatch[1]) {
+    const cleaned = stripHtmlClean(mainBlockMatch[1]);
+    if (cleaned.length >= 25) domOverall = cleaned;
+  }
+
+  const areaMap = {};
+  for (const m of cleanHtml.matchAll(/<div[^>]*class="[^"]*area-list-heading[^"]*"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>\s*<\/div>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const heading = stripHtmlClean(m[1]).toLowerCase();
+    const body = stripHtmlClean(m[2]);
+    if (body.length < 20) continue;
+    if (/love|relationship/.test(heading)) areaMap.relationships = body;
+    else if (/health|well-being|wellness/.test(heading)) areaMap.health = body;
+    else if (/money|finance/.test(heading)) areaMap.finance = body;
+    else if (/career|business|work|profession/.test(heading)) areaMap.career = body;
+  }
 
   const extractSection = (patterns) => {
     for (const pat of patterns) {
@@ -652,24 +682,24 @@ function parseGaneshaSpeaksHtml(html, targetDate) {
     return null;
   };
 
-  const overall = extractSection([
+  const overall = domOverall || extractSection([
     /<p[^>]*class="[^"]*horoscope[^"]*"[^>]*>([\s\S]*?)<\/p>/i,
     /(?:General|Daily|Overall)\s*(?:Horoscope|Prediction|Outlook)?\s*<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
     /<div[^>]*id="[^"]*horoscope[^"]*"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i,
   ]);
-  const career = extractSection([
+  const career = areaMap.career || extractSection([
     /(?:Career|Profession|Work|Business)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
     /<strong[^>]*>\s*(?:Career|Work)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
   ]);
-  const finance = extractSection([
+  const finance = areaMap.finance || extractSection([
     /(?:Finance|Money|Wealth)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
     /<strong[^>]*>\s*(?:Finance|Money)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
   ]);
-  const relationships = extractSection([
+  const relationships = areaMap.relationships || extractSection([
     /(?:Love|Relationship|Relationships|Romance)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
     /<strong[^>]*>\s*(?:Love|Relationship)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
   ]);
-  const health = extractSection([
+  const health = areaMap.health || extractSection([
     /(?:Health|Wellness|Fitness)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
     /<strong[^>]*>\s*(?:Health|Wellness)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
   ]);
@@ -709,10 +739,15 @@ async function fetchGaneshaSignDay(signObj, dayKey, prevEntry) {
   const url = `https://www.ganeshaspeaks.com/horoscopes/${pathSeg}/${signObj.slug}/`;
 
   try {
-    const html = await fetchTextWithRetry(url, 3, 12000);
+    const { status, text: html } = await fetchTextWithRetry(url, 3, 12000);
     const parsed = parseGaneshaSpeaksHtml(html, targetDate);
-    if (parsed) return parsed;
-    throw new Error('Unable to parse GaneshaSpeaks blocks');
+    if (parsed) {
+      if (signObj.key === 'taurus') {
+        console.log(`[astro] taurus/${dayKey}: HTTP ${status}, source=${parsed.source}, luckyNumber=${parsed.luckyNumber}, luckyColor=${parsed.luckyColor}`);
+      }
+      return parsed;
+    }
+    throw new Error(`HTTP ${status} but unable to parse GaneshaSpeaks blocks`);
   } catch (err) {
     console.warn(`[warn] GaneshaSpeaks fetch failed (${signObj.slug}/${dayKey}): ${err.message}`);
     if (prevEntry && prevEntry.source === 'GaneshaSpeaks') {
