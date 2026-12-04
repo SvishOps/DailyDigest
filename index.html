@@ -273,7 +273,7 @@
             <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums flex-wrap">
               <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
               <span id="live-clock">FRI 27 NOV 2026 &bull; 19:44 IST</span>
-              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[12px] font-mono font-semibold inner-panel txt-muted">Updated --</span>
+              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[12px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
             </div>
           </div>
         </div>
@@ -303,6 +303,7 @@
             <option value="CAD" class="text-slate-900">CAD (C$)</option>
             <option value="AUD" class="text-slate-900">AUD (A$)</option>
           </select>
+          <button type="button" class="dd-tip-btn" data-tip="Live USD spot conversion rate from Frankfurter / Yahoo Finance. Switch currency to re-price U.S., Crypto, and Commodity targets." aria-label="Info">i</button>
         </div>
 
         <button type="button" id="theme-toggle-desktop" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-90 transition cursor-pointer">
@@ -400,18 +401,18 @@
           <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
             <span id="india-price" class="text-4xl font-mono font-bold txt-primary tabular-nums">₹292.00</span>
             <span id="india-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 tabular-nums">-₹3.33 (-1.13%)</span>
-            <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span>
+            <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span><button type="button" class="dd-tip-btn" data-tip="Winning 1-session directional regime (Bullish / Flat / Bearish) and its calibrated probability." aria-label="Info">i</button>
           </div>
           <div id="india-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">27 Nov Close &bull; Vol: 7.65M &bull; Next Open Mon 09:15 IST</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
           <div>
-            <span class="block text-xs txt-muted uppercase">Session Range</span>
+            <span class="block text-xs txt-muted uppercase">Session Range<button type="button" class="dd-tip-btn" data-tip="Intraday session low–high trading range." aria-label="Info">i</button></span>
             <span id="india-day-range" class="txt-primary font-semibold mt-1 block">₹291.75 – ₹295.44</span>
           </div>
           <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">52-Week Range</span>
+            <span class="block text-xs txt-muted uppercase">52-Week Range<button type="button" class="dd-tip-btn" data-tip="52-week (1-year) low–high trading range." aria-label="Info">i</button></span>
             <span id="india-52w-range" class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">₹251.70 – ₹302.25</span>
           </div>
         </div>
@@ -532,7 +533,7 @@
           <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
             <span id="us-price" class="text-4xl font-mono font-bold txt-primary tabular-nums">$728.87</span>
             <span id="us-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$10.09 (+1.40%)</span>
-            <span id="us-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
+            <span id="us-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Winning 1-session directional regime (Bullish / Flat / Bearish) and its calibrated probability." aria-label="Info">i</button>
           </div>
           <div id="us-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="us-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Prev Close: $718.78 &bull; Short Session: 20:00–23:30 IST</div>
@@ -674,7 +675,7 @@
           <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
             <span id="crypto-price" class="text-4xl font-mono font-bold txt-primary tabular-nums">$61,484</span>
             <span id="crypto-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+1.63%</span>
-            <span id="crypto-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
+            <span id="crypto-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Winning 1-session directional regime (Bullish / Flat / Bearish) and its calibrated probability." aria-label="Info">i</button>
           </div>
           <div id="crypto-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="crypto-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Nov Performance: -22.85%</div>
@@ -816,18 +817,18 @@
           <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
             <span id="comm-price" class="text-4xl font-mono font-bold txt-primary tabular-nums">$3,842.50</span>
             <span id="comm-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$44.20 (+1.16%)</span>
-            <span id="comm-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
+            <span id="comm-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Winning 1-session directional regime (Bullish / Flat / Bearish) and its calibrated probability." aria-label="Info">i</button>
           </div>
           <div id="comm-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="comm-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">MCX Equivalent: ~₹1,25,400 / 10g</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
           <div>
-            <span class="block text-xs txt-muted uppercase">Session Range</span>
+            <span class="block text-xs txt-muted uppercase">Session Range<button type="button" class="dd-tip-btn" data-tip="Intraday session low–high trading range." aria-label="Info">i</button></span>
             <span id="comm-day-range" class="txt-primary font-semibold mt-1 block">$3,795.00 – $3,858.40</span>
           </div>
           <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">52-Week Range</span>
+            <span class="block text-xs txt-muted uppercase">52-Week Range<button type="button" class="dd-tip-btn" data-tip="52-week (1-year) low–high trading range." aria-label="Info">i</button></span>
             <span id="comm-52w-range" class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">$2,680.00 – $3,910.00</span>
           </div>
         </div>
@@ -928,13 +929,13 @@
           <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
           <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           <div class="px-4 py-2 rounded-2xl inner-panel text-center">
-            <div class="text-[12px] font-mono uppercase txt-muted">Lucky No</div>
+            <div class="text-[12px] font-mono uppercase txt-muted">Lucky No<button type="button" class="dd-tip-btn" data-tip="Daily auspicious number published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
             <div id="astro-lucky-num" class="text-lg font-mono font-bold txt-primary tabular-nums">8</div>
           </div>
           <div class="px-4 py-2 rounded-2xl inner-panel flex items-center gap-2.5">
             <span id="astro-color-swatch" class="w-5 h-5 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
             <div>
-              <div class="text-[12px] font-mono uppercase txt-muted">Lucky Color</div>
+              <div class="text-[12px] font-mono uppercase txt-muted">Lucky Color<button type="button" class="dd-tip-btn" data-tip="Daily auspicious colour published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
               <div id="astro-lucky-color" class="text-sm font-semibold txt-primary leading-tight">Light Cream</div>
             </div>
           </div>
@@ -970,7 +971,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b divider-line">
         <div>
           <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">DAILY BRIEFING &bull; 06:30 IST</span>
-          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM</h2>
+          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights from BBC, NPR, Al Jazeera, CNBC, The Hindu, Livemint, NASA, and Ars Technica." aria-label="Info">i</button></h2>
         </div>
 
         <div class="inline-flex flex-wrap p-1.5 rounded-2xl pill-track self-start md:self-auto" role="tablist" aria-label="News Category Filter">
