@@ -756,33 +756,29 @@
                   <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull ${probs.bullish}%</span><span class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">${bull}</span>
                 </div>
-                <div class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2">
-                  <span><strong class="text-rose-500">S:</strong> ${(Array.isArray(d.support) && d.support.length ? d.support : [d.price * 0.985, d.price * 0.97, d.price * 0.95]).map((v) => fmtPrice(v, cur, dec)).join(' / ')}</span>
-                  <span><strong class="text-emerald-500">R:</strong> ${(Array.isArray(d.resistance) && d.resistance.length ? d.resistance : [d.price * 1.015, d.price * 1.03, d.price * 1.05]).map((v) => fmtPrice(v, cur, dec)).join(' / ')}</span>
-                </div>
               </div>
             </div>
 
             ${(() => {
               const cues = brief?.cues?.[cardKey];
               if (!cues) return '';
-              const pill = (lbl, val) => `<span class="px-2.5 py-1 rounded-lg inner-panel txt-secondary"><strong class="txt-muted">${lbl}:</strong> <span class="txt-primary font-semibold">${val}</span></span>`;
+              const tile = (lbl, val) => `<div class="p-3 rounded-xl inner-panel min-w-0"><span class="block text-[10px] uppercase tracking-wider txt-muted">${lbl}</span><span class="block mt-1 text-sm sm:text-base font-bold txt-primary break-words">${val}</span></div>`;
               const list = [];
               if (cardKey === 'us') {
-                if (cues.tnx10y != null) list.push(pill('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
-                if (cues.brent != null) list.push(pill('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
-                if (cues.futuresDelta != null) list.push(pill('Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
+                if (cues.tnx10y != null) list.push(tile('10Y Treasury Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
+                if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
               } else if (cardKey === 'india') {
-                if (cues.giftNifty != null) list.push(pill('GIFT / Nifty', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
-                if (cues.usdInr != null) list.push(pill('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`));
-                if (cues.brent != null) list.push(pill('Brent', `$${Number(cues.brent).toFixed(2)}`));
-                if (cues.usSpyClose != null) list.push(pill('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`));
+                if (cues.giftNifty != null) list.push(tile('GIFT / Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`));
+                if (cues.usSpyClose != null) list.push(tile('U.S. SPY Close', `$${Number(cues.usSpyClose).toFixed(2)}`));
               } else if (cardKey === 'crypto') {
-                if (cues.btcInr != null) list.push(pill('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
-                if (cues.usdInr != null) list.push(pill('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`));
-                if (cues.fearGreed?.value != null) list.push(pill('Fear & Greed', `${cues.fearGreed.value}/100`));
+                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
+                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               }
-              return list.length ? `<div class="flex flex-wrap items-center gap-2 text-xs font-mono">${list.join('')}</div>` : '';
+              return list.length ? `<div class="pt-4 border-t divider-line space-y-2"><div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2.5 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">
@@ -790,8 +786,12 @@
               <ul class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 ${(d.drivers || computed.drivers || []).map((drv, idx) => {
                   const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
-                  const titleHtml = (typeof drv === 'object' && drv.title) ? `<div class="text-xs font-bold txt-primary leading-snug">${drv.title}</div>` : '';
-                  const bodyTxt = (typeof drv === 'object' && drv.summary) ? drv.summary : drv;
+                  const titleTxt = (typeof drv === 'object' && drv.title) ? String(drv.title).replace(/&nbsp;/gi, ' ').trim() : '';
+                  const titleHtml = titleTxt ? `<div class="text-sm font-bold txt-primary leading-snug">${titleTxt}</div>` : '';
+                  const rawBody = (typeof drv === 'object' && drv.summary) ? drv.summary : drv;
+                  const bodyTxt = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+                  const isDup = titleTxt && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase());
+                  const metaSub = (typeof drv === 'object' && drv.time && isDup) ? drv.time : '';
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">
                       <div class="flex items-center justify-between gap-2">
@@ -799,7 +799,7 @@
                         <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
                       </div>
                       ${titleHtml}
-                      <p class="text-sm txt-secondary leading-relaxed">${bodyTxt}</p>
+                      ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${metaSub}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${bodyTxt}</p>`}
                     </li>
                   `;
                 }).join('')}

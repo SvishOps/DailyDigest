@@ -411,12 +411,14 @@
             <div class="flex items-center gap-2"><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="india-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.00%</span></div>
             <span id="india-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">₹298.50</span>
           </div>
-          <div id="india-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
       <!-- Cross-Asset Cues -->
-      <div id="india-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+      <div class="pt-4 border-t divider-line space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono tabular-nums"></div>
+      </div>
 
       <!-- Market Drivers -->
       <div class="pt-4 border-t divider-line space-y-2.5">
@@ -541,12 +543,14 @@
             <div class="flex items-center gap-2"><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="us-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
             <span id="us-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$736.50</span>
           </div>
-          <div id="us-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
       <!-- Cross-Asset Cues -->
-      <div id="us-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+      <div class="pt-4 border-t divider-line space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono tabular-nums"></div>
+      </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers</div>
@@ -681,12 +685,14 @@
             <div class="flex items-center gap-2"><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="crypto-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
             <span id="crypto-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$64,650</span>
           </div>
-          <div id="crypto-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
       <!-- Cross-Asset Cues -->
-      <div id="crypto-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+      <div class="pt-4 border-t divider-line space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono tabular-nums"></div>
+      </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers</div>
@@ -821,7 +827,6 @@
             <div class="flex items-center gap-2"><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="comm-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
             <span id="comm-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$3,925.00</span>
           </div>
-          <div id="comm-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
@@ -1928,47 +1933,37 @@
     function renderDriversHtml(catalysts) {
       return (catalysts || []).map((c, idx) => {
         const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
-        const title = (typeof c === 'object' && (c.title || c.header)) ? (c.title || c.header) : hdr.label;
-        const body = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
+        const title = (typeof c === 'object' && (c.title || c.header)) ? String(c.title || c.header).replace(/&nbsp;/gi, ' ').trim() : hdr.label;
+        const rawBody = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
+        const body = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+        const isDup = typeof c === 'object' && c.title && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
+        const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
         return `
           <li class="p-4 rounded-xl inner-panel space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
               <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
             </div>
-            ${typeof c === 'object' && c.title ? `<div class="text-xs font-bold txt-primary leading-snug">${title}</div>` : ''}
-            <p class="text-sm txt-secondary leading-relaxed">${body}</p>
+            ${typeof c === 'object' && c.title ? `<div class="text-sm font-bold txt-primary leading-snug">${title}</div>` : ''}
+            ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${metaSub}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${body}</p>`}
           </li>
         `;
       }).join('');
-    }
-
-    function renderSupportResistance(elId, d, isInr, dec = 2) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const fmt = (v) => isInr ? `₹${Number(v).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec })}` : formatTargetUsd(v, dec);
-      const price = d.price ?? d.usdPrice ?? 100;
-      const sup = Array.isArray(d.support) && d.support.length ? d.support : [price * 0.985, price * 0.97, price * 0.95];
-      const res = Array.isArray(d.resistance) && d.resistance.length ? d.resistance : [price * 1.015, price * 1.03, price * 1.05];
-      el.innerHTML = `
-        <span><strong class="text-rose-500">S:</strong> ${sup.map(fmt).join(' / ')}</span>
-        <span><strong class="text-emerald-500">R:</strong> ${res.map(fmt).join(' / ')}</span>
-      `;
     }
 
     function renderCueStrip(marketKey) {
       const cues = window.__cues?.[marketKey];
       const el = document.getElementById(`${marketKey}-cues`);
       if (!el) return;
-      const pill = (label, val) => `<span class="px-2.5 py-1 rounded-lg inner-panel txt-secondary"><strong class="txt-muted">${label}:</strong> <span class="txt-primary font-semibold">${val}</span></span>`;
+      const tile = (label, val) => `<div class="p-3 rounded-xl inner-panel min-w-0"><span class="block text-[10px] uppercase tracking-wider txt-muted">${label}</span><span class="block mt-1 text-sm sm:text-base font-bold txt-primary break-words">${val}</span></div>`;
       if (marketKey === 'us') {
         const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
         const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
         const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
         const parts = [];
-        if (tnx != null) parts.push(pill('10Y Yield', `${Number(tnx).toFixed(2)}%`));
-        if (brent != null) parts.push(pill('Brent Crude', formatTargetUsd(brent, 2)));
-        if (fut != null) parts.push(pill('Futures', `${fut >= 0 ? '+' : ''}${Number(fut).toFixed(2)}%`));
+        if (tnx != null) parts.push(tile('10Y Treasury Yield', `${Number(tnx).toFixed(2)}%`));
+        if (brent != null) parts.push(tile('Brent Crude', formatTargetUsd(brent, 2)));
+        if (fut != null) parts.push(tile('S&amp;P Futures', `${fut >= 0 ? '+' : ''}${Number(fut).toFixed(2)}%`));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'india') {
         const gift = cues?.giftNifty ?? INDIA_ASSETS.NIFTY50?.price;
@@ -1976,10 +1971,10 @@
         const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
         const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
         const parts = [];
-        if (gift != null) parts.push(pill('GIFT / Nifty', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
-        if (inr != null) parts.push(pill('USD/INR', `₹${Number(inr).toFixed(2)}`));
-        if (brent != null) parts.push(pill('Brent', `$${Number(brent).toFixed(2)}`));
-        if (spy != null) parts.push(pill('U.S. SPY', `$${Number(spy).toFixed(2)}`));
+        if (gift != null) parts.push(tile('GIFT / Nifty 50', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+        if (inr != null) parts.push(tile('USD / INR', `₹${Number(inr).toFixed(2)}`));
+        if (brent != null) parts.push(tile('Brent Crude', `$${Number(brent).toFixed(2)}`));
+        if (spy != null) parts.push(tile('U.S. SPY Close', `$${Number(spy).toFixed(2)}`));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'crypto') {
         const inrRate = cues?.usdInr ?? USD_FX.INR?.value ?? 92.96;
@@ -1987,9 +1982,9 @@
         const btcInr = btcUsd ? Math.round(btcUsd * inrRate) : cues?.btcInr;
         const fg = window.__cryptoFgScore ?? cues?.fearGreed?.value;
         const parts = [];
-        if (btcInr != null) parts.push(pill('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`));
-        if (inrRate != null) parts.push(pill('USD/INR', `₹${Number(inrRate).toFixed(2)}`));
-        if (fg != null) parts.push(pill('Fear & Greed', `${fg}/100`));
+        if (btcInr != null) parts.push(tile('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`));
+        if (inrRate != null) parts.push(tile('USD / INR', `₹${Number(inrRate).toFixed(2)}`));
+        if (fg != null) parts.push(tile('Fear &amp; Greed', `${fg}/100`));
         el.innerHTML = parts.join('');
       }
     }
@@ -2094,7 +2089,6 @@
       renderExpectedPct('india', d.price, d.bear, d.base, d.bull);
 
       document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
-      renderSupportResistance('india-sr-levels', d, true, 2);
       renderCueStrip('india');
 
       renderFearGreedDial('india-fg-dial', window.__indiaFgScore || 56);
@@ -2144,7 +2138,6 @@
       document.getElementById('us-chart-label').textContent = d.symbol;
 
       document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
-      renderSupportResistance('us-sr-levels', d, false, 2);
       renderCueStrip('us');
 
       renderFearGreedDial('us-fg-dial', window.__usFgScore || 34);
@@ -2189,7 +2182,6 @@
       document.getElementById('crypto-chart-label').textContent = d.symbol;
 
       document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
-      renderSupportResistance('crypto-sr-levels', d, false, d.decimals);
       renderCueStrip('crypto');
 
       renderFearGreedDial('crypto-fg-dial', window.__cryptoFgScore || 12);
@@ -2245,7 +2237,6 @@
       document.getElementById('comm-chart-label').textContent = d.symbol;
 
       document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
-      renderSupportResistance('comm-sr-levels', d, false, d.decimals);
 
       renderFearGreedDial('comm-fg-dial', d.fgScore);
       renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);

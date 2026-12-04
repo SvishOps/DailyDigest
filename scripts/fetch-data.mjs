@@ -416,6 +416,14 @@ function decodeXmlEntities(str = '') {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&hellip;/gi, '...')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
@@ -458,23 +466,25 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
     let title = decodeXmlEntities(titleRaw);
     if (!title || !isEnglishText(title)) continue;
     const tag = decodeXmlEntities(sourceRaw).toUpperCase() || defaultTag;
+    const pubDecoded = decodeXmlEntities(pubRaw);
+    const pubTs = Date.parse(pubDecoded) || 0;
+    const relTime = relativeTimeLabel(pubDecoded);
+
     let summary = decodeXmlEntities(descRaw);
-    if (!summary || summary === title || !isEnglishText(summary)) {
-      summary = `${tag} briefing: ${title}`;
+    const titlePrefix = title.slice(0, 35).toLowerCase();
+    if (!summary || summary === title || (titlePrefix.length >= 15 && summary.toLowerCase().startsWith(titlePrefix)) || !isEnglishText(summary)) {
+      summary = `${tag} • ${relTime}`;
     }
     if (summary.length > 200) {
       summary = `${summary.slice(0, 197).trim()}...`;
     }
-
-    const pubDecoded = decodeXmlEntities(pubRaw);
-    const pubTs = Date.parse(pubDecoded) || 0;
 
     items.push({
       cat,
       tag: tag.slice(0, 22),
       title,
       summary,
-      time: relativeTimeLabel(pubDecoded),
+      time: relTime,
       link: decodeXmlEntities(linkRaw),
       pubTs,
     });
