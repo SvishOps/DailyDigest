@@ -597,23 +597,35 @@ async function fetchNews() {
 }
 
 async function fetchMarketDrivers(prevDrivers = {}) {
-  const queries = {
-    us: { cat: 'US', tag: 'U.S. MARKETS', url: 'https://news.google.com/rss/search?q=S%26P+500+OR+Federal+Reserve+OR+Wall+Street+when:1d&hl=en-US&gl=US&ceid=US:en' },
-    india: { cat: 'INDIA', tag: 'INDIA MARKETS', url: 'https://news.google.com/rss/search?q=Nifty+50+OR+Sensex+OR+RBI+markets+when:1d&hl=en-IN&gl=IN&ceid=IN:en' },
-    crypto: { cat: 'CRYPTO', tag: 'CRYPTO', url: 'https://news.google.com/rss/search?q=Bitcoin+OR+Ethereum+crypto+market+when:1d&hl=en-US&gl=US&ceid=US:en' },
+  const sources = {
+    us: [
+      { cat: 'US', tag: 'YAHOO FINANCE', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=SPY,%5EGSPC&region=US&lang=en-US' },
+      { cat: 'US', tag: 'CNBC', url: 'https://www.cnbc.com/id/10000664/device/rss/rss.html' },
+    ],
+    india: [
+      { cat: 'INDIA', tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
+      { cat: 'INDIA', tag: 'ECONOMIC TIMES', url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
+    ],
+    crypto: [
+      { cat: 'CRYPTO', tag: 'COINDESK', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+      { cat: 'CRYPTO', tag: 'COINTELEGRAPH', url: 'https://cointelegraph.com/rss' },
+    ],
   };
   const out = {};
-  await Promise.all(Object.entries(queries).map(async ([k, cfg]) => {
-    try {
-      const xml = await fetchText(cfg.url, 10000);
-      const parsed = metrics.deduplicateNews(parseRssItems(xml, cfg.cat, cfg.tag, 8), 0.42).slice(0, 3);
-      out[k] = parsed.length
-        ? parsed.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
-        : (prevDrivers[k] || []);
-    } catch (err) {
-      console.warn(`[warn] Market drivers RSS failed (${k}): ${err.message}`);
-      out[k] = prevDrivers[k] || [];
+  await Promise.all(Object.entries(sources).map(async ([k, feeds]) => {
+    const pool = [];
+    for (const cfg of feeds) {
+      try {
+        const xml = await fetchText(cfg.url, 10000);
+        pool.push(...parseRssItems(xml, cfg.cat, cfg.tag, 6));
+      } catch (err) {
+        console.warn(`[warn] Market drivers RSS failed (${k}/${cfg.tag}): ${err.message}`);
+      }
     }
+    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 3);
+    out[k] = picked.length
+      ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
+      : (prevDrivers[k] || []);
   }));
   return out;
 }
