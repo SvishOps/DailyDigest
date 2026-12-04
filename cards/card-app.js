@@ -699,7 +699,29 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${keys.map((k) => `<button type="button" data-tk="${k}" class="ticker-chip ${k === currentTicker ? 'active' : ''} px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer">${k}</button>`).join('')}
+                ${keys.map((k) => {
+                  const item = assets[k];
+                  const itemReg = item?.regimeType || (typeof item?.changePct === 'number' ? (item.changePct >= 0.25 ? 'BULLISH' : item.changePct <= -0.25 ? 'BEARISH' : 'FLAT') : 'FLAT');
+                  const toneMap = {
+                    BULLISH: {
+                      active: 'bg-emerald-500/25 border border-emerald-500/70 text-emerald-800 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/50',
+                      idle: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50',
+                      dot: 'bg-emerald-500',
+                    },
+                    FLAT: {
+                      active: 'bg-amber-500/25 border border-amber-500/70 text-amber-800 dark:text-amber-200 font-bold ring-1 ring-amber-500/50',
+                      idle: 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/50',
+                      dot: 'bg-amber-500',
+                    },
+                    BEARISH: {
+                      active: 'bg-rose-500/25 border border-rose-500/70 text-rose-800 dark:text-rose-200 font-bold ring-1 ring-rose-500/50',
+                      idle: 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/50',
+                      dot: 'bg-rose-500',
+                    },
+                  };
+                  const t = toneMap[itemReg] || toneMap.FLAT;
+                  return `<button type="button" data-tk="${k}" title="${k} (${itemReg})" class="inline-flex items-center gap-1.5 ${k === currentTicker ? t.active : t.idle} px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+                }).join('')}
               </div>
             </div>
 

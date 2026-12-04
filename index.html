@@ -1705,12 +1705,49 @@
       `;
     }
 
-    function renderChips(containerId, keys, activeKey, onSelect) {
+    function getChipRegime(d) {
+      if (d?.regimeType === 'BULLISH' || d?.regimeType === 'FLAT' || d?.regimeType === 'BEARISH') return d.regimeType;
+      const p = d?.regimeProbs || d?.regimeProbabilities?.regimeProbs;
+      if (p && typeof p.bullish === 'number') {
+        if (p.bullish >= p.flat && p.bullish >= p.bearish) return 'BULLISH';
+        if (p.bearish >= p.flat && p.bearish >= p.bullish) return 'BEARISH';
+        return 'FLAT';
+      }
+      const chg = typeof d?.rawChangePct === 'number' ? d.rawChangePct : (typeof d?.changePct === 'number' ? d.changePct : null);
+      if (chg !== null) {
+        if (chg >= 0.25) return 'BULLISH';
+        if (chg <= -0.25) return 'BEARISH';
+        return 'FLAT';
+      }
+      return d?.isPositive ? 'BULLISH' : 'BEARISH';
+    }
+
+    function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
       const wrap = document.getElementById(containerId);
       if (!wrap) return;
-      wrap.innerHTML = keys.map((k) => `
-        <button type="button" data-chip="${k}" class="ticker-chip ${k === activeKey ? 'active' : ''} px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap cursor-pointer">${k}</button>
-      `).join('');
+      const toneMap = {
+        BULLISH: {
+          active: 'bg-emerald-500/25 border border-emerald-500/70 text-emerald-800 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/50',
+          idle: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50',
+          dot: 'bg-emerald-500',
+        },
+        FLAT: {
+          active: 'bg-amber-500/25 border border-amber-500/70 text-amber-800 dark:text-amber-200 font-bold ring-1 ring-amber-500/50',
+          idle: 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/50',
+          dot: 'bg-amber-500',
+        },
+        BEARISH: {
+          active: 'bg-rose-500/25 border border-rose-500/70 text-rose-800 dark:text-rose-200 font-bold ring-1 ring-rose-500/50',
+          idle: 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/50',
+          dot: 'bg-rose-500',
+        },
+      };
+      wrap.innerHTML = keys.map((k) => {
+        const reg = getChipRegime(assetsObj?.[k]);
+        const t = toneMap[reg] || toneMap.FLAT;
+        const isActive = k === activeKey;
+        return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 ${isActive ? t.active : t.idle} px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+      }).join('');
       wrap.querySelectorAll('[data-chip]').forEach((btn) => {
         btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
       });
@@ -2073,7 +2110,7 @@
     function renderIndiaCard(key) {
       const d = INDIA_ASSETS[key] || INDIA_ASSETS.NIFTYBEES;
       activeTickers.india = key;
-      renderChips('india-chip-list', Object.keys(INDIA_ASSETS), key, (k) => renderIndiaCard(k));
+      renderChips('india-chip-list', Object.keys(INDIA_ASSETS), key, (k) => renderIndiaCard(k), INDIA_ASSETS);
 
       document.getElementById('india-etf-name').textContent = d.name;
       document.getElementById('india-index-readout').innerHTML = d.indexReadout;
@@ -2109,7 +2146,7 @@
     function renderUSCard(key) {
       const d = US_ASSETS[key] || US_ASSETS.SPY;
       activeTickers.us = key;
-      renderChips('us-chip-list', Object.keys(US_ASSETS), key, (k) => renderUSCard(k));
+      renderChips('us-chip-list', Object.keys(US_ASSETS), key, (k) => renderUSCard(k), US_ASSETS);
 
       document.getElementById('us-etf-name').textContent = d.name;
       document.getElementById('us-index-readout').innerHTML = d.indexReadout;
@@ -2163,7 +2200,7 @@
     function renderCryptoCard(key) {
       const d = CRYPTO_ASSETS[key] || CRYPTO_ASSETS.BTC;
       activeTickers.crypto = key;
-      renderChips('crypto-chip-list', Object.keys(CRYPTO_ASSETS), key, (k) => renderCryptoCard(k));
+      renderChips('crypto-chip-list', Object.keys(CRYPTO_ASSETS), key, (k) => renderCryptoCard(k), CRYPTO_ASSETS);
 
       const isPos = d.changePct >= 0;
       document.getElementById('crypto-coin-icon').innerHTML = d.iconSvg;
@@ -2203,7 +2240,7 @@
     function renderCommoditiesCard(key) {
       const d = COMMODITIES_ASSETS[key] || COMMODITIES_ASSETS.GOLD;
       activeTickers.commodities = key;
-      renderChips('comm-chip-list', Object.keys(COMMODITIES_ASSETS), key, (k) => renderCommoditiesCard(k));
+      renderChips('comm-chip-list', Object.keys(COMMODITIES_ASSETS), key, (k) => renderCommoditiesCard(k), COMMODITIES_ASSETS);
 
       document.getElementById('comm-icon').textContent = d.icon;
       document.getElementById('comm-name').textContent = d.name;
