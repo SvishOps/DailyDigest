@@ -1996,12 +1996,26 @@
     };
 
     async function fetchSingleCoinGeckoPrice(sym, cgId) {
-      if (!cgId || !CRYPTO_ASSETS[sym]) return;
+      if (!CRYPTO_ASSETS[sym]) return;
       try {
-        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
+        let resolvedId = cgId || CRYPTO_ASSETS[sym].id;
+        if (!resolvedId || resolvedId === sym.toLowerCase()) {
+          const sRes = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(sym)}`, { cache: 'no-store' });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            const exact = (sData?.coins || []).find((c) => c.symbol?.toUpperCase() === sym) || sData?.coins?.[0];
+            if (exact?.id) {
+              resolvedId = exact.id;
+              CRYPTO_ASSETS[sym].id = resolvedId;
+              CRYPTO_ASSETS[sym].name = exact.name || CRYPTO_ASSETS[sym].name;
+            }
+          }
+        }
+        if (!resolvedId) return;
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(resolvedId)}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        const row = data?.[cgId];
+        const row = data?.[resolvedId];
         if (!row || typeof row.usd !== 'number') return;
         const d = CRYPTO_ASSETS[sym];
         const dec = row.usd < 1 ? 4 : 2;
@@ -2028,6 +2042,64 @@
         d.novPerf = 'Live CoinGecko Spot';
         if (activeTab === 'crypto' && activeTickers.crypto === sym) renderCryptoCard(sym);
       } catch (e) {}
+    }
+
+    async function fetchCustomEquityQuote(marketKey, sym, assetsObj, renderFn) {
+      const ySym = marketKey === 'india' ? `${sym}.NS` : (marketKey === 'comm' ? `${sym}=F` : sym);
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=5d&interval=1d`;
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+        `https://corsproxy.io/?url=${encodeURIComponent(target)}`
+      ];
+      for (const url of proxies) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4000);
+          const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const meta = json?.chart?.result?.[0]?.meta;
+          if (!meta || typeof meta.regularMarketPrice !== 'number') continue;
+          const price = meta.regularMarketPrice;
+          const prev = meta.chartPreviousClose || meta.previousClose || price;
+          const chg = price - prev;
+          const chgPct = prev ? (chg / prev) * 100 : 0;
+          const cur = marketKey === 'india' ? '₹' : '$';
+          const d = assetsObj[sym];
+          if (!d) return;
+          const computed = DailyDigestMetrics.computeAssetMetrics({
+            market: marketKey === 'comm' ? 'commodities' : marketKey,
+            symbol: ySym, spotPrice: price, changePct: chgPct,
+            sessionLow: meta.regularMarketDayLow || price * 0.99,
+            sessionHigh: meta.regularMarketDayHigh || price * 1.01,
+            vix: marketKey === 'india' ? 16.5 : 20, fearGreed: 50,
+            tradingDays: 252, currency: cur, decimals: 2
+          });
+          d.price = price;
+          d.rawChange = chg;
+          d.rawChangePct = chgPct;
+          d.isPositive = chg >= 0;
+          d.regimeType = computed.regimeType;
+          d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
+          d.regimeProbabilities = computed.regimeProbabilities;
+          const sign = chg >= 0 ? '+' : '-';
+          d.changeStr = `${sign}${cur}${Math.abs(chg).toFixed(2)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)`;
+          d.subprice = 'Live Yahoo Quote • On-Demand';
+          if (computed.vol) {
+            d.vol1d = computed.vol.vol1dStr;
+            d.vol1dSub = computed.vol.vol1dSub;
+            d.vol1w = computed.vol.vol1wStr;
+            d.vol1wSub = computed.vol.vol1wSub;
+            d.volBand = computed.vol.volBandStr;
+            d.bear = computed.vol.bearStr;
+            d.base = computed.vol.baseStr;
+            d.bull = computed.vol.bullStr;
+          }
+          renderFn(sym);
+          return;
+        } catch (e) {}
+      }
     }
 
     function setupSearchDropdown(marketKey, assetsObj, onSelect, createCustom) {
@@ -2166,6 +2238,7 @@
         input.value = '';
         menu.classList.add('hidden');
         onSelect(q);
+        if (marketKey === 'crypto') fetchSingleCoinGeckoPrice(q, assetsObj[q]?.id);
       });
     }
 
@@ -3191,27 +3264,29 @@
       setupSearchDropdown('india', INDIA_ASSETS, renderIndiaCard, (sym, labelName) => {
         INDIA_ASSETS[sym] = {
           symbol: `NSE:${sym}`, name: labelName || `${sym} (NSE Ticker)`,
-          price: 1000.00, changeStr: '+₹8.40 (+0.85%)', isPositive: true, regimeType: 'BULLISH',
+          price: 0, changeStr: 'Live in Chart', isPositive: true, regimeType: 'FLAT',
           indexReadout: 'Exchange: <strong class="txt-primary">NSE India</strong>',
-          subprice: 'Custom Ticker • Interactive Chart View',
-          dayRange: '₹988.00 – ₹1,012.00', w52Range: '₹840.00 – ₹1,140.00',
-          vixBadge: 'INDIA VIX 16.66', vol1d: '±1.10%', vol1dSub: '±₹11.00', vol1w: '±2.80%', vol1wSub: '±₹28.00', volBand: '₹989 – ₹1,011',
-          bear: '₹975.00', base: '₹1,002.00', bull: '₹1,035.00',
-          catalysts: ['Custom NSE symbol loaded on demand.', 'Wire live Yahoo Finance data via GitHub Actions for real-time quotes.', 'Use timeframe buttons above to inspect trend structure.']
+          subprice: 'On-Demand Lookup • Fetching Quote / Live Chart Below',
+          dayRange: 'See Chart', w52Range: 'See Chart',
+          vixBadge: 'INDIA VIX 16.66', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
+          bear: '—', base: '—', bull: '—',
+          catalysts: ['Custom NSE symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart.', 'Ask to pin this ticker if you want full GitHub Actions analytics.']
         };
+        fetchCustomEquityQuote('india', sym, INDIA_ASSETS, renderIndiaCard);
       });
 
       setupSearchDropdown('us', US_ASSETS, renderUSCard, (sym, labelName) => {
         US_ASSETS[sym] = {
           symbol: `US:${sym}`, name: labelName || `${sym} (U.S. Ticker)`,
-          price: 150.00, changeStr: '+$1.85 (+1.25%)', isPositive: true,
+          price: 0, changeStr: 'Live in Chart', isPositive: true, regimeType: 'FLAT',
           indexReadout: 'Exchange: <strong class="txt-primary">NYSE / Nasdaq</strong>',
-          subprice: 'Custom Ticker • Interactive Chart View',
-          range: '$148.10 – $151.90',
-          vixBadge: 'CBOE VIX 28.29', vol1d: '±1.85%', vol1dSub: '±$2.78', vol1w: '±4.10%', vol1wSub: 'Custom', volBand: '$147.20 – $152.80',
-          bear: '$145.50', base: '$150.00', bull: '$156.00',
-          catalysts: ['Custom U.S. symbol loaded on demand.', 'Connect Yahoo Finance in scripts/fetch-data.mjs for automated daily closes.', 'Switch timeframes above to inspect structure.']
+          subprice: 'On-Demand Lookup • Live TradingView Chart Below',
+          range: 'See Chart',
+          vixBadge: 'CBOE VIX', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
+          bear: '—', base: '—', bull: '—',
+          catalysts: ['Custom U.S. symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart below.', 'Ask to pin this ticker if you want full GitHub Actions analytics.']
         };
+        fetchCustomEquityQuote('us', sym, US_ASSETS, renderUSCard);
       });
 
       setupSearchDropdown('crypto', CRYPTO_ASSETS, renderCryptoCard, (sym, labelName, cgId) => {
