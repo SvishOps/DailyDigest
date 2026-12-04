@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-04T04:15:50.146Z",
+  "generatedAt": "2026-12-04T04:36:24.996Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
       "currency": "INR",
-      "price": 292.75,
+      "price": 291.38,
       "prevClose": 292.65,
-      "change": 0.1,
-      "changePct": 0.03,
-      "dayLow": 291.55,
+      "change": -1.27,
+      "changePct": -0.43,
+      "dayLow": 290.63,
       "dayHigh": 294.47,
       "w52Low": 251.7,
       "w52High": 302.25,
-      "volume": 1093913,
-      "marketTime": "2026-12-04T04:15:40.000Z",
+      "volume": 1614606,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -432,63 +432,63 @@
           "time": "2026-12-04",
           "open": 291.55,
           "high": 294.47,
-          "low": 291.55,
-          "close": 292.75
+          "low": 290.63,
+          "close": 291.38
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 29,
-        "flat": 44,
-        "bearish": 27
+        "bullish": 23,
+        "flat": 38,
+        "bearish": 39
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 43,
-          "bearish": 29
+          "bullish": 19,
+          "flat": 34,
+          "bearish": 47
         },
-        "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 43,
-        "bearishProb": 29,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 28% | Bearish: 29%",
-        "driverLine": "Driven by +0.03% move (0.0σ), mid-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 19,
+        "flatProb": 34,
+        "bearishProb": 47,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 47,
+        "secondaryText": "Flat: 34% | Bullish: 19%",
+        "driverLine": "Driven by -0.43% move (-0.4σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        291.75,
-        289.08,
+        290.63,
+        289.01,
         287.61
       ],
       "resistance": [
+        292.16,
         294.47,
-        295.75,
-        298.99
+        295.75
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 2.9,
-        "move1w": 6.48,
-        "bandLow": 289.85,
-        "bandHigh": 295.65,
-        "bear": 288.36,
-        "base": 293.63,
-        "bull": 298.61,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹2.90",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹6.48",
-        "volBandStr": "₹289.85 – ₹295.65",
-        "bearStr": "₹288.36",
-        "baseStr": "₹293.63",
-        "bullStr": "₹298.61"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 2.93,
+        "move1w": 6.55,
+        "bandLow": 288.45,
+        "bandHigh": 294.31,
+        "bear": 287.01,
+        "base": 292.25,
+        "bull": 297.21,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹2.93",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹6.55",
+        "volBandStr": "₹288.45 – ₹294.31",
+        "bearStr": "₹287.01",
+        "baseStr": "₹292.25",
+        "bullStr": "₹297.21"
       },
       "drivers": [
         {
@@ -496,12 +496,12 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
@@ -521,429 +521,429 @@
       "candles": [
         {
           "time": "2026-09-04",
-          "open": 881.49,
-          "high": 884.09,
-          "low": 879.86,
-          "close": 879.86
+          "open": 882.61,
+          "high": 885.21,
+          "low": 880.98,
+          "close": 880.98
         },
         {
           "time": "2026-09-07",
-          "open": 879.06,
-          "high": 879.42,
-          "low": 873.59,
-          "close": 875.46
+          "open": 880.18,
+          "high": 880.54,
+          "low": 874.71,
+          "close": 876.57
         },
         {
           "time": "2026-09-08",
-          "open": 873.59,
-          "high": 874.07,
-          "low": 868.8,
-          "close": 869.07
+          "open": 874.7,
+          "high": 875.18,
+          "low": 869.9,
+          "close": 870.18
         },
         {
           "time": "2026-09-09",
-          "open": 864.92,
-          "high": 865.32,
-          "low": 859.72,
-          "close": 859.72
+          "open": 866.02,
+          "high": 866.42,
+          "low": 860.82,
+          "close": 860.82
         },
         {
           "time": "2026-09-10",
-          "open": 859.47,
-          "high": 861.41,
-          "low": 857.82,
-          "close": 861.31
+          "open": 860.57,
+          "high": 862.51,
+          "low": 858.91,
+          "close": 862.41
         },
         {
           "time": "2026-09-11",
-          "open": 854.49,
-          "high": 861.48,
-          "low": 852.78,
-          "close": 859.92
+          "open": 855.58,
+          "high": 862.58,
+          "low": 853.86,
+          "close": 861.02
         },
         {
           "time": "2026-09-15",
-          "open": 866.68,
-          "high": 867.45,
-          "low": 850.87,
-          "close": 850.98
+          "open": 867.79,
+          "high": 868.56,
+          "low": 851.95,
+          "close": 852.06
         },
         {
           "time": "2026-09-16",
-          "open": 853.8,
-          "high": 856.75,
-          "low": 850.72,
-          "close": 854.8
+          "open": 854.89,
+          "high": 857.84,
+          "low": 851.8,
+          "close": 855.89
         },
         {
           "time": "2026-09-17",
-          "open": 853.03,
-          "high": 858.73,
-          "low": 852.82,
-          "close": 854.55
+          "open": 854.12,
+          "high": 859.82,
+          "low": 853.91,
+          "close": 855.64
         },
         {
           "time": "2026-09-18",
-          "open": 857.55,
-          "high": 859.31,
-          "low": 854.33,
-          "close": 854.33
+          "open": 858.64,
+          "high": 860.4,
+          "low": 855.41,
+          "close": 855.41
         },
         {
           "time": "2026-09-21",
-          "open": 857.09,
-          "high": 862.29,
-          "low": 856.16,
-          "close": 860.81
+          "open": 858.18,
+          "high": 863.39,
+          "low": 857.25,
+          "close": 861.91
         },
         {
           "time": "2026-09-22",
-          "open": 861.3,
-          "high": 862.88,
-          "low": 855.81,
-          "close": 857.02
+          "open": 862.4,
+          "high": 863.98,
+          "low": 856.9,
+          "close": 858.11
         },
         {
           "time": "2026-09-23",
-          "open": 858.39,
-          "high": 862.13,
-          "low": 857.83,
-          "close": 860.46
+          "open": 859.48,
+          "high": 863.23,
+          "low": 858.92,
+          "close": 861.55
         },
         {
           "time": "2026-09-24",
-          "open": 854.07,
-          "high": 855.1,
-          "low": 845.92,
-          "close": 846.11
+          "open": 855.15,
+          "high": 856.19,
+          "low": 847,
+          "close": 847.19
         },
         {
           "time": "2026-09-25",
-          "open": 845.48,
-          "high": 850.57,
-          "low": 844.93,
-          "close": 849.73
+          "open": 846.56,
+          "high": 851.65,
+          "low": 846,
+          "close": 850.82
         },
         {
           "time": "2026-09-28",
-          "open": 847.88,
-          "high": 847.95,
-          "low": 836.17,
-          "close": 836.81
+          "open": 848.96,
+          "high": 849.03,
+          "low": 837.24,
+          "close": 837.88
         },
         {
           "time": "2026-09-29",
-          "open": 835.22,
-          "high": 835.81,
-          "low": 828.67,
-          "close": 834.02
+          "open": 836.29,
+          "high": 836.88,
+          "low": 829.73,
+          "close": 835.08
         },
         {
           "time": "2026-09-30",
-          "open": 833.01,
-          "high": 840.15,
-          "low": 832.15,
-          "close": 833.46
+          "open": 834.07,
+          "high": 841.22,
+          "low": 833.21,
+          "close": 834.52
         },
         {
           "time": "2026-10-01",
-          "open": 830.15,
-          "high": 834.52,
-          "low": 819.8,
-          "close": 826.9
+          "open": 831.21,
+          "high": 835.59,
+          "low": 820.85,
+          "close": 827.95
         },
         {
           "time": "2026-10-05",
-          "open": 831.86,
-          "high": 835.2,
-          "low": 826.1,
-          "close": 832.33
+          "open": 832.92,
+          "high": 836.27,
+          "low": 827.15,
+          "close": 833.39
         },
         {
           "time": "2026-10-06",
-          "open": 833.78,
-          "high": 840.21,
-          "low": 832.36,
-          "close": 840.21
+          "open": 834.84,
+          "high": 841.28,
+          "low": 833.42,
+          "close": 841.28
         },
         {
           "time": "2026-10-07",
-          "open": 839.04,
-          "high": 839.65,
-          "low": 833.33,
-          "close": 835.28
+          "open": 840.11,
+          "high": 840.72,
+          "low": 834.39,
+          "close": 836.34
         },
         {
           "time": "2026-10-08",
-          "open": 835.62,
-          "high": 835.92,
-          "low": 820.21,
-          "close": 823.26
+          "open": 836.68,
+          "high": 836.98,
+          "low": 821.25,
+          "close": 824.31
         },
         {
           "time": "2026-10-09",
-          "open": 825.37,
-          "high": 835.63,
-          "low": 824.94,
-          "close": 833.37
+          "open": 826.42,
+          "high": 836.69,
+          "low": 825.99,
+          "close": 834.43
         },
         {
           "time": "2026-10-12",
-          "open": 836.81,
-          "high": 838.1,
-          "low": 824.21,
-          "close": 827.07
+          "open": 837.87,
+          "high": 839.17,
+          "low": 825.26,
+          "close": 828.12
         },
         {
           "time": "2026-10-13",
-          "open": 827.38,
-          "high": 839.96,
-          "low": 824.53,
-          "close": 839.82
+          "open": 828.43,
+          "high": 841.03,
+          "low": 825.58,
+          "close": 840.89
         },
         {
           "time": "2026-10-14",
-          "open": 840.01,
-          "high": 841.68,
-          "low": 834.59,
-          "close": 836.93
+          "open": 841.08,
+          "high": 842.75,
+          "low": 835.65,
+          "close": 837.99
         },
         {
           "time": "2026-10-15",
-          "open": 839.04,
-          "high": 854.73,
-          "low": 838.24,
-          "close": 854.56
+          "open": 840.11,
+          "high": 855.82,
+          "low": 839.31,
+          "close": 855.65
         },
         {
           "time": "2026-10-16",
-          "open": 854.86,
-          "high": 859.89,
-          "low": 851.08,
-          "close": 859.32
+          "open": 855.94,
+          "high": 860.98,
+          "low": 852.17,
+          "close": 860.41
         },
         {
           "time": "2026-10-19",
-          "open": 860.7,
-          "high": 860.71,
-          "low": 847.58,
-          "close": 849.24
+          "open": 861.8,
+          "high": 861.8,
+          "low": 848.66,
+          "close": 850.32
         },
         {
           "time": "2026-10-21",
-          "open": 854.82,
-          "high": 858.78,
-          "low": 842.07,
-          "close": 847.6
+          "open": 855.91,
+          "high": 859.87,
+          "low": 843.15,
+          "close": 848.67
         },
         {
           "time": "2026-10-22",
-          "open": 843.38,
-          "high": 847.72,
-          "low": 839.49,
-          "close": 842.3
+          "open": 844.46,
+          "high": 848.8,
+          "low": 840.56,
+          "close": 843.38
         },
         {
           "time": "2026-10-23",
-          "open": 847.09,
-          "high": 848.25,
-          "low": 833.14,
-          "close": 840.86
+          "open": 848.17,
+          "high": 849.33,
+          "low": 834.2,
+          "close": 841.93
         },
         {
           "time": "2026-10-26",
-          "open": 839.32,
-          "high": 846.41,
-          "low": 833.85,
-          "close": 846.41
+          "open": 840.39,
+          "high": 847.49,
+          "low": 834.91,
+          "close": 847.49
         },
         {
           "time": "2026-10-27",
-          "open": 845,
-          "high": 848.21,
-          "low": 841.5,
-          "close": 846.32
+          "open": 846.08,
+          "high": 849.29,
+          "low": 842.57,
+          "close": 847.4
         },
         {
           "time": "2026-10-28",
-          "open": 842.35,
-          "high": 845.48,
-          "low": 834.88,
-          "close": 842.26
+          "open": 843.42,
+          "high": 846.55,
+          "low": 835.94,
+          "close": 843.34
         },
         {
           "time": "2026-10-29",
-          "open": 842.52,
-          "high": 852.84,
-          "low": 841.53,
-          "close": 852.67
+          "open": 843.59,
+          "high": 853.93,
+          "low": 842.6,
+          "close": 853.76
         },
         {
           "time": "2026-10-30",
-          "open": 853.23,
-          "high": 859.47,
-          "low": 851.88,
-          "close": 856.22
+          "open": 854.32,
+          "high": 860.57,
+          "low": 852.96,
+          "close": 857.31
         },
         {
           "time": "2026-11-02",
-          "open": 864.48,
-          "high": 870.4,
-          "low": 862.18,
-          "close": 870.4
+          "open": 865.58,
+          "high": 871.51,
+          "low": 863.28,
+          "close": 871.51
         },
         {
           "time": "2026-11-03",
-          "open": 877.25,
-          "high": 884.49,
-          "low": 874.32,
-          "close": 884.49
+          "open": 878.37,
+          "high": 885.61,
+          "low": 875.43,
+          "close": 885.61
         },
         {
           "time": "2026-11-04",
-          "open": 883.74,
-          "high": 889.99,
-          "low": 880.89,
-          "close": 888.9
+          "open": 884.87,
+          "high": 891.12,
+          "low": 882.01,
+          "close": 890.03
         },
         {
           "time": "2026-11-05",
-          "open": 907.41,
-          "high": 913.83,
-          "low": 902.92,
-          "close": 911.99
+          "open": 908.56,
+          "high": 915,
+          "low": 904.07,
+          "close": 913.16
         },
         {
           "time": "2026-11-06",
-          "open": 913.19,
-          "high": 931.75,
-          "low": 908.61,
-          "close": 931.75
+          "open": 914.35,
+          "high": 932.94,
+          "low": 909.77,
+          "close": 932.94
         },
         {
           "time": "2026-11-09",
-          "open": 935.19,
-          "high": 935.33,
-          "low": 925.9,
-          "close": 932.65
+          "open": 936.38,
+          "high": 936.52,
+          "low": 927.08,
+          "close": 933.84
         },
         {
           "time": "2026-11-11",
-          "open": 945.79,
-          "high": 948.91,
-          "low": 936.23,
-          "close": 941.54
+          "open": 946.99,
+          "high": 950.12,
+          "low": 937.42,
+          "close": 942.74
         },
         {
           "time": "2026-11-12",
-          "open": 940.19,
-          "high": 946.67,
-          "low": 938.05,
-          "close": 941.9
+          "open": 941.39,
+          "high": 947.88,
+          "low": 939.25,
+          "close": 943.1
         },
         {
           "time": "2026-11-13",
-          "open": 941.02,
-          "high": 941.54,
-          "low": 934.75,
-          "close": 938.24
+          "open": 942.21,
+          "high": 942.74,
+          "low": 935.94,
+          "close": 939.44
         },
         {
           "time": "2026-11-16",
-          "open": 940.75,
-          "high": 946.51,
-          "low": 940.2,
-          "close": 944.13
+          "open": 941.95,
+          "high": 947.72,
+          "low": 941.4,
+          "close": 945.33
         },
         {
           "time": "2026-11-17",
-          "open": 944.66,
-          "high": 953.25,
-          "low": 943.98,
-          "close": 949.05
+          "open": 945.86,
+          "high": 954.46,
+          "low": 945.19,
+          "close": 950.25
         },
         {
           "time": "2026-11-18",
-          "open": 947.26,
-          "high": 949.58,
-          "low": 940.4,
-          "close": 943.29
+          "open": 948.46,
+          "high": 950.79,
+          "low": 941.6,
+          "close": 944.49
         },
         {
           "time": "2026-11-19",
-          "open": 943.78,
-          "high": 954.93,
-          "low": 939.46,
-          "close": 954.68
+          "open": 944.98,
+          "high": 956.15,
+          "low": 940.66,
+          "close": 955.89
         },
         {
           "time": "2026-11-20",
-          "open": 949.35,
-          "high": 966.36,
-          "low": 947.56,
-          "close": 965
+          "open": 950.56,
+          "high": 967.59,
+          "low": 948.77,
+          "close": 966.23
         },
         {
           "time": "2026-11-23",
-          "open": 970.78,
-          "high": 973.55,
-          "low": 947.48,
-          "close": 947.94
+          "open": 972.01,
+          "high": 974.79,
+          "low": 948.69,
+          "close": 949.15
         },
         {
           "time": "2026-11-25",
-          "open": 959.45,
-          "high": 971.65,
-          "low": 958.8,
-          "close": 965.22
+          "open": 960.67,
+          "high": 972.89,
+          "low": 960.03,
+          "close": 966.44
         },
         {
           "time": "2026-11-26",
-          "open": 969.39,
-          "high": 972.27,
-          "low": 963.1,
-          "close": 969.7
+          "open": 970.63,
+          "high": 973.51,
+          "low": 964.33,
+          "close": 970.94
         },
         {
           "time": "2026-11-27",
-          "open": 967,
-          "high": 969.22,
-          "low": 956.82,
-          "close": 958.33
+          "open": 968.23,
+          "high": 970.45,
+          "low": 958.04,
+          "close": 959.55
         },
         {
           "time": "2026-11-30",
-          "open": 965.68,
-          "high": 977.67,
-          "low": 963.25,
-          "close": 977.67
+          "open": 966.91,
+          "high": 978.91,
+          "low": 964.47,
+          "close": 978.91
         },
         {
           "time": "2026-12-01",
-          "open": 976.24,
-          "high": 977.22,
-          "low": 968.59,
-          "close": 971.48
+          "open": 977.49,
+          "high": 978.46,
+          "low": 969.82,
+          "close": 972.72
         },
         {
           "time": "2026-12-02",
-          "open": 966.8,
-          "high": 967.33,
-          "low": 956.9,
-          "close": 961.68
+          "open": 968.03,
+          "high": 968.56,
+          "low": 958.12,
+          "close": 962.9
         },
         {
           "time": "2026-12-03",
-          "open": 967.46,
-          "high": 967.96,
-          "low": 954.44,
-          "close": 958.65
+          "open": 968.7,
+          "high": 969.19,
+          "low": 955.66,
+          "close": 959.87
         },
         {
           "time": "2026-12-04",
-          "open": 962.28,
-          "high": 962.53,
-          "low": 957.77,
+          "open": 963.51,
+          "high": 963.76,
+          "low": 958.99,
           "close": 961.15
         }
       ],
@@ -971,32 +971,32 @@
         "driverLine": "Driven by -0.09% move (-0.1σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        958.8,
-        954.44,
-        947.56
+        960.03,
+        955.66,
+        948.77
       ],
       "resistance": [
-        962.53,
-        967.33,
-        971.65
+        963.76,
+        968.56,
+        972.89
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 9.51,
-        "move1w": 21.27,
-        "bandLow": 951.64,
-        "bandHigh": 970.66,
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 9.66,
+        "move1w": 21.59,
+        "bandLow": 951.49,
+        "bandHigh": 970.81,
         "bear": 946.73,
         "base": 964.03,
         "bull": 980.37,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹9.51",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹21.27",
-        "volBandStr": "₹951.64 – ₹970.66",
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹9.66",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹21.59",
+        "volBandStr": "₹951.49 – ₹970.81",
         "bearStr": "₹946.73",
         "baseStr": "₹964.03",
         "bullStr": "₹980.37"
@@ -1007,28 +1007,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "BANKBEES": {
       "symbol": "BANKBEES.NS",
       "currency": "INR",
-      "price": 654,
+      "price": 650.4,
       "prevClose": 658.67,
-      "change": -4.67,
-      "changePct": -0.71,
-      "dayLow": 651.01,
+      "change": -8.27,
+      "changePct": -1.26,
+      "dayLow": 648.26,
       "dayHigh": 657.24,
       "w52Low": 515.98,
       "w52High": 676.64,
-      "volume": 132590,
-      "marketTime": "2026-12-04T04:15:41.000Z",
+      "volume": 263578,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -1447,63 +1447,63 @@
           "time": "2026-12-04",
           "open": 656,
           "high": 657.24,
-          "low": 651.01,
-          "close": 654
+          "low": 648.26,
+          "close": 650.4
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 19,
-        "flat": 33,
-        "bearish": 48
+        "bullish": 15,
+        "flat": 22,
+        "bearish": 63
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 18,
-          "flat": 33,
-          "bearish": 49
+          "bullish": 15,
+          "flat": 17,
+          "bearish": 68
         },
         "regimeType": "BEARISH",
-        "bullishProb": 18,
-        "flatProb": 33,
-        "bearishProb": 49,
+        "bullishProb": 15,
+        "flatProb": 17,
+        "bearishProb": 68,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 49,
-        "secondaryText": "Flat: 33% | Bullish: 18%",
-        "driverLine": "Driven by -0.71% move (-0.7σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 68,
+        "secondaryText": "Flat: 17% | Bullish: 15%",
+        "driverLine": "Driven by -1.26% move (-1.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        652.4,
         648.7,
-        640.35
+        640.17,
+        636.58
       ],
       "resistance": [
+        651.97,
         657.24,
-        661.59,
-        665.68
+        661.59
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 6.47,
-        "move1w": 14.47,
-        "bandLow": 647.53,
-        "bandHigh": 660.47,
-        "bear": 644.19,
-        "base": 655.96,
-        "bull": 667.08,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹6.47",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹14.47",
-        "volBandStr": "₹647.53 – ₹660.47",
-        "bearStr": "₹644.19",
-        "baseStr": "₹655.96",
-        "bullStr": "₹667.08"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 6.53,
+        "move1w": 14.61,
+        "bandLow": 643.87,
+        "bandHigh": 656.93,
+        "bear": 640.64,
+        "base": 652.35,
+        "bull": 663.41,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹6.53",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹14.61",
+        "volBandStr": "₹643.87 – ₹656.93",
+        "bearStr": "₹640.64",
+        "baseStr": "₹652.35",
+        "bullStr": "₹663.41"
       },
       "drivers": [
         {
@@ -1511,28 +1511,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "GOLDBEES": {
       "symbol": "GOLDBEES.NS",
       "currency": "INR",
-      "price": 103.75,
+      "price": 103.4,
       "prevClose": 102.22,
-      "change": 1.53,
-      "changePct": 1.5,
-      "dayLow": 103.63,
+      "change": 1.18,
+      "changePct": 1.15,
+      "dayLow": 103.39,
       "dayHigh": 103.96,
       "w52Low": 99.88,
       "w52High": 148.14,
-      "volume": 3265071,
-      "marketTime": "2026-12-04T04:15:42.000Z",
+      "volume": 5597586,
+      "marketTime": "2026-12-04T04:36:16.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -1951,63 +1951,63 @@
           "time": "2026-12-04",
           "open": 103.96,
           "high": 103.96,
-          "low": 103.63,
-          "close": 103.75
+          "low": 103.39,
+          "close": 103.4
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 70,
-        "flat": 15,
+        "bullish": 62,
+        "flat": 23,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 68,
-          "flat": 17,
-          "bearish": 15
+          "bullish": 50,
+          "flat": 32,
+          "bearish": 18
         },
         "regimeType": "BULLISH",
-        "bullishProb": 68,
-        "flatProb": 17,
-        "bearishProb": 15,
+        "bullishProb": 50,
+        "flatProb": 32,
+        "bearishProb": 18,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 68,
-        "secondaryText": "Flat: 17% | Bearish: 15%",
-        "driverLine": "Driven by +1.50% move (1.5σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 50,
+        "secondaryText": "Flat: 32% | Bearish: 18%",
+        "driverLine": "Driven by +1.15% move (1.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        103.63,
         102.36,
-        101.28
+        101.28,
+        100.74
       ],
       "resistance": [
-        103.96,
-        106.85,
-        108.14
+        103.58,
+        104.14,
+        106.85
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 1.03,
-        "move1w": 2.3,
-        "bandLow": 102.72,
-        "bandHigh": 104.78,
-        "bear": 102.19,
-        "base": 104.06,
-        "bull": 105.83,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹1.03",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹2.30",
-        "volBandStr": "₹102.72 – ₹104.78",
-        "bearStr": "₹102.19",
-        "baseStr": "₹104.06",
-        "bullStr": "₹105.83"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 1.04,
+        "move1w": 2.32,
+        "bandLow": 102.36,
+        "bandHigh": 104.44,
+        "bear": 101.85,
+        "base": 103.71,
+        "bull": 105.47,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹1.04",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹2.32",
+        "volBandStr": "₹102.36 – ₹104.44",
+        "bearStr": "₹101.85",
+        "baseStr": "₹103.71",
+        "bullStr": "₹105.47"
       },
       "drivers": [
         {
@@ -2015,28 +2015,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "RELIANCE": {
       "symbol": "RELIANCE.NS",
       "currency": "INR",
-      "price": 1329.3,
+      "price": 1328.2,
       "prevClose": 1335.7,
-      "change": -6.4,
-      "changePct": -0.48,
+      "change": -7.5,
+      "changePct": -0.56,
       "dayLow": 1324,
       "dayHigh": 1336.7,
       "w52Low": 1152.2,
       "w52High": 1611.8,
-      "volume": 1907190,
-      "marketTime": "2026-12-04T04:15:42.000Z",
+      "volume": 2849828,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -2463,62 +2463,62 @@
           "open": 1335.5,
           "high": 1336.7,
           "low": 1324,
-          "close": 1329.3
+          "close": 1328.2
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 22,
-        "flat": 37,
-        "bearish": 41
+        "bullish": 21,
+        "flat": 36,
+        "bearish": 43
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 21,
-          "flat": 36,
-          "bearish": 43
+          "bullish": 19,
+          "flat": 33,
+          "bearish": 48
         },
         "regimeType": "BEARISH",
-        "bullishProb": 21,
-        "flatProb": 36,
-        "bearishProb": 43,
+        "bullishProb": 19,
+        "flatProb": 33,
+        "bearishProb": 48,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 36% | Bullish: 21%",
-        "driverLine": "Driven by -0.48% move (-0.5σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 48,
+        "secondaryText": "Flat: 33% | Bullish: 19%",
+        "driverLine": "Driven by -0.56% move (-0.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        1327,
+        1324,
         1305.5,
         1295
       ],
       "resistance": [
+        1329.63,
         1336.7,
-        1342.5,
-        1349.4
+        1342.5
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 13.16,
-        "move1w": 29.42,
-        "bandLow": 1316.14,
-        "bandHigh": 1342.46,
-        "bear": 1309.36,
-        "base": 1333.29,
-        "bull": 1355.89,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹13.16",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹29.42",
-        "volBandStr": "₹1,316.14 – ₹1,342.46",
-        "bearStr": "₹1,309.36",
-        "baseStr": "₹1,333.29",
-        "bullStr": "₹1,355.89"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 13.35,
+        "move1w": 29.84,
+        "bandLow": 1314.85,
+        "bandHigh": 1341.55,
+        "bear": 1308.28,
+        "base": 1332.18,
+        "bull": 1354.76,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹13.35",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹29.84",
+        "volBandStr": "₹1,314.85 – ₹1,341.55",
+        "bearStr": "₹1,308.28",
+        "baseStr": "₹1,332.18",
+        "bullStr": "₹1,354.76"
       },
       "drivers": [
         {
@@ -2526,28 +2526,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "HDFCBANK": {
       "symbol": "HDFCBANK.NS",
       "currency": "INR",
-      "price": 852.25,
+      "price": 848.75,
       "prevClose": 862,
-      "change": -9.75,
-      "changePct": -1.13,
-      "dayLow": 846.55,
+      "change": -13.25,
+      "changePct": -1.54,
+      "dayLow": 846.2,
       "dayHigh": 859.6,
       "w52Low": 669.2,
       "w52High": 1008,
-      "volume": 3773074,
-      "marketTime": "2026-12-04T04:15:46.000Z",
+      "volume": 6294510,
+      "marketTime": "2026-12-04T04:36:21.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -2973,63 +2973,63 @@
           "time": "2026-12-04",
           "open": 857.2,
           "high": 859.6,
-          "low": 846.55,
-          "close": 852.25
+          "low": 846.2,
+          "close": 848.75
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 24,
-        "bearish": 61
+        "flat": 15,
+        "bearish": 70
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 23,
-          "bearish": 62
+          "flat": 15,
+          "bearish": 70
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 23,
-        "bearishProb": 62,
+        "flatProb": 15,
+        "bearishProb": 70,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 62,
-        "secondaryText": "Flat: 23% | Bullish: 15%",
-        "driverLine": "Driven by -1.13% move (-1.1σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 70,
+        "secondaryText": "Flat: 15% | Bullish: 15%",
+        "driverLine": "Driven by -1.54% move (-1.5σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        850.1,
-        846.55,
-        831.55
+        846.2,
+        831.55,
+        815.5
       ],
       "resistance": [
+        850.35,
         859.6,
-        866.25,
-        871.6
+        866.25
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 8.43,
-        "move1w": 18.86,
-        "bandLow": 843.82,
-        "bandHigh": 860.68,
-        "bear": 839.47,
-        "base": 854.81,
-        "bull": 869.3,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹8.43",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹18.86",
-        "volBandStr": "₹843.82 – ₹860.68",
-        "bearStr": "₹839.47",
-        "baseStr": "₹854.81",
-        "bullStr": "₹869.30"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 8.53,
+        "move1w": 19.07,
+        "bandLow": 840.22,
+        "bandHigh": 857.28,
+        "bear": 836.02,
+        "base": 851.3,
+        "bull": 865.73,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹8.53",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹19.07",
+        "volBandStr": "₹840.22 – ₹857.28",
+        "bearStr": "₹836.02",
+        "baseStr": "₹851.30",
+        "bullStr": "₹865.73"
       },
       "drivers": [
         {
@@ -3037,28 +3037,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "TCS": {
       "symbol": "TCS.NS",
       "currency": "INR",
-      "price": 2545.7,
+      "price": 2530.7,
       "prevClose": 2500,
-      "change": 45.7,
-      "changePct": 1.83,
+      "change": 30.7,
+      "changePct": 1.23,
       "dayLow": 2519.9,
-      "dayHigh": 2557.5,
+      "dayHigh": 2559.9,
       "w52Low": 1976.8,
       "w52High": 3350,
-      "volume": 740736,
-      "marketTime": "2026-12-04T04:15:45.000Z",
+      "volume": 1326717,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -3483,64 +3483,64 @@
         {
           "time": "2026-12-04",
           "open": 2520,
-          "high": 2557.5,
+          "high": 2559.9,
           "low": 2519.9,
-          "close": 2545.7
+          "close": 2530.7
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 70,
-        "flat": 15,
+        "bullish": 64,
+        "flat": 21,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 70,
-          "flat": 15,
+          "bullish": 59,
+          "flat": 26,
           "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 70,
-        "flatProb": 15,
+        "bullishProb": 59,
+        "flatProb": 26,
         "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +1.83% move (1.8σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bearish: 15%",
+        "driverLine": "Driven by +1.23% move (1.2σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        2541.03,
         2523.6,
-        2512.3
+        2512.3,
+        2489.6
       ],
       "resistance": [
+        2534,
         2553.7,
-        2565,
-        2595.8
+        2565
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 25.19,
-        "move1w": 56.33,
-        "bandLow": 2520.51,
-        "bandHigh": 2570.89,
-        "bear": 2507.51,
-        "base": 2553.34,
-        "bull": 2596.61,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹25.19",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹56.33",
-        "volBandStr": "₹2,520.51 – ₹2,570.89",
-        "bearStr": "₹2,507.51",
-        "baseStr": "₹2,553.34",
-        "bullStr": "₹2,596.61"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 25.43,
+        "move1w": 56.86,
+        "bandLow": 2505.27,
+        "bandHigh": 2556.13,
+        "bear": 2492.74,
+        "base": 2538.29,
+        "bull": 2581.31,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹25.43",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹56.86",
+        "volBandStr": "₹2,505.27 – ₹2,556.13",
+        "bearStr": "₹2,492.74",
+        "baseStr": "₹2,538.29",
+        "bullStr": "₹2,581.31"
       },
       "drivers": [
         {
@@ -3548,28 +3548,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "INFY": {
       "symbol": "INFY.NS",
       "currency": "INR",
-      "price": 1172.3,
+      "price": 1173.3,
       "prevClose": 1151.8,
-      "change": 20.5,
-      "changePct": 1.78,
+      "change": 21.5,
+      "changePct": 1.87,
       "dayLow": 1159.9,
       "dayHigh": 1180.9,
       "w52Low": 980.4,
       "w52High": 1728,
-      "volume": 2169370,
-      "marketTime": "2026-12-04T04:15:47.000Z",
+      "volume": 2829968,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -3996,7 +3996,7 @@
           "open": 1160,
           "high": 1180.9,
           "low": 1159.9,
-          "close": 1172.3
+          "close": 1173.3
         }
       ],
       "isIndex": false,
@@ -4020,10 +4020,10 @@
         "primaryLabel": "Bullish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +1.78% move (1.8σ), mid-range spot, sentiment 55/100."
+        "driverLine": "Driven by +1.87% move (1.9σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        1171.03,
+        1171.37,
         1163,
         1157.4
       ],
@@ -4033,25 +4033,25 @@
         1194.7
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 11.6,
-        "move1w": 25.94,
-        "bandLow": 1160.7,
-        "bandHigh": 1183.9,
-        "bear": 1154.72,
-        "base": 1175.82,
-        "bull": 1195.75,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹11.60",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹25.94",
-        "volBandStr": "₹1,160.70 – ₹1,183.90",
-        "bearStr": "₹1,154.72",
-        "baseStr": "₹1,175.82",
-        "bullStr": "₹1,195.75"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 11.79,
+        "move1w": 26.36,
+        "bandLow": 1161.51,
+        "bandHigh": 1185.09,
+        "bear": 1155.7,
+        "base": 1176.82,
+        "bull": 1196.77,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹11.79",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹26.36",
+        "volBandStr": "₹1,161.51 – ₹1,185.09",
+        "bearStr": "₹1,155.70",
+        "baseStr": "₹1,176.82",
+        "bullStr": "₹1,196.77"
       },
       "drivers": [
         {
@@ -4059,28 +4059,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "ICICIBANK": {
       "symbol": "ICICIBANK.NS",
       "currency": "INR",
-      "price": 1640.7,
+      "price": 1640.8,
       "prevClose": 1643,
-      "change": -2.3,
-      "changePct": -0.14,
+      "change": -2.2,
+      "changePct": -0.13,
       "dayLow": 1630.7,
-      "dayHigh": 1646.9,
+      "dayHigh": 1650.4,
       "w52Low": 1187.6,
       "w52High": 1685.1,
-      "volume": 2734640,
-      "marketTime": "2026-12-04T04:15:45.000Z",
+      "volume": 3375419,
+      "marketTime": "2026-12-04T04:36:21.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -4505,33 +4505,33 @@
         {
           "time": "2026-12-04",
           "open": 1646.9,
-          "high": 1646.9,
+          "high": 1650.4,
           "low": 1630.7,
-          "close": 1640.7
+          "close": 1640.8
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 43,
+        "bullish": 27,
+        "flat": 42,
         "bearish": 31
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 43,
-          "bearish": 29
+          "bullish": 27,
+          "flat": 42,
+          "bearish": 31
         },
         "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 43,
-        "bearishProb": 29,
+        "bullishProb": 27,
+        "flatProb": 42,
+        "bearishProb": 31,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 28% | Bearish: 29%",
-        "driverLine": "Driven by -0.14% move (-0.1σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 42,
+        "secondaryText": "Bullish: 27% | Bearish: 31%",
+        "driverLine": "Driven by -0.13% move (-0.1σ), mid-range spot, sentiment 55/100."
       },
       "support": [
         1634.9,
@@ -4544,25 +4544,25 @@
         1661.1
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 16.24,
-        "move1w": 36.31,
-        "bandLow": 1624.46,
-        "bandHigh": 1656.94,
-        "bear": 1616.09,
-        "base": 1645.62,
-        "bull": 1673.51,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹16.24",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹36.31",
-        "volBandStr": "₹1,624.46 – ₹1,656.94",
-        "bearStr": "₹1,616.09",
-        "baseStr": "₹1,645.62",
-        "bullStr": "₹1,673.51"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 16.49,
+        "move1w": 36.86,
+        "bandLow": 1624.31,
+        "bandHigh": 1657.29,
+        "bear": 1616.19,
+        "base": 1645.72,
+        "bull": 1673.62,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹16.49",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹36.86",
+        "volBandStr": "₹1,624.31 – ₹1,657.29",
+        "bearStr": "₹1,616.19",
+        "baseStr": "₹1,645.72",
+        "bullStr": "₹1,673.62"
       },
       "drivers": [
         {
@@ -4570,28 +4570,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "SBIN": {
       "symbol": "SBIN.NS",
       "currency": "INR",
-      "price": 1115.2,
+      "price": 1111.7,
       "prevClose": 1116,
-      "change": -0.8,
-      "changePct": -0.07,
-      "dayLow": 1108.3,
-      "dayHigh": 1118.4,
+      "change": -4.3,
+      "changePct": -0.39,
+      "dayLow": 1107.1,
+      "dayHigh": 1122.2,
       "w52Low": 933.9,
       "w52High": 1234.7,
-      "volume": 1208949,
-      "marketTime": "2026-12-04T04:15:43.000Z",
+      "volume": 2090276,
+      "marketTime": "2026-12-04T04:36:20.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -5016,64 +5016,64 @@
         {
           "time": "2026-12-04",
           "open": 1115.2,
-          "high": 1118.4,
-          "low": 1108.3,
-          "close": 1115.2
+          "high": 1122.2,
+          "low": 1107.1,
+          "close": 1111.7
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 44,
-        "bearish": 29
+        "bullish": 23,
+        "flat": 39,
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 42,
-          "bearish": 27
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
-        "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 42,
-        "bearishProb": 27,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 42,
-        "secondaryText": "Bullish: 31% | Bearish: 27%",
-        "driverLine": "Driven by -0.07% move (-0.1σ), upper-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 21,
+        "flatProb": 36,
+        "bearishProb": 43,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 43,
+        "secondaryText": "Flat: 36% | Bullish: 21%",
+        "driverLine": "Driven by -0.39% move (-0.4σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        1113.97,
-        1108.3,
-        1091.95
+        1107.13,
+        1091.95,
+        1082
       ],
       "resistance": [
-        1118.4,
-        1136.8,
-        1142.65
+        1113.67,
+        1122.2,
+        1136.8
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 11.04,
-        "move1w": 24.68,
-        "bandLow": 1104.16,
-        "bandHigh": 1126.24,
-        "bear": 1098.47,
-        "base": 1118.55,
-        "bull": 1137.5,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹11.04",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹24.68",
-        "volBandStr": "₹1,104.16 – ₹1,126.24",
-        "bearStr": "₹1,098.47",
-        "baseStr": "₹1,118.55",
-        "bullStr": "₹1,137.50"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 11.17,
+        "move1w": 24.98,
+        "bandLow": 1100.53,
+        "bandHigh": 1122.87,
+        "bear": 1095.02,
+        "base": 1115.04,
+        "bull": 1133.93,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹11.17",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹24.98",
+        "volBandStr": "₹1,100.53 – ₹1,122.87",
+        "bearStr": "₹1,095.02",
+        "baseStr": "₹1,115.04",
+        "bullStr": "₹1,133.93"
       },
       "drivers": [
         {
@@ -5081,28 +5081,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "ITC": {
       "symbol": "ITC.NS",
       "currency": "INR",
-      "price": 299.85,
+      "price": 298.25,
       "prevClose": 299,
-      "change": 0.85,
-      "changePct": 0.28,
-      "dayLow": 298.8,
+      "change": -0.75,
+      "changePct": -0.25,
+      "dayLow": 297.9,
       "dayHigh": 302.8,
       "w52Low": 252.8,
       "w52High": 409.5,
-      "volume": 1873962,
-      "marketTime": "2026-12-04T04:15:42.000Z",
+      "volume": 3022184,
+      "marketTime": "2026-12-04T04:36:16.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -5528,63 +5528,63 @@
           "time": "2026-12-04",
           "open": 299.9,
           "high": 302.8,
-          "low": 298.8,
-          "close": 299.85
+          "low": 297.9,
+          "close": 298.25
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 37,
-        "flat": 39,
-        "bearish": 24
+        "bullish": 25,
+        "flat": 41,
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 42,
-          "bearish": 27
+          "bullish": 20,
+          "flat": 35,
+          "bearish": 45
         },
-        "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 42,
-        "bearishProb": 27,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 42,
-        "secondaryText": "Bullish: 31% | Bearish: 27%",
-        "driverLine": "Driven by +0.28% move (0.3σ), lower-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 20,
+        "flatProb": 35,
+        "bearishProb": 45,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 45,
+        "secondaryText": "Flat: 35% | Bullish: 20%",
+        "driverLine": "Driven by -0.25% move (-0.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        298.8,
+        297.9,
         296.65,
         294.3
       ],
       "resistance": [
-        300.48,
-        301.85,
-        303.5
+        299.65,
+        301,
+        302.8
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 2.97,
-        "move1w": 6.64,
-        "bandLow": 296.88,
-        "bandHigh": 302.82,
-        "bear": 295.35,
-        "base": 300.75,
-        "bull": 305.85,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹2.97",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹6.64",
-        "volBandStr": "₹296.88 – ₹302.82",
-        "bearStr": "₹295.35",
-        "baseStr": "₹300.75",
-        "bullStr": "₹305.85"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 3,
+        "move1w": 6.7,
+        "bandLow": 295.25,
+        "bandHigh": 301.25,
+        "bear": 293.78,
+        "base": 299.14,
+        "bull": 304.22,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹3.00",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹6.70",
+        "volBandStr": "₹295.25 – ₹301.25",
+        "bearStr": "₹293.78",
+        "baseStr": "₹299.14",
+        "bullStr": "₹304.22"
       },
       "drivers": [
         {
@@ -5592,28 +5592,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "NIFTY50": {
       "symbol": "^NSEI",
       "currency": "INR",
-      "price": 25624.25,
+      "price": 25521.05,
       "prevClose": 25648.5,
-      "change": -24.25,
-      "changePct": -0.09,
-      "dayLow": 25567.3,
+      "change": -127.45,
+      "changePct": -0.5,
+      "dayLow": 25459.15,
       "dayHigh": 25699.6,
       "w52Low": 22179.9,
       "w52High": 26373.2,
       "volume": 0,
-      "marketTime": "2026-12-04T04:15:46.000Z",
+      "marketTime": "2026-12-04T04:36:21.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -6039,63 +6039,63 @@
           "time": "2026-12-04",
           "open": 25677.65,
           "high": 25699.6,
-          "low": 25567.3,
-          "close": 25624.25
+          "low": 25459.15,
+          "close": 25521.05
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 43,
-        "bearish": 30
+        "bullish": 22,
+        "flat": 37,
+        "bearish": 41
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 43,
-          "bearish": 31
+          "bullish": 19,
+          "flat": 33,
+          "bearish": 48
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 43,
-        "bearishProb": 31,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 26% | Bearish: 31%",
-        "driverLine": "Driven by -0.09% move (-0.1σ), mid-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 19,
+        "flatProb": 33,
+        "bearishProb": 48,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 48,
+        "secondaryText": "Flat: 33% | Bullish: 19%",
+        "driverLine": "Driven by -0.50% move (-0.5σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        25567.3,
-        25458.94,
-        25345.2
+        25480.75,
+        25345.2,
+        25172.1
       ],
       "resistance": [
+        25559.93,
         25699.6,
-        25808.8,
-        25951.65
+        25808.8
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 253.59,
-        "move1w": 567.04,
-        "bandLow": 25370.66,
-        "bandHigh": 25877.84,
-        "bear": 25239.89,
-        "base": 25701.12,
-        "bull": 26136.74,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹253.59",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹567.04",
-        "volBandStr": "₹25,370.66 – ₹25,877.84",
-        "bearStr": "₹25,239.89",
-        "baseStr": "₹25,701.12",
-        "bullStr": "₹26,136.74"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 256.42,
+        "move1w": 573.38,
+        "bandLow": 25264.63,
+        "bandHigh": 25777.47,
+        "bear": 25138.23,
+        "base": 25597.61,
+        "bull": 26031.47,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹256.42",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹573.38",
+        "volBandStr": "₹25,264.63 – ₹25,777.47",
+        "bearStr": "₹25,138.23",
+        "baseStr": "₹25,597.61",
+        "bullStr": "₹26,031.47"
       },
       "drivers": [
         {
@@ -6103,28 +6103,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "SENSEX": {
       "symbol": "^BSESN",
       "currency": "INR",
-      "price": 83584.76,
+      "price": 83478.45,
       "prevClose": 83367.37,
-      "change": 217.39,
-      "changePct": 0.26,
+      "change": 111.08,
+      "changePct": 0.13,
       "dayLow": 83290.75,
       "dayHigh": 83705.13,
       "w52Low": 71292.88,
       "w52High": 85883.5,
       "volume": 0,
-      "marketTime": "2026-12-04T04:00:45.000Z",
+      "marketTime": "2026-12-04T04:21:21.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -6551,31 +6551,31 @@
           "open": 83683.07,
           "high": 83705.13,
           "low": 83290.75,
-          "close": 83584.76
+          "close": 83478.45
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 36,
-        "flat": 40,
-        "bearish": 24
+        "bullish": 32,
+        "flat": 42,
+        "bearish": 26
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 41,
-          "flat": 37,
-          "bearish": 22
+          "bullish": 31,
+          "flat": 43,
+          "bearish": 26
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 41,
-        "flatProb": 37,
-        "bearishProb": 22,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 37% | Bearish: 22%",
-        "driverLine": "Driven by +0.26% move (0.3σ), upper-range spot, sentiment 55/100."
+        "regimeType": "FLAT",
+        "bullishProb": 31,
+        "flatProb": 43,
+        "bearishProb": 26,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 43,
+        "secondaryText": "Bullish: 31% | Bearish: 26%",
+        "driverLine": "Driven by +0.13% move (0.1σ), mid-range spot, sentiment 55/100."
       },
       "support": [
         83380.75,
@@ -6588,25 +6588,25 @@
         84498.21
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 827.19,
-        "move1w": 1849.64,
-        "bandLow": 82757.57,
-        "bandHigh": 84411.95,
-        "bear": 82330.99,
-        "base": 83835.51,
-        "bull": 85256.46,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹827.19",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹1,849.64",
-        "volBandStr": "₹82,757.57 – ₹84,411.95",
-        "bearStr": "₹82,330.99",
-        "baseStr": "₹83,835.51",
-        "bullStr": "₹85,256.46"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 838.75,
+        "move1w": 1875.51,
+        "bandLow": 82639.7,
+        "bandHigh": 84317.2,
+        "bear": 82226.27,
+        "base": 83728.89,
+        "bull": 85148.02,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹838.75",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹1,875.51",
+        "volBandStr": "₹82,639.70 – ₹84,317.20",
+        "bearStr": "₹82,226.27",
+        "baseStr": "₹83,728.89",
+        "bullStr": "₹85,148.02"
       },
       "drivers": [
         {
@@ -6614,28 +6614,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "INDIAVIX": {
       "symbol": "^INDIAVIX",
       "currency": "INR",
-      "price": 15.71,
+      "price": 15.95,
       "prevClose": 15.31,
-      "change": 0.4,
-      "changePct": 2.63,
+      "change": 0.63,
+      "changePct": 4.15,
       "dayLow": 14.34,
-      "dayHigh": 15.83,
+      "dayHigh": 16.03,
       "w52Low": 8.86,
       "w52High": 28.91,
       "volume": 0,
-      "marketTime": "2026-12-04T04:15:47.000Z",
+      "marketTime": "2026-12-04T04:36:21.000Z",
       "candles": [
         {
           "time": "2026-09-04",
@@ -7060,9 +7060,9 @@
         {
           "time": "2026-12-04",
           "open": 15.31,
-          "high": 15.83,
+          "high": 16.03,
           "low": 14.34,
-          "close": 15.71
+          "close": 15.94
         }
       ],
       "isIndex": true,
@@ -7086,38 +7086,38 @@
         "primaryLabel": "Bullish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +2.63% move (2.7σ), upper-range spot, sentiment 55/100."
+        "driverLine": "Driven by +4.15% move (4.2σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         15.65,
         15.52,
-        15.3
+        15.44
       ],
       "resistance": [
-        15.83,
-        15.94,
-        16.03
+        16.03,
+        16.1,
+        16.21
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
         "move1d": 0.16,
-        "move1w": 0.35,
-        "bandLow": 15.55,
-        "bandHigh": 15.87,
-        "bear": 15.47,
-        "base": 15.76,
-        "bull": 16.02,
-        "vol1dStr": "±0.99%",
+        "move1w": 0.36,
+        "bandLow": 15.79,
+        "bandHigh": 16.11,
+        "bear": 15.71,
+        "base": 16,
+        "bull": 16.27,
+        "vol1dStr": "±1.00%",
         "vol1dSub": "±₹0.16",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹0.35",
-        "volBandStr": "₹15.55 – ₹15.87",
-        "bearStr": "₹15.47",
-        "baseStr": "₹15.76",
-        "bullStr": "₹16.02"
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹0.36",
+        "volBandStr": "₹15.79 – ₹16.11",
+        "bearStr": "₹15.71",
+        "baseStr": "₹16.00",
+        "bullStr": "₹16.27"
       },
       "drivers": [
         {
@@ -7125,28 +7125,28 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     },
     "USDINR": {
       "symbol": "INR=X",
       "currency": "INR",
-      "price": 93.01,
+      "price": 92.9,
       "prevClose": 92.99,
-      "change": 0.02,
-      "changePct": 0.02,
+      "change": -0.09,
+      "changePct": -0.09,
       "dayLow": 92.82,
       "dayHigh": 93.06,
       "w52Low": 85.86,
       "w52High": 97.05,
       "volume": 0,
-      "marketTime": "2026-12-04T04:15:43.000Z",
+      "marketTime": "2026-12-04T04:36:21.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -7608,62 +7608,62 @@
           "open": 92.87,
           "high": 93.06,
           "low": 92.82,
-          "close": 93.01
+          "close": 92.9
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 29,
-        "flat": 44,
-        "bearish": 27
+        "bullish": 27,
+        "flat": 43,
+        "bearish": 30
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 36,
-          "flat": 40,
-          "bearish": 24
+          "bullish": 25,
+          "flat": 41,
+          "bearish": 34
         },
         "regimeType": "FLAT",
-        "bullishProb": 36,
-        "flatProb": 40,
-        "bearishProb": 24,
+        "bullishProb": 25,
+        "flatProb": 41,
+        "bearishProb": 34,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 36% | Bearish: 24%",
-        "driverLine": "Driven by +0.02% move (0.0σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 25% | Bearish: 34%",
+        "driverLine": "Driven by -0.09% move (-0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        92.82,
-        92.37,
+        92.71,
+        92.31,
         91.62
       ],
       "resistance": [
-        93.18,
-        93.58,
-        93.96
+        93,
+        93.39,
+        93.91
       ],
       "vol": {
-        "vix": 15.71,
+        "vix": 15.95,
         "tradingDays": 252,
-        "vol1dPct": 0.99,
-        "vol1wPct": 2.21,
-        "move1d": 0.92,
-        "move1w": 2.06,
-        "bandLow": 92.09,
-        "bandHigh": 93.93,
-        "bear": 91.61,
-        "base": 93.29,
-        "bull": 94.87,
-        "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹0.92",
-        "vol1wStr": "±2.21%",
-        "vol1wSub": "±₹2.06",
-        "volBandStr": "₹92.09 – ₹93.93",
-        "bearStr": "₹91.61",
-        "baseStr": "₹93.29",
-        "bullStr": "₹94.87"
+        "vol1dPct": 1,
+        "vol1wPct": 2.25,
+        "move1d": 0.93,
+        "move1w": 2.09,
+        "bandLow": 91.97,
+        "bandHigh": 93.83,
+        "bear": 91.51,
+        "base": 93.18,
+        "bull": 94.76,
+        "vol1dStr": "±1.00%",
+        "vol1dSub": "±₹0.93",
+        "vol1wStr": "±2.25%",
+        "vol1wSub": "±₹2.09",
+        "volBandStr": "₹91.97 – ₹93.83",
+        "bearStr": "₹91.51",
+        "baseStr": "₹93.18",
+        "bullStr": "₹94.76"
       },
       "drivers": [
         {
@@ -7671,12 +7671,12 @@
           "summary": "Indian equities are expected to trade cautiously ahead of the RBI’s monetary policy decision, with Nifty support near 25,500 and resistance around 25,800. Asian markets rose on strength in semicond..."
         },
         {
-          "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-          "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate..."
+          "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+          "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b..."
         },
         {
-          "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-          "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h..."
+          "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+          "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday"
         }
       ]
     }
@@ -8194,16 +8194,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -8719,16 +8719,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -9244,16 +9244,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -9769,16 +9769,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -10294,16 +10294,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -10819,16 +10819,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -11344,16 +11344,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -11869,16 +11869,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -12394,16 +12394,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -12919,16 +12919,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -13444,16 +13444,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -13969,16 +13969,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -13994,7 +13994,7 @@
       "w52Low": 13.38,
       "w52High": 40.03,
       "volume": 0,
-      "marketTime": "2026-12-03T21:15:00.000Z",
+      "marketTime": "2026-12-03T21:15:01.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -14515,16 +14515,16 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -15047,32 +15047,32 @@
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7344.75,
+      "price": 7351,
       "prevClose": 7415.5,
-      "change": -70.75,
-      "changePct": -0.95,
+      "change": -64.5,
+      "changePct": -0.87,
       "dayLow": 7338.75,
       "dayHigh": 7420.25,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 77566,
-      "marketTime": "2026-12-04T04:05:45.000Z",
+      "volume": 81014,
+      "marketTime": "2026-12-04T04:26:19.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -15527,39 +15527,39 @@
           "open": 7413.5,
           "high": 7420.25,
           "low": 7338.75,
-          "close": 7344.75
+          "close": 7351
         }
       ],
       "isIndex": true,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 17,
-        "flat": 30,
-        "bearish": 53
+        "flat": 32,
+        "bearish": 51
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 22,
-          "bearish": 63
+          "flat": 26,
+          "bearish": 59
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 22,
-        "bearishProb": 63,
+        "flatProb": 26,
+        "bearishProb": 59,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 63,
-        "secondaryText": "Flat: 22% | Bullish: 15%",
-        "driverLine": "Driven by -0.95% move (-0.8σ), lower-range spot, sentiment 45/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bullish: 15%",
+        "driverLine": "Driven by -0.87% move (-0.8σ), lower-range spot, sentiment 45/100."
       },
       "support": [
-        7322.25,
-        7187,
-        7144.75
+        7342.25,
+        7309.25,
+        7187
       ],
       "resistance": [
-        7367.92,
+        7370,
         7420.25,
         7456.75
       ],
@@ -15568,34 +15568,34 @@
         "tradingDays": 252,
         "vol1dPct": 1.16,
         "vol1wPct": 2.6,
-        "move1d": 85.41,
-        "move1w": 190.98,
-        "bandLow": 7259.34,
-        "bandHigh": 7430.16,
-        "bear": 7234.58,
-        "base": 7366.78,
-        "bull": 7491.65,
+        "move1d": 85.48,
+        "move1w": 191.14,
+        "bandLow": 7265.52,
+        "bandHigh": 7436.48,
+        "bear": 7240.74,
+        "base": 7373.05,
+        "bull": 7498.02,
         "vol1dStr": "±1.16%",
-        "vol1dSub": "±$85.41",
+        "vol1dSub": "±$85.48",
         "vol1wStr": "±2.60%",
-        "vol1wSub": "±$190.98",
-        "volBandStr": "$7,259.34 – $7,430.16",
-        "bearStr": "$7,234.58",
-        "baseStr": "$7,366.78",
-        "bullStr": "$7,491.65"
+        "vol1wSub": "±$191.14",
+        "volBandStr": "$7,265.52 – $7,436.48",
+        "bearStr": "$7,240.74",
+        "baseStr": "$7,373.05",
+        "bullStr": "$7,498.02"
       },
       "drivers": [
         {
-          "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-          "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No..."
+          "title": "Bitcoin at two-year low over AI encryption fears",
+          "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems."
         },
         {
-          "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-          "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings..."
+          "title": "The big November jobs report will be released Friday. Here's what to expect",
+          "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000."
         },
         {
-          "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-          "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin..."
+          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     }
@@ -15604,16 +15604,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3713,
+      "price": 3712.8,
       "prevClose": 3770.9,
-      "change": -57.9,
+      "change": -58.1,
       "changePct": -1.54,
-      "dayLow": 3711,
+      "dayLow": 3707.1,
       "dayHigh": 3778.7,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 28309,
-      "marketTime": "2026-12-04T04:05:33.000Z",
+      "volume": 29871,
+      "marketTime": "2026-12-04T04:26:16.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -16067,8 +16067,8 @@
           "time": "2026-12-04",
           "open": 3759.1,
           "high": 3778.7,
-          "low": 3711,
-          "close": 3713
+          "low": 3707.1,
+          "close": 3712.8
         }
       ],
       "isIndex": false,
@@ -16095,14 +16095,14 @@
         "driverLine": "Driven by -1.54% move (-1.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
+        3707.1,
         3662.9,
-        3634.6,
-        3613.1
+        3634.6
       ],
       "resistance": [
         3731.3,
         3759.5,
-        3774.86
+        3774.85
       ],
       "vol": {
         "vix": 18.46,
@@ -16110,49 +16110,49 @@
         "vol1dPct": 1.16,
         "vol1wPct": 2.6,
         "move1d": 43.18,
-        "move1w": 96.55,
-        "bandLow": 3669.82,
-        "bandHigh": 3756.18,
-        "bear": 3657.31,
-        "base": 3724.14,
-        "bull": 3787.26,
+        "move1w": 96.54,
+        "bandLow": 3669.62,
+        "bandHigh": 3755.98,
+        "bear": 3657.11,
+        "base": 3723.94,
+        "bull": 3787.06,
         "vol1dStr": "±1.16%",
         "vol1dSub": "±$43.18",
         "vol1wStr": "±2.60%",
-        "vol1wSub": "±$96.55",
-        "volBandStr": "$3,669.82 – $3,756.18",
-        "bearStr": "$3,657.31",
-        "baseStr": "$3,724.14",
-        "bullStr": "$3,787.26"
+        "vol1wSub": "±$96.54",
+        "volBandStr": "$3,669.62 – $3,755.98",
+        "bearStr": "$3,657.11",
+        "baseStr": "$3,723.94",
+        "bullStr": "$3,787.06"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "GC=F is trading at $3,713.00 (-1.54%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "GC=F is trading at $3,712.80 (-1.54%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
-          "summary": "Sentiment gauge reads 55/100 as GC=F holds inside its $3,711.00 – $3,778.70 session range."
+          "summary": "Sentiment gauge reads 55/100 as GC=F holds inside its $3,707.10 – $3,778.70 session range."
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $3,657.31 (LOSS -1.50% support) and $3,787.26 (BULL +2.00% resistance) around current $3,713.00 spot."
+          "summary": "Technical pivots sit at $3,657.11 (LOSS -1.50% support) and $3,787.06 (BULL +2.00% resistance) around current $3,712.80 spot."
         }
       ]
     },
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 89.45,
+      "price": 89.42,
       "prevClose": 92.94,
-      "change": -3.49,
-      "changePct": -3.76,
-      "dayLow": 89.45,
+      "change": -3.52,
+      "changePct": -3.79,
+      "dayLow": 89.42,
       "dayHigh": 90.45,
       "w52Low": 58.72,
       "w52High": 126.1,
-      "volume": 1039,
-      "marketTime": "2026-12-04T04:01:03.000Z",
+      "volume": 1092,
+      "marketTime": "2026-12-04T04:20:47.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -16606,8 +16606,8 @@
           "time": "2026-12-04",
           "open": 90.15,
           "high": 90.45,
-          "low": 89.45,
-          "close": 89.45
+          "low": 89.42,
+          "close": 89.42
         }
       ],
       "isIndex": false,
@@ -16631,7 +16631,7 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -3.76% move (-3.2σ), lower-range spot, sentiment 55/100."
+        "driverLine": "Driven by -3.79% move (-3.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         89.15,
@@ -16639,7 +16639,7 @@
         88.11
       ],
       "resistance": [
-        89.78,
+        89.76,
         90.45,
         91.48
       ],
@@ -16650,48 +16650,48 @@
         "vol1wPct": 2.6,
         "move1d": 1.04,
         "move1w": 2.33,
-        "bandLow": 88.41,
-        "bandHigh": 90.49,
-        "bear": 88.11,
-        "base": 89.72,
-        "bull": 91.24,
+        "bandLow": 88.38,
+        "bandHigh": 90.46,
+        "bear": 88.08,
+        "base": 89.69,
+        "bull": 91.21,
         "vol1dStr": "±1.16%",
         "vol1dSub": "±$1.04",
         "vol1wStr": "±2.60%",
         "vol1wSub": "±$2.33",
-        "volBandStr": "$88.41 – $90.49",
-        "bearStr": "$88.11",
-        "baseStr": "$89.72",
-        "bullStr": "$91.24"
+        "volBandStr": "$88.38 – $90.46",
+        "bearStr": "$88.08",
+        "baseStr": "$89.69",
+        "bullStr": "$91.21"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "BZ=F is trading at $89.45 (-3.76%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "BZ=F is trading at $89.42 (-3.79%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
-          "summary": "Sentiment gauge reads 55/100 as BZ=F holds inside its $89.45 – $90.45 session range."
+          "summary": "Sentiment gauge reads 55/100 as BZ=F holds inside its $89.42 – $90.45 session range."
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $88.11 (LOSS -1.50% support) and $91.24 (BULL +2.00% resistance) around current $89.45 spot."
+          "summary": "Technical pivots sit at $88.08 (LOSS -1.50% support) and $91.21 (BULL +2.00% resistance) around current $89.42 spot."
         }
       ]
     },
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 83.64,
+      "price": 83.65,
       "prevClose": 84.36,
-      "change": -0.72,
-      "changePct": -0.85,
-      "dayLow": 83.59,
+      "change": -0.71,
+      "changePct": -0.84,
+      "dayLow": 83.57,
       "dayHigh": 84.58,
       "w52Low": 54.98,
       "w52High": 119.48,
-      "volume": 10972,
-      "marketTime": "2026-12-04T04:05:47.000Z",
+      "volume": 11353,
+      "marketTime": "2026-12-04T04:26:09.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -17145,32 +17145,32 @@
           "time": "2026-12-04",
           "open": 84.39,
           "high": 84.58,
-          "low": 83.59,
-          "close": 83.64
+          "low": 83.57,
+          "close": 83.65
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 18,
+        "bullish": 19,
         "flat": 33,
-        "bearish": 49
+        "bearish": 48
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 25,
-          "bearish": 60
+          "flat": 26,
+          "bearish": 59
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 25,
-        "bearishProb": 60,
+        "flatProb": 26,
+        "bearishProb": 59,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 60,
-        "secondaryText": "Flat: 25% | Bullish: 15%",
-        "driverLine": "Driven by -0.85% move (-0.7σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bullish: 15%",
+        "driverLine": "Driven by -0.84% move (-0.7σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         82.6,
@@ -17178,8 +17178,8 @@
         81.55
       ],
       "resistance": [
-        83.94,
-        84.35,
+        83.93,
+        84.27,
         84.85
       ],
       "vol": {
@@ -17188,49 +17188,49 @@
         "vol1dPct": 1.16,
         "vol1wPct": 2.6,
         "move1d": 0.97,
-        "move1w": 2.17,
-        "bandLow": 82.67,
-        "bandHigh": 84.61,
-        "bear": 82.39,
-        "base": 83.89,
-        "bull": 85.31,
+        "move1w": 2.18,
+        "bandLow": 82.68,
+        "bandHigh": 84.62,
+        "bear": 82.4,
+        "base": 83.9,
+        "bull": 85.32,
         "vol1dStr": "±1.16%",
         "vol1dSub": "±$0.97",
         "vol1wStr": "±2.60%",
-        "vol1wSub": "±$2.17",
-        "volBandStr": "$82.67 – $84.61",
-        "bearStr": "$82.39",
-        "baseStr": "$83.89",
-        "bullStr": "$85.31"
+        "vol1wSub": "±$2.18",
+        "volBandStr": "$82.68 – $84.62",
+        "bearStr": "$82.40",
+        "baseStr": "$83.90",
+        "bullStr": "$85.32"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "CL=F is trading at $83.64 (-0.85%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "CL=F is trading at $83.65 (-0.84%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
-          "summary": "Sentiment gauge reads 55/100 as CL=F holds inside its $83.59 – $84.58 session range."
+          "summary": "Sentiment gauge reads 55/100 as CL=F holds inside its $83.57 – $84.58 session range."
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $82.39 (LOSS -1.50% support) and $85.31 (BULL +2.00% resistance) around current $83.64 spot."
+          "summary": "Technical pivots sit at $82.40 (LOSS -1.50% support) and $85.32 (BULL +2.00% resistance) around current $83.65 spot."
         }
       ]
     },
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 44.73,
+      "price": 44.68,
       "prevClose": 45.93,
-      "change": -1.2,
-      "changePct": -2.62,
+      "change": -1.25,
+      "changePct": -2.72,
       "dayLow": 44.56,
       "dayHigh": 46.29,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 13917,
-      "marketTime": "2026-12-04T04:05:39.000Z",
+      "volume": 14191,
+      "marketTime": "2026-12-04T04:26:07.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -17685,7 +17685,7 @@
           "open": 46.17,
           "high": 46.28,
           "low": 44.56,
-          "close": 44.72
+          "close": 44.68
         }
       ],
       "isIndex": false,
@@ -17709,7 +17709,7 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -2.62% move (-2.3σ), lower-range spot, sentiment 55/100."
+        "driverLine": "Driven by -2.72% move (-2.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         44.6,
@@ -17718,7 +17718,7 @@
       ],
       "resistance": [
         44.98,
-        45.19,
+        45.17,
         45.81
       ],
       "vol": {
@@ -17728,24 +17728,24 @@
         "vol1wPct": 2.6,
         "move1d": 0.52,
         "move1w": 1.16,
-        "bandLow": 44.21,
-        "bandHigh": 45.25,
-        "bear": 44.06,
-        "base": 44.86,
-        "bull": 45.62,
+        "bandLow": 44.16,
+        "bandHigh": 45.2,
+        "bear": 44.01,
+        "base": 44.81,
+        "bull": 45.57,
         "vol1dStr": "±1.16%",
         "vol1dSub": "±$0.52",
         "vol1wStr": "±2.60%",
         "vol1wSub": "±$1.16",
-        "volBandStr": "$44.21 – $45.25",
-        "bearStr": "$44.06",
-        "baseStr": "$44.86",
-        "bullStr": "$45.62"
+        "volBandStr": "$44.16 – $45.20",
+        "bearStr": "$44.01",
+        "baseStr": "$44.81",
+        "bullStr": "$45.57"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "SI=F is trading at $44.73 (-2.62%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "SI=F is trading at $44.68 (-2.72%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -17753,23 +17753,23 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $44.06 (LOSS -1.50% support) and $45.62 (BULL +2.00% resistance) around current $44.73 spot."
+          "summary": "Technical pivots sit at $44.01 (LOSS -1.50% support) and $45.57 (BULL +2.00% resistance) around current $44.68 spot."
         }
       ]
     },
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 3.702,
+      "price": 3.706,
       "prevClose": 3.659,
-      "change": 0.043,
-      "changePct": 1.18,
+      "change": 0.047,
+      "changePct": 1.28,
       "dayLow": 3.673,
       "dayHigh": 3.726,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 4987,
-      "marketTime": "2026-12-04T04:05:42.000Z",
+      "volume": 5396,
+      "marketTime": "2026-12-04T04:26:06.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -18224,41 +18224,41 @@
           "open": 3.679,
           "high": 3.726,
           "low": 3.673,
-          "close": 3.702
+          "close": 3.706
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 59,
-        "flat": 26,
+        "bullish": 61,
+        "flat": 24,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 60,
-          "flat": 25,
+          "bullish": 63,
+          "flat": 22,
           "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 60,
-        "flatProb": 25,
+        "bullishProb": 63,
+        "flatProb": 22,
         "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 60,
-        "secondaryText": "Flat: 25% | Bearish: 15%",
-        "driverLine": "Driven by +1.18% move (1.0σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 63,
+        "secondaryText": "Flat: 22% | Bearish: 15%",
+        "driverLine": "Driven by +1.28% move (1.1σ), mid-range spot, sentiment 55/100."
       },
       "support": [
+        3.702,
         3.673,
-        3.46,
-        3.391
+        3.46
       ],
       "resistance": [
         3.726,
-        3.758,
-        3.813
+        3.762,
+        3.817
       ],
       "vol": {
         "vix": 18.46,
@@ -18267,24 +18267,24 @@
         "vol1wPct": 2.6,
         "move1d": 0.043,
         "move1w": 0.096,
-        "bandLow": 3.659,
-        "bandHigh": 3.745,
-        "bear": 3.646,
-        "base": 3.713,
-        "bull": 3.776,
+        "bandLow": 3.663,
+        "bandHigh": 3.749,
+        "bear": 3.65,
+        "base": 3.717,
+        "bull": 3.78,
         "vol1dStr": "±1.16%",
         "vol1dSub": "±$0.043",
         "vol1wStr": "±2.60%",
         "vol1wSub": "±$0.096",
-        "volBandStr": "$3.659 – $3.745",
-        "bearStr": "$3.646",
-        "baseStr": "$3.713",
-        "bullStr": "$3.776"
+        "volBandStr": "$3.663 – $3.749",
+        "bearStr": "$3.650",
+        "baseStr": "$3.717",
+        "bullStr": "$3.780"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "NG=F is trading at $3.702 (+1.18%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "NG=F is trading at $3.706 (+1.28%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -18292,7 +18292,7 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $3.646 (LOSS -1.50% support) and $3.776 (BULL +2.00% resistance) around current $3.702 spot."
+          "summary": "Technical pivots sit at $3.650 (LOSS -1.50% support) and $3.780 (BULL +2.00% resistance) around current $3.706 spot."
         }
       ]
     },
@@ -18302,13 +18302,13 @@
       "price": 5.58,
       "prevClose": 5.62,
       "change": -0.04,
-      "changePct": -0.69,
+      "changePct": -0.72,
       "dayLow": 5.57,
       "dayHigh": 5.7,
       "w52Low": 5.21,
       "w52High": 6.83,
-      "volume": 6121,
-      "marketTime": "2026-12-04T04:05:37.000Z",
+      "volume": 6206,
+      "marketTime": "2026-12-04T04:26:08.000Z",
       "candles": [
         {
           "time": "2026-09-03",
@@ -18775,19 +18775,19 @@
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 16,
-          "flat": 29,
-          "bearish": 55
+          "bullish": 15,
+          "flat": 28,
+          "bearish": 57
         },
         "regimeType": "BEARISH",
-        "bullishProb": 16,
-        "flatProb": 29,
-        "bearishProb": 55,
+        "bullishProb": 15,
+        "flatProb": 28,
+        "bearishProb": 57,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 55,
-        "secondaryText": "Flat: 29% | Bullish: 16%",
-        "driverLine": "Driven by -0.69% move (-0.6σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 57,
+        "secondaryText": "Flat: 28% | Bullish: 15%",
+        "driverLine": "Driven by -0.72% move (-0.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         5.57,
@@ -18823,7 +18823,7 @@
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "HG=F is trading at $5.58 (-0.69%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
+          "summary": "HG=F is trading at $5.58 (-0.72%), with Implied Vol at 18.46 pricing a ±1.16% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -18841,10 +18841,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 51772,
-        "changePct": -12.6,
-        "marketCap": 1041275951688.8505,
-        "volume24h": 121681265042.73882,
+        "price": 51918,
+        "changePct": -11.95,
+        "marketCap": 1044290547278.2347,
+        "volume24h": 122666482890.96143,
         "candles": [
           {
             "time": "2026-09-05",
@@ -19473,11 +19473,11 @@
             "time": "2026-12-04",
             "open": 52761.32,
             "high": 53490.88,
-            "low": 51719.96,
-            "close": 51755.71
+            "low": 51650.61,
+            "close": 51837.61
           }
         ],
-        "dayLow": 51719.96,
+        "dayLow": 51650.61,
         "dayHigh": 53490.88,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -19499,15 +19499,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -12.60% move (-4.4σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -11.95% move (-4.1σ), lower-range spot, sentiment 6/100."
         },
         "support": [
-          51719.96,
-          50995.42,
-          50218.84
+          51650.61,
+          51139.23,
+          50360.46
         ],
         "resistance": [
-          52322.18,
+          52326.37,
           53490.88,
           60198.09
         ],
@@ -19516,26 +19516,26 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1490.43,
-          "move1w": 3943.3,
-          "bandLow": 50281.57,
-          "bandHigh": 53262.43,
-          "bear": 50995.42,
-          "base": 51927.32,
-          "bull": 52807.44,
+          "move1d": 1494.63,
+          "move1w": 3954.42,
+          "bandLow": 50423.37,
+          "bandHigh": 53412.63,
+          "bear": 51139.23,
+          "base": 52073.75,
+          "bull": 52956.36,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,490.43",
+          "vol1dSub": "±$1,494.63",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,943.30",
-          "volBandStr": "$50,281.57 – $53,262.43",
-          "bearStr": "$50,995.42",
-          "baseStr": "$51,927.32",
-          "bullStr": "$52,807.44"
+          "vol1wSub": "±$3,954.42",
+          "volBandStr": "$50,423.37 – $53,412.63",
+          "bearStr": "$51,139.23",
+          "baseStr": "$52,073.75",
+          "bullStr": "$52,956.36"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -19550,10 +19550,10 @@
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1582.63,
-        "changePct": -4.72,
-        "marketCap": 193546770569.6496,
-        "volume24h": 34519306859.34869,
+        "price": 1583.64,
+        "changePct": -4.26,
+        "marketCap": 193602569753.14337,
+        "volume24h": 34627097890.83155,
         "candles": [
           {
             "time": "2026-09-05",
@@ -20182,11 +20182,11 @@
             "time": "2026-12-04",
             "open": 1611.68,
             "high": 1621.75,
-            "low": 1581.36,
-            "close": 1582.11
+            "low": 1579.07,
+            "close": 1581.74
           }
         ],
-        "dayLow": 1581.36,
+        "dayLow": 1579.07,
         "dayHigh": 1621.75,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -20208,15 +20208,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -4.72% move (-1.6σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -4.26% move (-1.5σ), lower-range spot, sentiment 6/100."
         },
         "support": [
           1580.3,
           1538.6,
-          1558.89
+          1559.89
         ],
         "resistance": [
-          1595.07,
+          1594.19,
           1621.75,
           1670.6
         ],
@@ -20225,26 +20225,26 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 45.56,
-          "move1w": 120.54,
-          "bandLow": 1537.07,
-          "bandHigh": 1628.19,
-          "bear": 1558.89,
-          "base": 1587.38,
-          "bull": 1614.28,
+          "move1d": 45.59,
+          "move1w": 120.62,
+          "bandLow": 1538.05,
+          "bandHigh": 1629.23,
+          "bear": 1559.89,
+          "base": 1588.39,
+          "bull": 1615.31,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$45.56",
+          "vol1dSub": "±$45.59",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$120.54",
-          "volBandStr": "$1,537.07 – $1,628.19",
-          "bearStr": "$1,558.89",
-          "baseStr": "$1,587.38",
-          "bullStr": "$1,614.28"
+          "vol1wSub": "±$120.62",
+          "volBandStr": "$1,538.05 – $1,629.23",
+          "bearStr": "$1,559.89",
+          "baseStr": "$1,588.39",
+          "bullStr": "$1,615.31"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -20259,10 +20259,10 @@
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 67.78,
-        "changePct": -4.79,
-        "marketCap": 40192752796.81729,
-        "volume24h": 9686065452.217737,
+        "price": 67.76,
+        "changePct": -4.49,
+        "marketCap": 40178576828.23989,
+        "volume24h": 9726228626.753103,
         "candles": [
           {
             "time": "2026-09-05",
@@ -20891,11 +20891,11 @@
             "time": "2026-12-04",
             "open": 68.79,
             "high": 69.65,
-            "low": 67.82,
-            "close": 67.7
+            "low": 67.61,
+            "close": 67.69
           }
         ],
-        "dayLow": 67.7,
+        "dayLow": 67.61,
         "dayHigh": 69.65,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -20917,15 +20917,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -4.79% move (-1.7σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -4.49% move (-1.6σ), lower-range spot, sentiment 6/100."
         },
         "support": [
-          67.55,
+          67.61,
           67.14,
           65.85
         ],
         "resistance": [
-          68.39,
+          68.32,
           69.65,
           70.81
         ],
@@ -20936,24 +20936,24 @@
           "vol1wPct": 7.62,
           "move1d": 1.95,
           "move1w": 5.16,
-          "bandLow": 65.83,
-          "bandHigh": 69.73,
-          "bear": 66.76,
-          "base": 67.98,
-          "bull": 69.14,
+          "bandLow": 65.81,
+          "bandHigh": 69.71,
+          "bear": 66.74,
+          "base": 67.96,
+          "bull": 69.12,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$1.95",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$5.16",
-          "volBandStr": "$65.83 – $69.73",
-          "bearStr": "$66.76",
-          "baseStr": "$67.98",
-          "bullStr": "$69.14"
+          "volBandStr": "$65.81 – $69.71",
+          "bearStr": "$66.74",
+          "baseStr": "$67.96",
+          "bullStr": "$69.12"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -20968,10 +20968,10 @@
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 509.8,
-        "changePct": -9.28,
-        "marketCap": 67053581337.01421,
-        "volume24h": 1960669343.5482805,
+        "price": 508.5,
+        "changePct": -9.23,
+        "marketCap": 66869590077.38613,
+        "volume24h": 1968338003.321769,
         "candles": [
           {
             "time": "2026-09-05",
@@ -21600,11 +21600,11 @@
             "time": "2026-12-04",
             "open": 519.55,
             "high": 524.49,
-            "low": 510.09,
-            "close": 508.88
+            "low": 508.06,
+            "close": 507.38
           }
         ],
-        "dayLow": 508.88,
+        "dayLow": 507.38,
         "dayHigh": 524.49,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -21626,15 +21626,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -9.28% move (-3.2σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -9.23% move (-3.2σ), lower-range spot, sentiment 6/100."
         },
         "support": [
           506.44,
-          502.15,
-          494.51
+          500.87,
+          493.25
         ],
         "resistance": [
-          514.49,
+          513.31,
           524.49,
           549.41
         ],
@@ -21643,26 +21643,26 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 14.68,
-          "move1w": 38.83,
-          "bandLow": 495.12,
-          "bandHigh": 524.48,
-          "bear": 502.15,
-          "base": 511.33,
-          "bull": 520,
+          "move1d": 14.64,
+          "move1w": 38.73,
+          "bandLow": 493.86,
+          "bandHigh": 523.14,
+          "bear": 500.87,
+          "base": 510.03,
+          "bull": 518.67,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$14.68",
+          "vol1dSub": "±$14.64",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$38.83",
-          "volBandStr": "$495.12 – $524.48",
-          "bearStr": "$502.15",
-          "baseStr": "$511.33",
-          "bullStr": "$520.00"
+          "vol1wSub": "±$38.73",
+          "volBandStr": "$493.86 – $523.14",
+          "bearStr": "$500.87",
+          "baseStr": "$510.03",
+          "bullStr": "$518.67"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -21677,10 +21677,10 @@
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.8442,
-        "changePct": -9.1,
-        "marketCap": 53615192681.937,
-        "volume24h": 4667278519.661058,
+        "price": 0.8438,
+        "changePct": -8.9,
+        "marketCap": 53588536938.94019,
+        "volume24h": 4676636829.323068,
         "candles": [
           {
             "time": "2026-09-05",
@@ -22309,11 +22309,11 @@
             "time": "2026-12-04",
             "open": 0.8507,
             "high": 0.8693,
-            "low": 0.8446,
-            "close": 0.8433
+            "low": 0.8418,
+            "close": 0.8445
           }
         ],
-        "dayLow": 0.8433,
+        "dayLow": 0.8418,
         "dayHigh": 0.8693,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -22335,15 +22335,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -9.10% move (-3.2σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -8.90% move (-3.1σ), lower-range spot, sentiment 6/100."
         },
         "support": [
-          0.8315,
-          0.8189,
-          0.802
+          0.8418,
+          0.8311,
+          0.8185
         ],
         "resistance": [
-          0.8524,
+          0.8519,
           0.8693,
           0.9345
         ],
@@ -22354,24 +22354,24 @@
           "vol1wPct": 7.62,
           "move1d": 0.0243,
           "move1w": 0.0643,
-          "bandLow": 0.8199,
-          "bandHigh": 0.8685,
-          "bear": 0.8315,
-          "base": 0.8467,
-          "bull": 0.8611,
+          "bandLow": 0.8195,
+          "bandHigh": 0.8681,
+          "bear": 0.8311,
+          "base": 0.8463,
+          "bull": 0.8607,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0243",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0643",
-          "volBandStr": "$0.8199 – $0.8685",
-          "bearStr": "$0.8315",
-          "baseStr": "$0.8467",
-          "bullStr": "$0.8611"
+          "volBandStr": "$0.8195 – $0.8681",
+          "bearStr": "$0.8311",
+          "baseStr": "$0.8463",
+          "bullStr": "$0.8607"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -22386,10 +22386,10 @@
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0559,
-        "changePct": -3.51,
-        "marketCap": 8776545867.271336,
-        "volume24h": 1157997100.0223057,
+        "price": 0.0558,
+        "changePct": -3.38,
+        "marketCap": 8758708381.725191,
+        "volume24h": 1155979782.5135982,
         "candles": [
           {
             "time": "2026-09-05",
@@ -23018,17 +23018,17 @@
             "time": "2026-12-04",
             "open": 0.0564,
             "high": 0.0573,
-            "low": 0.0559,
-            "close": 0.0558
+            "low": 0.0557,
+            "close": 0.0557
           }
         ],
-        "dayLow": 0.0558,
+        "dayLow": 0.0557,
         "dayHigh": 0.0573,
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 15,
-          "flat": 17,
-          "bearish": 68
+          "flat": 18,
+          "bearish": 67
         },
         "regimeProbabilities": {
           "regimeProbs": {
@@ -23044,12 +23044,12 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -3.51% move (-1.2σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -3.38% move (-1.2σ), lower-range spot, sentiment 6/100."
         },
         "support": [
-          0.0556,
-          0.0544,
-          0.0537
+          0.0557,
+          0.0554,
+          0.0544
         ],
         "resistance": [
           0.0562,
@@ -23063,24 +23063,24 @@
           "vol1wPct": 7.62,
           "move1d": 0.0016,
           "move1w": 0.0043,
-          "bandLow": 0.0543,
-          "bandHigh": 0.0575,
-          "bear": 0.0551,
-          "base": 0.0561,
-          "bull": 0.057,
+          "bandLow": 0.0542,
+          "bandHigh": 0.0574,
+          "bear": 0.055,
+          "base": 0.056,
+          "bull": 0.0569,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0016",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0043",
-          "volBandStr": "$0.0543 – $0.0575",
-          "bearStr": "$0.0551",
-          "baseStr": "$0.0561",
-          "bullStr": "$0.0570"
+          "volBandStr": "$0.0542 – $0.0574",
+          "bearStr": "$0.0550",
+          "baseStr": "$0.0560",
+          "bullStr": "$0.0569"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -23095,10 +23095,10 @@
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1399,
-        "changePct": -3.74,
-        "marketCap": 5260481236.116266,
-        "volume24h": 624043894.7416625,
+        "price": 0.1395,
+        "changePct": -3.78,
+        "marketCap": 5243492903.473695,
+        "volume24h": 622480059.0077723,
         "candles": [
           {
             "time": "2026-09-05",
@@ -23727,11 +23727,11 @@
             "time": "2026-12-04",
             "open": 0.141,
             "high": 0.1422,
-            "low": 0.1399,
-            "close": 0.1396
+            "low": 0.1393,
+            "close": 0.1394
           }
         ],
-        "dayLow": 0.1396,
+        "dayLow": 0.1393,
         "dayHigh": 0.1422,
         "regimeType": "BEARISH",
         "regimeProbs": {
@@ -23753,15 +23753,15 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -3.74% move (-1.3σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -3.78% move (-1.3σ), lower-range spot, sentiment 6/100."
         },
         "support": [
+          0.1393,
           0.1385,
-          0.1358,
-          0.134
+          0.1358
         ],
         "resistance": [
-          0.1406,
+          0.1403,
           0.1422,
           0.1457
         ],
@@ -23771,25 +23771,25 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 0.004,
-          "move1w": 0.0107,
-          "bandLow": 0.1359,
-          "bandHigh": 0.1439,
-          "bear": 0.1378,
-          "base": 0.1403,
-          "bull": 0.1427,
+          "move1w": 0.0106,
+          "bandLow": 0.1355,
+          "bandHigh": 0.1435,
+          "bear": 0.1374,
+          "base": 0.1399,
+          "bull": 0.1423,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0040",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0107",
-          "volBandStr": "$0.1359 – $0.1439",
-          "bearStr": "$0.1378",
-          "baseStr": "$0.1403",
-          "bullStr": "$0.1427"
+          "vol1wSub": "±$0.0106",
+          "volBandStr": "$0.1355 – $0.1435",
+          "bearStr": "$0.1374",
+          "baseStr": "$0.1399",
+          "bullStr": "$0.1423"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -23804,10 +23804,10 @@
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 8.53,
-        "changePct": -4.1,
-        "marketCap": 6541345309.128955,
-        "volume24h": 597873381.7736595,
+        "price": 8.54,
+        "changePct": -3.78,
+        "marketCap": 6546485268.318531,
+        "volume24h": 607626492.2691768,
         "candles": [
           {
             "time": "2026-09-05",
@@ -24436,8 +24436,8 @@
             "time": "2026-12-04",
             "open": 8.6,
             "high": 8.7,
-            "low": 8.53,
-            "close": 8.51
+            "low": 8.51,
+            "close": 8.53
           }
         ],
         "dayLow": 8.51,
@@ -24462,12 +24462,12 @@
           "primaryLabel": "Bearish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bullish: 15%",
-          "driverLine": "Driven by -4.10% move (-1.4σ), lower-range spot, sentiment 6/100."
+          "driverLine": "Driven by -3.78% move (-1.3σ), lower-range spot, sentiment 6/100."
         },
         "support": [
-          8.49,
-          8.28,
-          8.03
+          8.51,
+          8.47,
+          8.28
         ],
         "resistance": [
           8.58,
@@ -24479,26 +24479,26 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2456,
-          "move1w": 0.6497,
-          "bandLow": 8.2844,
-          "bandHigh": 8.7756,
-          "bear": 8.402,
-          "base": 8.5556,
-          "bull": 8.7006,
+          "move1d": 0.2459,
+          "move1w": 0.6505,
+          "bandLow": 8.2941,
+          "bandHigh": 8.7859,
+          "bear": 8.4119,
+          "base": 8.5656,
+          "bull": 8.7108,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2456",
+          "vol1dSub": "±$0.2459",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.6497",
-          "volBandStr": "$8.2844 – $8.7756",
-          "bearStr": "$8.4021",
-          "baseStr": "$8.5556",
-          "bullStr": "$8.7006"
+          "vol1wSub": "±$0.6505",
+          "volBandStr": "$8.2941 – $8.7859",
+          "bearStr": "$8.4119",
+          "baseStr": "$8.5656",
+          "bullStr": "$8.7108"
         },
         "drivers": [
           {
-            "title": "Trump signs law making data centers pay their own grid costs",
-            "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands."
+            "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+            "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an..."
           },
           {
             "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -24521,21 +24521,21 @@
     "us": {
       "tnx10y": 5.08,
       "tnxChangePct": -0.08,
-      "brent": 89.45,
-      "brentChangePct": -3.76,
-      "futuresDelta": -0.95
+      "brent": 89.42,
+      "brentChangePct": -3.79,
+      "futuresDelta": -0.87
     },
     "india": {
-      "giftNifty": 25624.25,
-      "giftNiftyChangePct": -0.09,
-      "usdInr": 93.01,
-      "brent": 89.45,
+      "giftNifty": 25521.05,
+      "giftNiftyChangePct": -0.5,
+      "usdInr": 92.9,
+      "brent": 89.42,
       "usSpyClose": 739.18,
       "usSpyChangePct": 0.04
     },
     "crypto": {
-      "usdInr": 93.01,
-      "btcInr": 4815314,
+      "usdInr": 92.9,
+      "btcInr": 4823182,
       "fearGreed": {
         "value": 6,
         "classification": "Extreme Fear",
@@ -24552,24 +24552,24 @@
         "time": "2h ago"
       },
       {
-        "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
-        "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate...",
-        "link": "https://www.livemint.com/market/indian-shares-set-to-open-higher-ahead-of-the-expected-rbi-rate-hike-11796352549817.html",
-        "time": "1h ago"
+        "title": "Rupee inches higher, forward premiums dip amid competing bets on RBI rate verdict",
+        "summary": "The rupee has experienced a rise while forward premiums have decreased ahead of the Reserve Bank of India's decision. Traders are anticipating potential interest rate increases of either 25 or 50 b...",
+        "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-forward-premiums-dip-amid-competing-bets-on-rbi-rate-verdict/articleshow/136440120.cms",
+        "time": "12m ago"
       },
       {
-        "title": "Top stocks to watch today: Tata Steel, Dr Reddy's, TVS Motor, Paras Defence, IEX and 10 others in focus on 4 December",
-        "summary": "The Indian market outlook was cautious ahead of the RBI announcement, with GIFT Nifty indicating a lower opening after domestic shares fell for a third session. Business highlights included IEX’s h...",
-        "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-tata-steel-dr-reddys-tvs-motor-paras-defence-iex-and-10-others-in-focus-on-4-december-11796352735281.html",
-        "time": "59m ago"
+        "title": "RBI MPC meeting: 25 bps or 50 bps — Market mixed over rate hike bets; expects these segments and stocks to act positive",
+        "summary": "RBI MPC meeting: Market is expecting a rate hike announcement during Governor Sanjay Malhotra's speech on Friday",
+        "link": "https://www.livemint.com/market/stock-market-news/rbi-mpc-meeting-25-bps-or-50-bps-market-mixed-over-rate-hike-bets-expects-these-segments-and-stocks-to-act-positive-11796352393068.html",
+        "time": "1h ago"
       }
     ],
     "crypto": [
       {
-        "title": "Trump signs law making data centers pay their own grid costs",
-        "summary": "The law covers AI data centers and crypto mining sites and follows a pledge from Big Tech firms in March to cover the cost of their energy demands.",
-        "link": "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "4h ago"
+        "title": "Japan's Metaplanet may sell $400 million bitcoin, abandons 100,000 BTC target",
+        "summary": "Japan's second-largest corporate bitcoin holder may sell up to 6,600 BTC to raise cash, buy back shares or make other investments. The company has also dropped its deadlines for reaching 100,000 an...",
+        "link": "https://www.coindesk.com/markets/2026/12/04/japan-s-metaplanet-may-sell-usd400-million-bitcoin-abandons-100-000-btc-target",
+        "time": "20m ago"
       },
       {
         "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
@@ -24586,22 +24586,22 @@
     ],
     "us": [
       {
-        "title": "uniQure (QURE) Awaits an FDA Decision on AMT-130",
-        "summary": "uniQure N.V. (NASDAQ:QURE) holds seventh place in 10 Best Growth Stocks to Buy Under $25. The latest earnings season has offered evidence of continued revenue expansion across the market. In its No...",
-        "link": "https://finance.yahoo.com/healthcare/articles/uniqure-qure-awaits-fda-decision-040534561.html?.tsrc=rss",
-        "time": "10m ago"
+        "title": "Bitcoin at two-year low over AI encryption fears",
+        "summary": "Some of the world's biggest tech firms have urged organisations to update their encryption systems.",
+        "link": "https://www.bbc.co.uk/news/articles/cw5y12262y5no?at_medium=RSS&at_campaign=rss",
+        "time": "3m ago"
       },
       {
-        "title": "DraftKings (DKNG): More Customers, Higher Prediction Market Costs",
-        "summary": "DraftKings Inc. (NASDAQ:DKNG) ranks tenth in our list of 10 Best Growth Stocks to Buy Under $25. Businesses across the market are still finding ways to grow revenue. FactSet’s November 20 earnings...",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/draftkings-dkng-more-customers-higher-035638811.html?.tsrc=rss",
-        "time": "21m ago"
+        "title": "The big November jobs report will be released Friday. Here's what to expect",
+        "summary": "Nonfarm payrolls likely expanded by 86,000 during the month, following the October surge of 165,000.",
+        "link": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
+        "time": "7h ago"
       },
       {
-        "title": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
-        "summary": "Grab Holdings Limited (NASDAQ:GRAB) takes the ninth spot in 10 Best Growth Stocks to Buy Under $25. Growth opportunities are not confined to the market’s best-known leaders. In a November 20 earnin...",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/grab-grab-turn-lending-expansion-035344078.html?.tsrc=rss",
-        "time": "22m ago"
+        "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+        "summary": "Trump said the pair discussed the economy and the labor market.",
+        "link": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+        "time": "6h ago"
       }
     ]
   },
@@ -24625,7 +24625,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.139Z",
+        "fetchedAt": "2026-12-04T04:36:22.341Z",
         "luckyNumber": 1,
         "luckyColor": "Crimson",
         "overall": "Ideas play havoc in your head today. The good thing is that you will execute them well. Here is a word of caution for you: avoid hasty decisions. Experienced people will help you find a firm footing. Ganesha advises you to pay heed to elders’ counselling.",
@@ -24638,7 +24638,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.142Z",
+        "fetchedAt": "2026-12-04T04:36:22.346Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Today, a romantic link-up is about to be delivered at your doorstep, all wrapped in silver and tinsel! So, Ganesha hopes you are prepared. Don your best attire, check your breath and practice some sweet-talking. After all, who knows what the evening will lead to? Only Ganesha, and he’s smiling an impish grin! Need more clue?.",
@@ -24653,7 +24653,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.159Z",
+        "fetchedAt": "2026-12-04T04:36:22.397Z",
         "luckyNumber": 6,
         "luckyColor": "Cream",
         "overall": "Ganesha sees you being very planned and focuses, poised and practical in handling your affairs today. You’ll be able to take identify the best strategy, course of action that the situations demand. This day you would be performing like a specialist, a real expert and will not fail to accomplish whatever you have set out to do. Most likely you will be taking up several projects and assignments in course of the day.",
@@ -24666,7 +24666,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.162Z",
+        "fetchedAt": "2026-12-04T04:36:22.402Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Chaos will reign supreme as unexpected things occur and expected ones are missed out on, says Ganesha. Luck will favour you and nothing is powerful enough to hamper you other than you own thoughts. You will dodge any trouble that is headed your way and escape easily, much to the embarrassment of others.",
@@ -24681,7 +24681,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.177Z",
+        "fetchedAt": "2026-12-04T04:36:22.453Z",
         "luckyNumber": 5,
         "luckyColor": "Yellow",
         "overall": "The idea of being with your family will keep you motivated throughout the day. In business, your inquisitive approach will do you a lot of good. In fact, you will have the proverbial Midas touch — whichever venture you put your hands on will turn into a glittering success.",
@@ -24694,7 +24694,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.188Z",
+        "fetchedAt": "2026-12-04T04:36:22.456Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "If you have children, they will be a pampered lot today, says Ganesha. Your affection, however, may not have its desired impact. Children are known to be unpredictable, but keep an eye on their activities, especially today. You may entertain your loved ones with a sumptuous dinner tonight. Your creative side will do well for itself, feels Ganesha.",
@@ -24709,7 +24709,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.201Z",
+        "fetchedAt": "2026-12-04T04:36:22.505Z",
         "luckyNumber": 7,
         "luckyColor": "Silver",
         "overall": "Today, you will strictly follow your plan book. All Ganesha needs to do to predict your day is take a peep into the book. However, this is only one of those rare days when things go according to plan. You are likely to keep your views to yourself, and will hardly betray what’s on your mind.",
@@ -24722,7 +24722,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.204Z",
+        "fetchedAt": "2026-12-04T04:36:22.510Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Today, you will need to rise above your emotional leanings and will have to choose between doing the right thing and keeping your loved ones happy. So far, you have managed to strike a balance. It is about time that you learn to deal with your fears, suggests Ganesha. Always keep in mind that your emotions cloud your reasoning. You may not be able to think clearly and any careless outbursts may leave relationships strained.",
@@ -24737,7 +24737,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.216Z",
+        "fetchedAt": "2026-12-04T04:36:22.557Z",
         "luckyNumber": 9,
         "luckyColor": "Light Bright Yellow",
         "overall": "Even slender shoulders gain the strength when the time comes to handle responsibilities. And so shall you, says Ganesha, as today brings with it an increased amount of responsibility. You may find yourself drained of all your energy by the end of it. After all, handling important tasks is a tough thing. But when you look back, the satisfaction of having done a job well shall wipe out all the stress, and rejuvenate you. Expect a pleasant surprise when you return home after a long day’s work, says Ganesha.",
@@ -24750,7 +24750,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.220Z",
+        "fetchedAt": "2026-12-04T04:36:22.569Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Friendships are supposed to last forever. But it all depends on whether or not the friend is around when most needed. Today, your pals may turn to you for help, and sure enough, you will be there to extend all the support you can, says Ganesha. Get ready to make new acquaintances today, some of whom may go on to become life-long friends. Ganesha foresees you visiting a pleasant new place made doubly nice because of the friendly people there.",
@@ -24765,7 +24765,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.233Z",
+        "fetchedAt": "2026-12-04T04:36:22.616Z",
         "luckyNumber": 5,
         "luckyColor": "Light Brown",
         "overall": "A day to look inside and contemplate. Find peace and prosperity, says Ganesha. Clam up like those oysters and discover the peal within you. A fine helping hand you shall lend today to those who need it, says Ganesha.",
@@ -24778,7 +24778,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.236Z",
+        "fetchedAt": "2026-12-04T04:36:22.621Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You are the banner carrier for those around you today, giving hope and inspiring. Clad yourself in robes of the perfect family man. This should spread warmth and love, and will work wonders in improving relationships.",
@@ -24793,7 +24793,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.248Z",
+        "fetchedAt": "2026-12-04T04:36:22.668Z",
         "luckyNumber": 2,
         "luckyColor": "Light Baby Pink",
         "overall": "“Efforts made are never in vain, even when they may seem otherwise”. Let this be your motto for the day. Today may not seem to be the most productive day, especially when it comes to interviews. You may feel like the rook in the chess set — sometimes coming back to square one despite making many moves forward to the ultimate checkmate! So remember, persistence is the key, says Ganesha. Keep trying and your efforts will bear fruit.",
@@ -24806,7 +24806,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.251Z",
+        "fetchedAt": "2026-12-04T04:36:22.671Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Call it two sides of the same coin, but today, you shall have the uncanny desire to be your own master and servant. But this day is all set to be animated and eventful and full of life. Expect a few run-ins with the opposite sex, as you are bound to attract quite a few of them, mainly because of your killer good looks. Hitting the gym pays its dividends, says Ganesha.",
@@ -24821,7 +24821,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.264Z",
+        "fetchedAt": "2026-12-04T04:36:22.721Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Wine Red",
         "overall": "The day just went from bad to worse today, says Ganesha. Troubles are coming in faster and thicker than a locust swarm. But keep a leash on yourself, says Ganesha, and steer clear of it all. Take criticism in your stride today and pay attention to what is being said, not who is saying them.",
@@ -24834,7 +24834,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.268Z",
+        "fetchedAt": "2026-12-04T04:36:22.728Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may find yourself sulking in your shell today, feels Ganesha. One event or another may lead you to shut out work. Hindsight and bitterness will not lead you anywhere, so Ganesha advises that you must steer clear of negativity. Soul searching and inner cleansing may best be complimented with meditation and yoga.",
@@ -24849,7 +24849,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.280Z",
+        "fetchedAt": "2026-12-04T04:36:22.774Z",
         "luckyNumber": 4,
         "luckyColor": "Deep Indigo",
         "overall": "Today, arranging meetings with customers and suppliers will eat into most of your time. Your patience will enable you to listen to suggestions and opinions offered by people. The result of all this, however, is slated to be most favourable and productive.",
@@ -24862,7 +24862,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.284Z",
+        "fetchedAt": "2026-12-04T04:36:22.777Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "A nice, easy and pleasant day is on the cards. Your professional approach will bring you much appreciation, especially in the way you handle complicated problems. The way you balance people’s opinions will help you make many friends.",
@@ -24877,7 +24877,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.299Z",
+        "fetchedAt": "2026-12-04T04:36:22.824Z",
         "luckyNumber": 5,
         "luckyColor": "Deep Grey",
         "overall": "Ganesha can hear the wedding bells. There is all the likelihood that you will find your perfect match today and will let him/her know about your feelings, says Ganesha. Your family means the world to you and you will be more expressive about this today than you have been in the past few years. In fact, your warm feelings will be reciprocated in equal measure and you will be showered with love— unconditional and unrestrained.",
@@ -24890,7 +24890,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.303Z",
+        "fetchedAt": "2026-12-04T04:36:22.827Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Recognition and rewards are awaiting you at work, and unlike in most cases, colleagues won’t be envious of your success. They will, in fact, provide the much-needed motivation for taking up new and challenging projects, says Ganesha. For those of you looking to switch jobs, wait awhile, this may not be the right time. You will be showered with better job opportunities, but it will be wise of you to wait till you strike the right deal.",
@@ -24905,7 +24905,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.315Z",
+        "fetchedAt": "2026-12-04T04:36:22.874Z",
         "luckyNumber": 7,
         "luckyColor": "Electric Blue",
         "overall": "Today, you work hard and party harder! The morning sees you sweating it out at work, as you do your best to implement your plans. In the evening, you will don your best attire and get ready to have a gala time with your beloved. Ganesha says, you receive as much as you give.",
@@ -24918,7 +24918,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.322Z",
+        "fetchedAt": "2026-12-04T04:36:22.877Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Today, you social butterflies will set hearts fluttering! Also, whatever you have been working on will reach completion now. You do have a great vision, but you’re lost when it comes to executing your plans. Ganesha assures success if only you are a little more practical!.",
@@ -24933,7 +24933,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-04",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.334Z",
+        "fetchedAt": "2026-12-04T04:36:22.923Z",
         "luckyNumber": 7,
         "luckyColor": "Aqua Blue",
         "overall": "A highly productive day awaits you. You will be driven to succeed, and filled with energy and enthusiasm to achieve your goals. Meetings with your superiors ought to yield some much anticipated results, says Ganesha.",
@@ -24946,7 +24946,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-05",
         "stale": false,
-        "fetchedAt": "2026-12-04T04:15:48.336Z",
+        "fetchedAt": "2026-12-04T04:36:22.929Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "The focus today is on touching base with your near and dear ones, says Ganesha. It is likely that you will renew some old associations in a social function, or in matters related to business. You are likely to surge ahead of your competitors when it comes to work related matters.",
@@ -24984,7 +24984,7 @@
         "tag": "AL JAZEERA",
         "title": "Iran war live: Tehran claims more tankers hitting naval mines in Hormuz",
         "summary": "Iran’s IRGC says an oil tanker is ablaze in the Strait of Hormuz after hitting a sea mine during a covert exit.",
-        "time": "4h ago",
+        "time": "5h ago",
         "link": "https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz?traffic_source=rss"
       },
       {
@@ -25000,7 +25000,7 @@
         "tag": "BBC WORLD",
         "title": "Number of billionaires hits record high, banking giant says",
         "summary": "The combined wealth of the world's billionaires now totals almost $20tn, according to Swiss bank UBS.",
-        "time": "2h ago",
+        "time": "3h ago",
         "link": "https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -25018,7 +25018,7 @@
         "tag": "CNBC ECONOMY",
         "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
         "summary": "Trump said the pair discussed the economy and the labor market.",
-        "time": "5h ago",
+        "time": "6h ago",
         "link": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html"
       },
       {
@@ -25026,7 +25026,7 @@
         "tag": "CNBC",
         "title": "Moody's downgrades Nike on prolonged turnaround, weak cash flow",
         "summary": "Moody's cut Nike's senior unsecured rating to A3 from A2 and kept its outlook negative, citing a prolonged turnaround and pressure in Greater China.",
-        "time": "1h ago",
+        "time": "2h ago",
         "link": "https://www.cnbc.com/2026/12/04/moodys-nike-investment-rating-downgrade.html"
       },
       {
@@ -25060,23 +25060,23 @@
         "tag": "LIVEMINT",
         "title": "Indian shares set to open higher ahead of the expected RBI rate hike",
         "summary": "The Reserve Bank of India's policy decision, due at 10 am, will be significant for markets and the economy as rising inflation has prompted some analysts to call for an outsized 50-basis-point rate...",
-        "time": "1h ago",
+        "time": "2h ago",
         "link": "https://www.livemint.com/market/indian-shares-set-to-open-higher-ahead-of-the-expected-rbi-rate-hike-11796352549817.html"
       },
       {
         "cat": "INDIA",
         "tag": "ET MARKETS",
-        "title": "Stock Market Live Updates | Opening Bell: Sensex off to choppy start ahead of RBI MPC decision, Nifty below 25,600; India VIX eases 5%",
-        "summary": "ET MARKETS • 2h ago",
-        "time": "2h ago",
+        "title": "Stock Market Live Updates: Sensex rises 100 pts ahead of RBI MPC decision, Nifty below 25,650; IT stocks rally",
+        "summary": "ET MARKETS • 3h ago",
+        "time": "3h ago",
         "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms"
       },
       {
         "cat": "INDIA",
         "tag": "THE HINDU",
-        "title": "RBI MPC Meeting LIVE updates: Repo rate decision today, economists expect 25 or 50 basis point hike",
+        "title": "RBI MPC Meeting LIVE updates: Governor announces increase in repo rate by 50 bps",
         "summary": "The Monetary Policy Committee announces its decision today after a three-day review, with GDP growth at 7.9% and retail inflation above the RBI's 6% tolerance limit",
-        "time": "18m ago",
+        "time": "1m ago",
         "link": "https://www.thehindu.com/business/Economy/rbi-mpc-meeting-today-live-december-4-2026-repo-rate/article71775741.ece"
       }
     ],
@@ -25102,7 +25102,7 @@
         "tag": "MIT RESEARCH",
         "title": "Could AI be used to predict pregnancy complications?",
         "summary": "Using data routinely gathered during doctor’s visits, MIT researchers looked at whether AI can help predict pregnancy complications and adverse birth outcomes.",
-        "time": "6h ago",
+        "time": "7h ago",
         "link": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203"
       },
       {
