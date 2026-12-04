@@ -228,19 +228,30 @@
     const container = document.getElementById(containerId);
     const ohlcEl = document.getElementById(ohlcId);
     if (!container) return;
-    if (chartInstance) {
-      try { chartInstance.remove(); } catch {}
-      chartInstance = null;
-    }
-    container.innerHTML = '';
 
     const tvSym = useTradingView ? getTradingViewSymbol(cardKey, tickerKey) : null;
     if (tvSym) {
       const mStatus = window.DailyDigestMetrics.getMarketStatus(cardKey);
       if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
+      const nextKey = `${tvSym}|${activeTf || 'D'}|${isLight ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+      if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
+        return;
+      }
+      container.dataset.tvKey = nextKey;
+      if (chartInstance) {
+        try { chartInstance.remove(); } catch {}
+        chartInstance = null;
+      }
+      container.innerHTML = '';
       renderTradingViewWidget(container, tvSym, activeTf, cardKey);
       return;
     }
+    delete container.dataset.tvKey;
+    if (chartInstance) {
+      try { chartInstance.remove(); } catch {}
+      chartInstance = null;
+    }
+    container.innerHTML = '';
 
     const sliceMap = { '1W': 10, '1M': 24, '3M': 60, '1Y': 90 };
     const candles = Array.isArray(realCandles) && realCandles.length >= 5

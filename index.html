@@ -1833,21 +1833,33 @@
       const ohlcEl = document.getElementById(ohlcId);
       if (!container) return;
 
-      if (chartInstances[marketKey]) {
-        try { chartInstances[marketKey].remove(); } catch (e) {}
-        delete chartInstances[marketKey];
-      }
-      container.innerHTML = '';
-
       const tvSym = getTradingViewSymbol(marketKey, tickerKey || activeTickers[marketKey]);
       const chartBox = container.closest('.chart-box');
       if (!tvSym) {
+        delete container.dataset.tvKey;
+        if (chartInstances[marketKey]) {
+          try { chartInstances[marketKey].remove(); } catch (e) {}
+          delete chartInstances[marketKey];
+        }
+        container.innerHTML = '';
         if (chartBox) chartBox.classList.add('hidden');
         return;
       }
       if (chartBox) chartBox.classList.remove('hidden');
       const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
       if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
+
+      const nextKey = `${tvSym}|${tf || 'D'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+      if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
+        return;
+      }
+      container.dataset.tvKey = nextKey;
+
+      if (chartInstances[marketKey]) {
+        try { chartInstances[marketKey].remove(); } catch (e) {}
+        delete chartInstances[marketKey];
+      }
+      container.innerHTML = '';
       renderTradingViewWidget(container, tvSym, tf, marketKey);
     }
 
