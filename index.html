@@ -1960,6 +1960,76 @@
       renderTradingViewWidget(container, tvSym, tf, marketKey);
     }
 
+    const EXTRA_TICKER_CATALOG = {
+      india: [
+        ['TATAMOTORS', 'Tata Motors Ltd'], ['BAJFINANCE', 'Bajaj Finance Ltd'], ['LT', 'Larsen & Toubro Ltd'],
+        ['MARUTI', 'Maruti Suzuki India'], ['TITAN', 'Titan Company Ltd'], ['ADANIENT', 'Adani Enterprises Ltd'],
+        ['WIPRO', 'Wipro Ltd'], ['HCLTECH', 'HCL Technologies Ltd'], ['SUNPHARMA', 'Sun Pharmaceutical'],
+        ['AXISBANK', 'Axis Bank Ltd'], ['KOTAKBANK', 'Kotak Mahindra Bank'], ['ASIANPAINT', 'Asian Paints Ltd'],
+        ['ULTRACEMCO', 'UltraTech Cement Ltd'], ['NTPC', 'NTPC Ltd'], ['ONGC', 'Oil & Natural Gas Corp'],
+        ['JSWSTEEL', 'JSW Steel Ltd'], ['DMART', 'Avenue Supermarts (DMart)'], ['TRENT', 'Trent Ltd'],
+        ['ZOMATO', 'Eternal (Zomato)'], ['BAJAJFINSV', 'Bajaj Finserv Ltd']
+      ],
+      us: [
+        ['AMD', 'Advanced Micro Devices'], ['NFLX', 'Netflix Inc.'], ['AVGO', 'Broadcom Inc.'],
+        ['PLTR', 'Palantir Technologies'], ['CRM', 'Salesforce Inc.'], ['ORCL', 'Oracle Corporation'],
+        ['INTC', 'Intel Corporation'], ['MU', 'Micron Technology'], ['UBER', 'Uber Technologies'],
+        ['COIN', 'Coinbase Global'], ['MSTR', 'Strategy (MicroStrategy)'], ['ARM', 'Arm Holdings'],
+        ['SMCI', 'Super Micro Computer'], ['JPM', 'JPMorgan Chase & Co.'], ['V', 'Visa Inc.'],
+        ['MA', 'Mastercard Inc.'], ['LLY', 'Eli Lilly & Co.'], ['XOM', 'Exxon Mobil Corp.'],
+        ['COST', 'Costco Wholesale'], ['DIS', 'Walt Disney Co.'], ['TLT', 'iShares 20+ Yr Treasury ETF'],
+        ['GLD', 'SPDR Gold Shares ETF'], ['SLV', 'iShares Silver Trust ETF'], ['TQQQ', 'ProShares UltraPro QQQ'],
+        ['SOXL', 'Direxion Daily Semicond Bull 3X']
+      ],
+      crypto: [
+        ['AVAX', 'Avalanche', 'avalanche-2'], ['TON', 'Toncoin', 'the-open-network'], ['SUI', 'Sui', 'sui'],
+        ['DOT', 'Polkadot', 'polkadot'], ['NEAR', 'NEAR Protocol', 'near'], ['ARB', 'Arbitrum', 'arbitrum'],
+        ['OP', 'Optimism', 'optimism'], ['APT', 'Aptos', 'aptos'], ['INJ', 'Injective', 'injective-protocol'],
+        ['UNI', 'Uniswap', 'uniswap'], ['AAVE', 'Aave', 'aave'], ['LTC', 'Litecoin', 'litecoin'],
+        ['BCH', 'Bitcoin Cash', 'bitcoin-cash'], ['PEPE', 'Pepe', 'pepe'], ['SHIB', 'Shiba Inu', 'shiba-inu']
+      ],
+      comm: [
+        ['COPPER', 'Copper Futures (HG=F)'], ['PLATINUM', 'Platinum Spot (XPT/USD)'],
+        ['PALLADIUM', 'Palladium Spot (XPD/USD)'], ['WHEAT', 'CBOT Wheat Futures'],
+        ['CORN', 'CBOT Corn Futures'], ['COFFEE', 'ICE Coffee Futures']
+      ]
+    };
+
+    async function fetchSingleCoinGeckoPrice(sym, cgId) {
+      if (!cgId || !CRYPTO_ASSETS[sym]) return;
+      try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd&include_24hr_change=true`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const row = data?.[cgId];
+        if (!row || typeof row.usd !== 'number') return;
+        const d = CRYPTO_ASSETS[sym];
+        const dec = row.usd < 1 ? 4 : 2;
+        d.usdPrice = row.usd;
+        d.decimals = dec;
+        if (typeof row.usd_24h_change === 'number') d.changePct = row.usd_24h_change;
+        const computed = DailyDigestMetrics.computeAssetMetrics({
+          market: 'crypto', symbol: sym, spotPrice: row.usd, changePct: d.changePct || 0,
+          vix: 55, fearGreed: window.__cryptoFgScore || 50, tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
+        });
+        d.regimeType = computed.regimeType;
+        d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
+        d.regimeProbabilities = computed.regimeProbabilities;
+        if (computed.vol) {
+          d.vol1d = computed.vol.vol1dStr;
+          d.vol1dSub = computed.vol.vol1dSub;
+          d.vol7d = computed.vol.vol1wStr;
+          d.vol7dSub = computed.vol.vol1wSub;
+          d.band = computed.vol.volBandStr;
+          d.bear = computed.vol.bear;
+          d.base = computed.vol.base;
+          d.bull = computed.vol.bull;
+        }
+        d.novPerf = 'Live CoinGecko Spot';
+        if (activeTab === 'crypto' && activeTickers.crypto === sym) renderCryptoCard(sym);
+      } catch (e) {}
+    }
+
     function setupSearchDropdown(marketKey, assetsObj, onSelect, createCustom) {
       const form = document.getElementById(`${marketKey}-search-form`);
       const input = document.getElementById(`${marketKey}-search-input`);
@@ -1967,24 +2037,10 @@
       const menu = document.getElementById(`${marketKey}-dropdown-menu`);
       if (!form || !input || !toggleBtn || !menu) return;
 
-      const populate = (filterText = '') => {
-        const q = filterText.trim().toUpperCase();
-        const entries = Object.entries(assetsObj).filter(([k, v]) =>
-          !q || k.includes(q) || (v.name && v.name.toUpperCase().includes(q))
-        );
-        const customBtnHtml = (q && !assetsObj[q])
-          ? `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 cursor-pointer border-t divider-line mt-1 pt-2">+ Load custom ticker: <strong>${q}</strong></button>`
-          : '';
-        if (entries.length === 0 && q) {
-          menu.innerHTML = `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono txt-primary cursor-pointer">+ Load custom ticker: <strong>${q}</strong></button>`;
-        } else {
-          menu.innerHTML = entries.map(([k, v]) => `
-            <button type="button" data-pick="${k}" class="dropdown-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-mono cursor-pointer">
-              <span class="font-bold txt-primary">${k}</span>
-              <span class="txt-muted truncate">${v.name}</span>
-            </button>
-          `).join('') + customBtnHtml;
-        }
+      let cgTimer = null;
+      let cgSeq = 0;
+
+      const bindMenuClicks = () => {
         menu.querySelectorAll('[data-pick]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const picked = btn.getAttribute('data-pick');
@@ -1993,15 +2049,97 @@
             onSelect(picked);
           });
         });
+        menu.querySelectorAll('[data-extra]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sym = btn.getAttribute('data-extra');
+            const name = btn.getAttribute('data-name') || sym;
+            const cgId = btn.getAttribute('data-cg') || '';
+            if (!assetsObj[sym]) createCustom(sym, name, cgId);
+            input.value = '';
+            menu.classList.add('hidden');
+            onSelect(sym);
+            if (marketKey === 'crypto' && cgId) fetchSingleCoinGeckoPrice(sym, cgId);
+          });
+        });
         menu.querySelectorAll('[data-custom]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const sym = btn.getAttribute('data-custom');
-            createCustom(sym);
+            if (!assetsObj[sym]) createCustom(sym);
             input.value = '';
             menu.classList.add('hidden');
             onSelect(sym);
           });
         });
+      };
+
+      const renderMenu = (filterText = '', remoteCrypto = null) => {
+        const q = filterText.trim().toUpperCase();
+        const pinnedEntries = Object.entries(assetsObj).filter(([k, v]) =>
+          !q || k.includes(q) || (v.name && v.name.toUpperCase().includes(q))
+        );
+        const extras = (EXTRA_TICKER_CATALOG[marketKey] || []).filter(([sym, name]) =>
+          !assetsObj[sym] && (!q || sym.includes(q) || name.toUpperCase().includes(q))
+        );
+
+        let html = '';
+        if (pinnedEntries.length) {
+          html += `<div class="px-2.5 py-1 text-[11.5px] uppercase tracking-wider txt-muted">Pinned</div>`;
+          html += pinnedEntries.map(([k, v]) => `
+            <button type="button" data-pick="${k}" class="dropdown-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-mono cursor-pointer">
+              <span class="font-bold txt-primary">${k}</span>
+              <span class="txt-muted truncate">${v.name}</span>
+            </button>
+          `).join('');
+        }
+        if (extras.length) {
+          html += `<div class="px-2.5 pt-2 pb-1 text-[11.5px] uppercase tracking-wider txt-muted border-t divider-line mt-1">More Tickers (${marketKey === 'crypto' ? 'CoinGecko Live' : 'TradingView'})</div>`;
+          html += extras.slice(0, 12).map(([sym, name, cgId]) => `
+            <button type="button" data-extra="${sym}" data-name="${name}" data-cg="${cgId || ''}" class="dropdown-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-mono cursor-pointer">
+              <span class="font-bold text-emerald-600 dark:text-emerald-400">${sym}</span>
+              <span class="txt-muted truncate">${name}</span>
+            </button>
+          `).join('');
+        }
+        if (marketKey === 'crypto' && Array.isArray(remoteCrypto) && remoteCrypto.length) {
+          const seen = new Set([...pinnedEntries.map(([k]) => k), ...extras.map(([s]) => s)]);
+          const liveHits = remoteCrypto.filter((c) => c.symbol && !seen.has(c.symbol.toUpperCase())).slice(0, 8);
+          if (liveHits.length) {
+            html += `<div class="px-2.5 pt-2 pb-1 text-[11.5px] uppercase tracking-wider txt-muted border-t divider-line mt-1">CoinGecko Live Results</div>`;
+            html += liveHits.map((c) => {
+              const sym = c.symbol.toUpperCase();
+              return `
+                <button type="button" data-extra="${sym}" data-name="${c.name}" data-cg="${c.id}" class="dropdown-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-mono cursor-pointer">
+                  <span class="font-bold text-sky-600 dark:text-sky-400">${sym}</span>
+                  <span class="txt-muted truncate">${c.name}</span>
+                </button>
+              `;
+            }).join('');
+          }
+        }
+        if (q && !assetsObj[q]) {
+          html += `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 cursor-pointer border-t divider-line mt-1 pt-2">+ Load custom ticker: <strong>${q}</strong></button>`;
+        }
+        menu.innerHTML = html;
+        bindMenuClicks();
+      };
+
+      const populate = (filterText = '') => {
+        renderMenu(filterText, null);
+        if (marketKey === 'crypto') {
+          const qRaw = filterText.trim();
+          clearTimeout(cgTimer);
+          if (qRaw.length >= 2) {
+            const seq = ++cgSeq;
+            cgTimer = setTimeout(async () => {
+              try {
+                const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(qRaw)}`, { cache: 'no-store' });
+                if (!res.ok || seq !== cgSeq) return;
+                const data = await res.json();
+                renderMenu(filterText, data?.coins || []);
+              } catch (e) {}
+            }, 220);
+          }
+        }
       };
 
       toggleBtn.addEventListener('click', (e) => {
@@ -3050,9 +3188,9 @@
       });
 
       // Search & dropdowns with custom ticker support
-      setupSearchDropdown('india', INDIA_ASSETS, renderIndiaCard, (sym) => {
+      setupSearchDropdown('india', INDIA_ASSETS, renderIndiaCard, (sym, labelName) => {
         INDIA_ASSETS[sym] = {
-          symbol: `NSE:${sym}`, name: `${sym} (Custom NSE Ticker)`,
+          symbol: `NSE:${sym}`, name: labelName || `${sym} (NSE Ticker)`,
           price: 1000.00, changeStr: '+₹8.40 (+0.85%)', isPositive: true, regimeType: 'BULLISH',
           indexReadout: 'Exchange: <strong class="txt-primary">NSE India</strong>',
           subprice: 'Custom Ticker • Interactive Chart View',
@@ -3063,9 +3201,9 @@
         };
       });
 
-      setupSearchDropdown('us', US_ASSETS, renderUSCard, (sym) => {
+      setupSearchDropdown('us', US_ASSETS, renderUSCard, (sym, labelName) => {
         US_ASSETS[sym] = {
-          symbol: `US:${sym}`, name: `${sym} (Custom U.S. Ticker)`,
+          symbol: `US:${sym}`, name: labelName || `${sym} (U.S. Ticker)`,
           price: 150.00, changeStr: '+$1.85 (+1.25%)', isPositive: true,
           indexReadout: 'Exchange: <strong class="txt-primary">NYSE / Nasdaq</strong>',
           subprice: 'Custom Ticker • Interactive Chart View',
@@ -3076,9 +3214,9 @@
         };
       });
 
-      setupSearchDropdown('crypto', CRYPTO_ASSETS, renderCryptoCard, (sym) => {
+      setupSearchDropdown('crypto', CRYPTO_ASSETS, renderCryptoCard, (sym, labelName, cgId) => {
         CRYPTO_ASSETS[sym] = {
-          id: sym.toLowerCase(), symbol: `${sym} / USD`, name: `${sym} (Custom Crypto)`,
+          id: cgId || sym.toLowerCase(), symbol: `${sym} / USD`, name: labelName || `${sym} (Crypto)`,
           iconSvg: `<span class="font-mono font-bold text-amber-400 text-xs">${sym.slice(0, 4)}</span>`,
           usdPrice: 10.00, changePct: 1.50, novPerf: 'Custom Spot Pair',
           band: '$9.65 – $10.35', dominance: 'Global Spot',
@@ -3088,9 +3226,9 @@
         };
       });
 
-      setupSearchDropdown('comm', COMMODITIES_ASSETS, renderCommoditiesCard, (sym) => {
+      setupSearchDropdown('comm', COMMODITIES_ASSETS, renderCommoditiesCard, (sym, labelName) => {
         COMMODITIES_ASSETS[sym] = {
-          symbol: `FUT:${sym}`, icon: '📦', name: `${sym} (Custom Commodity)`,
+          symbol: `FUT:${sym}`, icon: '📦', name: labelName || `${sym} (Commodity)`,
           price: 100.00, changeStr: '+$0.85 (+0.86%)', isPositive: true, regimeType: 'NEUTRAL',
           unitReadout: 'Unit: <strong class="txt-primary">USD Benchmark</strong>',
           subprice: 'Custom Commodity Futures',
