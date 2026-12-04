@@ -464,8 +464,8 @@
     });
 
     try {
-      let res = await fetch('../data/digest.json', { cache: 'no-store' });
-      if (!res.ok) res = await fetch('../data/live-brief.json', { cache: 'no-store' });
+      let res = await fetch('../data/live-brief.json', { cache: 'no-store' });
+      if (!res.ok) res = await fetch('../data/digest.json', { cache: 'no-store' });
       if (res.ok) {
         brief = await res.json();
         generatedAt = brief.generatedAt || new Date().toISOString();
@@ -571,6 +571,9 @@
               assets[k].dayHigh = q.dayHigh;
               assets[k].candles = q.candles;
               assets[k].regimeProbs = q.regimeProbs;
+              assets[k].support = q.support;
+              assets[k].resistance = q.resistance;
+              if (Array.isArray(q.drivers) && q.drivers.length) assets[k].drivers = q.drivers;
             }
           });
         } else if (brief?.[cardKey]) {
@@ -586,6 +589,9 @@
               assets[k].w52High = q.w52High;
               assets[k].candles = q.candles;
               assets[k].regimeProbs = q.regimeProbs;
+              assets[k].support = q.support;
+              assets[k].resistance = q.resistance;
+              if (Array.isArray(q.drivers) && q.drivers.length) assets[k].drivers = q.drivers;
             }
           });
         }
@@ -750,21 +756,50 @@
                   <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull ${probs.bullish}%</span><span class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">${bull}</span>
                 </div>
+                <div class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2">
+                  <span><strong class="text-rose-500">S:</strong> ${(Array.isArray(d.support) && d.support.length ? d.support : [d.price * 0.985, d.price * 0.97, d.price * 0.95]).map((v) => fmtPrice(v, cur, dec)).join(' / ')}</span>
+                  <span><strong class="text-emerald-500">R:</strong> ${(Array.isArray(d.resistance) && d.resistance.length ? d.resistance : [d.price * 1.015, d.price * 1.03, d.price * 1.05]).map((v) => fmtPrice(v, cur, dec)).join(' / ')}</span>
+                </div>
               </div>
             </div>
+
+            ${(() => {
+              const cues = brief?.cues?.[cardKey];
+              if (!cues) return '';
+              const pill = (lbl, val) => `<span class="px-2.5 py-1 rounded-lg inner-panel txt-secondary"><strong class="txt-muted">${lbl}:</strong> <span class="txt-primary font-semibold">${val}</span></span>`;
+              const list = [];
+              if (cardKey === 'us') {
+                if (cues.tnx10y != null) list.push(pill('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
+                if (cues.brent != null) list.push(pill('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
+                if (cues.futuresDelta != null) list.push(pill('Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
+              } else if (cardKey === 'india') {
+                if (cues.giftNifty != null) list.push(pill('GIFT / Nifty', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+                if (cues.usdInr != null) list.push(pill('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                if (cues.brent != null) list.push(pill('Brent', `$${Number(cues.brent).toFixed(2)}`));
+                if (cues.usSpyClose != null) list.push(pill('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`));
+              } else if (cardKey === 'crypto') {
+                if (cues.btcInr != null) list.push(pill('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
+                if (cues.usdInr != null) list.push(pill('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                if (cues.fearGreed?.value != null) list.push(pill('Fear & Greed', `${cues.fearGreed.value}/100`));
+              }
+              return list.length ? `<div class="flex flex-wrap items-center gap-2 text-xs font-mono">${list.join('')}</div>` : '';
+            })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">
               <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers</div>
               <ul class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                ${(computed.drivers || d.drivers || []).map((drv, idx) => {
+                ${(d.drivers || computed.drivers || []).map((drv, idx) => {
                   const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
+                  const titleHtml = (typeof drv === 'object' && drv.title) ? `<div class="text-xs font-bold txt-primary leading-snug">${drv.title}</div>` : '';
+                  const bodyTxt = (typeof drv === 'object' && drv.summary) ? drv.summary : drv;
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">
                       <div class="flex items-center justify-between gap-2">
                         <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
                         <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
                       </div>
-                      <p class="text-sm txt-secondary leading-relaxed">${drv}</p>
+                      ${titleHtml}
+                      <p class="text-sm txt-secondary leading-relaxed">${bodyTxt}</p>
                     </li>
                   `;
                 }).join('')}
@@ -840,7 +875,21 @@
         const panchangOverride = brief?.panchang
           ? (currentDay === 'TOMORROW' ? brief.panchang.tomorrow : brief.panchang.today)
           : null;
-        const astro = window.DailyDigestMetrics.getAstroBrief(currentSign, currentSys, currentDay, panchangOverride);
+        const baseAstro = window.DailyDigestMetrics.getAstroBrief(currentSign, currentSys, currentDay, panchangOverride);
+        const gs = brief?.astro?.[currentSign.toLowerCase()]?.[currentDay.toLowerCase()];
+        const astro = (gs && gs.overall) ? {
+          ...baseAstro,
+          luckyNum: gs.luckyNumber ?? baseAstro.luckyNum,
+          luckyColor: gs.luckyColor || baseAstro.luckyColor,
+          sourceLabel: gs.stale ? 'Source: GaneshaSpeaks (Cached)' : 'Source: GaneshaSpeaks',
+          blocks: [
+            { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
+            { title: 'Career & Work', tag: 'CAREER', color: 'emerald', body: gs.career || gs.overall },
+            { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: gs.finance || gs.overall },
+            { title: 'Relationships & Health', tag: 'WELLNESS', color: 'emerald', body: [gs.relationships, gs.health].filter(Boolean).join(' ') || gs.overall }
+          ],
+          footer: `GaneshaSpeaks (${gs.date || currentDay}) • Panchang: ${baseAstro.panchang.tithi} • ${baseAstro.panchang.transitNakshatra} (P${baseAstro.panchang.transitPada})`
+        } : { ...baseAstro, sourceLabel: 'Source: Panchang Cache' };
         const signObj = astro.sign;
         const isVedic = currentSys === 'VEDIC';
         const todayShort = (() => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short' }).format(new Date()).toUpperCase(); } catch { return 'TODAY'; } })();
@@ -861,6 +910,8 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span>
+                <button type="button" id="standalone-astro-refresh" class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
                 <select id="standalone-astro-sign" class="px-3 py-2 rounded-xl text-xs font-mono inner-panel txt-primary cursor-pointer" style="color-scheme: ${isLight ? 'light' : 'dark'}">
                   ${ASTRO_SIGNS.map((s) => `<option value="${s.key}" ${s.key === currentSign ? 'selected' : ''}>${s.glyph} ${isVedic ? s.vedic : s.western}</option>`).join('')}
                 </select>
@@ -893,6 +944,17 @@
             <div class="text-xs font-mono txt-muted pt-2 border-t divider-line">${astro.footer}</div>
           </div>
         `;
+        document.getElementById('standalone-astro-refresh')?.addEventListener('click', async () => {
+          try {
+            const res = await fetch(`../data/live-brief.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              brief = await res.json();
+              generatedAt = brief.generatedAt || new Date().toISOString();
+              updateFreshness();
+              renderCurrent();
+            }
+          } catch {}
+        });
         document.getElementById('standalone-astro-sign')?.addEventListener('change', (e) => {
           currentSign = e.target.value;
           try { localStorage.setItem('dd_astro_sign', currentSign); } catch {}
@@ -901,8 +963,13 @@
         root.querySelectorAll('[data-sys]').forEach((b) => b.addEventListener('click', () => { currentSys = b.getAttribute('data-sys'); renderCurrent(); }));
         root.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { currentDay = b.getAttribute('data-day'); renderCurrent(); }));
       } else if (cardKey === 'news') {
-        const allNews = Array.isArray(brief?.news) && brief.news.length ? brief.news : FALLBACK_NEWS;
-        const items = currentNewsCat === 'ALL' ? allNews : allNews.filter((n) => n.cat === currentNewsCat);
+        const buckets = (brief?.news && !Array.isArray(brief.news)) ? brief.news : null;
+        const allNews = buckets
+          ? [...(buckets.world || []), ...(buckets.us || []), ...(buckets.india || []), ...(buckets.stem || [])]
+          : (Array.isArray(brief?.news) && brief.news.length ? brief.news : FALLBACK_NEWS);
+        const items = buckets && currentNewsCat !== 'ALL'
+          ? (buckets[currentNewsCat.toLowerCase()] || [])
+          : (currentNewsCat === 'ALL' ? allNews : allNews.filter((n) => n.cat === currentNewsCat));
         const catColors = {
           WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
           US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',

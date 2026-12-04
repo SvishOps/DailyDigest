@@ -34,6 +34,7 @@ const INDIA_SYMBOLS = [
   { key: 'NIFTY50', symbol: '^NSEI', isIndex: true },
   { key: 'SENSEX', symbol: '^BSESN', isIndex: true },
   { key: 'INDIAVIX', symbol: '^INDIAVIX', isIndex: true },
+  { key: 'USDINR', symbol: 'INR=X', isIndex: true },
 ];
 
 const US_SYMBOLS = [
@@ -50,6 +51,8 @@ const US_SYMBOLS = [
   { key: 'TSLA', symbol: 'TSLA' },
   { key: 'SP500', symbol: '^GSPC', isIndex: true },
   { key: 'VIX', symbol: '^VIX', isIndex: true },
+  { key: 'TNX10Y', symbol: '^TNX', isIndex: true },
+  { key: 'ES_FUT', symbol: 'ES=F', isIndex: true },
 ];
 
 const COMMODITY_SYMBOLS = [
@@ -100,7 +103,8 @@ async function fetchText(url, timeoutMs = 12000) {
       signal: controller.signal,
       headers: {
         'User-Agent': USER_AGENT,
-        Accept: 'application/rss+xml, application/xml, text/xml, */*',
+        'Accept-Language': 'en-US,en;q=0.9',
+        Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,*/*',
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
@@ -108,6 +112,23 @@ async function fetchText(url, timeoutMs = 12000) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchTextWithRetry(url, maxAttempts = 3, timeoutMs = 12000) {
+  const delays = [2000, 5000];
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return await fetchText(url, timeoutMs);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts) {
+        const waitMs = delays[attempt - 1] ?? 5000;
+        await new Promise((r) => setTimeout(r, waitMs));
+      }
+    }
+  }
+  throw lastErr;
 }
 
 function roundNum(n, decimals = 2) {
@@ -491,6 +512,7 @@ function scoreAndPickNews(pool, scoreRe, limit = 4) {
 async function fetchNews() {
   const categoryFeeds = [
     {
+      bucket: 'world',
       cat: 'WORLD',
       sources: [
         { tag: 'BBC WORLD', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
@@ -500,6 +522,7 @@ async function fetchNews() {
       ],
     },
     {
+      bucket: 'us',
       cat: 'US',
       sources: [
         { tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
@@ -508,16 +531,18 @@ async function fetchNews() {
       ],
     },
     {
+      bucket: 'india',
       cat: 'INDIA',
       sources: [
         { tag: 'ECON TIMES', url: 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms' },
         { tag: 'ET MARKETS', url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
         { tag: 'THE HINDU', url: 'https://www.thehindu.com/news/national/feeder/default.rss' },
+        { tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
       ],
     },
   ];
 
-  const allItems = [];
+  const buckets = { world: [], us: [], india: [], stem: [] };
 
   for (const group of categoryFeeds) {
     const pool = [];
@@ -529,7 +554,7 @@ async function fetchNews() {
         console.warn(`[warn] RSS fetch failed (${src.url}): ${err.message}`);
       }
     }
-    allItems.push(...scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 4));
+    buckets[group.bucket] = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 4);
   }
 
   // STEM: MIT News Research, NASA Breaking News, Ars Technica Science, ScienceDaily
@@ -548,9 +573,214 @@ async function fetchNews() {
       console.warn(`[warn] STEM RSS fetch failed (${sf.url}): ${err.message}`);
     }
   }
-  const dedupedStem = metrics.deduplicateNews(stemPool, 0.42);
-  allItems.push(...scoreAndPickNews(dedupedStem, BREAKTHROUGH_RE, 4));
-  return metrics.deduplicateNews(allItems, 0.42);
+  buckets.stem = scoreAndPickNews(metrics.deduplicateNews(stemPool, 0.42), BREAKTHROUGH_RE, 4);
+  return buckets;
+}
+
+async function fetchMarketDrivers(prevDrivers = {}) {
+  const queries = {
+    us: { cat: 'US', tag: 'U.S. MARKETS', url: 'https://news.google.com/rss/search?q=S%26P+500+OR+Federal+Reserve+OR+Wall+Street+when:1d&hl=en-US&gl=US&ceid=US:en' },
+    india: { cat: 'INDIA', tag: 'INDIA MARKETS', url: 'https://news.google.com/rss/search?q=Nifty+50+OR+Sensex+OR+RBI+markets+when:1d&hl=en-IN&gl=IN&ceid=IN:en' },
+    crypto: { cat: 'CRYPTO', tag: 'CRYPTO', url: 'https://news.google.com/rss/search?q=Bitcoin+OR+Ethereum+crypto+market+when:1d&hl=en-US&gl=US&ceid=US:en' },
+  };
+  const out = {};
+  await Promise.all(Object.entries(queries).map(async ([k, cfg]) => {
+    try {
+      const xml = await fetchText(cfg.url, 10000);
+      const parsed = metrics.deduplicateNews(parseRssItems(xml, cfg.cat, cfg.tag, 8), 0.42).slice(0, 3);
+      out[k] = parsed.length
+        ? parsed.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
+        : (prevDrivers[k] || []);
+    } catch (err) {
+      console.warn(`[warn] Market drivers RSS failed (${k}): ${err.message}`);
+      out[k] = prevDrivers[k] || [];
+    }
+  }));
+  return out;
+}
+
+const ASTRO_SIGN_SLUGS = [
+  { key: 'aries', upper: 'ARIES', slug: 'aries' },
+  { key: 'taurus', upper: 'TAURUS', slug: 'taurus' },
+  { key: 'gemini', upper: 'GEMINI', slug: 'gemini' },
+  { key: 'cancer', upper: 'CANCER', slug: 'cancer' },
+  { key: 'leo', upper: 'LEO', slug: 'leo' },
+  { key: 'virgo', upper: 'VIRGO', slug: 'virgo' },
+  { key: 'libra', upper: 'LIBRA', slug: 'libra' },
+  { key: 'scorpio', upper: 'SCORPIO', slug: 'scorpio' },
+  { key: 'sagittarius', upper: 'SAGITTARIUS', slug: 'sagittarius' },
+  { key: 'capricorn', upper: 'CAPRICORN', slug: 'capricorn' },
+  { key: 'aquarius', upper: 'AQUARIUS', slug: 'aquarius' },
+  { key: 'pisces', upper: 'PISCES', slug: 'pisces' },
+];
+
+function getIstDateYmd(offsetDays = 0) {
+  const dt = new Date(Date.now() + offsetDays * 86400000);
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(dt);
+}
+
+function stripHtmlClean(raw = '') {
+  return decodeXmlEntities(
+    raw
+      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+  );
+}
+
+function parseGaneshaSpeaksHtml(html, targetDate) {
+  const cleanHtml = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
+
+  const text = stripHtmlClean(cleanHtml);
+  const luckyNumMatch = text.match(/Lucky\s*Number\s*[:\-]?\s*(\d{1,2})/i);
+  const luckyColMatch = text.match(/Lucky\s*Colou?r\s*[:\-]?\s*([A-Za-z][A-Za-z\s,&/-]{1,28}?)(?=\s+(?:Lucky|Remedy|Today|Tomorrow|Love|Career|Finance|Health|Overall|Taurus|Aries|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|$))/i);
+
+  const extractSection = (patterns) => {
+    for (const pat of patterns) {
+      const m = cleanHtml.match(pat);
+      if (m && m[1]) {
+        const cleaned = stripHtmlClean(m[1]);
+        if (cleaned.length >= 25) return cleaned;
+      }
+    }
+    return null;
+  };
+
+  const overall = extractSection([
+    /<p[^>]*class="[^"]*horoscope[^"]*"[^>]*>([\s\S]*?)<\/p>/i,
+    /(?:General|Daily|Overall)\s*(?:Horoscope|Prediction|Outlook)?\s*<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
+    /<div[^>]*id="[^"]*horoscope[^"]*"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i,
+  ]);
+  const career = extractSection([
+    /(?:Career|Profession|Work|Business)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
+    /<strong[^>]*>\s*(?:Career|Work)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
+  ]);
+  const finance = extractSection([
+    /(?:Finance|Money|Wealth)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
+    /<strong[^>]*>\s*(?:Finance|Money)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
+  ]);
+  const relationships = extractSection([
+    /(?:Love|Relationship|Relationships|Romance)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
+    /<strong[^>]*>\s*(?:Love|Relationship)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
+  ]);
+  const health = extractSection([
+    /(?:Health|Wellness|Fitness)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
+    /<strong[^>]*>\s*(?:Health|Wellness)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
+  ]);
+
+  // Fallback paragraph scan if structured headings vary
+  let fallbackPara = overall;
+  if (!fallbackPara) {
+    const paras = [...cleanHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) => stripHtmlClean(m[1]))
+      .filter((p) => p.length >= 60 && !/cookie|privacy|subscribe|ganeshaspeaks|copyright/i.test(p));
+    fallbackPara = paras[0] || null;
+  }
+
+  if (!fallbackPara && !career && !finance) {
+    return null;
+  }
+
+  return {
+    source: 'GaneshaSpeaks',
+    date: targetDate,
+    stale: false,
+    fetchedAt: new Date().toISOString(),
+    luckyNumber: luckyNumMatch ? parseInt(luckyNumMatch[1], 10) : null,
+    luckyColor: luckyColMatch ? luckyColMatch[1].trim() : null,
+    overall: fallbackPara || career || finance,
+    career: career || fallbackPara,
+    finance: finance || fallbackPara,
+    relationships: relationships || fallbackPara,
+    health: health || fallbackPara,
+  };
+}
+
+async function fetchGaneshaSignDay(signObj, dayKey, prevEntry) {
+  const isToday = dayKey === 'today';
+  const targetDate = getIstDateYmd(isToday ? 0 : 1);
+  const pathSeg = isToday ? 'daily-horoscope' : 'tomorrow-horoscope';
+  const url = `https://www.ganeshaspeaks.com/horoscopes/${pathSeg}/${signObj.slug}/`;
+
+  try {
+    const html = await fetchTextWithRetry(url, 3, 12000);
+    const parsed = parseGaneshaSpeaksHtml(html, targetDate);
+    if (parsed) return parsed;
+    throw new Error('Unable to parse GaneshaSpeaks blocks');
+  } catch (err) {
+    console.warn(`[warn] GaneshaSpeaks fetch failed (${signObj.slug}/${dayKey}): ${err.message}`);
+    if (prevEntry && prevEntry.source === 'GaneshaSpeaks') {
+      return {
+        ...prevEntry,
+        stale: prevEntry.date !== targetDate,
+      };
+    }
+    return null;
+  }
+}
+
+async function fetchAllAstro(prevAstro = {}) {
+  const astro = {};
+  for (const s of ASTRO_SIGN_SLUGS) {
+    const prevSign = prevAstro?.[s.key] || prevAstro?.[s.upper] || {};
+    const [todayData, tomorrowData] = await Promise.all([
+      fetchGaneshaSignDay(s, 'today', prevSign.today),
+      fetchGaneshaSignDay(s, 'tomorrow', prevSign.tomorrow),
+    ]);
+    astro[s.key] = {
+      today: todayData,
+      tomorrow: tomorrowData,
+    };
+  }
+  return astro;
+}
+
+function computeSupportResistance(candles, spotPrice, decimals = 2) {
+  const round = (v) => metrics.roundNum(v, decimals);
+  if (!Array.isArray(candles) || candles.length < 3 || !Number.isFinite(spotPrice)) {
+    return {
+      support: [round(spotPrice * 0.985), round(spotPrice * 0.97), round(spotPrice * 0.95)],
+      resistance: [round(spotPrice * 1.015), round(spotPrice * 1.03), round(spotPrice * 1.05)],
+    };
+  }
+  const recent = candles.slice(-20);
+  const sma20 = recent.reduce((acc, c) => acc + c.close, 0) / recent.length;
+  const last = recent[recent.length - 1];
+  const pivot = (last.high + last.low + last.close) / 3;
+
+  const below = [pivot, sma20, ...recent.map((c) => c.low)]
+    .filter((v) => Number.isFinite(v) && v < spotPrice * 0.999)
+    .sort((a, b) => b - a);
+  const above = [pivot, sma20, ...recent.map((c) => c.high)]
+    .filter((v) => Number.isFinite(v) && v > spotPrice * 1.001)
+    .sort((a, b) => a - b);
+
+  const pickDistinct = (arr, fallbacks) => {
+    const out = [];
+    for (const v of arr) {
+      if (out.every((existing) => Math.abs(existing - v) / Math.max(1e-6, spotPrice) >= 0.004)) {
+        out.push(round(v));
+      }
+      if (out.length === 3) break;
+    }
+    let idx = 0;
+    while (out.length < 3 && idx < fallbacks.length) {
+      out.push(round(fallbacks[idx]));
+      idx += 1;
+    }
+    return out;
+  };
+
+  return {
+    support: pickDistinct(below, [spotPrice * 0.985, spotPrice * 0.97, spotPrice * 0.95]),
+    resistance: pickDistinct(above, [spotPrice * 1.015, spotPrice * 1.03, spotPrice * 1.05]),
+  };
 }
 
 function computeRegimeProbabilities({ changePct, fgScore, vol1dPct }) {
@@ -561,7 +791,7 @@ function computeRegimeProbabilities({ changePct, fgScore, vol1dPct }) {
   };
 }
 
-function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2) {
+function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2, marketDriversList = null) {
   if (!assetMap || typeof assetMap !== 'object') return {};
   const currency = market === 'india' ? '₹' : '$';
   const isCrypto = market === 'crypto';
@@ -592,6 +822,13 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       fgScore: fearGreedVal,
       vol1dPct: computed.vol?.vol1dPct || 1.1,
     });
+    const sr = computeSupportResistance(q.candles, q.price, dec);
+    const structuredDrivers = Array.isArray(marketDriversList) && marketDriversList.length
+      ? marketDriversList.slice(0, 3).map((d) => ({ title: d.title, summary: d.summary }))
+      : computed.drivers.map((txt, idx) => ({
+          title: ['Macro & Flows', 'Catalyst & Sentiment', 'Technical Pivot'][idx] || 'Market Driver',
+          summary: txt,
+        }));
     out[key] = {
       ...q,
       dayLow: computed.sessionLow,
@@ -599,15 +836,17 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       regimeType: regime.regimeType,
       regimeProbs: regime.regimeProbs,
       regimeProbabilities: computed.regimeProbabilities,
+      support: sr.support,
+      resistance: sr.resistance,
       vol: computed.vol,
-      drivers: computed.drivers,
+      drivers: structuredDrivers,
     };
   }
   return out;
 }
 
 async function readExistingBrief() {
-  for (const filePath of [OUT_FILE, LEGACY_FILE]) {
+  for (const filePath of [LEGACY_FILE, OUT_FILE]) {
     try {
       const raw = await readFile(filePath, 'utf8');
       return JSON.parse(raw);
@@ -619,16 +858,18 @@ async function readExistingBrief() {
 }
 
 async function main() {
-  console.log('Fetching live markets, crypto, forex, news, and panchang...');
+  console.log('Fetching live markets, crypto, forex, news, astro, and panchang...');
   const prev = await readExistingBrief();
 
-  const [indiaRaw, usRaw, commoditiesRaw, cryptoRaw, forex, news] = await Promise.all([
+  const [indiaRaw, usRaw, commoditiesRaw, cryptoRaw, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
     fetchYahooBatch(US_SYMBOLS, () => 2),
     fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2)),
     fetchCrypto(),
     fetchForex(),
     fetchNews(),
+    fetchMarketDrivers(prev?.marketDrivers || {}),
+    fetchAllAstro(prev?.astro || {}),
   ]);
 
   const indiaSource = Object.keys(indiaRaw).length ? indiaRaw : prev?.india || {};
@@ -642,8 +883,8 @@ async function main() {
   const usVix = usSource?.VIX?.price || 18.0;
   const cryptoFg = cryptoSource?.fearGreed?.value ?? 50;
 
-  const india = enrichAssetMap(indiaSource, 'india', indiaVix, 55, () => 2);
-  const us = enrichAssetMap(usSource, 'us', usVix, 45, () => 2);
+  const india = enrichAssetMap(indiaSource, 'india', indiaVix, 55, () => 2, marketDrivers.india);
+  const us = enrichAssetMap(usSource, 'us', usVix, 45, () => 2, marketDrivers.us);
   const commodities = enrichAssetMap(commSource, 'commodities', usVix, 55, (k) => (k === 'NATGAS' ? 3 : 2));
   const crypto = {
     ...cryptoSource,
@@ -652,8 +893,34 @@ async function main() {
       'crypto',
       55,
       cryptoFg,
-      (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || (q.price && q.price < 10) ? 4 : 2)
+      (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || (q.price && q.price < 10) ? 4 : 2),
+      marketDrivers.crypto
     ),
+  };
+
+  const usdInr = india?.USDINR?.price ?? forex?.rates?.INR ?? prev?.cues?.india?.usdInr ?? 92.96;
+  const btcUsd = crypto?.assets?.BTC?.price ?? null;
+  const cues = {
+    us: {
+      tnx10y: us?.TNX10Y?.price ?? null,
+      tnxChangePct: us?.TNX10Y?.changePct ?? null,
+      brent: commodities?.BRENT?.price ?? null,
+      brentChangePct: commodities?.BRENT?.changePct ?? null,
+      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
+    },
+    india: {
+      giftNifty: india?.NIFTY50?.price ?? null,
+      giftNiftyChangePct: india?.NIFTY50?.changePct ?? null,
+      usdInr: metrics.roundNum(usdInr, 2),
+      brent: commodities?.BRENT?.price ?? null,
+      usSpyClose: us?.SPY?.price ?? null,
+      usSpyChangePct: us?.SPY?.changePct ?? null,
+    },
+    crypto: {
+      usdInr: metrics.roundNum(usdInr, 2),
+      btcInr: btcUsd ? metrics.roundNum(btcUsd * usdInr, 0) : null,
+      fearGreed: crypto?.fearGreed ?? null,
+    },
   };
 
   const panchang = {
@@ -661,15 +928,21 @@ async function main() {
     tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000)),
   };
 
+  const hasNewsBuckets = newsBuckets && (newsBuckets.world.length || newsBuckets.us.length || newsBuckets.india.length || newsBuckets.stem.length);
+  const prevNewsBuckets = prev?.news && !Array.isArray(prev.news) ? prev.news : null;
+
   const payload = {
     generatedAt: new Date().toISOString(),
     india,
     us,
     commodities,
     crypto,
+    cues,
+    marketDrivers,
     forex: forex || prev?.forex || null,
+    astro,
     panchang,
-    news: news.length ? news : prev?.news || [],
+    news: hasNewsBuckets ? newsBuckets : (prevNewsBuckets || { world: [], us: [], india: [], stem: [] }),
   };
 
   const jsonOut = JSON.stringify(payload, null, 2) + '\n';
@@ -677,8 +950,11 @@ async function main() {
   await writeFile(OUT_FILE, jsonOut, 'utf8');
   await writeFile(LEGACY_FILE, jsonOut, 'utf8');
 
+  const newsCount = Array.isArray(payload.news)
+    ? payload.news.length
+    : (payload.news.world.length + payload.news.us.length + payload.news.india.length + payload.news.stem.length);
   console.log(
-    `Wrote ${OUT_FILE} — India: ${Object.keys(payload.india).length}, US: ${Object.keys(payload.us).length}, Commodities: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, News: ${payload.news.length}`
+    `Wrote ${OUT_FILE} — India: ${Object.keys(payload.india).length}, US: ${Object.keys(payload.us).length}, Commodities: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, Astro: ${Object.keys(payload.astro).length}, News: ${newsCount}`
   );
 }
 

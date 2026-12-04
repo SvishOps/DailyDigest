@@ -29,14 +29,14 @@ jobs:
       - name: Fetch markets, crypto, FX, RSS news, and Panchang
         run: node scripts/fetch-data.mjs
 
-      - name: Commit and push updated data/digest.json
+      - name: Commit and push updated data/digest.json and data/live-brief.json
         run: |
           git config user.name "SvishOps"
           git config user.email "staticsundial@gmail.com"
-          if git diff --quiet data/digest.json; then
-            echo "No changes in data/digest.json"
+          if git diff --quiet data/digest.json data/live-brief.json; then
+            echo "No changes in data files"
           else
-            git add data/digest.json
-            git commit -m "chore(data): refresh data/digest.json [skip ci]"
+            git add data/digest.json data/live-brief.json
+            git commit -m "chore(data): refresh daily digest [skip ci]"
             git push
           fi

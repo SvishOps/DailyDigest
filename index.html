@@ -411,8 +411,12 @@
             <div class="flex items-center gap-2"><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="india-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.00%</span></div>
             <span id="india-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">₹298.50</span>
           </div>
+          <div id="india-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
+
+      <!-- Cross-Asset Cues -->
+      <div id="india-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
 
       <!-- Market Drivers -->
       <div class="pt-4 border-t divider-line space-y-2.5">
@@ -537,8 +541,12 @@
             <div class="flex items-center gap-2"><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="us-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
             <span id="us-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$736.50</span>
           </div>
+          <div id="us-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
+
+      <!-- Cross-Asset Cues -->
+      <div id="us-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers</div>
@@ -673,8 +681,12 @@
             <div class="flex items-center gap-2"><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="crypto-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
             <span id="crypto-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$64,650</span>
           </div>
+          <div id="crypto-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
+
+      <!-- Cross-Asset Cues -->
+      <div id="crypto-cues" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers</div>
@@ -809,6 +821,7 @@
             <div class="flex items-center gap-2"><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="comm-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
             <span id="comm-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$3,925.00</span>
           </div>
+          <div id="comm-sr-levels" class="px-3 py-2 rounded-xl inner-panel text-[11px] font-mono txt-muted flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
@@ -850,7 +863,9 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3 self-start md:self-auto">
+        <div class="flex items-center gap-3 self-start md:self-auto flex-wrap">
+          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span>
+          <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           <div class="px-4 py-2 rounded-2xl inner-panel text-center">
             <div class="text-[11px] font-mono uppercase txt-muted">Lucky No</div>
             <div id="astro-lucky-num" class="text-lg font-mono font-bold txt-primary tabular-nums">8</div>
@@ -1585,7 +1600,39 @@
       const panchangOverride = window.__panchang
         ? (day === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today)
         : null;
-      return DailyDigestMetrics.getAstroBrief(signKey, sys, day, panchangOverride);
+      const base = DailyDigestMetrics.getAstroBrief(signKey, sys, day, panchangOverride);
+      const gs = window.__astroCache?.[signKey.toLowerCase()]?.[day.toLowerCase()];
+      if (!gs || !gs.overall) {
+        return { ...base, sourceLabel: 'Source: Panchang Cache', stale: false };
+      }
+
+      const colorMap = {
+        cream: '#f5f0dc', white: '#f1f5f9', pearl: '#f1f5f9', green: '#10b981', emerald: '#10b981',
+        gold: '#f59e0b', yellow: '#eab308', blue: '#38bdf8', sky: '#38bdf8', red: '#ef4444',
+        coral: '#ef4444', pink: '#f472b6', orange: '#fb923c', purple: '#a855f7', silver: '#cbd5e1'
+      };
+      let swatch = base.swatch;
+      if (gs.luckyColor) {
+        const lcLower = gs.luckyColor.toLowerCase();
+        const matched = Object.keys(colorMap).find((k) => lcLower.includes(k));
+        if (matched) swatch = colorMap[matched];
+      }
+
+      return {
+        ...base,
+        luckyNum: gs.luckyNumber ?? base.luckyNum,
+        luckyColor: gs.luckyColor || base.luckyColor,
+        swatch,
+        sourceLabel: gs.stale ? 'Source: GaneshaSpeaks (Cached)' : 'Source: GaneshaSpeaks',
+        stale: Boolean(gs.stale),
+        blocks: [
+          { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
+          { title: 'Career & Work', tag: 'CAREER', color: 'emerald', body: gs.career || gs.overall },
+          { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: gs.finance || gs.overall },
+          { title: 'Relationships & Health', tag: 'WELLNESS', color: 'emerald', body: [gs.relationships, gs.health].filter(Boolean).join(' ') || gs.overall }
+        ],
+        footer: `GaneshaSpeaks (${gs.date || day}) • Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
+      };
     }
 
     /**
@@ -1881,18 +1928,70 @@
     function renderDriversHtml(catalysts) {
       return (catalysts || []).map((c, idx) => {
         const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
-        const title = typeof c === 'object' && c.header ? c.header : hdr.label;
-        const body = typeof c === 'object' && c.body ? c.body : c;
+        const title = (typeof c === 'object' && (c.title || c.header)) ? (c.title || c.header) : hdr.label;
+        const body = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
         return `
           <li class="p-4 rounded-xl inner-panel space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${title}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
               <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
             </div>
+            ${typeof c === 'object' && c.title ? `<div class="text-xs font-bold txt-primary leading-snug">${title}</div>` : ''}
             <p class="text-sm txt-secondary leading-relaxed">${body}</p>
           </li>
         `;
       }).join('');
+    }
+
+    function renderSupportResistance(elId, d, isInr, dec = 2) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const fmt = (v) => isInr ? `₹${Number(v).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec })}` : formatTargetUsd(v, dec);
+      const price = d.price ?? d.usdPrice ?? 100;
+      const sup = Array.isArray(d.support) && d.support.length ? d.support : [price * 0.985, price * 0.97, price * 0.95];
+      const res = Array.isArray(d.resistance) && d.resistance.length ? d.resistance : [price * 1.015, price * 1.03, price * 1.05];
+      el.innerHTML = `
+        <span><strong class="text-rose-500">S:</strong> ${sup.map(fmt).join(' / ')}</span>
+        <span><strong class="text-emerald-500">R:</strong> ${res.map(fmt).join(' / ')}</span>
+      `;
+    }
+
+    function renderCueStrip(marketKey) {
+      const cues = window.__cues?.[marketKey];
+      const el = document.getElementById(`${marketKey}-cues`);
+      if (!el) return;
+      const pill = (label, val) => `<span class="px-2.5 py-1 rounded-lg inner-panel txt-secondary"><strong class="txt-muted">${label}:</strong> <span class="txt-primary font-semibold">${val}</span></span>`;
+      if (marketKey === 'us') {
+        const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
+        const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
+        const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+        const parts = [];
+        if (tnx != null) parts.push(pill('10Y Yield', `${Number(tnx).toFixed(2)}%`));
+        if (brent != null) parts.push(pill('Brent Crude', formatTargetUsd(brent, 2)));
+        if (fut != null) parts.push(pill('Futures', `${fut >= 0 ? '+' : ''}${Number(fut).toFixed(2)}%`));
+        el.innerHTML = parts.join('');
+      } else if (marketKey === 'india') {
+        const gift = cues?.giftNifty ?? INDIA_ASSETS.NIFTY50?.price;
+        const inr = cues?.usdInr ?? USD_FX.INR?.value;
+        const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
+        const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
+        const parts = [];
+        if (gift != null) parts.push(pill('GIFT / Nifty', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+        if (inr != null) parts.push(pill('USD/INR', `₹${Number(inr).toFixed(2)}`));
+        if (brent != null) parts.push(pill('Brent', `$${Number(brent).toFixed(2)}`));
+        if (spy != null) parts.push(pill('U.S. SPY', `$${Number(spy).toFixed(2)}`));
+        el.innerHTML = parts.join('');
+      } else if (marketKey === 'crypto') {
+        const inrRate = cues?.usdInr ?? USD_FX.INR?.value ?? 92.96;
+        const btcUsd = CRYPTO_ASSETS.BTC?.usdPrice;
+        const btcInr = btcUsd ? Math.round(btcUsd * inrRate) : cues?.btcInr;
+        const fg = window.__cryptoFgScore ?? cues?.fearGreed?.value;
+        const parts = [];
+        if (btcInr != null) parts.push(pill('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`));
+        if (inrRate != null) parts.push(pill('USD/INR', `₹${Number(inrRate).toFixed(2)}`));
+        if (fg != null) parts.push(pill('Fear & Greed', `${fg}/100`));
+        el.innerHTML = parts.join('');
+      }
     }
 
     function renderVolStatePill(pillId, vol1dStr) {
@@ -1995,6 +2094,8 @@
       renderExpectedPct('india', d.price, d.bear, d.base, d.bull);
 
       document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+      renderSupportResistance('india-sr-levels', d, true, 2);
+      renderCueStrip('india');
 
       renderFearGreedDial('india-fg-dial', window.__indiaFgScore || 56);
     }
@@ -2043,6 +2144,8 @@
       document.getElementById('us-chart-label').textContent = d.symbol;
 
       document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+      renderSupportResistance('us-sr-levels', d, false, 2);
+      renderCueStrip('us');
 
       renderFearGreedDial('us-fg-dial', window.__usFgScore || 34);
       renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
@@ -2086,6 +2189,8 @@
       document.getElementById('crypto-chart-label').textContent = d.symbol;
 
       document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+      renderSupportResistance('crypto-sr-levels', d, false, d.decimals);
+      renderCueStrip('crypto');
 
       renderFearGreedDial('crypto-fg-dial', window.__cryptoFgScore || 12);
       renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
@@ -2140,6 +2245,7 @@
       document.getElementById('comm-chart-label').textContent = d.symbol;
 
       document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+      renderSupportResistance('comm-sr-levels', d, false, d.decimals);
 
       renderFearGreedDial('comm-fg-dial', d.fgScore);
       renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
@@ -2155,6 +2261,8 @@
       document.getElementById('astro-lucky-num').textContent = data.luckyNum;
       document.getElementById('astro-lucky-color').textContent = data.luckyColor;
       document.getElementById('astro-color-swatch').style.backgroundColor = data.swatch;
+      const srcBadge = document.getElementById('astro-source-badge');
+      if (srcBadge) srcBadge.textContent = data.sourceLabel || 'Source: GaneshaSpeaks';
 
       document.getElementById('astro-telemetry').innerHTML = data.telemetry.map((t) => `
         <div>
@@ -2183,15 +2291,13 @@
     }
 
     function renderNewsCard() {
-      const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
       const catColors = {
         WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
         US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
         INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
         STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
       };
-
-      document.getElementById('news-grid').innerHTML = items.map((n) => `
+      const renderItem = (n) => `
         <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -2202,8 +2308,50 @@
             <p class="text-sm txt-secondary leading-relaxed">${n.summary}</p>
           </div>
         </article>
-      `).join('');
+      `;
 
+      const buckets = window.__newsBuckets;
+      if (buckets && !Array.isArray(buckets)) {
+        const allCount = (buckets.world?.length || 0) + (buckets.us?.length || 0) + (buckets.india?.length || 0) + (buckets.stem?.length || 0);
+        const bucketCounts = { ALL: allCount, WORLD: buckets.world?.length || 0, US: buckets.us?.length || 0, INDIA: buckets.india?.length || 0, STEM: buckets.stem?.length || 0 };
+        document.querySelectorAll('.news-tab').forEach((btn) => {
+          const k = btn.getAttribute('data-news-cat');
+          if (bucketCounts[k] !== undefined) {
+            const label = k === 'US' ? 'U.S.' : k;
+            btn.textContent = `${label} (${bucketCounts[k]})`;
+          }
+        });
+
+        const grid = document.getElementById('news-grid');
+        if (activeNewsCat === 'ALL') {
+          const sections = [
+            { title: 'World', list: buckets.world || [] },
+            { title: 'U.S.', list: buckets.us || [] },
+            { title: 'India', list: buckets.india || [] },
+            { title: 'STEM Highlights', list: buckets.stem || [] }
+          ].filter((s) => s.list.length > 0);
+          grid.className = 'space-y-5';
+          grid.innerHTML = sections.map((sec) => `
+            <div class="space-y-2.5">
+              <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">${sec.title} (${sec.list.length})</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sec.list.map(renderItem).join('')}</div>
+            </div>
+          `).join('');
+          document.getElementById('news-count-label').textContent = `Showing ${allCount} briefs across 4 buckets`;
+          return;
+        }
+        const keyMap = { WORLD: 'world', US: 'us', INDIA: 'india', STEM: 'stem' };
+        const filtered = buckets[keyMap[activeNewsCat]] || [];
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+        grid.innerHTML = filtered.map(renderItem).join('');
+        document.getElementById('news-count-label').textContent = `Showing ${filtered.length} brief${filtered.length === 1 ? '' : 's'}`;
+        return;
+      }
+
+      const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
+      const grid = document.getElementById('news-grid');
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      grid.innerHTML = items.map(renderItem).join('');
       document.getElementById('news-count-label').textContent = `Showing ${items.length} brief${items.length === 1 ? '' : 's'}`;
     }
 
@@ -2212,16 +2360,19 @@
      * 7. LIVE PUBLIC CRYPTO & FEAR/GREED FETCHERS
      * =========================================================================
      */
-    async function tryLoadLiveBrief() {
+    async function tryLoadLiveBrief(forceBust = false) {
       try {
-        let res = await fetch('./data/digest.json', { cache: 'no-store' });
-        if (!res.ok) res = await fetch('./data/live-brief.json', { cache: 'no-store' });
+        const qs = forceBust ? `?t=${Date.now()}` : '';
+        let res = await fetch(`./data/live-brief.json${qs}`, { cache: 'no-store' });
+        if (!res.ok) res = await fetch(`./data/digest.json${qs}`, { cache: 'no-store' });
         if (!res.ok) return;
         const brief = await res.json();
 
         window.__digestGeneratedAt = brief.generatedAt || new Date().toISOString();
         updateFreshnessPill();
         if (brief.panchang) window.__panchang = brief.panchang;
+        if (brief.astro) window.__astroCache = brief.astro;
+        if (brief.cues) window.__cues = brief.cues;
 
         const fmtInr = (n) => DailyDigestMetrics.formatCurrencyValue(n, '₹', 2);
         const fmtUsdVal = (n, d = 2) => DailyDigestMetrics.formatCurrencyValue(n, '$', d);
@@ -2273,7 +2424,9 @@
               d.base = computed.vol.baseStr;
               d.bull = computed.vol.bullStr;
             }
-            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = q.drivers || computed.drivers;
+            if (Array.isArray(q.support)) d.support = q.support;
+            if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2327,7 +2480,9 @@
               d.rawBase = computed.vol.base;
               d.rawBull = computed.vol.bull;
             }
-            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = q.drivers || computed.drivers;
+            if (Array.isArray(q.support)) d.support = q.support;
+            if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2374,7 +2529,9 @@
                 d.base = computed.vol.base;
                 d.bull = computed.vol.bull;
               }
-              if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+              if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = q.drivers || computed.drivers;
+            if (Array.isArray(q.support)) d.support = q.support;
+            if (Array.isArray(q.resistance)) d.resistance = q.resistance;
               if (q.marketTime) {
                 const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
                 d.novPerf = `${dtStr} Spot${q.volume24h ? ` • 24h Vol: $${(q.volume24h / 1e9).toFixed(2)}B` : ''}`;
@@ -2433,7 +2590,9 @@
               d.rawBase = computed.vol.base;
               d.rawBull = computed.vol.bull;
             }
-            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = q.drivers || computed.drivers;
+            if (Array.isArray(q.support)) d.support = q.support;
+            if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
@@ -2442,7 +2601,10 @@
           });
         }
 
-        if (Array.isArray(brief.news) && brief.news.length > 0) {
+        if (brief.news && !Array.isArray(brief.news) && (brief.news.world || brief.news.us || brief.news.india || brief.news.stem)) {
+          window.__newsBuckets = brief.news;
+        } else if (Array.isArray(brief.news) && brief.news.length > 0) {
+          window.__newsBuckets = null;
           NEWS_ITEMS.splice(0, NEWS_ITEMS.length, ...brief.news);
         }
 
@@ -2697,6 +2859,10 @@
           document.querySelectorAll('.astro-day-tab').forEach((b) => b.classList.toggle('active', b === btn));
           renderAstroCard();
         });
+      });
+
+      document.getElementById('astro-refresh-btn')?.addEventListener('click', () => {
+        tryLoadLiveBrief(true);
       });
 
       // News category tabs
