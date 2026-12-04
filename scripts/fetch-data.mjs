@@ -494,7 +494,8 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
 const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|space|orbit|telescope|vaccine|crispr|gene|cancer|battery|semiconductor|chip|robot|physics|climate|solar|launch|moon|mars|neural|superconduct)\b/gi;
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
-const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline)\b/i;
+const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
+const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending)\b/i;
 
 function scoreNewsText(text, re) {
   const matches = text.match(re);
@@ -599,8 +600,9 @@ async function fetchNews() {
 async function fetchMarketDrivers(prevDrivers = {}) {
   const sources = {
     us: [
-      { cat: 'US', tag: 'YAHOO FINANCE', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=SPY,%5EGSPC&region=US&lang=en-US' },
-      { cat: 'US', tag: 'CNBC', url: 'https://www.cnbc.com/id/10000664/device/rss/rss.html' },
+      { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
+      { cat: 'US', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
+      { cat: 'US', tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
     ],
     india: [
       { cat: 'INDIA', tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
@@ -617,12 +619,12 @@ async function fetchMarketDrivers(prevDrivers = {}) {
     for (const cfg of feeds) {
       try {
         const xml = await fetchText(cfg.url, 10000);
-        pool.push(...parseRssItems(xml, cfg.cat, cfg.tag, 6));
+        pool.push(...parseRssItems(xml, cfg.cat, cfg.tag, 8));
       } catch (err) {
         console.warn(`[warn] Market drivers RSS failed (${k}/${cfg.tag}): ${err.message}`);
       }
     }
-    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 3);
+    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), ECON_CATALYST_RE, 3);
     out[k] = picked.length
       ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
       : (prevDrivers[k] || []);

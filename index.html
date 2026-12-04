@@ -1827,7 +1827,7 @@
     function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
       const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
       const isClosed = !mStatus.open;
-      const intervalMap = { '1D': isClosed ? '60' : '15', '1W': '60', '1M': 'D', '3M': 'D', '1Y': 'W' };
+      const intervalMap = { '1D': isClosed ? '15' : '5', '1W': '30', '1M': '60', '3M': 'D', '1Y': 'W' };
       const rangeVal = isClosed && (!tf || tf === '1D' || tf === '1W') ? '5D' : (tf === '1D' ? '1D' : undefined);
       const theme = isLightMode ? 'light' : 'dark';
       const bg = isLightMode ? '#f0e9db' : '#0c121e';
@@ -1886,7 +1886,7 @@
       const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
       if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
 
-      const nextKey = `${tvSym}|${tf || 'D'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+      const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}`;
       if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
         return;
       }
@@ -2410,6 +2410,8 @@
 
         window.__digestGeneratedAt = brief.generatedAt || new Date().toISOString();
         updateFreshnessPill();
+        if (!forceBust && brief.generatedAt && window.__lastBriefGenAt === brief.generatedAt) return;
+        window.__lastBriefGenAt = brief.generatedAt;
         if (brief.panchang) window.__panchang = brief.panchang;
         if (brief.astro) window.__astroCache = brief.astro;
         if (brief.cues) window.__cues = brief.cues;
