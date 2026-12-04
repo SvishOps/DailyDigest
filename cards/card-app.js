@@ -126,7 +126,7 @@
             <line x1="0" y1="0" x2="0" y2="-66" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <circle cx="0" cy="0" r="5" fill="currentColor" />
           </g>
-          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="Share Tech Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
         </svg>
       `
     };
@@ -795,23 +795,23 @@
             ${(() => {
               const cues = brief?.cues?.[cardKey];
               if (!cues) return '';
-              const tile = (lbl, val) => `<div class="p-3 rounded-xl inner-panel min-w-0"><span class="block text-[10px] uppercase tracking-wider txt-muted">${lbl}</span><span class="block mt-1 text-sm sm:text-base font-bold txt-primary break-words">${val}</span></div>`;
+              const tile = (lbl, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[10px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
               const list = [];
               if (cardKey === 'us') {
-                if (cues.tnx10y != null) list.push(tile('10Y Treasury Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
+                if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
                 if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
                 if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
               } else if (cardKey === 'india') {
-                if (cues.giftNifty != null) list.push(tile('GIFT / Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+                if (cues.giftNifty != null) list.push(tile('GIFT / Nifty', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`));
-                if (cues.usSpyClose != null) list.push(tile('U.S. SPY Close', `$${Number(cues.usSpyClose).toFixed(2)}`));
+                if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`));
               } else if (cardKey === 'crypto') {
                 if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               }
-              return list.length ? `<div class="pt-4 border-t divider-line space-y-2"><div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2.5 font-mono tabular-nums">${list.join('')}</div></div>` : '';
+              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">

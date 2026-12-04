@@ -8,12 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="../manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'], mono: ['"IBM Plex Mono"', 'monospace'] } } } };</script>
+  <link href="https://fonts.cdnfonts.com/css/d-din" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"D-DIN"', 'sans-serif'], mono: ['"Share Tech Mono"', 'monospace'] } } } };</script>
   <style>
     :root { --bg-page:#090d16; --bg-header:rgba(9,13,22,0.94); --bg-card:#111827; --bg-inner:#0c121e; --bg-pill:#080c14; --border-subtle:#1f2937; --border-hover:#374151; --text-primary:#f8fafc; --text-secondary:#cbd5e1; --text-muted:#94a3b8; --seg-active-bg:#1e293b; --seg-active-text:#fff; }
     html.light-beige { --bg-page:#f4efe6; --bg-header:rgba(244,239,230,0.96); --bg-card:#fcf9f2; --bg-inner:#f0e9db; --bg-pill:#e7decb; --border-subtle:#d6cbb8; --border-hover:#b8aa95; --text-primary:#1c1917; --text-secondary:#3d3832; --text-muted:#696055; --seg-active-bg:#1c1917; --seg-active-text:#fcf9f2; }
-    body { background-color:var(--bg-page); color:var(--text-primary); font-family:'Inter',system-ui,sans-serif; min-height:100vh; }
+    body { background-color:var(--bg-page); color:var(--text-primary); font-family:'D-DIN',sans-serif; min-height:100vh; }
+    .font-mono, .tabular-nums, code, pre { font-family:'Share Tech Mono',monospace; font-variant-numeric:tabular-nums; }
+    .uppercase { letter-spacing:0.02em; }
     .terminal-header { background-color:var(--bg-header); border-bottom:1px solid var(--border-subtle); }
     .terminal-card { background-color:var(--bg-card); border:1px solid var(--border-subtle); }
     .inner-panel { background-color:var(--bg-inner); border:1px solid var(--border-subtle); }
