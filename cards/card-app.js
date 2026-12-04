@@ -180,8 +180,8 @@
     const commMap = {
       GOLD: 'OANDA:XAUUSD', SILVER: 'OANDA:XAGUSD'
     };
-    if (cardKey === 'us') return usMap[tickerKey] || null;
-    if (cardKey === 'crypto') return cryptoMap[tickerKey] || null;
+    if (cardKey === 'us') return usMap[tickerKey] || (tickerKey ? tickerKey : null);
+    if (cardKey === 'crypto') return cryptoMap[tickerKey] || (tickerKey ? `BINANCE:${tickerKey}USDT` : null);
     if (cardKey === 'commodities') return commMap[tickerKey] || null;
     return null;
   }
@@ -780,15 +780,15 @@
               </div>
               <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
                 <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear ${probs.bearish}%</span><span class="text-[12px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear (${probs.bearish}%)</span><span class="text-[12px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">${bear}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base ${probs.flat}%</span><span class="text-[12px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base (${probs.flat}%)</span><span class="text-[12px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">${base}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull ${probs.bullish}%</span><span class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull (${probs.bullish}%)</span><span class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">${bull}</span>
                 </div>
               </div>
@@ -849,7 +849,7 @@
                   <span id="card-chart-ohlc" class="txt-muted hidden sm:inline">TradingView Live Terminal</span>
                 </div>
                 <div class="flex items-center gap-1">
-                  ${['1W', '1M', '3M', '1Y'].map((tf) => `<button type="button" data-tf="${tf}" class="seg-btn ${tf === activeTf ? 'active' : ''} px-2.5 py-1 rounded-md cursor-pointer">${tf}</button>`).join('')}
+                  ${['1D', '1W', '1M', '3M', '1Y'].map((tf) => `<button type="button" data-tf="${tf}" class="seg-btn ${tf === activeTf ? 'active' : ''} px-2.5 py-1 rounded-md cursor-pointer">${tf}</button>`).join('')}
                 </div>
               </div>
               <div id="card-chart-container" class="w-full h-[380px] sm:h-[420px]"></div>

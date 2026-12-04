@@ -622,6 +622,7 @@
             <span id="us-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
           </div>
           <div class="flex items-center gap-1" data-tf-group="us">
+            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
             <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
             <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
             <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
@@ -764,6 +765,7 @@
             <span id="crypto-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
           </div>
           <div class="flex items-center gap-1" data-tf-group="crypto">
+            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
             <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
             <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
             <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
@@ -900,6 +902,7 @@
             <span id="comm-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
           </div>
           <div class="flex items-center gap-1" data-tf-group="commodities">
+            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
             <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
             <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
             <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
@@ -1875,8 +1878,8 @@
       const commMap = {
         GOLD: 'OANDA:XAUUSD', SILVER: 'OANDA:XAGUSD'
       };
-      if (marketKey === 'us') return usMap[tickerKey] || null;
-      if (marketKey === 'crypto') return cryptoMap[tickerKey] || null;
+      if (marketKey === 'us') return usMap[tickerKey] || (tickerKey ? tickerKey : null);
+      if (marketKey === 'crypto') return cryptoMap[tickerKey] || (tickerKey ? `BINANCE:${tickerKey}USDT` : null);
       if (marketKey === 'commodities') return commMap[tickerKey] || null;
       return null;
     }
@@ -1969,15 +1972,18 @@
         const entries = Object.entries(assetsObj).filter(([k, v]) =>
           !q || k.includes(q) || (v.name && v.name.toUpperCase().includes(q))
         );
+        const customBtnHtml = (q && !assetsObj[q])
+          ? `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 cursor-pointer border-t divider-line mt-1 pt-2">+ Load custom ticker: <strong>${q}</strong></button>`
+          : '';
         if (entries.length === 0 && q) {
-          menu.innerHTML = `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono txt-primary cursor-pointer">Load custom ticker: <strong>${q}</strong></button>`;
+          menu.innerHTML = `<button type="button" data-custom="${q}" class="dropdown-item w-full text-left px-3 py-2 rounded-xl text-xs font-mono txt-primary cursor-pointer">+ Load custom ticker: <strong>${q}</strong></button>`;
         } else {
           menu.innerHTML = entries.map(([k, v]) => `
             <button type="button" data-pick="${k}" class="dropdown-item w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-mono cursor-pointer">
               <span class="font-bold txt-primary">${k}</span>
               <span class="txt-muted truncate">${v.name}</span>
             </button>
-          `).join('');
+          `).join('') + customBtnHtml;
         }
         menu.querySelectorAll('[data-pick]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2145,9 +2151,9 @@
         const bearLbl = document.getElementById(`${prefix}-bear-label`);
         const baseLbl = document.getElementById(`${prefix}-base-label`);
         const bullLbl = document.getElementById(`${prefix}-bull-label`);
-        if (bearLbl) bearLbl.textContent = `▼ Bear ${probs.bearish}%`;
-        if (baseLbl) baseLbl.textContent = `◆ Base ${probs.flat}%`;
-        if (bullLbl) bullLbl.textContent = `▲ Bull ${probs.bullish}%`;
+        if (bearLbl) bearLbl.textContent = `▼ Bear (${probs.bearish}%)`;
+        if (baseLbl) baseLbl.textContent = `◆ Base (${probs.flat}%)`;
+        if (bullLbl) bullLbl.textContent = `▲ Bull (${probs.bullish}%)`;
       }
       const metaEl = document.getElementById(metaId);
       if (metaEl) {
