@@ -10,19 +10,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
   <script src="./shared/metrics.js"></script>
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.cdnfonts.com/css/d-din" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"D-DIN"', 'sans-serif'],
-            mono: ['"Share Tech Mono"', 'monospace'],
+            sans: ['"IBM Plex Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
@@ -67,14 +65,11 @@
       --card-shadow: 0 18px 38px -18px rgba(68, 56, 38, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
     }
 
-    html {
-      font-size: 17px;
-    }
-
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'D-DIN', sans-serif;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -82,13 +77,15 @@
       min-height: 100vh;
     }
 
-    .font-mono, .tabular-nums, code, pre {
-      font-family: 'Share Tech Mono', monospace;
+    .tabular-nums, code, pre {
+      font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
 
     .uppercase {
-      letter-spacing: 0.02em;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
     html.dark body {
@@ -232,7 +229,7 @@
             <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums flex-wrap">
               <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
               <span id="live-clock">FRI 27 NOV 2026 &bull; 19:44 IST</span>
-              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold inner-panel txt-muted">Updated --</span>
+              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[12px] font-mono font-semibold inner-panel txt-muted">Updated --</span>
             </div>
           </div>
         </div>
@@ -326,7 +323,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">NSE / BSE &bull; INDIAN MARKETS</span>
-                <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+                <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
               </div>
               <h2 id="india-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Nippon India ETF Nifty 50 BeES</h2>
             </div>
@@ -361,7 +358,7 @@
             <span id="india-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 tabular-nums">-₹3.33 (-1.13%)</span>
             <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span>
           </div>
-          <div id="india-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
+          <div id="india-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">27 Nov Close &bull; Vol: 7.65M &bull; Next Open Mon 09:15 IST</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -379,9 +376,9 @@
       <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
+          <div class="w-full flex items-center justify-between text-[12px] font-mono">
             <span class="uppercase font-bold txt-muted">Market Mood</span>
-            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold text-[10px]">SENTIMENT</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="india-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
           <div id="india-fg-label" class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide">Neutral / Greed (56/100)</div>
@@ -389,25 +386,25 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
             <div class="flex items-center gap-1">
-              <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">LOW</span>
-              <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[11px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-semibold">INDIA VIX 16.66</span>
+              <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">LOW</span>
+              <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-semibold">INDIA VIX 16.66</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1D Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1D Implied</span>
               <span id="india-vol-1d" class="text-base font-bold text-emerald-700 dark:text-emerald-300 block">±0.87%</span>
-              <span id="india-vol-1d-etf" class="text-[11px] txt-muted block">±₹2.54</span>
+              <span id="india-vol-1d-etf" class="text-[12px] txt-muted block">±₹2.54</span>
             </div>
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1W Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1W Implied</span>
               <span id="india-vol-1w" class="text-base font-bold text-amber-700 dark:text-amber-300 block">±2.31%</span>
-              <span id="india-vol-1w-pts" class="text-[11px] txt-muted block">±591 pts</span>
+              <span id="india-vol-1w-pts" class="text-[12px] txt-muted block">±591 pts</span>
             </div>
           </div>
-          <div class="text-[11px] txt-secondary flex items-center justify-between pt-1.5 border-t border-amber-500/20">
+          <div class="text-[12px] txt-secondary flex items-center justify-between pt-1.5 border-t border-amber-500/20">
             <span>Next Band:</span>
             <strong id="india-vol-band" class="text-amber-700 dark:text-amber-300">₹289.45 – ₹294.55</strong>
           </div>
@@ -415,15 +412,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="india-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="india-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
+            <div class="flex items-center gap-2"><span id="india-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="india-bear-pct" class="text-[12px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
             <span id="india-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">₹288.20</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="india-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="india-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
+            <div class="flex items-center gap-2"><span id="india-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="india-base-pct" class="text-[12px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="india-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">₹293.50</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="india-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.00%</span></div>
+            <div class="flex items-center gap-2"><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="india-bull-pct" class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.00%</span></div>
             <span id="india-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">₹298.50</span>
           </div>
         </div>
@@ -431,7 +428,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
         <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -459,7 +456,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">NYSE / NASDAQ &bull; U.S. MARKETS</span>
-                <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+                <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
               </div>
               <h2 id="us-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">SPDR S&amp;P 500 ETF Trust</h2>
             </div>
@@ -493,7 +490,7 @@
             <span id="us-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$10.09 (+1.40%)</span>
             <span id="us-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
-          <div id="us-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
+          <div id="us-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="us-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Prev Close: $718.78 &bull; Short Session: 20:00–23:30 IST</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -511,9 +508,9 @@
       <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
+          <div class="w-full flex items-center justify-between text-[12px] font-mono">
             <span class="uppercase font-bold txt-muted">U.S. Fear &amp; Greed</span>
-            <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[10px]">SENTIMENT</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="us-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
           <div id="us-fg-label" class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">Fear (34/100)</div>
@@ -521,25 +518,25 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
             <div class="flex items-center gap-1">
-              <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
-              <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[11px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">CBOE VIX 28.29</span>
+              <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
+              <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">CBOE VIX 28.29</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1D Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1D Implied</span>
               <span id="us-vol-1d" class="text-base font-bold text-rose-700 dark:text-rose-300 block">±1.78%</span>
-              <span id="us-vol-1d-sub" class="text-[11px] txt-muted block">±$12.97</span>
+              <span id="us-vol-1d-sub" class="text-[12px] txt-muted block">±$12.97</span>
             </div>
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1W Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1W Implied</span>
               <span id="us-vol-1w" class="text-base font-bold text-rose-700 dark:text-rose-300 block">±3.92%</span>
-              <span id="us-vol-1w-sub" class="text-[11px] txt-muted block">3.8% PCE</span>
+              <span id="us-vol-1w-sub" class="text-[12px] txt-muted block">3.8% PCE</span>
             </div>
           </div>
-          <div class="text-[11px] txt-secondary flex items-center justify-between pt-1.5 border-t border-rose-500/20">
+          <div class="text-[12px] txt-secondary flex items-center justify-between pt-1.5 border-t border-rose-500/20">
             <span>1D Range:</span>
             <strong id="us-vol-band" class="text-amber-700 dark:text-amber-300">$715.90 – $741.84</strong>
           </div>
@@ -547,15 +544,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="us-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="us-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
+            <div class="flex items-center gap-2"><span id="us-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="us-bear-pct" class="text-[12px] text-rose-700/80 dark:text-rose-300/80">Exp -1.50%</span></div>
             <span id="us-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$718.78</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="us-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="us-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
+            <div class="flex items-center gap-2"><span id="us-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="us-base-pct" class="text-[12px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="us-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$728.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="us-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
+            <div class="flex items-center gap-2"><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="us-bull-pct" class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">Exp +1.50%</span></div>
             <span id="us-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$736.50</span>
           </div>
         </div>
@@ -563,7 +560,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
         <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -601,7 +598,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">24/7 GLOBAL SPOT (USD) &bull; CRYPTO MARKETS</span>
-                <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+                <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
               </div>
               <h2 id="crypto-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Bitcoin (BTC / USD)</h2>
             </div>
@@ -635,7 +632,7 @@
             <span id="crypto-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+1.63%</span>
             <span id="crypto-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
-          <div id="crypto-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
+          <div id="crypto-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="crypto-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Nov Performance: -22.85%</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -653,9 +650,9 @@
       <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
+          <div class="w-full flex items-center justify-between text-[12px] font-mono">
             <span class="uppercase font-bold txt-muted">Crypto Fear &amp; Greed</span>
-            <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[10px]">SENTIMENT</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="crypto-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
           <div id="crypto-fg-label" class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">Extreme Fear (12/100)</div>
@@ -663,25 +660,25 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
             <div class="flex items-center gap-1">
-              <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">HIGH</span>
-              <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[11px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">DVOL 55.45</span>
+              <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">HIGH</span>
+              <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">DVOL 55.45</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">24H (±1&sigma;)</span>
+              <span class="block text-[12px] txt-muted uppercase">24H (±1&sigma;)</span>
               <span id="crypto-vol-1d" class="text-base font-bold text-rose-700 dark:text-rose-300 block">±2.90%</span>
-              <span id="crypto-vol-1d-sub" class="text-[11px] txt-muted block">±$1,783</span>
+              <span id="crypto-vol-1d-sub" class="text-[12px] txt-muted block">±$1,783</span>
             </div>
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">7D (±1&sigma;)</span>
+              <span class="block text-[12px] txt-muted uppercase">7D (±1&sigma;)</span>
               <span id="crypto-vol-7d" class="text-base font-bold text-amber-700 dark:text-amber-300 block">±7.65%</span>
-              <span id="crypto-vol-7d-sub" class="text-[11px] txt-muted block">$7.0B Expiry</span>
+              <span id="crypto-vol-7d-sub" class="text-[12px] txt-muted block">$7.0B Expiry</span>
             </div>
           </div>
-          <div class="text-[11px] txt-secondary pt-1.5 border-t border-rose-500/20 flex justify-between">
+          <div class="text-[12px] txt-secondary pt-1.5 border-t border-rose-500/20 flex justify-between">
             <span>Put / Call Ratio:</span>
             <strong class="text-amber-700 dark:text-amber-300">0.89 (Elevated)</strong>
           </div>
@@ -689,15 +686,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="crypto-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="crypto-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -6.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="crypto-bear-pct" class="text-[12px] text-rose-700/80 dark:text-rose-300/80">Exp -6.00%</span></div>
             <span id="crypto-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$56,830</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="crypto-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="crypto-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +1.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="crypto-base-pct" class="text-[12px] text-amber-700/80 dark:text-amber-300/80">Exp +1.00%</span></div>
             <span id="crypto-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$61,750</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="crypto-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
+            <div class="flex items-center gap-2"><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="crypto-bull-pct" class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">Exp +6.00%</span></div>
             <span id="crypto-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$64,650</span>
           </div>
         </div>
@@ -705,7 +702,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
         <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -743,7 +740,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">GLOBAL FUTURES &amp; SPOT &bull; COMMODITIES</span>
-                <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border"></span>
+                <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
               </div>
               <h2 id="comm-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Gold Spot (XAU / USD)</h2>
             </div>
@@ -777,7 +774,7 @@
             <span id="comm-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$44.20 (+1.16%)</span>
             <span id="comm-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span>
           </div>
-          <div id="comm-regime-meta" class="mt-1 text-[11px] font-mono txt-muted tabular-nums"></div>
+          <div id="comm-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
           <div id="comm-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">MCX Equivalent: ~₹1,25,400 / 10g</div>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
@@ -795,9 +792,9 @@
       <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
+          <div class="w-full flex items-center justify-between text-[12px] font-mono">
             <span class="uppercase font-bold txt-muted">Commodity Sentiment</span>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">MOMENTUM</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-[12px]">MOMENTUM</span>
           </div>
           <div id="comm-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
           <div id="comm-fg-label" class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Greed / Risk Bid (72/100)</div>
@@ -805,25 +802,25 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
             <div class="flex items-center gap-1">
-              <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
-              <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[11px] bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40 font-semibold">GVZ 18.40</span>
+              <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
+              <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40 font-semibold">GVZ 18.40</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1D Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1D Implied</span>
               <span id="comm-vol-1d" class="text-base font-bold text-amber-700 dark:text-amber-300 block">±1.16%</span>
-              <span id="comm-vol-1d-sub" class="text-[11px] txt-muted block">±$44.60</span>
+              <span id="comm-vol-1d-sub" class="text-[12px] txt-muted block">±$44.60</span>
             </div>
             <div class="p-2.5 rounded-lg inner-panel">
-              <span class="block text-[10px] txt-muted uppercase">1W Implied</span>
+              <span class="block text-[12px] txt-muted uppercase">1W Implied</span>
               <span id="comm-vol-1w" class="text-base font-bold text-amber-700 dark:text-amber-300 block">±2.60%</span>
-              <span id="comm-vol-1w-sub" class="text-[11px] txt-muted block">Macro Hedge</span>
+              <span id="comm-vol-1w-sub" class="text-[12px] txt-muted block">Macro Hedge</span>
             </div>
           </div>
-          <div class="text-[11px] txt-secondary flex items-center justify-between pt-1.5 border-t border-amber-500/20">
+          <div class="text-[12px] txt-secondary flex items-center justify-between pt-1.5 border-t border-amber-500/20">
             <span>1D Band:</span>
             <strong id="comm-vol-band" class="text-amber-700 dark:text-amber-300">$3,798 – $3,887</strong>
           </div>
@@ -831,15 +828,15 @@
 
         <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
           <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="comm-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="comm-bear-pct" class="text-[11px] text-rose-700/80 dark:text-rose-300/80">Exp -2.50%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bearish 18%</span><span id="comm-bear-pct" class="text-[12px] text-rose-700/80 dark:text-rose-300/80">Exp -2.50%</span></div>
             <span id="comm-bear" class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">$3,765.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="comm-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="comm-base-pct" class="text-[11px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Flat 24%</span><span id="comm-base-pct" class="text-[12px] text-amber-700/80 dark:text-amber-300/80">Exp +0.30%</span></div>
             <span id="comm-base" class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">$3,845.00</span>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2"><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="comm-bull-pct" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
+            <div class="flex items-center gap-2"><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bullish 58%</span><span id="comm-bull-pct" class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">Exp +2.80%</span></div>
             <span id="comm-bull" class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">$3,925.00</span>
           </div>
         </div>
@@ -884,16 +881,16 @@
         </div>
 
         <div class="flex items-center gap-3 self-start md:self-auto flex-wrap">
-          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span>
+          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span>
           <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           <div class="px-4 py-2 rounded-2xl inner-panel text-center">
-            <div class="text-[11px] font-mono uppercase txt-muted">Lucky No</div>
+            <div class="text-[12px] font-mono uppercase txt-muted">Lucky No</div>
             <div id="astro-lucky-num" class="text-lg font-mono font-bold txt-primary tabular-nums">8</div>
           </div>
           <div class="px-4 py-2 rounded-2xl inner-panel flex items-center gap-2.5">
             <span id="astro-color-swatch" class="w-5 h-5 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
             <div>
-              <div class="text-[11px] font-mono uppercase txt-muted">Lucky Color</div>
+              <div class="text-[12px] font-mono uppercase txt-muted">Lucky Color</div>
               <div id="astro-lucky-color" class="text-sm font-semibold txt-primary leading-tight">Light Cream</div>
             </div>
           </div>
@@ -1713,9 +1710,9 @@
             <line x1="0" y1="0" x2="0" y2="-66" stroke="${scoreColor}" stroke-width="3.5" stroke-linecap="round" />
             <circle cx="0" cy="0" r="6" fill="${scoreColor}" />
           </g>
-          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="Share Tech Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
-          <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.55" font-family="Share Tech Mono, monospace" font-size="9">FEAR</text>
-          <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.55" font-family="Share Tech Mono, monospace" font-size="9">GREED</text>
+          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+          <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">FEAR</text>
+          <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">GREED</text>
         </svg>
       `;
     }
@@ -1761,7 +1758,7 @@
         const reg = getChipRegime(assetsObj?.[k]);
         const t = toneMap[reg] || toneMap.FLAT;
         const isActive = k === activeKey;
-        return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 ${isActive ? t.active : t.idle} px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+        return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 ${isActive ? t.active : t.idle} px-3 py-1.5 rounded-xl text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
       }).join('');
       wrap.querySelectorAll('[data-chip]').forEach((btn) => {
         btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
@@ -2005,8 +2002,8 @@
         return `
           <li class="p-4 rounded-xl inner-panel space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
-              <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
+              <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
             </div>
             ${typeof c === 'object' && c.title ? `<div class="text-sm font-bold txt-primary leading-snug">${title}</div>` : ''}
             ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${metaSub}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${body}</p>`}
@@ -2019,7 +2016,7 @@
       const cues = window.__cues?.[marketKey];
       const el = document.getElementById(`${marketKey}-cues`);
       if (!el) return;
-      const tile = (label, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[10px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
+      const tile = (label, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
       if (marketKey === 'us') {
         const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
         const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
@@ -2059,13 +2056,13 @@
       const pct = parseFloat(String(vol1dStr || '').replace(/[^0-9.]/g, '')) || 1.1;
       if (pct >= 1.8) {
         el.textContent = 'HIGH';
-        el.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+        el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
       } else if (pct <= 0.95) {
         el.textContent = 'LOW';
-        el.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+        el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
       } else {
         el.textContent = 'FLAT';
-        el.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+        el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
       }
     }
 
@@ -2321,7 +2318,7 @@
 
       document.getElementById('astro-telemetry').innerHTML = data.telemetry.map((t) => `
         <div>
-          <span class="block text-[11px] uppercase txt-muted">${t.label}</span>
+          <span class="block text-[12px] uppercase txt-muted">${t.label}</span>
           <strong class="txt-primary mt-0.5 block">${t.value}</strong>
         </div>
       `).join('');
@@ -2336,7 +2333,7 @@
         <div class="p-5 rounded-2xl inner-panel space-y-2">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-base font-bold txt-primary">${b.title}</h3>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${b.tag}</span>
+            <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${b.tag}</span>
           </div>
           <p class="text-sm txt-secondary leading-relaxed">${b.body}</p>
         </div>
@@ -2355,7 +2352,7 @@
       const renderItem = (n) => `
         <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
           <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <div class="flex items-center justify-between gap-2 text-[12px] font-mono">
               <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || ''}">${n.cat} &bull; ${n.tag}</span>
               <span class="txt-muted">${n.time}</span>
             </div>
@@ -2697,7 +2694,7 @@
             ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/35'
             : 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/25';
         const dotCls = st.open ? 'bg-emerald-500 pulse-live' : st.isPre ? 'bg-amber-500 pulse-live' : 'bg-slate-400';
-        el.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${cls}`;
+        el.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border ${cls}`;
         el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>${st.label}`;
       });
     }

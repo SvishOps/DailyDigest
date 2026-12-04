@@ -126,7 +126,9 @@
             <line x1="0" y1="0" x2="0" y2="-66" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <circle cx="0" cy="0" r="5" fill="currentColor" />
           </g>
-          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="Share Tech Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+          <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+          <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">FEAR</text>
+          <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">GREED</text>
         </svg>
       `
     };
@@ -267,7 +269,7 @@
       const chart = window.LightweightCharts.createChart(container, {
         width: container.clientWidth || 680,
         height: container.clientHeight || 380,
-        layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'Share Tech Mono, monospace', fontSize: 11 },
+        layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'JetBrains Mono, monospace', fontSize: 12 },
         grid: { vertLines: { color: grid }, horzLines: { color: grid } },
         rightPriceScale: { borderColor: grid, scaleMargins: { top: 0.08, bottom: 0.22 } },
         timeScale: { borderColor: grid, timeVisible: false, rightOffset: 2, barSpacing: 12 },
@@ -685,7 +687,7 @@
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">${CARD_META[cardKey].kicker}</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${mBadgeCls}"><span class="w-1.5 h-1.5 rounded-full ${mDotCls}"></span>${mStatus.label}</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border ${mBadgeCls}"><span class="w-1.5 h-1.5 rounded-full ${mDotCls}"></span>${mStatus.label}</span>
                   </div>
                   <h2 class="text-lg sm:text-xl font-bold txt-primary mt-0.5">${d.name}</h2>
                 </div>
@@ -693,7 +695,7 @@
                   <form id="standalone-search-form" class="flex items-center">
                     <span class="absolute left-3 txt-muted pointer-events-none">🔍</span>
                     <input id="standalone-search-input" type="text" autocomplete="off" placeholder="${searchPlaceholder}" class="w-full pl-9 pr-14 py-2 rounded-xl text-xs font-mono inner-panel txt-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
-                    <button type="submit" class="absolute right-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-pointer">GO</button>
+                    <button type="submit" class="absolute right-1.5 px-2.5 py-1 rounded-lg text-[12px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-pointer">GO</button>
                   </form>
                   <div id="standalone-search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 p-1.5 rounded-2xl terminal-card shadow-2xl z-30 max-h-60 overflow-y-auto space-y-0.5"></div>
                 </div>
@@ -720,7 +722,7 @@
                     },
                   };
                   const t = toneMap[itemReg] || toneMap.FLAT;
-                  return `<button type="button" data-tk="${k}" title="${k} (${itemReg})" class="inline-flex items-center gap-1.5 ${k === currentTicker ? t.active : t.idle} px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+                  return `<button type="button" data-tk="${k}" title="${k} (${itemReg})" class="inline-flex items-center gap-1.5 ${k === currentTicker ? t.active : t.idle} px-3 py-1.5 rounded-lg text-xs font-sans font-semibold cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -731,7 +733,7 @@
                 <span class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}">${changeText}</span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}">${reg.label}</span>
               </div>
-              <div class="text-[11px] font-mono txt-muted tabular-nums">
+              <div class="text-[12px] font-mono txt-muted tabular-nums">
                 <span>Bull ${probs.bullish}% &middot; Flat ${probs.flat}% &middot; Bear ${probs.bearish}%</span>
                 <div class="mt-1 w-full max-w-xs h-1.5 rounded-full overflow-hidden flex bg-slate-500/20">
                   <div style="width:${probs.bullish}%" class="bg-emerald-500 h-full"></div>
@@ -747,46 +749,46 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
               <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
-                <div class="w-full flex items-center justify-between text-[11px] font-mono">
+                <div class="w-full flex items-center justify-between text-[12px] font-mono">
                   <span class="uppercase tracking-wider txt-muted font-semibold">Market Sentiment</span>
                   <span class="font-bold txt-primary">${dial.label}</span>
                 </div>
                 ${dial.svg}
               </div>
               <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-2">
-                <div class="flex items-center justify-between text-[11px] font-mono">
+                <div class="flex items-center justify-between text-[12px] font-mono">
                   <span class="uppercase tracking-wider txt-muted font-semibold">Expected Vol</span>
                   <div class="flex items-center gap-1">
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border ${volState.cls}">${volState.label}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase border ${volState.cls}">${volState.label}</span>
                     <span class="px-1.5 py-0.5 rounded font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">${d.iv || 'IV ' + vixVal.toFixed(2)}</span>
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
                   <div class="p-2.5 rounded-lg terminal-card">
-                    <div class="text-[10px] uppercase txt-muted">1-Day (1σ)</div>
+                    <div class="text-[12px] uppercase txt-muted">1-Day (1σ)</div>
                     <div class="text-base font-bold txt-primary mt-0.5">${vol.vol1dStr || '±1.10%'}</div>
                   </div>
                   <div class="p-2.5 rounded-lg terminal-card">
-                    <div class="text-[10px] uppercase txt-muted">1-Week (1σ)</div>
+                    <div class="text-[12px] uppercase txt-muted">1-Week (1σ)</div>
                     <div class="text-base font-bold txt-primary mt-0.5">${vol.vol1wStr || '±2.75%'}</div>
                   </div>
                 </div>
-                <div class="text-[11px] font-mono txt-muted flex items-center justify-between">
+                <div class="text-[12px] font-mono txt-muted flex items-center justify-between">
                   <span>Next Band:</span>
                   <strong class="text-amber-700 dark:text-amber-300 tabular-nums">${bandStr}</strong>
                 </div>
               </div>
               <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
                 <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear ${probs.bearish}%</span><span class="text-[11px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear ${probs.bearish}%</span><span class="text-[12px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">${bear}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base ${probs.flat}%</span><span class="text-[11px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base ${probs.flat}%</span><span class="text-[12px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">${base}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull ${probs.bullish}%</span><span class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull ${probs.bullish}%</span><span class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">${bull}</span>
                 </div>
               </div>
@@ -795,7 +797,7 @@
             ${(() => {
               const cues = brief?.cues?.[cardKey];
               if (!cues) return '';
-              const tile = (lbl, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[10px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
+              const tile = (lbl, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
               const list = [];
               if (cardKey === 'us') {
                 if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
@@ -811,7 +813,7 @@
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               }
-              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
+              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">
@@ -828,8 +830,8 @@
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
-                        <span class="text-[10px] font-mono txt-muted">0${idx + 1}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
+                        <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
                       </div>
                       ${titleHtml}
                       ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${metaSub}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${bodyTxt}</p>`}
@@ -943,7 +945,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span>
+                <span class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span>
                 <button type="button" id="standalone-astro-refresh" class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
                 <select id="standalone-astro-sign" class="px-3 py-2 rounded-xl text-xs font-mono inner-panel txt-primary cursor-pointer" style="color-scheme: ${isLight ? 'light' : 'dark'}">
                   ${ASTRO_SIGNS.map((s) => `<option value="${s.key}" ${s.key === currentSign ? 'selected' : ''}>${s.glyph} ${isVedic ? s.vedic : s.western}</option>`).join('')}
@@ -960,16 +962,16 @@
             </div>
 
             <div class="p-4 rounded-2xl inner-panel grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-              <div><span class="block text-[11px] uppercase txt-muted">${astro.telemetry[0].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[0].value}</strong></div>
-              <div><span class="block text-[11px] uppercase txt-muted">${astro.telemetry[1].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[1].value}</strong></div>
-              <div><span class="block text-[11px] uppercase txt-muted">${astro.telemetry[2].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[2].value}</strong></div>
-              <div><span class="block text-[11px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 block flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color:${astro.swatch}"></span>#${astro.luckyNum} • ${astro.luckyColor}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[0].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[0].value}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[1].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[1].value}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[2].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[2].value}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 block flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color:${astro.swatch}"></span>#${astro.luckyNum} • ${astro.luckyColor}</strong></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${astro.blocks.map((b) => `
                 <div class="p-5 rounded-2xl inner-panel space-y-2">
-                  <div class="flex items-center justify-between"><h3 class="font-bold txt-primary">${b.title}</h3><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${b.tag}</span></div>
+                  <div class="flex items-center justify-between"><h3 class="font-bold txt-primary">${b.title}</h3><span class="px-2 py-0.5 rounded text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${b.tag}</span></div>
                   <p class="text-sm txt-secondary leading-relaxed">${b.body}</p>
                 </div>
               `).join('')}
@@ -1023,7 +1025,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${items.map((n) => `
                 <article class="p-5 rounded-2xl inner-panel space-y-2">
-                  <div class="flex items-center justify-between text-[11px] font-mono">
+                  <div class="flex items-center justify-between text-[12px] font-mono">
                     <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || catColors.STEM}">${n.cat} &bull; ${n.tag}</span>
                     <span class="txt-muted">${n.time}</span>
                   </div>
