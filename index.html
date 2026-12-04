@@ -88,6 +88,50 @@
       letter-spacing: 0.03em;
     }
 
+    .dd-tip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid var(--border-hover);
+      color: var(--text-muted);
+      cursor: help;
+      vertical-align: middle;
+      margin-left: 4px;
+      text-transform: none;
+      letter-spacing: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .dd-tip-btn:hover, .dd-tip-btn:focus {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+      outline: none;
+    }
+    #dd-floating-tip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-hover);
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    #dd-floating-tip.visible { opacity: 1; }
+
     html.dark body {
       background-image: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.04), transparent 48%);
     }
@@ -377,7 +421,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
           <div class="w-full flex items-center justify-between text-[12px] font-mono">
-            <span class="uppercase font-bold txt-muted">Market Mood</span>
+            <span class="uppercase font-bold txt-muted">Market Mood<button type="button" class="dd-tip-btn" data-tip="Composite sentiment gauge for Indian equities (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
             <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="india-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
@@ -386,7 +430,7 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
             <div class="flex items-center gap-1">
               <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">LOW</span>
               <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 font-semibold">INDIA VIX 16.66</span>
@@ -428,13 +472,13 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks (GIFT/Nifty, USD/INR, Brent crude, and U.S. SPY close) influencing Indian equities." aria-label="Info">i</button></div>
         <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <!-- Market Drivers -->
       <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers</div>
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 Indian market &amp; RBI macro catalysts ranked from Livemint and Economic Times RSS." aria-label="Info">i</button></div>
         <ul id="india-catalysts" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
     </section>
@@ -509,7 +553,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
           <div class="w-full flex items-center justify-between text-[12px] font-mono">
-            <span class="uppercase font-bold txt-muted">U.S. Fear &amp; Greed</span>
+            <span class="uppercase font-bold txt-muted">U.S. Fear &amp; Greed<button type="button" class="dd-tip-btn" data-tip="Composite U.S. equity sentiment gauge (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
             <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="us-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
@@ -518,7 +562,7 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
             <div class="flex items-center gap-1">
               <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
               <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">CBOE VIX 28.29</span>
@@ -560,12 +604,12 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live 10Y Treasury yield, Brent crude, and S&amp;P 500 futures delta." aria-label="Info">i</button></div>
         <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers</div>
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 U.S. economic &amp; market catalysts (Fed, jobs, inflation, yields) from CNBC &amp; BBC Business." aria-label="Info">i</button></div>
         <ul id="us-catalysts" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
@@ -651,7 +695,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
           <div class="w-full flex items-center justify-between text-[12px] font-mono">
-            <span class="uppercase font-bold txt-muted">Crypto Fear &amp; Greed</span>
+            <span class="uppercase font-bold txt-muted">Crypto Fear &amp; Greed<button type="button" class="dd-tip-btn" data-tip="Alternative.me Crypto Fear &amp; Greed Index (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
             <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold text-[12px]">SENTIMENT</span>
           </div>
           <div id="crypto-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
@@ -660,7 +704,7 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
             <div class="flex items-center gap-1">
               <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">HIGH</span>
               <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">DVOL 55.45</span>
@@ -702,12 +746,12 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live BTC/INR conversion, USD/INR rate, and Crypto Fear &amp; Greed score." aria-label="Info">i</button></div>
         <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers</div>
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 crypto &amp; macro catalysts from CoinDesk and Cointelegraph RSS." aria-label="Info">i</button></div>
         <ul id="crypto-catalysts" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
@@ -793,7 +837,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
         <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
           <div class="w-full flex items-center justify-between text-[12px] font-mono">
-            <span class="uppercase font-bold txt-muted">Commodity Sentiment</span>
+            <span class="uppercase font-bold txt-muted">Commodity Sentiment<button type="button" class="dd-tip-btn" data-tip="Momentum &amp; positioning gauge for the selected commodity." aria-label="Info">i</button></span>
             <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-[12px]">MOMENTUM</span>
           </div>
           <div id="comm-fg-dial" class="w-full max-w-[165px] my-0.5"></div>
@@ -802,7 +846,7 @@
 
         <div class="lg:col-span-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 flex flex-col justify-between gap-2 font-mono tabular-nums">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)</span>
+            <span class="text-[12px] uppercase tracking-wider text-amber-700 dark:text-amber-300 font-bold">Expected Vol (±1&sigma;)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
             <div class="flex items-center gap-1">
               <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">FLAT</span>
               <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40 font-semibold">GVZ 18.40</span>
@@ -843,7 +887,7 @@
       </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers</div>
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Key supply, geopolitical, and real-yield catalysts for the selected commodity." aria-label="Info">i</button></div>
         <ul id="comm-catalysts" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
@@ -881,7 +925,7 @@
         </div>
 
         <div class="flex items-center gap-3 self-start md:self-auto flex-wrap">
-          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span>
+          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
           <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           <div class="px-4 py-2 rounded-2xl inner-panel text-center">
             <div class="text-[12px] font-mono uppercase txt-muted">Lucky No</div>
@@ -3112,6 +3156,37 @@
       setInterval(tryFetchLiveFx, 60000);
       tryFetchLiveCrypto();
       setInterval(tryFetchLiveCrypto, 20000);
+
+      // Floating info tooltip handler (hover, focus, and tap)
+      const tipEl = document.createElement('div');
+      tipEl.id = 'dd-floating-tip';
+      document.body.appendChild(tipEl);
+      let activeTipBtn = null;
+      const showTip = (btn) => {
+        const txt = btn?.getAttribute('data-tip');
+        if (!txt) return;
+        activeTipBtn = btn;
+        tipEl.textContent = txt;
+        tipEl.classList.add('visible');
+        const r = btn.getBoundingClientRect();
+        const tw = tipEl.offsetWidth || 240;
+        const th = tipEl.offsetHeight || 60;
+        const left = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left + r.width / 2 - tw / 2));
+        const top = (r.top - th - 8 > 8) ? (r.top - th - 8) : (r.bottom + 8);
+        tipEl.style.left = `${left}px`;
+        tipEl.style.top = `${top}px`;
+      };
+      const hideTip = () => { activeTipBtn = null; tipEl.classList.remove('visible'); };
+      document.addEventListener('mouseover', (e) => { const b = e.target.closest('.dd-tip-btn'); if (b) showTip(b); });
+      document.addEventListener('mouseout', (e) => { if (e.target.closest('.dd-tip-btn')) hideTip(); });
+      document.addEventListener('focusin', (e) => { const b = e.target.closest('.dd-tip-btn'); if (b) showTip(b); });
+      document.addEventListener('focusout', (e) => { if (e.target.closest('.dd-tip-btn')) hideTip(); });
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('.dd-tip-btn');
+        if (b) { e.stopPropagation(); if (activeTipBtn === b && tipEl.classList.contains('visible')) hideTip(); else showTip(b); }
+        else hideTip();
+      });
+      window.addEventListener('scroll', hideTip, { passive: true });
     });
   </script>
 </body>

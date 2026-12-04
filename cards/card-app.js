@@ -750,14 +750,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
               <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center">
                 <div class="w-full flex items-center justify-between text-[12px] font-mono">
-                  <span class="uppercase tracking-wider txt-muted font-semibold">Market Sentiment</span>
+                  <span class="uppercase tracking-wider txt-muted font-semibold">Market Sentiment<button type="button" class="dd-tip-btn" data-tip="Composite sentiment gauge (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
                   <span class="font-bold txt-primary">${dial.label}</span>
                 </div>
                 ${dial.svg}
               </div>
               <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between text-[12px] font-mono">
-                  <span class="uppercase tracking-wider txt-muted font-semibold">Expected Vol</span>
+                  <span class="uppercase tracking-wider txt-muted font-semibold">Expected Vol<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
                   <div class="flex items-center gap-1">
                     <span class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase border ${volState.cls}">${volState.label}</span>
                     <span class="px-1.5 py-0.5 rounded font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">${d.iv || 'IV ' + vixVal.toFixed(2)}</span>
@@ -813,11 +813,11 @@
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               }
-              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators</div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
+              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">
-              <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers</div>
+              <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 live economic &amp; market catalysts ranked from financial RSS feeds." aria-label="Info">i</button></div>
               <ul class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 ${(d.drivers || computed.drivers || []).map((drv, idx) => {
                   const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
@@ -945,7 +945,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span>
+                <span class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
                 <button type="button" id="standalone-astro-refresh" class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
                 <select id="standalone-astro-sign" class="px-3 py-2 rounded-xl text-xs font-mono inner-panel txt-primary cursor-pointer" style="color-scheme: ${isLight ? 'light' : 'dark'}">
                   ${ASTRO_SIGNS.map((s) => `<option value="${s.key}" ${s.key === currentSign ? 'selected' : ''}>${s.glyph} ${isVedic ? s.vedic : s.western}</option>`).join('')}
@@ -1072,5 +1072,39 @@
         try { chartInstance.applyOptions({ width: el.clientWidth }); } catch {}
       }
     });
+
+    if (!document.getElementById('dd-tip-style')) {
+      const st = document.createElement('style');
+      st.id = 'dd-tip-style';
+      st.textContent = `.dd-tip-btn{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:9999px;font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:700;line-height:1;border:1px solid var(--border-hover, #475569);color:var(--text-muted);cursor:help;vertical-align:middle;margin-left:4px;text-transform:none;letter-spacing:0}.dd-tip-btn:hover,.dd-tip-btn:focus{color:var(--text-primary);border-color:var(--text-secondary);outline:none}#dd-floating-tip{position:fixed;z-index:9999;max-width:260px;padding:8px 10px;border-radius:10px;background-color:var(--bg-card);border:1px solid var(--border-hover, #475569);color:var(--text-secondary);font-family:'IBM Plex Sans',sans-serif;font-size:12px;line-height:1.4;box-shadow:0 12px 28px -8px rgba(0,0,0,.55);pointer-events:none;opacity:0;transition:opacity .12s ease}#dd-floating-tip.visible{opacity:1}`;
+      document.head.appendChild(st);
+      const tipEl = document.createElement('div');
+      tipEl.id = 'dd-floating-tip';
+      document.body.appendChild(tipEl);
+      let activeTipBtn = null;
+      const showTip = (btn) => {
+        const txt = btn?.getAttribute('data-tip');
+        if (!txt) return;
+        activeTipBtn = btn;
+        tipEl.textContent = txt;
+        tipEl.classList.add('visible');
+        const r = btn.getBoundingClientRect();
+        const tw = tipEl.offsetWidth || 240;
+        const th = tipEl.offsetHeight || 60;
+        tipEl.style.left = `${Math.min(window.innerWidth - tw - 12, Math.max(12, r.left + r.width / 2 - tw / 2))}px`;
+        tipEl.style.top = `${(r.top - th - 8 > 8) ? (r.top - th - 8) : (r.bottom + 8)}px`;
+      };
+      const hideTip = () => { activeTipBtn = null; tipEl.classList.remove('visible'); };
+      document.addEventListener('mouseover', (e) => { const b = e.target.closest('.dd-tip-btn'); if (b) showTip(b); });
+      document.addEventListener('mouseout', (e) => { if (e.target.closest('.dd-tip-btn')) hideTip(); });
+      document.addEventListener('focusin', (e) => { const b = e.target.closest('.dd-tip-btn'); if (b) showTip(b); });
+      document.addEventListener('focusout', (e) => { if (e.target.closest('.dd-tip-btn')) hideTip(); });
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('.dd-tip-btn');
+        if (b) { e.stopPropagation(); if (activeTipBtn === b && tipEl.classList.contains('visible')) hideTip(); else showTip(b); }
+        else hideTip();
+      });
+      window.addEventListener('scroll', hideTip, { passive: true });
+    }
   };
 })();
