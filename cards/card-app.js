@@ -267,7 +267,7 @@
       const chart = window.LightweightCharts.createChart(container, {
         width: container.clientWidth || 680,
         height: container.clientHeight || 380,
-        layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'JetBrains Mono, monospace', fontSize: 11 },
+        layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'Share Tech Mono, monospace', fontSize: 11 },
         grid: { vertLines: { color: grid }, horzLines: { color: grid } },
         rightPriceScale: { borderColor: grid, scaleMargins: { top: 0.08, bottom: 0.22 } },
         timeScale: { borderColor: grid, timeVisible: false, rightOffset: 2, barSpacing: 12 },
