@@ -919,27 +919,33 @@
     <section id="panel-astro" class="card-panel terminal-card rounded-2xl p-4 sm:p-5 space-y-4 relative overflow-hidden">
       <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
 
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b divider-line">
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b divider-line">
+        <div class="flex items-center gap-4 min-w-0">
           <div id="astro-glyph" class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-2xl text-amber-600 dark:text-amber-300 shrink-0">♉</div>
-          <div>
-            <span id="astro-system-kicker" class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">VEDIC MOON (ROHINI PADA 1) &bull; VAKYA PANCHANG</span>
+          <div class="min-w-0">
+            <span id="astro-system-kicker" class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold block">VEDIC MOON (ROHINI PADA 1) &bull; VAKYA PANCHANG</span>
             <h2 id="astro-title" class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">Vrishabha (Taurus) Rashi</h2>
           </div>
         </div>
 
-        <div class="flex items-center gap-3 self-start md:self-auto flex-wrap">
-          <span id="astro-source-badge" class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">Source: GaneshaSpeaks</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
-          <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
-          <div class="px-4 py-2 rounded-2xl inner-panel text-center">
-            <div class="text-[12px] font-mono uppercase txt-muted">Lucky No<button type="button" class="dd-tip-btn" data-tip="Daily auspicious number published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
-            <div id="astro-lucky-num" class="text-lg font-mono font-bold txt-primary tabular-nums">8</div>
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">
+              <span id="astro-source-badge">Source: GaneshaSpeaks</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
+            </span>
+            <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           </div>
-          <div class="px-4 py-2 rounded-2xl inner-panel flex items-center gap-2.5">
-            <span id="astro-color-swatch" class="w-5 h-5 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
-            <div>
-              <div class="text-[12px] font-mono uppercase txt-muted">Lucky Color<button type="button" class="dd-tip-btn" data-tip="Daily auspicious colour published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
-              <div id="astro-lucky-color" class="text-sm font-semibold txt-primary leading-tight">Light Cream</div>
+          <div class="grid grid-cols-2 gap-2.5 w-full sm:w-auto items-stretch">
+            <div class="px-3.5 py-2 rounded-xl inner-panel flex flex-col justify-center text-center min-w-[92px]">
+              <div class="text-[12px] font-mono uppercase txt-muted whitespace-nowrap">Lucky No<button type="button" class="dd-tip-btn" data-tip="Daily auspicious number published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
+              <div id="astro-lucky-num" class="text-base font-mono font-bold txt-primary tabular-nums mt-0.5">8</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl inner-panel flex items-center gap-2.5 min-w-[140px]">
+              <span id="astro-color-swatch" class="w-4 h-4 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
+              <div class="min-w-0">
+                <div class="text-[12px] font-mono uppercase txt-muted whitespace-nowrap">Lucky Color<button type="button" class="dd-tip-btn" data-tip="Daily auspicious colour published by GaneshaSpeaks for the selected sign." aria-label="Info">i</button></div>
+                <div id="astro-lucky-color" class="text-sm font-semibold txt-primary leading-tight truncate mt-0.5">Light Cream</div>
+              </div>
             </div>
           </div>
         </div>

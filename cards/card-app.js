@@ -965,7 +965,7 @@
               <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[0].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[0].value}</strong></div>
               <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[1].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[1].value}</strong></div>
               <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[2].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[2].value}</strong></div>
-              <div><span class="block text-[12px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 block flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color:${astro.swatch}"></span>#${astro.luckyNum} • ${astro.luckyColor}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${astro.swatch}"></span>#${astro.luckyNum} • ${astro.luckyColor}</strong></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
