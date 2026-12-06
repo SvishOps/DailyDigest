@@ -703,7 +703,24 @@
               <div class="flex flex-wrap gap-1.5">
                 ${keys.map((k) => {
                   const item = assets[k];
-                  const itemReg = item?.regimeType || (typeof item?.changePct === 'number' ? (item.changePct >= 0.25 ? 'BULLISH' : item.changePct <= -0.25 ? 'BEARISH' : 'FLAT') : 'FLAT');
+                  const p = item?.regimeProbs || item?.regimeProbabilities?.regimeProbs;
+                  let itemReg = 'FLAT';
+                  if (p && typeof p.bullish === 'number' && typeof p.flat === 'number' && typeof p.bearish === 'number') {
+                    itemReg = (p.bullish >= p.flat && p.bullish >= p.bearish) ? 'BULLISH' : (p.bearish >= p.flat && p.bearish >= p.bullish) ? 'BEARISH' : 'FLAT';
+                  } else if (window.DailyDigestMetrics && typeof window.DailyDigestMetrics.computeRegimeProbabilities === 'function' && item) {
+                    const volNum = parseFloat(String(item.vol1d || '').replace(/[^0-9.]/g, '')) || 1.1;
+                    const res = window.DailyDigestMetrics.computeRegimeProbabilities({
+                      spotPrice: item.price,
+                      changePct: typeof item.changePct === 'number' ? item.changePct : 0,
+                      sessionLow: item.dayLow,
+                      sessionHigh: item.dayHigh,
+                      fgScore: item.fg,
+                      vol1dPct: volNum
+                    });
+                    itemReg = res?.regimeType || item.regimeType || 'FLAT';
+                  } else if (item?.regimeType === 'BULLISH' || item?.regimeType === 'FLAT' || item?.regimeType === 'BEARISH') {
+                    itemReg = item.regimeType;
+                  }
                   const toneMap = {
                     BULLISH: {
                       active: 'bg-emerald-500/25 border border-emerald-500/70 text-emerald-800 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/50',

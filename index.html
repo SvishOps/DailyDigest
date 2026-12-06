@@ -1772,20 +1772,28 @@
     }
 
     function getChipRegime(d) {
-      if (d?.regimeType === 'BULLISH' || d?.regimeType === 'FLAT' || d?.regimeType === 'BEARISH') return d.regimeType;
-      const p = d?.regimeProbs || d?.regimeProbabilities?.regimeProbs;
-      if (p && typeof p.bullish === 'number') {
+      if (!d) return 'FLAT';
+      const p = d.regimeProbs || d.regimeProbabilities?.regimeProbs;
+      if (p && typeof p.bullish === 'number' && typeof p.flat === 'number' && typeof p.bearish === 'number') {
         if (p.bullish >= p.flat && p.bullish >= p.bearish) return 'BULLISH';
         if (p.bearish >= p.flat && p.bearish >= p.bullish) return 'BEARISH';
         return 'FLAT';
       }
-      const chg = typeof d?.rawChangePct === 'number' ? d.rawChangePct : (typeof d?.changePct === 'number' ? d.changePct : null);
-      if (chg !== null) {
-        if (chg >= 0.25) return 'BULLISH';
-        if (chg <= -0.25) return 'BEARISH';
-        return 'FLAT';
+      if (window.DailyDigestMetrics && typeof window.DailyDigestMetrics.computeRegimeProbabilities === 'function') {
+        const volNum = parseFloat(String(d.vol1d || '').replace(/[^0-9.]/g, '')) || 1.1;
+        const chg = typeof d.rawChangePct === 'number' ? d.rawChangePct : (typeof d.changePct === 'number' ? d.changePct : (d.isPositive ? 0.8 : -0.8));
+        const res = window.DailyDigestMetrics.computeRegimeProbabilities({
+          spotPrice: d.price ?? d.usdPrice,
+          changePct: chg,
+          sessionLow: d.rawLow,
+          sessionHigh: d.rawHigh,
+          fgScore: d.fgScore,
+          vol1dPct: volNum
+        });
+        if (res?.regimeType) return res.regimeType;
       }
-      return d?.isPositive ? 'BULLISH' : 'BEARISH';
+      if (d.regimeType === 'BULLISH' || d.regimeType === 'FLAT' || d.regimeType === 'BEARISH') return d.regimeType;
+      return 'FLAT';
     }
 
     function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
