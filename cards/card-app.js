@@ -962,7 +962,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span><button type="button" class="dd-tip-btn" data-tip="Live daily horoscope fetched from GaneshaSpeaks. Panchang telemetry below is secondary transit metadata." aria-label="Info">i</button>
+                <span class="px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300">${astro.sourceLabel}</span>
                 <button type="button" id="standalone-astro-refresh" class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
                 <select id="standalone-astro-sign" class="px-3 py-2 rounded-xl text-xs font-mono inner-panel txt-primary cursor-pointer" style="color-scheme: ${isLight ? 'light' : 'dark'}">
                   ${ASTRO_SIGNS.map((s) => `<option value="${s.key}" ${s.key === currentSign ? 'selected' : ''}>${s.glyph} ${isVedic ? s.vedic : s.western}</option>`).join('')}
