@@ -475,13 +475,18 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
     const hasRealSummary = Boolean(summary && summary !== title && !(titlePrefix.length >= 15 && summary.toLowerCase().startsWith(titlePrefix)) && isEnglishText(summary));
     if (!hasRealSummary) {
       summary = `${tag} • ${relTime}`;
-    } else if (summary.length > 280) {
-      const cut = summary.slice(0, 277);
-      const lastPeriod = cut.lastIndexOf('. ');
-      const lastSpace = cut.lastIndexOf(' ');
-      summary = lastPeriod >= 140
-        ? cut.slice(0, lastPeriod + 1).trim()
-        : `${(lastSpace >= 140 ? cut.slice(0, lastSpace) : cut).trim()}...`;
+    } else if (summary.length > 175) {
+      const firstSentenceEnd = summary.search(/[.!?]\s+[A-Z0-9"']/);
+      if (firstSentenceEnd >= 45 && firstSentenceEnd <= 175) {
+        summary = summary.slice(0, firstSentenceEnd + 1).trim();
+      } else {
+        const cut = summary.slice(0, 172);
+        const lastPeriod = cut.lastIndexOf('. ');
+        const lastSpace = cut.lastIndexOf(' ');
+        summary = lastPeriod >= 60
+          ? cut.slice(0, lastPeriod + 1).trim()
+          : `${(lastSpace >= 60 ? cut.slice(0, lastSpace) : cut).trim()}...`;
+      }
     }
 
     items.push({
