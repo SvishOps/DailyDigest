@@ -472,11 +472,16 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
     let summary = decodeXmlEntities(descRaw);
     const titlePrefix = title.slice(0, 35).toLowerCase();
-    if (!summary || summary === title || (titlePrefix.length >= 15 && summary.toLowerCase().startsWith(titlePrefix)) || !isEnglishText(summary)) {
+    const hasRealSummary = Boolean(summary && summary !== title && !(titlePrefix.length >= 15 && summary.toLowerCase().startsWith(titlePrefix)) && isEnglishText(summary));
+    if (!hasRealSummary) {
       summary = `${tag} • ${relTime}`;
-    }
-    if (summary.length > 200) {
-      summary = `${summary.slice(0, 197).trim()}...`;
+    } else if (summary.length > 280) {
+      const cut = summary.slice(0, 277);
+      const lastPeriod = cut.lastIndexOf('. ');
+      const lastSpace = cut.lastIndexOf(' ');
+      summary = lastPeriod >= 140
+        ? cut.slice(0, lastPeriod + 1).trim()
+        : `${(lastSpace >= 140 ? cut.slice(0, lastSpace) : cut).trim()}...`;
     }
 
     items.push({
@@ -484,6 +489,7 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
       tag: tag.slice(0, 22),
       title,
       summary,
+      hasRealSummary,
       time: relTime,
       link: decodeXmlEntities(linkRaw),
       pubTs,
@@ -496,7 +502,7 @@ const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|s
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
 const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
-const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross)\b/i;
+const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
 
 function scoreNewsText(text, re) {
   const matches = text.match(re);
@@ -513,8 +519,8 @@ function scoreAndPickNews(pool, scoreRe, limit = 4) {
   source.sort((a, b) => {
     const ageHrsA = a.pubTs ? Math.max(0, (now - a.pubTs) / 3600000) : 72;
     const ageHrsB = b.pubTs ? Math.max(0, (now - b.pubTs) / 3600000) : 72;
-    const rankA = scoreNewsText(`${a.title} ${a.summary}`, scoreRe) * 2 - ageHrsA * 0.5;
-    const rankB = scoreNewsText(`${b.title} ${b.summary}`, scoreRe) * 2 - ageHrsB * 0.5;
+    const rankA = (a.hasRealSummary === false ? -10 : 0) + scoreNewsText(`${a.title} ${a.summary}`, scoreRe) * 2 - ageHrsA * 0.5;
+    const rankB = (b.hasRealSummary === false ? -10 : 0) + scoreNewsText(`${b.title} ${b.summary}`, scoreRe) * 2 - ageHrsB * 0.5;
     if (rankB !== rankA) return rankB - rankA;
     return (b.pubTs || 0) - (a.pubTs || 0);
   });
@@ -524,7 +530,7 @@ function scoreAndPickNews(pool, scoreRe, limit = 4) {
     if (out.length >= limit) break;
     if (seen.has(item.title)) continue;
     seen.add(item.title);
-    const { pubTs, ...rest } = item;
+    const { pubTs, hasRealSummary, ...rest } = item;
     out.push(rest);
   }
   return out;
