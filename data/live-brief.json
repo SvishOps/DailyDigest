@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-07T06:03:49.577Z",
+  "generatedAt": "2026-12-07T06:52:46.766Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
       "currency": "INR",
-      "price": 294.15,
+      "price": 293.5,
       "prevClose": 293.94,
-      "change": 0.21,
-      "changePct": 0.07,
+      "change": -0.44,
+      "changePct": -0.15,
       "dayLow": 292.78,
       "dayHigh": 294.54,
       "w52Low": 251.7,
       "w52High": 302.25,
-      "volume": 2722746,
-      "marketTime": "2026-12-07T06:03:46.000Z",
+      "volume": 3066184,
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -440,15 +440,526 @@
           "open": 293.93,
           "high": 294.54,
           "low": 292.78,
-          "close": 294.15
+          "close": 293.5
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
+        "bullish": 26,
         "flat": 42,
-        "bearish": 27
+        "bearish": 32
+      },
+      "regimeProbabilities": {
+        "regimeProbs": {
+          "bullish": 25,
+          "flat": 41,
+          "bearish": 34
+        },
+        "regimeType": "FLAT",
+        "bullishProb": 25,
+        "flatProb": 41,
+        "bearishProb": 34,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 25% | Bearish: 34%",
+        "driverLine": "Driven by -0.15% move (-0.2σ), mid-range spot, sentiment 55/100."
+      },
+      "support": [
+        293.01,
+        291.75,
+        289.01
+      ],
+      "resistance": [
+        294.47,
+        295.75,
+        298.99
+      ],
+      "vol": {
+        "vix": 15.16,
+        "tradingDays": 252,
+        "vol1dPct": 0.95,
+        "vol1wPct": 2.14,
+        "move1d": 2.8,
+        "move1w": 6.27,
+        "bandLow": 290.7,
+        "bandHigh": 296.3,
+        "bear": 289.1,
+        "base": 294.38,
+        "bull": 299.37,
+        "vol1dStr": "±0.95%",
+        "vol1dSub": "±₹2.80",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹6.27",
+        "volBandStr": "₹290.70 – ₹296.30",
+        "bearStr": "₹289.10",
+        "baseStr": "₹294.38",
+        "bullStr": "₹299.37"
+      },
+      "drivers": [
+        {
+          "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
+        },
+        {
+          "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
+        },
+        {
+          "title": "Gold retreats from over two-week high; Fed decision in focus",
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
+        }
+      ]
+    },
+    "SENSEXIETF": {
+      "symbol": "SENSEXIETF.BO",
+      "currency": "INR",
+      "price": 966.87,
+      "prevClose": 961.74,
+      "change": 5.13,
+      "changePct": 0.53,
+      "dayLow": 965.5,
+      "dayHigh": 972.78,
+      "w52Low": 965.5,
+      "w52High": 972.78,
+      "volume": 123,
+      "marketTime": "2026-12-07T06:28:39.000Z",
+      "candles": [
+        {
+          "time": "2026-09-07",
+          "open": 881.37,
+          "high": 881.73,
+          "low": 875.89,
+          "close": 877.76
+        },
+        {
+          "time": "2026-09-08",
+          "open": 875.88,
+          "high": 876.37,
+          "low": 871.08,
+          "close": 871.36
+        },
+        {
+          "time": "2026-09-09",
+          "open": 867.19,
+          "high": 867.59,
+          "low": 861.98,
+          "close": 861.98
+        },
+        {
+          "time": "2026-09-10",
+          "open": 861.73,
+          "high": 863.67,
+          "low": 860.07,
+          "close": 863.58
+        },
+        {
+          "time": "2026-09-11",
+          "open": 856.73,
+          "high": 863.74,
+          "low": 855.02,
+          "close": 862.18
+        },
+        {
+          "time": "2026-09-15",
+          "open": 868.96,
+          "high": 869.73,
+          "low": 853.1,
+          "close": 853.21
+        },
+        {
+          "time": "2026-09-16",
+          "open": 856.04,
+          "high": 859,
+          "low": 852.95,
+          "close": 857.05
+        },
+        {
+          "time": "2026-09-17",
+          "open": 855.27,
+          "high": 860.98,
+          "low": 855.06,
+          "close": 856.8
+        },
+        {
+          "time": "2026-09-18",
+          "open": 859.8,
+          "high": 861.57,
+          "low": 856.57,
+          "close": 856.57
+        },
+        {
+          "time": "2026-09-21",
+          "open": 859.34,
+          "high": 864.55,
+          "low": 858.41,
+          "close": 863.07
+        },
+        {
+          "time": "2026-09-22",
+          "open": 863.56,
+          "high": 865.15,
+          "low": 858.05,
+          "close": 859.27
+        },
+        {
+          "time": "2026-09-23",
+          "open": 860.64,
+          "high": 864.4,
+          "low": 860.08,
+          "close": 862.72
+        },
+        {
+          "time": "2026-09-24",
+          "open": 856.31,
+          "high": 857.35,
+          "low": 848.14,
+          "close": 848.33
+        },
+        {
+          "time": "2026-09-25",
+          "open": 847.7,
+          "high": 852.8,
+          "low": 847.15,
+          "close": 851.97
+        },
+        {
+          "time": "2026-09-28",
+          "open": 850.11,
+          "high": 850.18,
+          "low": 838.37,
+          "close": 839.01
+        },
+        {
+          "time": "2026-09-29",
+          "open": 837.42,
+          "high": 838.01,
+          "low": 830.85,
+          "close": 836.21
+        },
+        {
+          "time": "2026-09-30",
+          "open": 835.2,
+          "high": 842.36,
+          "low": 834.33,
+          "close": 835.65
+        },
+        {
+          "time": "2026-10-01",
+          "open": 832.33,
+          "high": 836.72,
+          "low": 821.96,
+          "close": 829.07
+        },
+        {
+          "time": "2026-10-05",
+          "open": 834.04,
+          "high": 837.4,
+          "low": 828.27,
+          "close": 834.52
+        },
+        {
+          "time": "2026-10-06",
+          "open": 835.97,
+          "high": 842.42,
+          "low": 834.55,
+          "close": 842.42
+        },
+        {
+          "time": "2026-10-07",
+          "open": 841.24,
+          "high": 841.86,
+          "low": 835.51,
+          "close": 837.47
+        },
+        {
+          "time": "2026-10-08",
+          "open": 837.81,
+          "high": 838.11,
+          "low": 822.36,
+          "close": 825.42
+        },
+        {
+          "time": "2026-10-09",
+          "open": 827.54,
+          "high": 837.83,
+          "low": 827.11,
+          "close": 835.56
+        },
+        {
+          "time": "2026-10-12",
+          "open": 839,
+          "high": 840.3,
+          "low": 826.38,
+          "close": 829.24
+        },
+        {
+          "time": "2026-10-13",
+          "open": 829.55,
+          "high": 842.17,
+          "low": 826.69,
+          "close": 842.03
+        },
+        {
+          "time": "2026-10-14",
+          "open": 842.21,
+          "high": 843.89,
+          "low": 836.78,
+          "close": 839.12
+        },
+        {
+          "time": "2026-10-15",
+          "open": 841.25,
+          "high": 856.98,
+          "low": 840.44,
+          "close": 856.81
+        },
+        {
+          "time": "2026-10-16",
+          "open": 857.1,
+          "high": 862.15,
+          "low": 853.32,
+          "close": 861.58
+        },
+        {
+          "time": "2026-10-19",
+          "open": 862.96,
+          "high": 862.97,
+          "low": 849.81,
+          "close": 851.47
+        },
+        {
+          "time": "2026-10-21",
+          "open": 857.06,
+          "high": 861.03,
+          "low": 844.28,
+          "close": 849.82
+        },
+        {
+          "time": "2026-10-22",
+          "open": 845.6,
+          "high": 849.95,
+          "low": 841.7,
+          "close": 844.51
+        },
+        {
+          "time": "2026-10-23",
+          "open": 849.31,
+          "high": 850.48,
+          "low": 835.33,
+          "close": 843.07
+        },
+        {
+          "time": "2026-10-26",
+          "open": 841.52,
+          "high": 848.63,
+          "low": 836.04,
+          "close": 848.63
+        },
+        {
+          "time": "2026-10-27",
+          "open": 847.22,
+          "high": 850.44,
+          "low": 843.71,
+          "close": 848.54
+        },
+        {
+          "time": "2026-10-28",
+          "open": 844.56,
+          "high": 847.7,
+          "low": 837.07,
+          "close": 844.48
+        },
+        {
+          "time": "2026-10-29",
+          "open": 844.73,
+          "high": 855.08,
+          "low": 843.74,
+          "close": 854.91
+        },
+        {
+          "time": "2026-10-30",
+          "open": 855.47,
+          "high": 861.73,
+          "low": 854.11,
+          "close": 858.47
+        },
+        {
+          "time": "2026-11-02",
+          "open": 866.75,
+          "high": 872.69,
+          "low": 864.45,
+          "close": 872.69
+        },
+        {
+          "time": "2026-11-03",
+          "open": 879.56,
+          "high": 886.81,
+          "low": 876.62,
+          "close": 886.81
+        },
+        {
+          "time": "2026-11-04",
+          "open": 886.06,
+          "high": 892.32,
+          "low": 883.2,
+          "close": 891.23
+        },
+        {
+          "time": "2026-11-05",
+          "open": 909.79,
+          "high": 916.23,
+          "low": 905.29,
+          "close": 914.39
+        },
+        {
+          "time": "2026-11-06",
+          "open": 915.58,
+          "high": 934.2,
+          "low": 911,
+          "close": 934.2
+        },
+        {
+          "time": "2026-11-09",
+          "open": 937.65,
+          "high": 937.79,
+          "low": 928.33,
+          "close": 935.1
+        },
+        {
+          "time": "2026-11-11",
+          "open": 948.27,
+          "high": 951.4,
+          "low": 938.69,
+          "close": 944.01
+        },
+        {
+          "time": "2026-11-12",
+          "open": 942.66,
+          "high": 949.16,
+          "low": 940.52,
+          "close": 944.38
+        },
+        {
+          "time": "2026-11-13",
+          "open": 943.49,
+          "high": 944.01,
+          "low": 937.2,
+          "close": 940.7
+        },
+        {
+          "time": "2026-11-16",
+          "open": 943.22,
+          "high": 949,
+          "low": 942.67,
+          "close": 946.61
+        },
+        {
+          "time": "2026-11-17",
+          "open": 947.14,
+          "high": 955.75,
+          "low": 946.46,
+          "close": 951.54
+        },
+        {
+          "time": "2026-11-18",
+          "open": 949.74,
+          "high": 952.08,
+          "low": 942.87,
+          "close": 945.77
+        },
+        {
+          "time": "2026-11-19",
+          "open": 946.26,
+          "high": 957.44,
+          "low": 941.93,
+          "close": 957.18
+        },
+        {
+          "time": "2026-11-20",
+          "open": 951.84,
+          "high": 968.9,
+          "low": 950.05,
+          "close": 967.54
+        },
+        {
+          "time": "2026-11-23",
+          "open": 973.33,
+          "high": 976.11,
+          "low": 949.97,
+          "close": 950.43
+        },
+        {
+          "time": "2026-11-25",
+          "open": 961.97,
+          "high": 974.21,
+          "low": 961.32,
+          "close": 967.75
+        },
+        {
+          "time": "2026-11-26",
+          "open": 971.94,
+          "high": 974.82,
+          "low": 965.63,
+          "close": 972.25
+        },
+        {
+          "time": "2026-11-27",
+          "open": 969.54,
+          "high": 971.76,
+          "low": 959.33,
+          "close": 960.84
+        },
+        {
+          "time": "2026-11-30",
+          "open": 968.22,
+          "high": 980.23,
+          "low": 965.78,
+          "close": 980.23
+        },
+        {
+          "time": "2026-12-01",
+          "open": 978.81,
+          "high": 979.79,
+          "low": 971.14,
+          "close": 974.03
+        },
+        {
+          "time": "2026-12-02",
+          "open": 969.34,
+          "high": 969.87,
+          "low": 959.41,
+          "close": 964.2
+        },
+        {
+          "time": "2026-12-03",
+          "open": 970,
+          "high": 970.5,
+          "low": 956.95,
+          "close": 961.17
+        },
+        {
+          "time": "2026-12-04",
+          "open": 964.81,
+          "high": 970.52,
+          "low": 956.5,
+          "close": 966.12
+        },
+        {
+          "time": "2026-12-07",
+          "open": 967.79,
+          "high": 969.89,
+          "low": 965.16,
+          "close": 966.87
+        }
+      ],
+      "isIndex": false,
+      "regimeType": "BULLISH",
+      "regimeProbs": {
+        "bullish": 45,
+        "flat": 35,
+        "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
@@ -464,578 +975,67 @@
         "primaryLabel": "Flat",
         "primaryProb": 39,
         "secondaryText": "Bullish: 37% | Bearish: 24%",
-        "driverLine": "Driven by +0.07% move (0.1σ), upper-range spot, sentiment 55/100."
+        "driverLine": "Driven by +0.53% move (0.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        293.82,
-        292.57,
-        291.12
+        965.78,
+        961.32,
+        956.95
       ],
       "resistance": [
-        294.47,
-        295.75,
-        298.99
+        968.9,
+        974.21,
+        979.79
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 2.79,
-        "move1w": 6.25,
-        "bandLow": 291.36,
-        "bandHigh": 296.94,
-        "bear": 289.74,
-        "base": 295.03,
-        "bull": 300.03,
+        "vol1wPct": 2.14,
+        "move1d": 9.23,
+        "move1w": 20.65,
+        "bandLow": 957.64,
+        "bandHigh": 976.1,
+        "bear": 952.37,
+        "base": 969.77,
+        "bull": 986.21,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹2.79",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹6.25",
-        "volBandStr": "₹291.36 – ₹296.94",
-        "bearStr": "₹289.74",
-        "baseStr": "₹295.03",
-        "bullStr": "₹300.03"
+        "vol1dSub": "±₹9.23",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹20.65",
+        "volBandStr": "₹957.64 – ₹976.10",
+        "bearStr": "₹952.37",
+        "baseStr": "₹969.77",
+        "bullStr": "₹986.21"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
-        }
-      ]
-    },
-    "SENSEXIETF": {
-      "symbol": "SENSEXIETF.BO",
-      "currency": "INR",
-      "price": 968.7,
-      "prevClose": 961.74,
-      "change": 6.96,
-      "changePct": 0.72,
-      "dayLow": 965.5,
-      "dayHigh": 972.78,
-      "w52Low": 965.5,
-      "w52High": 972.78,
-      "volume": 99,
-      "marketTime": "2026-12-07T05:30:44.000Z",
-      "candles": [
-        {
-          "time": "2026-09-07",
-          "open": 880.93,
-          "high": 881.29,
-          "low": 875.45,
-          "close": 877.32
-        },
-        {
-          "time": "2026-09-08",
-          "open": 875.45,
-          "high": 875.93,
-          "low": 870.64,
-          "close": 870.92
-        },
-        {
-          "time": "2026-09-09",
-          "open": 866.76,
-          "high": 867.16,
-          "low": 861.55,
-          "close": 861.55
-        },
-        {
-          "time": "2026-09-10",
-          "open": 861.3,
-          "high": 863.24,
-          "low": 859.64,
-          "close": 863.14
-        },
-        {
-          "time": "2026-09-11",
-          "open": 856.3,
-          "high": 863.31,
-          "low": 854.59,
-          "close": 861.75
-        },
-        {
-          "time": "2026-09-15",
-          "open": 868.52,
-          "high": 869.29,
-          "low": 852.67,
-          "close": 852.79
-        },
-        {
-          "time": "2026-09-16",
-          "open": 855.61,
-          "high": 858.57,
-          "low": 852.53,
-          "close": 856.62
-        },
-        {
-          "time": "2026-09-17",
-          "open": 854.85,
-          "high": 860.55,
-          "low": 854.63,
-          "close": 856.37
-        },
-        {
-          "time": "2026-09-18",
-          "open": 859.37,
-          "high": 861.14,
-          "low": 856.14,
-          "close": 856.14
-        },
-        {
-          "time": "2026-09-21",
-          "open": 858.91,
-          "high": 864.12,
-          "low": 857.97,
-          "close": 862.64
-        },
-        {
-          "time": "2026-09-22",
-          "open": 863.13,
-          "high": 864.71,
-          "low": 857.62,
-          "close": 858.84
-        },
-        {
-          "time": "2026-09-23",
-          "open": 860.21,
-          "high": 863.96,
-          "low": 859.65,
-          "close": 862.29
-        },
-        {
-          "time": "2026-09-24",
-          "open": 855.88,
-          "high": 856.92,
-          "low": 847.72,
-          "close": 847.91
-        },
-        {
-          "time": "2026-09-25",
-          "open": 847.28,
-          "high": 852.37,
-          "low": 846.72,
-          "close": 851.54
-        },
-        {
-          "time": "2026-09-28",
-          "open": 849.69,
-          "high": 849.75,
-          "low": 837.95,
-          "close": 838.59
-        },
-        {
-          "time": "2026-09-29",
-          "open": 837,
-          "high": 837.59,
-          "low": 830.43,
-          "close": 835.79
-        },
-        {
-          "time": "2026-09-30",
-          "open": 834.78,
-          "high": 841.93,
-          "low": 833.92,
-          "close": 835.23
-        },
-        {
-          "time": "2026-10-01",
-          "open": 831.92,
-          "high": 836.3,
-          "low": 821.55,
-          "close": 828.65
-        },
-        {
-          "time": "2026-10-05",
-          "open": 833.62,
-          "high": 836.98,
-          "low": 827.85,
-          "close": 834.1
-        },
-        {
-          "time": "2026-10-06",
-          "open": 835.55,
-          "high": 842,
-          "low": 834.13,
-          "close": 842
-        },
-        {
-          "time": "2026-10-07",
-          "open": 840.82,
-          "high": 841.43,
-          "low": 835.1,
-          "close": 837.05
-        },
-        {
-          "time": "2026-10-08",
-          "open": 837.39,
-          "high": 837.69,
-          "low": 821.95,
-          "close": 825.01
-        },
-        {
-          "time": "2026-10-09",
-          "open": 827.12,
-          "high": 837.41,
-          "low": 826.69,
-          "close": 835.14
-        },
-        {
-          "time": "2026-10-12",
-          "open": 838.58,
-          "high": 839.88,
-          "low": 825.96,
-          "close": 828.83
-        },
-        {
-          "time": "2026-10-13",
-          "open": 829.14,
-          "high": 841.74,
-          "low": 826.28,
-          "close": 841.61
-        },
-        {
-          "time": "2026-10-14",
-          "open": 841.79,
-          "high": 843.47,
-          "low": 836.36,
-          "close": 838.7
-        },
-        {
-          "time": "2026-10-15",
-          "open": 840.82,
-          "high": 856.55,
-          "low": 840.02,
-          "close": 856.38
-        },
-        {
-          "time": "2026-10-16",
-          "open": 856.67,
-          "high": 861.72,
-          "low": 852.89,
-          "close": 861.14
-        },
-        {
-          "time": "2026-10-19",
-          "open": 862.53,
-          "high": 862.53,
-          "low": 849.38,
-          "close": 851.05
-        },
-        {
-          "time": "2026-10-21",
-          "open": 856.64,
-          "high": 860.6,
-          "low": 843.86,
-          "close": 849.4
-        },
-        {
-          "time": "2026-10-22",
-          "open": 845.17,
-          "high": 849.52,
-          "low": 841.28,
-          "close": 844.09
-        },
-        {
-          "time": "2026-10-23",
-          "open": 848.89,
-          "high": 850.05,
-          "low": 834.91,
-          "close": 842.64
-        },
-        {
-          "time": "2026-10-26",
-          "open": 841.1,
-          "high": 848.21,
-          "low": 835.62,
-          "close": 848.21
-        },
-        {
-          "time": "2026-10-27",
-          "open": 846.8,
-          "high": 850.01,
-          "low": 843.29,
-          "close": 848.12
-        },
-        {
-          "time": "2026-10-28",
-          "open": 844.14,
-          "high": 847.27,
-          "low": 836.65,
-          "close": 844.05
-        },
-        {
-          "time": "2026-10-29",
-          "open": 844.31,
-          "high": 854.66,
-          "low": 843.31,
-          "close": 854.48
-        },
-        {
-          "time": "2026-10-30",
-          "open": 855.04,
-          "high": 861.3,
-          "low": 853.69,
-          "close": 858.04
-        },
-        {
-          "time": "2026-11-02",
-          "open": 866.32,
-          "high": 872.25,
-          "low": 864.01,
-          "close": 872.25
-        },
-        {
-          "time": "2026-11-03",
-          "open": 879.11,
-          "high": 886.37,
-          "low": 876.18,
-          "close": 886.37
-        },
-        {
-          "time": "2026-11-04",
-          "open": 885.62,
-          "high": 891.88,
-          "low": 882.76,
-          "close": 890.78
-        },
-        {
-          "time": "2026-11-05",
-          "open": 909.33,
-          "high": 915.78,
-          "low": 904.83,
-          "close": 913.93
-        },
-        {
-          "time": "2026-11-06",
-          "open": 915.13,
-          "high": 933.73,
-          "low": 910.54,
-          "close": 933.73
-        },
-        {
-          "time": "2026-11-09",
-          "open": 937.18,
-          "high": 937.32,
-          "low": 927.87,
-          "close": 934.63
-        },
-        {
-          "time": "2026-11-11",
-          "open": 947.8,
-          "high": 950.93,
-          "low": 938.22,
-          "close": 943.54
-        },
-        {
-          "time": "2026-11-12",
-          "open": 942.19,
-          "high": 948.68,
-          "low": 940.05,
-          "close": 943.9
-        },
-        {
-          "time": "2026-11-13",
-          "open": 943.01,
-          "high": 943.54,
-          "low": 936.73,
-          "close": 940.23
-        },
-        {
-          "time": "2026-11-16",
-          "open": 942.75,
-          "high": 948.52,
-          "low": 942.2,
-          "close": 946.14
-        },
-        {
-          "time": "2026-11-17",
-          "open": 946.67,
-          "high": 955.27,
-          "low": 945.99,
-          "close": 951.06
-        },
-        {
-          "time": "2026-11-18",
-          "open": 949.27,
-          "high": 951.6,
-          "low": 942.4,
-          "close": 945.3
-        },
-        {
-          "time": "2026-11-19",
-          "open": 945.78,
-          "high": 956.96,
-          "low": 941.46,
-          "close": 956.7
-        },
-        {
-          "time": "2026-11-20",
-          "open": 951.36,
-          "high": 968.41,
-          "low": 949.58,
-          "close": 967.05
-        },
-        {
-          "time": "2026-11-23",
-          "open": 972.84,
-          "high": 975.62,
-          "low": 949.49,
-          "close": 949.95
-        },
-        {
-          "time": "2026-11-25",
-          "open": 961.49,
-          "high": 973.72,
-          "low": 960.84,
-          "close": 967.27
-        },
-        {
-          "time": "2026-11-26",
-          "open": 971.45,
-          "high": 974.33,
-          "low": 965.15,
-          "close": 971.76
-        },
-        {
-          "time": "2026-11-27",
-          "open": 969.05,
-          "high": 971.27,
-          "low": 958.85,
-          "close": 960.36
-        },
-        {
-          "time": "2026-11-30",
-          "open": 967.73,
-          "high": 979.74,
-          "low": 965.29,
-          "close": 979.74
-        },
-        {
-          "time": "2026-12-01",
-          "open": 978.32,
-          "high": 979.3,
-          "low": 970.65,
-          "close": 973.54
-        },
-        {
-          "time": "2026-12-02",
-          "open": 968.85,
-          "high": 969.38,
-          "low": 958.93,
-          "close": 963.72
-        },
-        {
-          "time": "2026-12-03",
-          "open": 969.52,
-          "high": 970.02,
-          "low": 956.47,
-          "close": 960.69
-        },
-        {
-          "time": "2026-12-04",
-          "open": 964.32,
-          "high": 970.03,
-          "low": 956.02,
-          "close": 965.64
-        },
-        {
-          "time": "2026-12-07",
-          "open": 967.3,
-          "high": 969.4,
-          "low": 964.67,
-          "close": 968.7
-        }
-      ],
-      "isIndex": false,
-      "regimeType": "BULLISH",
-      "regimeProbs": {
-        "bullish": 52,
-        "flat": 31,
-        "bearish": 17
-      },
-      "regimeProbabilities": {
-        "regimeProbs": {
-          "bullish": 50,
-          "flat": 32,
-          "bearish": 18
-        },
-        "regimeType": "BULLISH",
-        "bullishProb": 50,
-        "flatProb": 32,
-        "bearishProb": 18,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 50,
-        "secondaryText": "Flat: 32% | Bearish: 18%",
-        "driverLine": "Driven by +0.72% move (0.8σ), mid-range spot, sentiment 55/100."
-      },
-      "support": [
-        967.59,
-        960.84,
-        956.47
-      ],
-      "resistance": [
-        970.02,
-        974.33,
-        979.3
-      ],
-      "vol": {
-        "vix": 15.08,
-        "tradingDays": 252,
-        "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 9.2,
-        "move1w": 20.58,
-        "bandLow": 959.5,
-        "bandHigh": 977.9,
-        "bear": 954.17,
-        "base": 971.61,
-        "bull": 988.07,
-        "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹9.20",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹20.58",
-        "volBandStr": "₹959.50 – ₹977.90",
-        "bearStr": "₹954.17",
-        "baseStr": "₹971.61",
-        "bullStr": "₹988.07"
-      },
-      "drivers": [
-        {
-          "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
-        },
-        {
-          "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
-        },
-        {
-          "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "BANKBEES": {
       "symbol": "BANKBEES.NS",
       "currency": "INR",
-      "price": 663.1,
+      "price": 661.7,
       "prevClose": 665.97,
-      "change": -2.87,
-      "changePct": -0.43,
+      "change": -4.27,
+      "changePct": -0.64,
       "dayLow": 661,
       "dayHigh": 669,
       "w52Low": 515.98,
       "w52High": 676.64,
-      "volume": 300648,
-      "marketTime": "2026-12-07T06:03:41.000Z",
+      "volume": 345309,
+      "marketTime": "2026-12-07T06:52:42.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -1462,31 +1462,31 @@
           "open": 669,
           "high": 669,
           "low": 661,
-          "close": 663.1
+          "close": 661.7
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 22,
-        "flat": 38,
-        "bearish": 40
+        "bullish": 19,
+        "flat": 34,
+        "bearish": 47
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 20,
-          "flat": 34,
-          "bearish": 46
+          "bullish": 15,
+          "flat": 27,
+          "bearish": 58
         },
         "regimeType": "BEARISH",
-        "bullishProb": 20,
-        "flatProb": 34,
-        "bearishProb": 46,
+        "bullishProb": 15,
+        "flatProb": 27,
+        "bearishProb": 58,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 34% | Bullish: 20%",
-        "driverLine": "Driven by -0.43% move (-0.5σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 58,
+        "secondaryText": "Flat: 27% | Bullish: 15%",
+        "driverLine": "Driven by -0.64% move (-0.7σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         661,
@@ -1494,59 +1494,59 @@
         652.4
       ],
       "resistance": [
-        664.09,
+        663.9,
         666.86,
         670
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 6.3,
-        "move1w": 14.09,
-        "bandLow": 656.8,
-        "bandHigh": 669.4,
-        "bear": 653.15,
-        "base": 665.09,
-        "bull": 676.36,
+        "vol1wPct": 2.14,
+        "move1d": 6.32,
+        "move1w": 14.13,
+        "bandLow": 655.38,
+        "bandHigh": 668.02,
+        "bear": 651.77,
+        "base": 663.69,
+        "bull": 674.93,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹6.30",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹14.09",
-        "volBandStr": "₹656.80 – ₹669.40",
-        "bearStr": "₹653.15",
-        "baseStr": "₹665.09",
-        "bullStr": "₹676.36"
+        "vol1dSub": "±₹6.32",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹14.13",
+        "volBandStr": "₹655.38 – ₹668.02",
+        "bearStr": "₹651.77",
+        "baseStr": "₹663.69",
+        "bullStr": "₹674.93"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "GOLDBEES": {
       "symbol": "GOLDBEES.NS",
       "currency": "INR",
-      "price": 105.07,
+      "price": 105.42,
       "prevClose": 102.56,
-      "change": 2.51,
-      "changePct": 2.45,
+      "change": 2.86,
+      "changePct": 2.79,
       "dayLow": 104.94,
       "dayHigh": 105.64,
       "w52Low": 99.88,
       "w52High": 148.14,
-      "volume": 25702611,
-      "marketTime": "2026-12-07T06:03:47.000Z",
+      "volume": 29045120,
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -1973,7 +1973,7 @@
           "open": 105.45,
           "high": 105.64,
           "low": 104.94,
-          "close": 105.07
+          "close": 105.42
         }
       ],
       "isIndex": false,
@@ -1997,7 +1997,7 @@
         "primaryLabel": "Bullish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +2.45% move (2.6σ), lower-range spot, sentiment 55/100."
+        "driverLine": "Driven by +2.79% move (2.9σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         104.94,
@@ -2005,59 +2005,59 @@
         102.08
       ],
       "resistance": [
-        105.22,
-        106.79,
+        105.64,
+        106.8,
         109.23
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 1,
-        "move1w": 2.23,
-        "bandLow": 104.07,
-        "bandHigh": 106.07,
-        "bear": 103.49,
-        "base": 105.39,
-        "bull": 107.17,
+        "vol1wPct": 2.14,
+        "move1d": 1.01,
+        "move1w": 2.25,
+        "bandLow": 104.41,
+        "bandHigh": 106.43,
+        "bear": 103.84,
+        "base": 105.74,
+        "bull": 107.53,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹1.00",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹2.23",
-        "volBandStr": "₹104.07 – ₹106.07",
-        "bearStr": "₹103.49",
-        "baseStr": "₹105.39",
-        "bullStr": "₹107.17"
+        "vol1dSub": "±₹1.01",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹2.25",
+        "volBandStr": "₹104.41 – ₹106.43",
+        "bearStr": "₹103.84",
+        "baseStr": "₹105.74",
+        "bullStr": "₹107.53"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "RELIANCE": {
       "symbol": "RELIANCE.NS",
       "currency": "INR",
-      "price": 1337.1,
+      "price": 1332.5,
       "prevClose": 1341.6,
-      "change": -4.5,
-      "changePct": -0.34,
+      "change": -9.1,
+      "changePct": -0.68,
       "dayLow": 1319.3,
       "dayHigh": 1348.8,
       "w52Low": 1152.2,
       "w52High": 1611.8,
-      "volume": 8023168,
-      "marketTime": "2026-12-07T06:03:46.000Z",
+      "volume": 9915679,
+      "marketTime": "2026-12-07T06:52:44.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -2484,91 +2484,91 @@
           "open": 1337.2,
           "high": 1348.8,
           "low": 1319.3,
-          "close": 1337.1
+          "close": 1332.5
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 24,
-        "flat": 39,
-        "bearish": 37
+        "bullish": 19,
+        "flat": 33,
+        "bearish": 48
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 25,
-          "flat": 40,
-          "bearish": 35
+          "bullish": 18,
+          "flat": 32,
+          "bearish": 50
         },
-        "regimeType": "FLAT",
-        "bullishProb": 25,
-        "flatProb": 40,
-        "bearishProb": 35,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 25% | Bearish: 35%",
-        "driverLine": "Driven by -0.34% move (-0.4σ), mid-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 18,
+        "flatProb": 32,
+        "bearishProb": 50,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 50,
+        "secondaryText": "Flat: 32% | Bullish: 18%",
+        "driverLine": "Driven by -0.68% move (-0.7σ), mid-range spot, sentiment 55/100."
       },
       "support": [
-        1335.07,
-        1327,
-        1319.3
+        1330.9,
+        1324,
+        1305.5
       ],
       "resistance": [
         1342.5,
         1348.8,
-        1355.34
+        1355.11
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 12.7,
-        "move1w": 28.4,
-        "bandLow": 1324.4,
-        "bandHigh": 1349.8,
-        "bear": 1317.04,
-        "base": 1341.11,
-        "bull": 1363.84,
+        "vol1wPct": 2.14,
+        "move1d": 12.73,
+        "move1w": 28.45,
+        "bandLow": 1319.77,
+        "bandHigh": 1345.23,
+        "bear": 1312.51,
+        "base": 1336.5,
+        "bull": 1359.15,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹12.70",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹28.40",
-        "volBandStr": "₹1,324.40 – ₹1,349.80",
-        "bearStr": "₹1,317.04",
-        "baseStr": "₹1,341.11",
-        "bullStr": "₹1,363.84"
+        "vol1dSub": "±₹12.73",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹28.45",
+        "volBandStr": "₹1,319.77 – ₹1,345.23",
+        "bearStr": "₹1,312.51",
+        "baseStr": "₹1,336.50",
+        "bullStr": "₹1,359.15"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "HDFCBANK": {
       "symbol": "HDFCBANK.NS",
       "currency": "INR",
-      "price": 861.9,
+      "price": 861.7,
       "prevClose": 862.1,
-      "change": -0.2,
-      "changePct": -0.02,
+      "change": -0.4,
+      "changePct": -0.05,
       "dayLow": 859.5,
       "dayHigh": 870.65,
       "w52Low": 669.2,
       "w52High": 1006.5,
-      "volume": 7198203,
-      "marketTime": "2026-12-07T06:03:42.000Z",
+      "volume": 8698126,
+      "marketTime": "2026-12-07T06:52:42.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -2995,31 +2995,31 @@
           "open": 866.85,
           "high": 870.65,
           "low": 859.5,
-          "close": 861.9
+          "close": 861.7
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
         "bullish": 28,
-        "flat": 44,
-        "bearish": 28
+        "flat": 43,
+        "bearish": 29
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 25,
-          "flat": 41,
-          "bearish": 34
+          "bullish": 24,
+          "flat": 40,
+          "bearish": 36
         },
         "regimeType": "FLAT",
-        "bullishProb": 25,
-        "flatProb": 41,
-        "bearishProb": 34,
+        "bullishProb": 24,
+        "flatProb": 40,
+        "bearishProb": 36,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 25% | Bearish: 34%",
-        "driverLine": "Driven by -0.02% move (-0.0σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 24% | Bearish: 36%",
+        "driverLine": "Driven by -0.05% move (-0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         859.5,
@@ -3027,59 +3027,59 @@
         850.1
       ],
       "resistance": [
-        864.02,
+        863.95,
         870.65,
         874.3
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 8.19,
-        "move1w": 18.31,
-        "bandLow": 853.71,
-        "bandHigh": 870.09,
-        "bear": 848.97,
-        "base": 864.49,
-        "bull": 879.14,
+        "vol1wPct": 2.14,
+        "move1d": 8.23,
+        "move1w": 18.4,
+        "bandLow": 853.47,
+        "bandHigh": 869.93,
+        "bear": 848.77,
+        "base": 864.29,
+        "bull": 878.93,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹8.19",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹18.31",
-        "volBandStr": "₹853.71 – ₹870.09",
-        "bearStr": "₹848.97",
-        "baseStr": "₹864.49",
-        "bullStr": "₹879.14"
+        "vol1dSub": "±₹8.23",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹18.40",
+        "volBandStr": "₹853.47 – ₹869.93",
+        "bearStr": "₹848.77",
+        "baseStr": "₹864.29",
+        "bullStr": "₹878.93"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "TCS": {
       "symbol": "TCS.NS",
       "currency": "INR",
-      "price": 2649.5,
+      "price": 2639.5,
       "prevClose": 2546,
-      "change": 103.5,
-      "changePct": 4.07,
+      "change": 93.5,
+      "changePct": 3.67,
       "dayLow": 2555.5,
       "dayHigh": 2650,
       "w52Low": 1976.8,
       "w52High": 3350,
-      "volume": 2879081,
-      "marketTime": "2026-12-07T06:03:46.000Z",
+      "volume": 3340672,
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -3506,7 +3506,7 @@
           "open": 2563,
           "high": 2650,
           "low": 2555.5,
-          "close": 2649.5
+          "close": 2639.5
         }
       ],
       "isIndex": false,
@@ -3530,67 +3530,67 @@
         "primaryLabel": "Bullish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +4.07% move (4.3σ), upper-range spot, sentiment 55/100."
+        "driverLine": "Driven by +3.67% move (3.9σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        2618.33,
+        2615,
         2563.1,
         2539.4
       ],
       "resistance": [
-        2689.24,
-        2728.99,
-        2781.98
+        2650,
+        2679.09,
+        2718.69
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 25.17,
-        "move1w": 56.28,
-        "bandLow": 2624.33,
-        "bandHigh": 2674.67,
-        "bear": 2609.76,
-        "base": 2657.45,
-        "bull": 2702.49,
+        "vol1wPct": 2.14,
+        "move1d": 25.21,
+        "move1w": 56.36,
+        "bandLow": 2614.29,
+        "bandHigh": 2664.71,
+        "bear": 2599.91,
+        "base": 2647.42,
+        "bull": 2692.29,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹25.17",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹56.28",
-        "volBandStr": "₹2,624.33 – ₹2,674.67",
-        "bearStr": "₹2,609.76",
-        "baseStr": "₹2,657.45",
-        "bullStr": "₹2,702.49"
+        "vol1dSub": "±₹25.21",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹56.36",
+        "volBandStr": "₹2,614.29 – ₹2,664.71",
+        "bearStr": "₹2,599.91",
+        "baseStr": "₹2,647.42",
+        "bullStr": "₹2,692.29"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "INFY": {
       "symbol": "INFY.NS",
       "currency": "INR",
-      "price": 1216.7,
+      "price": 1213.5,
       "prevClose": 1171.3,
-      "change": 45.4,
-      "changePct": 3.88,
+      "change": 42.2,
+      "changePct": 3.6,
       "dayLow": 1182.1,
       "dayHigh": 1217.7,
       "w52Low": 980.4,
       "w52High": 1728,
-      "volume": 7990868,
-      "marketTime": "2026-12-07T06:03:46.000Z",
+      "volume": 8936935,
+      "marketTime": "2026-12-07T06:52:38.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -4017,7 +4017,7 @@
           "open": 1183,
           "high": 1217.7,
           "low": 1182.1,
-          "close": 1216.7
+          "close": 1213.5
         }
       ],
       "isIndex": false,
@@ -4041,67 +4041,67 @@
         "primaryLabel": "Bullish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +3.88% move (4.1σ), upper-range spot, sentiment 55/100."
+        "driverLine": "Driven by +3.60% move (3.8σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        1205.5,
+        1204.43,
         1182.1,
         1163
       ],
       "resistance": [
-        1234.95,
-        1253.2,
-        1277.54
+        1217.7,
+        1231.7,
+        1249.91
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 11.56,
-        "move1w": 25.84,
-        "bandLow": 1205.14,
-        "bandHigh": 1228.26,
-        "bear": 1198.45,
-        "base": 1220.35,
-        "bull": 1241.03,
+        "vol1wPct": 2.14,
+        "move1d": 11.59,
+        "move1w": 25.91,
+        "bandLow": 1201.91,
+        "bandHigh": 1225.09,
+        "bear": 1195.3,
+        "base": 1217.14,
+        "bull": 1237.77,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹11.56",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹25.84",
-        "volBandStr": "₹1,205.14 – ₹1,228.26",
-        "bearStr": "₹1,198.45",
-        "baseStr": "₹1,220.35",
-        "bullStr": "₹1,241.03"
+        "vol1dSub": "±₹11.59",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹25.91",
+        "volBandStr": "₹1,201.91 – ₹1,225.09",
+        "bearStr": "₹1,195.30",
+        "baseStr": "₹1,217.14",
+        "bullStr": "₹1,237.77"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "ICICIBANK": {
       "symbol": "ICICIBANK.NS",
       "currency": "INR",
-      "price": 1653,
+      "price": 1650,
       "prevClose": 1663,
-      "change": -10,
-      "changePct": -0.6,
+      "change": -13,
+      "changePct": -0.78,
       "dayLow": 1645.1,
       "dayHigh": 1668,
       "w52Low": 1187.6,
       "w52High": 1685.1,
-      "volume": 2955565,
-      "marketTime": "2026-12-07T06:03:47.000Z",
+      "volume": 3666383,
+      "marketTime": "2026-12-07T06:52:44.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -4528,31 +4528,31 @@
           "open": 1663,
           "high": 1668,
           "low": 1645.1,
-          "close": 1653
+          "close": 1650
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 20,
-        "flat": 35,
-        "bearish": 45
+        "bullish": 17,
+        "flat": 31,
+        "bearish": 52
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 18,
-          "flat": 32,
-          "bearish": 50
+          "bullish": 15,
+          "flat": 26,
+          "bearish": 59
         },
         "regimeType": "BEARISH",
-        "bullishProb": 18,
-        "flatProb": 32,
-        "bearishProb": 50,
+        "bullishProb": 15,
+        "flatProb": 26,
+        "bearishProb": 59,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 50,
-        "secondaryText": "Flat: 32% | Bullish: 18%",
-        "driverLine": "Driven by -0.60% move (-0.6σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bullish: 15%",
+        "driverLine": "Driven by -0.78% move (-0.8σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         1645.1,
@@ -4560,59 +4560,59 @@
         1617
       ],
       "resistance": [
-        1655.37,
-        1667.4,
-        1685.1
+        1652,
+        1661.1,
+        1668
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 15.7,
-        "move1w": 35.11,
-        "bandLow": 1637.3,
-        "bandHigh": 1668.7,
-        "bear": 1628.21,
-        "base": 1657.96,
-        "bull": 1686.06,
+        "vol1wPct": 2.14,
+        "move1d": 15.76,
+        "move1w": 35.23,
+        "bandLow": 1634.24,
+        "bandHigh": 1665.76,
+        "bear": 1625.25,
+        "base": 1654.95,
+        "bull": 1683,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹15.70",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹35.11",
-        "volBandStr": "₹1,637.30 – ₹1,668.70",
-        "bearStr": "₹1,628.21",
-        "baseStr": "₹1,657.96",
-        "bullStr": "₹1,686.06"
+        "vol1dSub": "±₹15.76",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹35.23",
+        "volBandStr": "₹1,634.24 – ₹1,665.76",
+        "bearStr": "₹1,625.25",
+        "baseStr": "₹1,654.95",
+        "bullStr": "₹1,683.00"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "SBIN": {
       "symbol": "SBIN.NS",
       "currency": "INR",
-      "price": 1126,
+      "price": 1120.7,
       "prevClose": 1126.9,
-      "change": -0.9,
-      "changePct": -0.08,
-      "dayLow": 1119.4,
+      "change": -6.2,
+      "changePct": -0.55,
+      "dayLow": 1118.4,
       "dayHigh": 1131.6,
       "w52Low": 933.9,
       "w52High": 1234.7,
-      "volume": 2938514,
-      "marketTime": "2026-12-07T06:03:43.000Z",
+      "volume": 3566756,
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -5038,92 +5038,92 @@
           "time": "2026-12-07",
           "open": 1124.1,
           "high": 1131.6,
-          "low": 1119.4,
-          "close": 1126
+          "low": 1118.4,
+          "close": 1120.7
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 43,
-        "bearish": 30
+        "bullish": 20,
+        "flat": 36,
+        "bearish": 44
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 43,
-          "bearish": 29
+          "bullish": 17,
+          "flat": 31,
+          "bearish": 52
         },
-        "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 43,
-        "bearishProb": 29,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 28% | Bearish: 29%",
-        "driverLine": "Driven by -0.08% move (-0.1σ), mid-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 17,
+        "flatProb": 31,
+        "bearishProb": 52,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 52,
+        "secondaryText": "Flat: 31% | Bullish: 17%",
+        "driverLine": "Driven by -0.55% move (-0.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        1123.05,
-        1113.87,
+        1118.4,
+        1113.6,
         1106.8
       ],
       "resistance": [
+        1123.57,
         1131.6,
-        1136.8,
-        1142.65
+        1136.8
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
+        "vol1wPct": 2.14,
         "move1d": 10.7,
-        "move1w": 23.92,
-        "bandLow": 1115.3,
-        "bandHigh": 1136.7,
-        "bear": 1109.11,
-        "base": 1129.38,
-        "bull": 1148.52,
+        "move1w": 23.93,
+        "bandLow": 1110,
+        "bandHigh": 1131.4,
+        "bear": 1103.89,
+        "base": 1124.06,
+        "bull": 1143.11,
         "vol1dStr": "±0.95%",
         "vol1dSub": "±₹10.70",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹23.92",
-        "volBandStr": "₹1,115.30 – ₹1,136.70",
-        "bearStr": "₹1,109.11",
-        "baseStr": "₹1,129.38",
-        "bullStr": "₹1,148.52"
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹23.93",
+        "volBandStr": "₹1,110.00 – ₹1,131.40",
+        "bearStr": "₹1,103.89",
+        "baseStr": "₹1,124.06",
+        "bullStr": "₹1,143.11"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "ITC": {
       "symbol": "ITC.NS",
       "currency": "INR",
-      "price": 302.6,
+      "price": 301.85,
       "prevClose": 302.15,
-      "change": 0.45,
-      "changePct": 0.15,
-      "dayLow": 301.6,
+      "change": -0.3,
+      "changePct": -0.1,
+      "dayLow": 301.25,
       "dayHigh": 303.95,
       "w52Low": 252.8,
       "w52High": 409.5,
-      "volume": 2442469,
-      "marketTime": "2026-12-07T06:03:43.000Z",
+      "volume": 3193284,
+      "marketTime": "2026-12-07T06:52:38.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -5549,92 +5549,92 @@
           "time": "2026-12-07",
           "open": 303,
           "high": 303.95,
-          "low": 301.6,
-          "close": 302.6
+          "low": 301.25,
+          "close": 301.85
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 33,
-        "flat": 41,
-        "bearish": 26
+        "bullish": 27,
+        "flat": 43,
+        "bearish": 30
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 43,
-          "bearish": 26
+          "bullish": 24,
+          "flat": 39,
+          "bearish": 37
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 43,
-        "bearishProb": 26,
+        "bullishProb": 24,
+        "flatProb": 39,
+        "bearishProb": 37,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 31% | Bearish: 26%",
-        "driverLine": "Driven by +0.15% move (0.2σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 24% | Bearish: 37%",
+        "driverLine": "Driven by -0.10% move (-0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        301.8,
-        300.5,
-        298.5
+        301.25,
+        298.5,
+        296.65
       ],
       "resistance": [
-        303.5,
-        304.75,
+        302.35,
+        303.95,
         308.05
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 2.87,
-        "move1w": 6.43,
-        "bandLow": 299.73,
-        "bandHigh": 305.47,
-        "bear": 298.06,
-        "base": 303.51,
-        "bull": 308.65,
+        "vol1wPct": 2.14,
+        "move1d": 2.88,
+        "move1w": 6.45,
+        "bandLow": 298.97,
+        "bandHigh": 304.73,
+        "bear": 297.32,
+        "base": 302.76,
+        "bull": 307.89,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹2.87",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹6.43",
-        "volBandStr": "₹299.73 – ₹305.47",
-        "bearStr": "₹298.06",
-        "baseStr": "₹303.51",
-        "bullStr": "₹308.65"
+        "vol1dSub": "±₹2.88",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹6.45",
+        "volBandStr": "₹298.97 – ₹304.73",
+        "bearStr": "₹297.32",
+        "baseStr": "₹302.76",
+        "bullStr": "₹307.89"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "NIFTY50": {
       "symbol": "^NSEI",
       "currency": "INR",
-      "price": 25755.9,
+      "price": 25709.5,
       "prevClose": 25698.9,
-      "change": 57,
-      "changePct": 0.22,
-      "dayLow": 25688.4,
+      "change": 10.6,
+      "changePct": 0.04,
+      "dayLow": 25677,
       "dayHigh": 25796.45,
       "w52Low": 22179.9,
       "w52High": 26373.2,
       "volume": 0,
-      "marketTime": "2026-12-07T06:03:47.000Z",
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -6060,37 +6060,37 @@
           "time": "2026-12-07",
           "open": 25726.9,
           "high": 25796.45,
-          "low": 25688.4,
-          "close": 25755.9
+          "low": 25677,
+          "close": 25709.5
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 35,
-        "flat": 40,
-        "bearish": 25
+        "bullish": 30,
+        "flat": 43,
+        "bearish": 27
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
-          "flat": 39,
-          "bearish": 23
+          "bullish": 26,
+          "flat": 43,
+          "bearish": 31
         },
         "regimeType": "FLAT",
-        "bullishProb": 38,
-        "flatProb": 39,
-        "bearishProb": 23,
+        "bullishProb": 26,
+        "flatProb": 43,
+        "bearishProb": 31,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 39,
-        "secondaryText": "Bullish: 38% | Bearish: 23%",
-        "driverLine": "Driven by +0.22% move (0.2σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 43,
+        "secondaryText": "Bullish: 26% | Bearish: 31%",
+        "driverLine": "Driven by +0.04% move (0.0σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        25729.65,
-        25619,
-        25480.75
+        25677,
+        25565.9,
+        25457.15
       ],
       "resistance": [
         25796.45,
@@ -6098,54 +6098,54 @@
         26077.15
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 244.67,
-        "move1w": 547.1,
-        "bandLow": 25511.23,
-        "bandHigh": 26000.57,
-        "bear": 25369.56,
-        "base": 25833.17,
-        "bull": 26271.02,
+        "vol1wPct": 2.14,
+        "move1d": 245.52,
+        "move1w": 549.01,
+        "bandLow": 25463.98,
+        "bandHigh": 25955.02,
+        "bear": 25323.86,
+        "base": 25786.63,
+        "bull": 26223.69,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹244.67",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹547.10",
-        "volBandStr": "₹25,511.23 – ₹26,000.57",
-        "bearStr": "₹25,369.56",
-        "baseStr": "₹25,833.17",
-        "bullStr": "₹26,271.02"
+        "vol1dSub": "±₹245.52",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹549.01",
+        "volBandStr": "₹25,463.98 – ₹25,955.02",
+        "bearStr": "₹25,323.86",
+        "baseStr": "₹25,786.63",
+        "bullStr": "₹26,223.69"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "SENSEX": {
       "symbol": "^BSESN",
       "currency": "INR",
-      "price": 84062.79,
+      "price": 83861.93,
       "prevClose": 83796.94,
-      "change": 265.85,
-      "changePct": 0.32,
+      "change": 64.99,
+      "changePct": 0.08,
       "dayLow": 83713.42,
       "dayHigh": 84123.47,
       "w52Low": 71292.88,
       "w52High": 85883.5,
       "volume": 0,
-      "marketTime": "2026-12-07T05:48:47.000Z",
+      "marketTime": "2026-12-07T06:37:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -6572,91 +6572,91 @@
           "open": 83941.63,
           "high": 84123.47,
           "low": 83713.42,
-          "close": 84062.79
+          "close": 83861.93
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 38,
-        "flat": 39,
-        "bearish": 23
+        "bullish": 31,
+        "flat": 42,
+        "bearish": 27
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 47,
-          "flat": 34,
-          "bearish": 19
+          "bullish": 28,
+          "flat": 44,
+          "bearish": 28
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 47,
-        "flatProb": 34,
-        "bearishProb": 19,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 47,
-        "secondaryText": "Flat: 34% | Bearish: 19%",
-        "driverLine": "Driven by +0.32% move (0.3σ), upper-range spot, sentiment 55/100."
+        "regimeType": "FLAT",
+        "bullishProb": 28,
+        "flatProb": 44,
+        "bearishProb": 28,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 44,
+        "secondaryText": "Bullish: 28% | Bearish: 28%",
+        "driverLine": "Driven by +0.08% move (0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        83966.56,
+        83767,
         83380.75,
         83001.21
       ],
       "resistance": [
-        84176.95,
-        84551.74,
+        84037.96,
+        84498.21,
         84982.23
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 798.56,
-        "move1w": 1785.62,
-        "bandLow": 83264.23,
-        "bandHigh": 84861.35,
-        "bear": 82801.85,
-        "base": 84314.98,
-        "bull": 85744.05,
+        "vol1wPct": 2.14,
+        "move1d": 800.87,
+        "move1w": 1790.81,
+        "bandLow": 83061.06,
+        "bandHigh": 84662.8,
+        "bear": 82604,
+        "base": 84113.52,
+        "bull": 85539.17,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹798.56",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹1,785.62",
-        "volBandStr": "₹83,264.23 – ₹84,861.35",
-        "bearStr": "₹82,801.85",
-        "baseStr": "₹84,314.98",
-        "bullStr": "₹85,744.05"
+        "vol1dSub": "±₹800.87",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹1,790.81",
+        "volBandStr": "₹83,061.06 – ₹84,662.80",
+        "bearStr": "₹82,604.00",
+        "baseStr": "₹84,113.52",
+        "bullStr": "₹85,539.17"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "INDIAVIX": {
       "symbol": "^INDIAVIX",
       "currency": "INR",
-      "price": 15.08,
+      "price": 15.16,
       "prevClose": 15.06,
-      "change": 0.02,
-      "changePct": 0.13,
+      "change": 0.1,
+      "changePct": 0.65,
       "dayLow": 14,
       "dayHigh": 15.72,
       "w52Low": 8.86,
       "w52High": 28.91,
       "volume": 0,
-      "marketTime": "2026-12-07T06:03:47.000Z",
+      "marketTime": "2026-12-07T06:52:43.000Z",
       "candles": [
         {
           "time": "2026-09-07",
@@ -7083,35 +7083,35 @@
           "open": 15.06,
           "high": 15.72,
           "low": 13.99,
-          "close": 15.08
+          "close": 15.16
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 32,
-        "flat": 42,
-        "bearish": 26
+        "bullish": 49,
+        "flat": 33,
+        "bearish": 18
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 41,
-          "bearish": 24
+          "bullish": 54,
+          "flat": 30,
+          "bearish": 16
         },
-        "regimeType": "FLAT",
-        "bullishProb": 35,
-        "flatProb": 41,
-        "bearishProb": 24,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 35% | Bearish: 24%",
-        "driverLine": "Driven by +0.13% move (0.1σ), upper-range spot, sentiment 55/100."
+        "regimeType": "BULLISH",
+        "bullishProb": 54,
+        "flatProb": 30,
+        "bearishProb": 16,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 54,
+        "secondaryText": "Flat: 30% | Bearish: 16%",
+        "driverLine": "Driven by +0.65% move (0.7σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         15.04,
-        14.93,
+        14.96,
         14.59
       ],
       "resistance": [
@@ -7120,54 +7120,54 @@
         16.03
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
+        "vol1wPct": 2.14,
         "move1d": 0.14,
         "move1w": 0.32,
-        "bandLow": 14.94,
-        "bandHigh": 15.22,
-        "bear": 14.85,
-        "base": 15.13,
-        "bull": 15.38,
+        "bandLow": 15.02,
+        "bandHigh": 15.3,
+        "bear": 14.93,
+        "base": 15.21,
+        "bull": 15.46,
         "vol1dStr": "±0.95%",
         "vol1dSub": "±₹0.14",
-        "vol1wStr": "±2.12%",
+        "vol1wStr": "±2.14%",
         "vol1wSub": "±₹0.32",
-        "volBandStr": "₹14.94 – ₹15.22",
-        "bearStr": "₹14.85",
-        "baseStr": "₹15.13",
-        "bullStr": "₹15.38"
+        "volBandStr": "₹15.02 – ₹15.30",
+        "bearStr": "₹14.93",
+        "baseStr": "₹15.21",
+        "bullStr": "₹15.46"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     },
     "USDINR": {
       "symbol": "INR=X",
       "currency": "INR",
-      "price": 92.71,
+      "price": 92.74,
       "prevClose": 92.25,
-      "change": 0.46,
-      "changePct": 0.5,
-      "dayLow": 92.68,
+      "change": 0.48,
+      "changePct": 0.53,
+      "dayLow": 92.63,
       "dayHigh": 92.98,
       "w52Low": 85.86,
       "w52High": 97.05,
       "volume": 0,
-      "marketTime": "2026-12-07T06:03:45.000Z",
+      "marketTime": "2026-12-07T06:52:31.000Z",
       "candles": [
         {
           "time": "2026-09-06",
@@ -7628,76 +7628,76 @@
           "time": "2026-12-07",
           "open": 92.98,
           "high": 92.98,
-          "low": 92.68,
-          "close": 92.71
+          "low": 92.63,
+          "close": 92.74
         }
       ],
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 36,
-        "bearish": 21
+        "bullish": 45,
+        "flat": 35,
+        "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 34,
-          "flat": 41,
-          "bearish": 25
+          "bullish": 40,
+          "flat": 38,
+          "bearish": 22
         },
-        "regimeType": "FLAT",
-        "bullishProb": 34,
-        "flatProb": 41,
-        "bearishProb": 25,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 34% | Bearish: 25%",
-        "driverLine": "Driven by +0.50% move (0.5σ), lower-range spot, sentiment 55/100."
+        "regimeType": "BULLISH",
+        "bullishProb": 40,
+        "flatProb": 38,
+        "bearishProb": 22,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 38% | Bearish: 22%",
+        "driverLine": "Driven by +0.53% move (0.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        92.59,
+        92.63,
         92.21,
         91.62
       ],
       "resistance": [
-        92.81,
-        93.19,
-        93.58
+        92.98,
+        93.39,
+        93.91
       ],
       "vol": {
-        "vix": 15.08,
+        "vix": 15.16,
         "tradingDays": 252,
         "vol1dPct": 0.95,
-        "vol1wPct": 2.12,
-        "move1d": 0.88,
-        "move1w": 1.97,
-        "bandLow": 91.83,
-        "bandHigh": 93.59,
-        "bear": 91.32,
-        "base": 92.99,
-        "bull": 94.56,
+        "vol1wPct": 2.14,
+        "move1d": 0.89,
+        "move1w": 1.98,
+        "bandLow": 91.85,
+        "bandHigh": 93.63,
+        "bear": 91.35,
+        "base": 93.02,
+        "bull": 94.59,
         "vol1dStr": "±0.95%",
-        "vol1dSub": "±₹0.88",
-        "vol1wStr": "±2.12%",
-        "vol1wSub": "±₹1.97",
-        "volBandStr": "₹91.83 – ₹93.59",
-        "bearStr": "₹91.32",
-        "baseStr": "₹92.99",
-        "bullStr": "₹94.56"
+        "vol1dSub": "±₹0.89",
+        "vol1wStr": "±2.14%",
+        "vol1wSub": "±₹1.98",
+        "volBandStr": "₹91.85 – ₹93.63",
+        "bearStr": "₹91.35",
+        "baseStr": "₹93.02",
+        "bullStr": "₹94.59"
       },
       "drivers": [
         {
           "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase."
+          "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy."
         },
         {
           "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860."
+          "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns."
         },
         {
           "title": "Gold retreats from over two-week high; Fed decision in focus",
-          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to..."
+          "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment."
         }
       ]
     }
@@ -8216,7 +8216,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -8741,7 +8741,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -9266,7 +9266,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -9791,7 +9791,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -10316,7 +10316,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -10841,7 +10841,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -11366,7 +11366,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -11891,7 +11891,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -12416,7 +12416,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -12941,7 +12941,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -13466,7 +13466,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -13991,7 +13991,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -14537,7 +14537,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -15069,7 +15069,7 @@
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -15084,16 +15084,16 @@
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7272.25,
+      "price": 7277.5,
       "prevClose": 7305,
-      "change": -32.75,
-      "changePct": -0.45,
+      "change": -27.5,
+      "changePct": -0.38,
       "dayLow": 7264,
       "dayHigh": 7331,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 92811,
-      "marketTime": "2026-12-07T05:53:45.000Z",
+      "volume": 101210,
+      "marketTime": "2026-12-07T06:42:43.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -15541,31 +15541,31 @@
           "open": 7300,
           "high": 7331,
           "low": 7264,
-          "close": 7272.25
+          "close": 7277.5
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 23,
-        "flat": 39,
-        "bearish": 38
+        "bullish": 24,
+        "flat": 40,
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 19,
-          "flat": 33,
-          "bearish": 48
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
         "regimeType": "BEARISH",
-        "bullishProb": 19,
-        "flatProb": 33,
-        "bearishProb": 48,
+        "bullishProb": 21,
+        "flatProb": 36,
+        "bearishProb": 43,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 48,
-        "secondaryText": "Flat: 33% | Bullish: 19%",
-        "driverLine": "Driven by -0.45% move (-0.3σ), lower-range spot, sentiment 45/100."
+        "primaryProb": 43,
+        "secondaryText": "Flat: 36% | Bullish: 21%",
+        "driverLine": "Driven by -0.38% move (-0.3σ), lower-range spot, sentiment 45/100."
       },
       "support": [
         7264,
@@ -15573,35 +15573,35 @@
         7144.75
       ],
       "resistance": [
-        7289.08,
+        7290.83,
         7331,
-        7368.89
+        7369.15
       ],
       "vol": {
         "vix": 21.67,
         "tradingDays": 252,
         "vol1dPct": 1.37,
         "vol1wPct": 3.05,
-        "move1d": 99.27,
-        "move1w": 221.98,
-        "bandLow": 7172.98,
-        "bandHigh": 7371.52,
-        "bear": 7163.17,
-        "base": 7294.07,
-        "bull": 7417.7,
+        "move1d": 99.34,
+        "move1w": 222.14,
+        "bandLow": 7178.16,
+        "bandHigh": 7376.84,
+        "bear": 7168.34,
+        "base": 7299.33,
+        "bull": 7423.05,
         "vol1dStr": "±1.37%",
-        "vol1dSub": "±$99.27",
+        "vol1dSub": "±$99.34",
         "vol1wStr": "±3.05%",
-        "vol1wSub": "±$221.98",
-        "volBandStr": "$7,172.98 – $7,371.52",
-        "bearStr": "$7,163.17",
-        "baseStr": "$7,294.07",
-        "bullStr": "$7,417.70"
+        "vol1wSub": "±$222.14",
+        "volBandStr": "$7,178.16 – $7,376.84",
+        "bearStr": "$7,168.34",
+        "baseStr": "$7,299.33",
+        "bullStr": "$7,423.05"
       },
       "drivers": [
         {
           "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-          "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day."
+          "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day."
         },
         {
           "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
@@ -15618,16 +15618,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3780.2,
+      "price": 3790.4,
       "prevClose": 3783.3,
-      "change": -3.1,
-      "changePct": -0.08,
+      "change": 7.1,
+      "changePct": 0.19,
       "dayLow": 3778,
       "dayHigh": 3847.8,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 34949,
-      "marketTime": "2026-12-07T05:53:45.000Z",
+      "volume": 38013,
+      "marketTime": "2026-12-07T06:42:41.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -16075,39 +16075,39 @@
           "open": 3825.6,
           "high": 3847.8,
           "low": 3778,
-          "close": 3780.2
+          "close": 3790.4
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 28,
-        "flat": 43,
-        "bearish": 29
+        "bullish": 32,
+        "flat": 42,
+        "bearish": 26
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 22,
-          "flat": 38,
-          "bearish": 40
+          "bullish": 27,
+          "flat": 42,
+          "bearish": 31
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 22,
-        "flatProb": 38,
-        "bearishProb": 40,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 38% | Bullish: 22%",
-        "driverLine": "Driven by -0.08% move (-0.1σ), lower-range spot, sentiment 55/100."
+        "regimeType": "FLAT",
+        "bullishProb": 27,
+        "flatProb": 42,
+        "bearishProb": 31,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 42,
+        "secondaryText": "Bullish: 27% | Bearish: 31%",
+        "driverLine": "Driven by +0.19% move (0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        3763.65,
+        3778,
         3721.8,
         3662.9
       ],
       "resistance": [
-        3802,
+        3803.6,
         3821.8,
         3847.8
       ],
@@ -16116,26 +16116,26 @@
         "tradingDays": 252,
         "vol1dPct": 1.37,
         "vol1wPct": 3.05,
-        "move1d": 51.6,
-        "move1w": 115.39,
-        "bandLow": 3728.6,
-        "bandHigh": 3831.8,
-        "bear": 3723.5,
-        "base": 3791.54,
-        "bull": 3855.8,
+        "move1d": 51.74,
+        "move1w": 115.7,
+        "bandLow": 3738.66,
+        "bandHigh": 3842.14,
+        "bear": 3733.54,
+        "base": 3801.77,
+        "bull": 3866.21,
         "vol1dStr": "±1.37%",
-        "vol1dSub": "±$51.60",
+        "vol1dSub": "±$51.74",
         "vol1wStr": "±3.05%",
-        "vol1wSub": "±$115.39",
-        "volBandStr": "$3,728.60 – $3,831.80",
-        "bearStr": "$3,723.50",
-        "baseStr": "$3,791.54",
-        "bullStr": "$3,855.80"
+        "vol1wSub": "±$115.70",
+        "volBandStr": "$3,738.66 – $3,842.14",
+        "bearStr": "$3,733.54",
+        "baseStr": "$3,801.77",
+        "bullStr": "$3,866.21"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "GC=F is trading at $3,780.20 (-0.08%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "GC=F is trading at $3,790.40 (+0.19%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -16143,23 +16143,23 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $3,723.50 (LOSS -1.50% support) and $3,855.80 (BULL +2.00% resistance) around current $3,780.20 spot."
+          "summary": "Technical pivots sit at $3,733.54 (LOSS -1.50% support) and $3,866.21 (BULL +2.00% resistance) around current $3,790.40 spot."
         }
       ]
     },
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 93.01,
+      "price": 92.87,
       "prevClose": 91.63,
-      "change": 1.38,
-      "changePct": 1.51,
+      "change": 1.24,
+      "changePct": 1.35,
       "dayLow": 91.21,
       "dayHigh": 93.14,
       "w52Low": 58.72,
       "w52High": 126.1,
-      "volume": 1557,
-      "marketTime": "2026-12-07T05:52:58.000Z",
+      "volume": 1692,
+      "marketTime": "2026-12-07T06:41:35.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -16607,31 +16607,31 @@
           "open": 91.56,
           "high": 93.14,
           "low": 91.21,
-          "close": 93.01
+          "close": 92.87
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 61,
-        "flat": 24,
+        "bullish": 58,
+        "flat": 27,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 69,
-          "flat": 16,
+          "bullish": 65,
+          "flat": 20,
           "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 69,
-        "flatProb": 16,
+        "bullishProb": 65,
+        "flatProb": 20,
         "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 69,
-        "secondaryText": "Flat: 16% | Bearish: 15%",
-        "driverLine": "Driven by +1.51% move (1.1σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 65,
+        "secondaryText": "Flat: 20% | Bearish: 15%",
+        "driverLine": "Driven by +1.35% move (1.0σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         92.7,
@@ -16639,8 +16639,8 @@
         91.25
       ],
       "resistance": [
-        93.13,
-        93.52,
+        93.05,
+        93.48,
         94.14
       ],
       "vol": {
@@ -16649,25 +16649,25 @@
         "vol1dPct": 1.37,
         "vol1wPct": 3.05,
         "move1d": 1.27,
-        "move1w": 2.84,
-        "bandLow": 91.74,
-        "bandHigh": 94.28,
-        "bear": 91.61,
-        "base": 93.29,
-        "bull": 94.87,
+        "move1w": 2.83,
+        "bandLow": 91.6,
+        "bandHigh": 94.14,
+        "bear": 91.48,
+        "base": 93.15,
+        "bull": 94.73,
         "vol1dStr": "±1.37%",
         "vol1dSub": "±$1.27",
         "vol1wStr": "±3.05%",
-        "vol1wSub": "±$2.84",
-        "volBandStr": "$91.74 – $94.28",
-        "bearStr": "$91.61",
-        "baseStr": "$93.29",
-        "bullStr": "$94.87"
+        "vol1wSub": "±$2.83",
+        "volBandStr": "$91.60 – $94.14",
+        "bearStr": "$91.48",
+        "baseStr": "$93.15",
+        "bullStr": "$94.73"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "BZ=F is trading at $93.01 (+1.51%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "BZ=F is trading at $92.87 (+1.35%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -16675,23 +16675,23 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $91.61 (LOSS -1.50% support) and $94.87 (BULL +2.00% resistance) around current $93.01 spot."
+          "summary": "Technical pivots sit at $91.48 (LOSS -1.50% support) and $94.73 (BULL +2.00% resistance) around current $92.87 spot."
         }
       ]
     },
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 84.37,
+      "price": 84.2,
       "prevClose": 83.15,
-      "change": 1.22,
-      "changePct": 1.47,
+      "change": 1.05,
+      "changePct": 1.26,
       "dayLow": 82.83,
       "dayHigh": 84.49,
       "w52Low": 54.98,
       "w52High": 119.48,
-      "volume": 17010,
-      "marketTime": "2026-12-07T05:53:44.000Z",
+      "volume": 18842,
+      "marketTime": "2026-12-07T06:42:29.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -17139,40 +17139,40 @@
           "open": 83.37,
           "high": 84.49,
           "low": 82.83,
-          "close": 84.37
+          "close": 84.2
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 60,
-        "flat": 25,
+        "bullish": 57,
+        "flat": 28,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 68,
-          "flat": 17,
+          "bullish": 63,
+          "flat": 22,
           "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 68,
-        "flatProb": 17,
+        "bullishProb": 63,
+        "flatProb": 22,
         "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 68,
-        "secondaryText": "Flat: 17% | Bearish: 15%",
-        "driverLine": "Driven by +1.47% move (1.1σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 63,
+        "secondaryText": "Flat: 22% | Bearish: 15%",
+        "driverLine": "Driven by +1.26% move (0.9σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        84.14,
+        83.88,
         82.83,
         82.29
       ],
       "resistance": [
-        84.49,
-        84.85,
+        84.35,
+        84.77,
         85.95
       ],
       "vol": {
@@ -17181,25 +17181,25 @@
         "vol1dPct": 1.37,
         "vol1wPct": 3.05,
         "move1d": 1.15,
-        "move1w": 2.58,
-        "bandLow": 83.22,
-        "bandHigh": 85.52,
-        "bear": 83.1,
-        "base": 84.62,
-        "bull": 86.06,
+        "move1w": 2.57,
+        "bandLow": 83.05,
+        "bandHigh": 85.35,
+        "bear": 82.94,
+        "base": 84.45,
+        "bull": 85.88,
         "vol1dStr": "±1.37%",
         "vol1dSub": "±$1.15",
         "vol1wStr": "±3.05%",
-        "vol1wSub": "±$2.58",
-        "volBandStr": "$83.22 – $85.52",
-        "bearStr": "$83.10",
-        "baseStr": "$84.62",
-        "bullStr": "$86.06"
+        "vol1wSub": "±$2.57",
+        "volBandStr": "$83.05 – $85.35",
+        "bearStr": "$82.94",
+        "baseStr": "$84.45",
+        "bullStr": "$85.88"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "CL=F is trading at $84.37 (+1.47%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "CL=F is trading at $84.20 (+1.26%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -17207,23 +17207,23 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $83.10 (LOSS -1.50% support) and $86.06 (BULL +2.00% resistance) around current $84.37 spot."
+          "summary": "Technical pivots sit at $82.94 (LOSS -1.50% support) and $85.88 (BULL +2.00% resistance) around current $84.20 spot."
         }
       ]
     },
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 45.73,
+      "price": 46.02,
       "prevClose": 45.68,
-      "change": 0.05,
-      "changePct": 0.11,
+      "change": 0.34,
+      "changePct": 0.74,
       "dayLow": 45.67,
       "dayHigh": 47.42,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 13647,
-      "marketTime": "2026-12-07T05:53:41.000Z",
+      "volume": 15289,
+      "marketTime": "2026-12-07T06:42:42.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -17671,67 +17671,67 @@
           "open": 46.62,
           "high": 47.42,
           "low": 45.67,
-          "close": 45.73
+          "close": 46.02
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 42,
-        "bearish": 27
+        "bullish": 45,
+        "flat": 35,
+        "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 24,
-          "flat": 40,
-          "bearish": 36
+          "bullish": 37,
+          "flat": 39,
+          "bearish": 24
         },
         "regimeType": "FLAT",
-        "bullishProb": 24,
-        "flatProb": 40,
-        "bearishProb": 36,
+        "bullishProb": 37,
+        "flatProb": 39,
+        "bearishProb": 24,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 24% | Bearish: 36%",
-        "driverLine": "Driven by +0.11% move (0.1σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 37% | Bearish: 24%",
+        "driverLine": "Driven by +0.74% move (0.5σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        45.67,
+        45.68,
         44.6,
         44.32
       ],
       "resistance": [
-        45.81,
-        46.27,
-        47.42
+        46.37,
+        47.42,
+        47.62
       ],
       "vol": {
         "vix": 21.67,
         "tradingDays": 252,
         "vol1dPct": 1.37,
         "vol1wPct": 3.05,
-        "move1d": 0.62,
+        "move1d": 0.63,
         "move1w": 1.4,
-        "bandLow": 45.11,
-        "bandHigh": 46.35,
-        "bear": 45.04,
-        "base": 45.87,
-        "bull": 46.64,
+        "bandLow": 45.39,
+        "bandHigh": 46.65,
+        "bear": 45.33,
+        "base": 46.16,
+        "bull": 46.94,
         "vol1dStr": "±1.37%",
-        "vol1dSub": "±$0.62",
+        "vol1dSub": "±$0.63",
         "vol1wStr": "±3.05%",
         "vol1wSub": "±$1.40",
-        "volBandStr": "$45.11 – $46.35",
-        "bearStr": "$45.04",
-        "baseStr": "$45.87",
-        "bullStr": "$46.64"
+        "volBandStr": "$45.39 – $46.65",
+        "bearStr": "$45.33",
+        "baseStr": "$46.16",
+        "bullStr": "$46.94"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "SI=F is trading at $45.73 (+0.11%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "SI=F is trading at $46.02 (+0.74%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -17739,23 +17739,23 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $45.04 (LOSS -1.50% support) and $46.64 (BULL +2.00% resistance) around current $45.73 spot."
+          "summary": "Technical pivots sit at $45.33 (LOSS -1.50% support) and $46.94 (BULL +2.00% resistance) around current $46.02 spot."
         }
       ]
     },
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 3.529,
+      "price": 3.522,
       "prevClose": 3.584,
-      "change": -0.055,
-      "changePct": -1.53,
+      "change": -0.062,
+      "changePct": -1.73,
       "dayLow": 3.474,
       "dayHigh": 3.544,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 9003,
-      "marketTime": "2026-12-07T05:53:38.000Z",
+      "volume": 10235,
+      "marketTime": "2026-12-07T06:41:40.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -18203,34 +18203,34 @@
           "open": 3.49,
           "high": 3.544,
           "low": 3.474,
-          "close": 3.529
+          "close": 3.522
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 25,
-        "bearish": 60
+        "flat": 22,
+        "bearish": 63
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 16,
-          "flat": 30,
-          "bearish": 54
+          "bullish": 15,
+          "flat": 25,
+          "bearish": 60
         },
         "regimeType": "BEARISH",
-        "bullishProb": 16,
-        "flatProb": 30,
-        "bearishProb": 54,
+        "bullishProb": 15,
+        "flatProb": 25,
+        "bearishProb": 60,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 54,
-        "secondaryText": "Flat: 30% | Bullish: 16%",
-        "driverLine": "Driven by -1.53% move (-1.1σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 60,
+        "secondaryText": "Flat: 25% | Bullish: 15%",
+        "driverLine": "Driven by -1.73% move (-1.3σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        3.516,
+        3.513,
         3.474,
         3.454
       ],
@@ -18246,24 +18246,24 @@
         "vol1wPct": 3.05,
         "move1d": 0.048,
         "move1w": 0.108,
-        "bandLow": 3.481,
-        "bandHigh": 3.577,
-        "bear": 3.476,
-        "base": 3.54,
-        "bull": 3.6,
+        "bandLow": 3.474,
+        "bandHigh": 3.57,
+        "bear": 3.469,
+        "base": 3.533,
+        "bull": 3.592,
         "vol1dStr": "±1.37%",
         "vol1dSub": "±$0.048",
         "vol1wStr": "±3.05%",
         "vol1wSub": "±$0.108",
-        "volBandStr": "$3.481 – $3.577",
-        "bearStr": "$3.476",
-        "baseStr": "$3.540",
-        "bullStr": "$3.600"
+        "volBandStr": "$3.474 – $3.570",
+        "bearStr": "$3.469",
+        "baseStr": "$3.533",
+        "bullStr": "$3.592"
       },
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "NG=F is trading at $3.529 (-1.53%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "NG=F is trading at $3.522 (-1.73%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -18271,7 +18271,7 @@
         },
         {
           "title": "Technical Pivot",
-          "summary": "Technical pivots sit at $3.476 (LOSS -1.50% support) and $3.600 (BULL +2.00% resistance) around current $3.529 spot."
+          "summary": "Technical pivots sit at $3.469 (LOSS -1.50% support) and $3.592 (BULL +2.00% resistance) around current $3.522 spot."
         }
       ]
     },
@@ -18281,13 +18281,13 @@
       "price": 5.59,
       "prevClose": 5.58,
       "change": 0.01,
-      "changePct": 0.13,
+      "changePct": 0.26,
       "dayLow": 5.58,
       "dayHigh": 5.71,
       "w52Low": 5.21,
       "w52High": 6.83,
-      "volume": 8508,
-      "marketTime": "2026-12-07T05:53:40.000Z",
+      "volume": 9222,
+      "marketTime": "2026-12-07T06:42:41.000Z",
       "candles": [
         {
           "time": "2026-09-08",
@@ -18741,25 +18741,25 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 43,
-        "bearish": 26
+        "bullish": 34,
+        "flat": 41,
+        "bearish": 25
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 25,
-          "flat": 41,
-          "bearish": 34
+          "bullish": 26,
+          "flat": 42,
+          "bearish": 32
         },
         "regimeType": "FLAT",
-        "bullishProb": 25,
-        "flatProb": 41,
-        "bearishProb": 34,
+        "bullishProb": 26,
+        "flatProb": 42,
+        "bearishProb": 32,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 25% | Bearish: 34%",
-        "driverLine": "Driven by +0.13% move (0.1σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 42,
+        "secondaryText": "Bullish: 26% | Bearish: 32%",
+        "driverLine": "Driven by +0.26% move (0.2σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         5.58,
@@ -18795,7 +18795,7 @@
       "drivers": [
         {
           "title": "Macro & Flows",
-          "summary": "HG=F is trading at $5.59 (+0.13%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
+          "summary": "HG=F is trading at $5.59 (+0.26%), with Implied Vol at 21.67 pricing a ±1.37% 1-day implied move."
         },
         {
           "title": "Catalyst & Sentiment",
@@ -18813,10 +18813,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 47857,
-        "changePct": 8.94,
-        "marketCap": 962002558604.5195,
-        "volume24h": 45893700284.557846,
+        "price": 48202,
+        "changePct": 10.23,
+        "marketCap": 969822070188.5907,
+        "volume24h": 49389484686.91025,
         "candles": [
           {
             "time": "2026-09-08",
@@ -19444,13 +19444,13 @@
           {
             "time": "2026-12-07",
             "open": 46394.64,
-            "high": 47855.29,
+            "high": 48255.52,
             "low": 45856.26,
-            "close": 47912.47
+            "close": 48200.3
           }
         ],
         "dayLow": 45856.26,
-        "dayHigh": 47912.47,
+        "dayHigh": 48255.52,
         "regimeType": "BULLISH",
         "regimeProbs": {
           "bullish": 70,
@@ -19471,40 +19471,44 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +8.94% move (3.1σ), upper-range spot, sentiment 6/100."
+          "driverLine": "Driven by +10.23% move (3.6σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          47208.01,
+          47437.36,
           45856.26,
           41949.04
         ],
         "resistance": [
+          48255.52,
           53516.57,
-          57894.61,
-          59564.38
+          57909
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1377.72,
-          "move1w": 3645.11,
-          "bandLow": 46479.28,
-          "bandHigh": 49234.72,
-          "bear": 47139.15,
-          "base": 48000.57,
-          "bull": 48814.14,
+          "move1d": 1387.65,
+          "move1w": 3671.39,
+          "bandLow": 46814.35,
+          "bandHigh": 49589.65,
+          "bear": 47478.97,
+          "base": 48346.61,
+          "bull": 49166.04,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,377.72",
+          "vol1dSub": "±$1,387.65",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,645.11",
-          "volBandStr": "$46,479.28 – $49,234.72",
-          "bearStr": "$47,139.15",
-          "baseStr": "$48,000.57",
-          "bullStr": "$48,814.14"
+          "vol1wSub": "±$3,671.39",
+          "volBandStr": "$46,814.35 – $49,589.65",
+          "bearStr": "$47,478.97",
+          "baseStr": "$48,346.61",
+          "bullStr": "$49,166.04"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -19512,20 +19516,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1486.4,
-        "changePct": 7.06,
-        "marketCap": 181613074519.51062,
-        "volume24h": 15611970002.527952,
+        "price": 1490.79,
+        "changePct": 7.2,
+        "marketCap": 182410599698.56,
+        "volume24h": 15810368972.707312,
         "candles": [
           {
             "time": "2026-09-08",
@@ -20153,13 +20153,13 @@
           {
             "time": "2026-12-07",
             "open": 1431.05,
-            "high": 1491.03,
+            "high": 1493.68,
             "low": 1416.4,
-            "close": 1487.11
+            "close": 1490.3
           }
         ],
         "dayLow": 1416.4,
-        "dayHigh": 1491.03,
+        "dayHigh": 1493.68,
         "regimeType": "BULLISH",
         "regimeProbs": {
           "bullish": 70,
@@ -20180,40 +20180,44 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +7.06% move (2.5σ), upper-range spot, sentiment 6/100."
+          "driverLine": "Driven by +7.20% move (2.5σ), upper-range spot, sentiment 6/100."
         },
         "support": [
           1480.21,
-          1464.85,
+          1466.79,
           1416.4
         ],
         "resistance": [
-          1491.03,
+          1493.68,
           1623.73,
-          1645.52
+          1645.68
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 42.79,
-          "move1w": 113.21,
-          "bandLow": 1443.61,
-          "bandHigh": 1529.19,
-          "bear": 1464.1,
-          "base": 1490.86,
-          "bull": 1516.13,
+          "move1d": 42.92,
+          "move1w": 113.55,
+          "bandLow": 1447.87,
+          "bandHigh": 1533.71,
+          "bear": 1468.43,
+          "base": 1495.26,
+          "bull": 1520.61,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$42.79",
+          "vol1dSub": "±$42.92",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$113.21",
-          "volBandStr": "$1,443.61 – $1,529.19",
-          "bearStr": "$1,464.10",
-          "baseStr": "$1,490.86",
-          "bullStr": "$1,516.13"
+          "vol1wSub": "±$113.55",
+          "volBandStr": "$1,447.87 – $1,533.71",
+          "bearStr": "$1,468.43",
+          "baseStr": "$1,495.26",
+          "bullStr": "$1,520.61"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -20221,20 +20225,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 61.41,
-        "changePct": 4.5,
-        "marketCap": 36440932979.17811,
-        "volume24h": 4123334070.557445,
+        "price": 61.82,
+        "changePct": 5.49,
+        "marketCap": 36708705468.89501,
+        "volume24h": 4224749239.191892,
         "candles": [
           {
             "time": "2026-09-08",
@@ -20864,41 +20864,41 @@
             "open": 61.25,
             "high": 62.1,
             "low": 60.45,
-            "close": 61.47
+            "close": 61.76
           }
         ],
         "dayLow": 60.45,
         "dayHigh": 62.1,
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 66,
-          "flat": 19,
+          "bullish": 70,
+          "flat": 15,
           "bearish": 15
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 67,
-            "flat": 18,
+            "bullish": 70,
+            "flat": 15,
             "bearish": 15
           },
           "regimeType": "BULLISH",
-          "bullishProb": 67,
-          "flatProb": 18,
+          "bullishProb": 70,
+          "flatProb": 15,
           "bearishProb": 15,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 67,
-          "secondaryText": "Flat: 18% | Bearish: 15%",
-          "driverLine": "Driven by +4.50% move (1.6σ), mid-range spot, sentiment 6/100."
+          "primaryProb": 70,
+          "secondaryText": "Flat: 15% | Bearish: 15%",
+          "driverLine": "Driven by +5.49% move (1.9σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          61.34,
+          61.44,
           60.45,
           54.11
         ],
         "resistance": [
           62.1,
-          69.37,
+          69.38,
           69.65
         ],
         "vol": {
@@ -20906,23 +20906,27 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1.77,
-          "move1w": 4.68,
-          "bandLow": 59.64,
-          "bandHigh": 63.18,
-          "bear": 60.49,
-          "base": 61.59,
-          "bull": 62.64,
+          "move1d": 1.78,
+          "move1w": 4.71,
+          "bandLow": 60.04,
+          "bandHigh": 63.6,
+          "bear": 60.89,
+          "base": 62.01,
+          "bull": 63.06,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1.77",
+          "vol1dSub": "±$1.78",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$4.68",
-          "volBandStr": "$59.64 – $63.18",
-          "bearStr": "$60.49",
-          "baseStr": "$61.59",
-          "bullStr": "$62.64"
+          "vol1wSub": "±$4.71",
+          "volBandStr": "$60.04 – $63.60",
+          "bearStr": "$60.89",
+          "baseStr": "$62.01",
+          "bullStr": "$63.06"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -20930,20 +20934,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 461.74,
-        "changePct": 5.56,
-        "marketCap": 60679331166.23508,
-        "volume24h": 846193068.0106267,
+        "price": 463.9,
+        "changePct": 6.31,
+        "marketCap": 61065100900.011635,
+        "volume24h": 991274679.7213413,
         "candles": [
           {
             "time": "2026-09-08",
@@ -21573,7 +21573,7 @@
             "open": 458.68,
             "high": 464.53,
             "low": 455.54,
-            "close": 461.79
+            "close": 463.74
           }
         ],
         "dayLow": 455.54,
@@ -21598,40 +21598,44 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +5.56% move (1.9σ), upper-range spot, sentiment 6/100."
+          "driverLine": "Driven by +6.31% move (2.2σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          460.62,
+          461.27,
           455.54,
           416.63
         ],
         "resistance": [
           464.53,
           524.49,
-          539.29
+          539.39
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 13.29,
-          "move1w": 35.17,
-          "bandLow": 448.45,
-          "bandHigh": 475.03,
-          "bear": 454.81,
-          "base": 463.13,
-          "bull": 470.97,
+          "move1d": 13.35,
+          "move1w": 35.33,
+          "bandLow": 450.55,
+          "bandHigh": 477.25,
+          "bear": 456.94,
+          "base": 465.29,
+          "bull": 473.18,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$13.29",
+          "vol1dSub": "±$13.35",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$35.17",
-          "volBandStr": "$448.45 – $475.03",
-          "bearStr": "$454.81",
-          "baseStr": "$463.13",
-          "bullStr": "$470.97"
+          "vol1wSub": "±$35.33",
+          "volBandStr": "$450.55 – $477.25",
+          "bearStr": "$456.94",
+          "baseStr": "$465.29",
+          "bullStr": "$473.18"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -21639,20 +21643,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7841,
-        "changePct": 5.88,
-        "marketCap": 49748826855.34229,
-        "volume24h": 2015364954.1728003,
+        "price": 0.7928,
+        "changePct": 6.76,
+        "marketCap": 50353136818.29744,
+        "volume24h": 2064274544.7424169,
         "candles": [
           {
             "time": "2026-09-08",
@@ -22280,13 +22280,13 @@
           {
             "time": "2026-12-07",
             "open": 0.7701,
-            "high": 0.785,
+            "high": 0.7943,
             "low": 0.7645,
-            "close": 0.784
+            "close": 0.7925
           }
         ],
         "dayLow": 0.7645,
-        "dayHigh": 0.785,
+        "dayHigh": 0.7943,
         "regimeType": "BULLISH",
         "regimeProbs": {
           "bullish": 70,
@@ -22307,40 +22307,44 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +5.88% move (2.0σ), upper-range spot, sentiment 6/100."
+          "driverLine": "Driven by +6.76% move (2.3σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          0.7778,
+          0.7838,
           0.7645,
           0.7042
         ],
         "resistance": [
-          0.785,
+          0.7943,
           0.8694,
-          0.9085
+          0.9089
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.0226,
-          "move1w": 0.0597,
-          "bandLow": 0.7615,
-          "bandHigh": 0.8067,
-          "bear": 0.7723,
-          "base": 0.7865,
-          "bull": 0.7998,
+          "move1d": 0.0228,
+          "move1w": 0.0604,
+          "bandLow": 0.77,
+          "bandHigh": 0.8156,
+          "bear": 0.7809,
+          "base": 0.7952,
+          "bull": 0.8087,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.0226",
+          "vol1dSub": "±$0.0228",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0597",
-          "volBandStr": "$0.7615 – $0.8067",
-          "bearStr": "$0.7723",
-          "baseStr": "$0.7865",
-          "bullStr": "$0.7998"
+          "vol1wSub": "±$0.0604",
+          "volBandStr": "$0.7700 – $0.8156",
+          "bearStr": "$0.7809",
+          "baseStr": "$0.7952",
+          "bullStr": "$0.8087"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -22348,20 +22352,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0497,
-        "changePct": 9.37,
-        "marketCap": 7805610090.1290045,
-        "volume24h": 624009948.1613722,
+        "price": 0.0501,
+        "changePct": 9.68,
+        "marketCap": 7863171498.469481,
+        "volume24h": 638023772.8962249,
         "candles": [
           {
             "time": "2026-09-08",
@@ -22989,13 +22989,13 @@
           {
             "time": "2026-12-07",
             "open": 0.0491,
-            "high": 0.0501,
+            "high": 0.0503,
             "low": 0.0487,
-            "close": 0.0498
+            "close": 0.0501
           }
         ],
         "dayLow": 0.0487,
-        "dayHigh": 0.0501,
+        "dayHigh": 0.0503,
         "regimeType": "BULLISH",
         "regimeProbs": {
           "bullish": 70,
@@ -23016,17 +23016,17 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +9.37% move (3.3σ), upper-range spot, sentiment 6/100."
+          "driverLine": "Driven by +9.68% move (3.4σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          0.0495,
+          0.0497,
           0.0487,
           0.0449
         ],
         "resistance": [
-          0.0501,
-          0.0555,
-          0.0558
+          0.0503,
+          0.0556,
+          0.0562
         ],
         "vol": {
           "vix": 55,
@@ -23035,21 +23035,25 @@
           "vol1wPct": 7.62,
           "move1d": 0.0014,
           "move1w": 0.0038,
-          "bandLow": 0.0483,
-          "bandHigh": 0.0511,
-          "bear": 0.049,
-          "base": 0.0498,
-          "bull": 0.0507,
+          "bandLow": 0.0487,
+          "bandHigh": 0.0515,
+          "bear": 0.0493,
+          "base": 0.0503,
+          "bull": 0.0511,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0014",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0038",
-          "volBandStr": "$0.0483 – $0.0511",
-          "bearStr": "$0.0490",
-          "baseStr": "$0.0498",
-          "bullStr": "$0.0507"
+          "volBandStr": "$0.0487 – $0.0515",
+          "bearStr": "$0.0493",
+          "baseStr": "$0.0503",
+          "bullStr": "$0.0511"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -23057,20 +23061,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1296,
-        "changePct": 5.73,
-        "marketCap": 4872020845.365477,
-        "volume24h": 274055318.27781916,
+        "price": 0.1303,
+        "changePct": 6.57,
+        "marketCap": 4900999167.253062,
+        "volume24h": 296480265.7652986,
         "candles": [
           {
             "time": "2026-09-08",
@@ -23700,7 +23700,7 @@
             "open": 0.129,
             "high": 0.1313,
             "low": 0.1277,
-            "close": 0.1295
+            "close": 0.1302
           }
         ],
         "dayLow": 0.1277,
@@ -23725,12 +23725,12 @@
           "primaryLabel": "Bullish",
           "primaryProb": 70,
           "secondaryText": "Flat: 15% | Bearish: 15%",
-          "driverLine": "Driven by +5.73% move (2.0σ), mid-range spot, sentiment 6/100."
+          "driverLine": "Driven by +6.57% move (2.3σ), upper-range spot, sentiment 6/100."
         },
         "support": [
+          0.1297,
           0.1277,
-          0.1157,
-          0.1137
+          0.1157
         ],
         "resistance": [
           0.1313,
@@ -23742,23 +23742,27 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.0037,
+          "move1d": 0.0038,
           "move1w": 0.0099,
-          "bandLow": 0.1259,
-          "bandHigh": 0.1333,
-          "bear": 0.1277,
-          "base": 0.13,
-          "bull": 0.1322,
+          "bandLow": 0.1265,
+          "bandHigh": 0.1341,
+          "bear": 0.1283,
+          "base": 0.1307,
+          "bull": 0.1329,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.0037",
+          "vol1dSub": "±$0.0038",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0099",
-          "volBandStr": "$0.1259 – $0.1333",
-          "bearStr": "$0.1277",
-          "baseStr": "$0.1300",
-          "bullStr": "$0.1322"
+          "volBandStr": "$0.1265 – $0.1341",
+          "bearStr": "$0.1283",
+          "baseStr": "$0.1307",
+          "bullStr": "$0.1329"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -23766,20 +23770,16 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       },
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.65,
-        "changePct": 4.07,
-        "marketCap": 5863173434.00797,
-        "volume24h": 242645067.2546688,
+        "price": 7.67,
+        "changePct": 4.02,
+        "marketCap": 5881499634.589906,
+        "volume24h": 267687358.91878524,
         "candles": [
           {
             "time": "2026-09-08",
@@ -24422,19 +24422,19 @@
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 67,
-            "flat": 18,
+            "bullish": 68,
+            "flat": 17,
             "bearish": 15
           },
           "regimeType": "BULLISH",
-          "bullishProb": 67,
-          "flatProb": 18,
+          "bullishProb": 68,
+          "flatProb": 17,
           "bearishProb": 15,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 67,
-          "secondaryText": "Flat: 18% | Bearish: 15%",
-          "driverLine": "Driven by +4.07% move (1.4σ), upper-range spot, sentiment 6/100."
+          "primaryProb": 68,
+          "secondaryText": "Flat: 17% | Bearish: 15%",
+          "driverLine": "Driven by +4.02% move (1.4σ), upper-range spot, sentiment 6/100."
         },
         "support": [
           7.6133,
@@ -24451,23 +24451,27 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2202,
-          "move1w": 0.5827,
-          "bandLow": 7.4298,
-          "bandHigh": 7.8702,
-          "bear": 7.5353,
-          "base": 7.6729,
-          "bull": 7.803,
+          "move1d": 0.2208,
+          "move1w": 0.5842,
+          "bandLow": 7.4492,
+          "bandHigh": 7.8908,
+          "bear": 7.555,
+          "base": 7.693,
+          "bull": 7.8234,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2202",
+          "vol1dSub": "±$0.2208",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.5827",
-          "volBandStr": "$7.4298 – $7.8702",
-          "bearStr": "$7.5353",
-          "baseStr": "$7.6729",
-          "bullStr": "$7.8030"
+          "vol1wSub": "±$0.5842",
+          "volBandStr": "$7.4492 – $7.8908",
+          "bearStr": "$7.5550",
+          "baseStr": "$7.6930",
+          "bullStr": "$7.8234"
         },
         "drivers": [
+          {
+            "title": "BN254 explained: What Ethereum’s warning means for crypto",
+            "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way."
+          },
           {
             "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
             "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency."
@@ -24475,10 +24479,6 @@
           {
             "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
             "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning."
-          },
-          {
-            "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-            "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA."
           }
         ]
       }
@@ -24493,21 +24493,21 @@
     "us": {
       "tnx10y": 5.02,
       "tnxChangePct": -1.14,
-      "brent": 93.01,
-      "brentChangePct": 1.51,
-      "futuresDelta": -0.45
+      "brent": 92.87,
+      "brentChangePct": 1.35,
+      "futuresDelta": -0.38
     },
     "india": {
-      "giftNifty": 25755.9,
-      "giftNiftyChangePct": 0.22,
-      "usdInr": 92.71,
-      "brent": 93.01,
+      "giftNifty": 25709.5,
+      "giftNiftyChangePct": 0.04,
+      "usdInr": 92.74,
+      "brent": 92.87,
       "usSpyClose": 728.08,
       "usSpyChangePct": -1.5
     },
     "crypto": {
-      "usdInr": 92.71,
-      "btcInr": 4436822,
+      "usdInr": 92.74,
+      "btcInr": 4470253,
       "fearGreed": {
         "value": 6,
         "classification": "Extreme Fear",
@@ -24516,50 +24516,50 @@
     }
   },
   "marketDrivers": {
+    "india": [
+      {
+        "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
+        "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy.",
+        "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms",
+        "time": "58m ago"
+      },
+      {
+        "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+        "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns.",
+        "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html",
+        "time": "6h ago"
+      },
+      {
+        "title": "Gold retreats from over two-week high; Fed decision in focus",
+        "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment.",
+        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-retreats-from-over-two-week-high-fed-decision-in-focus/articleshow/136512629.cms",
+        "time": "5h ago"
+      }
+    ],
     "crypto": [
+      {
+        "title": "BN254 explained: What Ethereum’s warning means for crypto",
+        "summary": "Dozens of crypto protocols, networks and developer tools currently or previously relied on BN254 in some way.",
+        "link": "https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "time": "53m ago"
+      },
       {
         "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
         "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency.",
         "link": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "5h ago"
+        "time": "6h ago"
       },
       {
         "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
         "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning.",
         "link": "https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "6h ago"
-      },
-      {
-        "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-        "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks already known to the NSA.",
-        "link": "https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "time": "7h ago"
-      }
-    ],
-    "india": [
-      {
-        "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-        "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase.",
-        "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms",
-        "time": "9m ago"
-      },
-      {
-        "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-        "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860.",
-        "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html",
-        "time": "5h ago"
-      },
-      {
-        "title": "Gold retreats from over two-week high; Fed decision in focus",
-        "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to...",
-        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-retreats-from-over-two-week-high-fed-decision-in-focus/articleshow/136512629.cms",
-        "time": "4h ago"
       }
     ],
     "us": [
       {
         "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-        "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day.",
+        "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day.",
         "link": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
         "time": "2h ago"
       },
@@ -24567,7 +24567,7 @@
         "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
         "summary": "Modern China's first generation of entrepreneurs face a business transition test.",
         "link": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html",
-        "time": "5h ago"
+        "time": "6h ago"
       },
       {
         "title": "India wants to be a chip powerhouse. What's standing in its way?",
@@ -24597,7 +24597,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.285Z",
+        "fetchedAt": "2026-12-07T06:52:44.902Z",
         "luckyNumber": 8,
         "luckyColor": "Scarlet",
         "overall": "Passion will rule today. You may want to talk to him/her all day long, but there will be bills to pay, dear. A bit of balance will do no harm, says Ganesha. However, if you’ve decided to go the extra mile, make sure you’re wearing the right shoes.",
@@ -24610,7 +24610,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.281Z",
+        "fetchedAt": "2026-12-07T06:52:44.899Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will be indecisive today, which is not usually the case with you. Ganesha says this could lead you to indulge in speculation, which is not so bad unless you risk all your money in it. Besides, when it comes to matters of the heart, you must exercise a great deal of caution.",
@@ -24625,7 +24625,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.303Z",
+        "fetchedAt": "2026-12-07T06:52:44.927Z",
         "luckyNumber": 9,
         "luckyColor": "Light Olive Green",
         "overall": "Today may be the beginning of an exciting relationship, predicts Ganesha. You will feel oneness with words and actions, communicating with your colleagues with ease. The spot light at whichever party you go to will be following you as you will storm the place with your enthusiasm and charisma.",
@@ -24638,7 +24638,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.300Z",
+        "fetchedAt": "2026-12-07T06:52:44.925Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "This day your mind is likely to be blissfully drawn towards your personal friends and family members. Your warm and intimate relationships will stay uppermost in your mind and fill the day, not leaving room for anything else. Hanging out together with them will give you immense pleasure and contentment. You are not likely to spare any thought for responsibilities and duties. You’ll simply love to see your near and dear ones in high and happy spirits.",
@@ -24653,7 +24653,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.328Z",
+        "fetchedAt": "2026-12-07T06:52:44.953Z",
         "luckyNumber": 1,
         "luckyColor": "Light Lemon",
         "overall": "Your have a knack of giving a creative and artistic twist to all your work. As an entrepreneur, you will be no different. You attach great importance to innovation, and all your projects today validate this fact. Your time with your sweetheart will give you immense pleasure. Later in the day, you will have a gala time with your friends.",
@@ -24666,7 +24666,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.325Z",
+        "fetchedAt": "2026-12-07T06:52:44.951Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will become more emotional and sensitive today. Health, diet, career, job and such things will be on your mind and will give rise to mental stress and worry. You need to take care of your health and hygiene, says Ganesha.",
@@ -24681,7 +24681,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.348Z",
+        "fetchedAt": "2026-12-07T06:52:44.981Z",
         "luckyNumber": 2,
         "luckyColor": "Light White",
         "overall": "Your partner will be willing to do anything for you today. You ask for the moon, or anything under the Sun, and they will oblige. Even though they won’t be able to pluck the moon and stars from the sky, a special gesture from your partner is bound to send you to cloud nine. On the professional front, your negotiation skills will save your money from being swindled by others.",
@@ -24694,7 +24694,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.344Z",
+        "fetchedAt": "2026-12-07T06:52:44.988Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "For you Scorpios, love and intense passion are like a way of life. Today will not be any different, for you will put these on top priority, as you mark today’s planner. Well, there is no harm in it, till you know your boundaries. At work, take it easy, for if you fail to resist yourself from making a pass at someone attractive, you may land yourself in serious problems. Instead focus on your creative energies, and find fun in life’s simple pleasures.",
@@ -24709,7 +24709,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.375Z",
+        "fetchedAt": "2026-12-07T06:52:45.013Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Orange",
         "overall": "Everything comes with a price tag, and the price of success is hard work. So sweat it out, says Ganesha; it is in your stars today. You may feel as if you are being made to work extremely hard in order to meet your targets, and the dividends you get may not seem to justify the efforts. But that should not cause you anxiety and trouble. Remember that good things come only to those who are patient. So, it is wise to play a waiting game in partnership matters today, advises Ganesha.",
@@ -24722,7 +24722,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.362Z",
+        "fetchedAt": "2026-12-07T06:52:45.011Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will try to finish your tasks as per schedule and will also be able to earn well. You will benefit from the influence of high ranking officials. They will appreciate your dedication. A promotion may come your way. You will reap the rewards of your hard work, says Ganesha.",
@@ -24737,7 +24737,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.404Z",
+        "fetchedAt": "2026-12-07T06:52:45.041Z",
         "luckyNumber": 5,
         "luckyColor": "Deep Bottle Green",
         "overall": "You are most likely to hit the mark and accomplish what you set out to do today. Work pressures will have no bearing whatsoever on you. The secret, says Ganesha, is in being patient.",
@@ -24750,7 +24750,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.402Z",
+        "fetchedAt": "2026-12-07T06:52:45.036Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will be really very tough today, like a man of steel, but there is enough warmth in your heart. Forbearance, positivity and extremely artistic abilities will predominate. Ganesha advises you to pursue the arts in your studies. Your deep insight into life will help you in serving society in a better way.",
@@ -24765,7 +24765,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.420Z",
+        "fetchedAt": "2026-12-07T06:52:45.068Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Soft Green",
         "overall": "Remember back when you were a kid? Maybe you don’t, not everything at least. But don’t worry, today, in all probability, you shall have a new revelation about your childhood. At work, you will demonstrate exactly who you are through your intelligence. In this same honest vein, you will express your sincerest feelings and emotions to your loved ones, says Ganesha.",
@@ -24778,7 +24778,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.423Z",
+        "fetchedAt": "2026-12-07T06:52:45.062Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha says that you will be able to attain a huge benefit because of your nature to take chances. Higher ups in the office will take notice of your skills and ability to work well. Seniors in your office will promote and inspire you to give your best Ganesha says this is not a good time to get into a direct fight with anyone since it will lead to more problems and issues.",
@@ -24793,7 +24793,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.445Z",
+        "fetchedAt": "2026-12-07T06:52:45.089Z",
         "luckyNumber": 4,
         "luckyColor": "Maroon",
         "overall": "You will gain new admiration as a manager of human resources. In business, long overdue financial arrears may return. At the end of the day, you shall be satisfied with the way you balanced work and home, says Ganesha.",
@@ -24806,7 +24806,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.441Z",
+        "fetchedAt": "2026-12-07T06:52:45.091Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Nothing much to do today, as you are lost in thoughts. Bouts of depression may make you feel lonely. Meditation, yoga or listening to soft music may bring some respite to your disturbed mind. According to Ganesha, there’s light at the end of every tunnel; be hopeful.",
@@ -24821,7 +24821,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.465Z",
+        "fetchedAt": "2026-12-07T06:52:45.116Z",
         "luckyNumber": 3,
         "luckyColor": "Royal Blue",
         "overall": "Actions speaking louder than words could never have been truer for you than it is today. Let the force of your actions do the talking. You may find yourself working on personality development and self-improvement later in the day. While some of your actions will be channelled to renovating your abode, still others may initiate constructing your dream home.",
@@ -24834,7 +24834,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.468Z",
+        "fetchedAt": "2026-12-07T06:52:45.114Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "A balanced day is in store today. Find yourself as much at home as at your desk. You may engage in a time of fun and games with your buddies. But when it comes to family, something more practical, like re-arranging your house, is on the cards.",
@@ -24849,7 +24849,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.490Z",
+        "fetchedAt": "2026-12-07T06:52:45.141Z",
         "luckyNumber": 8,
         "luckyColor": "Dark Brown",
         "overall": "The pace and meticulousness with which you deal with work will leave your colleagues and subordinates in awe, says Ganesha. People will look up to you and respect you for your ability to handle efficiently the cumbersome work that seems deadening to most other people. Your boss will be just as impressed and may reward you for your efforts. Fun and entertainment await you in the evening.",
@@ -24862,7 +24862,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.485Z",
+        "fetchedAt": "2026-12-07T06:52:45.139Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "If you are an engineer, you will consider about investing your money in your dream project or a business venture. For sports person, today will be a favourable day for health and wealth, foresees Ganesha. Make every step ahead wisely, otherwise you will have much to regret when something goes wrong. Socially, you will build a stronger reputation, says Ganesha.",
@@ -24877,7 +24877,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.505Z",
+        "fetchedAt": "2026-12-07T06:52:45.167Z",
         "luckyNumber": 7,
         "luckyColor": "Indigo",
         "overall": "If you’re a boss — at work or at home — you may not feel like one today. Your workload will be back-breaking. However, Ganesha says it will pay off very soon. Your competency will inspire subordinates, and your reputation will be augmented by your committed approach.",
@@ -24890,7 +24890,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.507Z",
+        "fetchedAt": "2026-12-07T06:52:45.164Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "One way or the other, money matters will be the highlight of the day. Working environment at your office will be better than before. Be prepared to work harder as today your bosses may assign you some new projects, foresees Ganesha. Travelling is on the cards for you.",
@@ -24905,7 +24905,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-07",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.525Z",
+        "fetchedAt": "2026-12-07T06:52:45.190Z",
         "luckyNumber": 3,
         "luckyColor": "Light Sea Green",
         "overall": "It is a good day for you, since all the projects you take up today will reach a satisfactory conclusion. However, this does not mean that you will not be strung out, a fact you would do well to keep hidden, lest your competitors try to take advantage of it, says Ganesha.",
@@ -24918,7 +24918,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-08",
         "stale": false,
-        "fetchedAt": "2026-12-07T06:03:48.522Z",
+        "fetchedAt": "2026-12-07T06:52:45.188Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "To get away from your daily tasks you will concentrate on entertainment, fun and rest today. You will feel like a free bird today. In all this also some important task will need your attention today. Ganesha says you feel nice as things around you change.",
@@ -24954,9 +24954,9 @@
       {
         "cat": "WORLD",
         "tag": "BBC WORLD",
-        "title": "'Russia hates the UK', Zelensky warns during UK visit",
-        "summary": "Ukraine's President said Russia will increase its hybrid attacks on the UK, especially its financial centre - London.",
-        "time": "15m ago",
+        "title": "'They hate you,' Zelensky warns UK about Russia",
+        "summary": "During a visit to the UK Ukraine's president says Russia will increase its hybrid attacks, especially on its financial markets.",
+        "time": "1h ago",
         "link": "https://www.bbc.co.uk/news/articles/crwy4j7yvw4do?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -24964,22 +24964,22 @@
         "tag": "NPR WORLD",
         "title": "Israel's Gadi Eisenkot announces formation of government",
         "summary": "Israel's Gadi Eisenkot tells President Herzog he has formed a coalition and is ready to seek Knesset approval, paving the way to become Israel's 15th prime minister.",
-        "time": "7h ago",
+        "time": "8h ago",
         "link": "https://www.npr.org/2026/12/06/nx-s1-6065501/israels-gadi-eisenkot-announces-formation-of-government"
       },
       {
         "cat": "WORLD",
         "tag": "AL JAZEERA",
-        "title": "Context as Eisenkot says he has formed a new government in Israel",
-        "summary": "Gadi Eisenkot says he is ready to present a new government to Israel’s parliament, potentially ending Netanyahu's rule.",
-        "time": "5h ago",
-        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/7/context-as-eisenkot-says-he-has-formed-a-new-government-in-israel?traffic_source=rss"
+        "title": "Malaysia sends migrants back to war-torn Myanmar",
+        "summary": "Malaysia has begun a second round of repatriations to war-torn Myanmar.",
+        "time": "34m ago",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/7/malaysia-sends-migrants-back-to-war-torn-myanmar?traffic_source=rss"
       },
       {
         "cat": "WORLD",
         "tag": "BBC WORLD",
         "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-        "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day.",
+        "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day.",
         "time": "2h ago",
         "link": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss"
       }
@@ -24990,15 +24990,23 @@
         "tag": "CNBC",
         "title": "Wall Street is no longer going to sleep. What does that mean for global investors?",
         "summary": "The battle for global capital is not confined to traditional market hours anymore, as U.S. stock exchanges extend trading to reach investors across time zones.",
-        "time": "1h ago",
+        "time": "2h ago",
         "link": "https://www.cnbc.com/2026/12/07/nasdaq-nyse-arca-23-5-trading-impact.html"
+      },
+      {
+        "cat": "US",
+        "tag": "CNBC",
+        "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
+        "summary": "China’s vast carbon emissions and its enormous push into green technology paint a complex picture.",
+        "time": "5m ago",
+        "link": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html"
       },
       {
         "cat": "US",
         "tag": "CNBC",
         "title": "Elon Musk’s ‘solar tool shop’ deal could push SpaceX supplier 249% higher, Deutsche Bank says",
         "summary": "Deutsche Bank sees 249% upside for an engineering company which won a SpaceX order for solar-cell manufacturing equipment.",
-        "time": "4m ago",
+        "time": "43m ago",
         "link": "https://www.cnbc.com/2026/12/07/singulus-spacex-solar-deutsche.html"
       },
       {
@@ -25006,16 +25014,8 @@
         "tag": "CNBC",
         "title": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
         "summary": "The U.S. disabled a commercial tanker for trying to breach its blockade of Iranian ports, as Gulf mediators struggled to revive stalled peace talks.",
-        "time": "3h ago",
+        "time": "4h ago",
         "link": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html"
-      },
-      {
-        "cat": "US",
-        "tag": "CNBC",
-        "title": "TikTok's $300 million settlement reportedly used for Trump's D.C. makeover, NYT says",
-        "summary": "The payment was reportedly routed to a National Park Service account as lawmakers press for answers over hundreds of millions in undisclosed donations.",
-        "time": "15m ago",
-        "link": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html"
       }
     ],
     "india": [
@@ -25023,67 +25023,67 @@
         "cat": "INDIA",
         "tag": "ET MARKETS",
         "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
-        "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy. Currently trading at 92.82450, up from the previous close of 92.97, the rupee reflects a marginal increase.",
-        "time": "9m ago",
+        "summary": "The Indian rupee is exhibiting impressive stability following a decrease in anticipated US interest rate increases and adjustments in RBI's monetary policy.",
+        "time": "58m ago",
         "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms"
       },
       {
         "cat": "INDIA",
-        "tag": "LIVEMINT",
-        "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
-        "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns. Indian benchmarks rose last week following an RBI rate hike. Analysts see key Nifty support at 25,500 and resistance near 25,800–25,860.",
-        "time": "5h ago",
-        "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html"
+        "tag": "ET MARKETS",
+        "title": "Global Markets: 5 key triggers investors will track this week",
+        "summary": "Global markets brace for key central bank rate decisions, inflation data and China’s economic indicators, while AI valuation concerns, technology stock volatility and...",
+        "time": "56m ago",
+        "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/global-markets-5-key-triggers-investors-will-track-this-week/slideshow/136516838.cms"
       },
       {
         "cat": "INDIA",
         "tag": "THE HINDU",
         "title": "Invest Telangana Global Summit in Hyderabad LIVE: CM Revanth Reddy will unveil 13 new policies",
         "summary": "Union Defence Minister Rajnath Singh will visit the Telangana Pavilion and inaugurate the ‘Experience Telangana’ exhibition along with the Chief Minister",
-        "time": "6m ago",
+        "time": "5m ago",
         "link": "https://www.thehindu.com/news/national/telangana/invest-telangana-global-summit-hyderabad-live-updates-december-7-2026/article71785729.ece"
       },
       {
         "cat": "INDIA",
-        "tag": "ET MARKETS",
-        "title": "Gold retreats from over two-week high; Fed decision in focus",
-        "summary": "Gold prices dipped by 0.8% to $3,759.57 per ounce after recently reaching a two-week peak, reflecting cautious investor sentiment. With the upcoming US Federal Open Market Committee meeting looming, analysts anticipate a 95% likelihood of a 25-basis-point rate hike, adding to...",
-        "time": "4h ago",
-        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-retreats-from-over-two-week-high-fed-decision-in-focus/articleshow/136512629.cms"
+        "tag": "LIVEMINT",
+        "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+        "summary": "Indian markets are expected to open flat on Monday amid mixed global cues after US stocks fell on weak jobs data and AI valuation concerns.",
+        "time": "6h ago",
+        "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html"
       }
     ],
     "stem": [
       {
         "cat": "STEM",
+        "tag": "NASA",
+        "title": "APOD: 2026 December 7 – Deep Andromeda",
+        "summary": "APOD Science APOD APOD: 2026 December 7… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the...",
+        "time": "2h ago",
+        "link": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/"
+      },
+      {
+        "cat": "STEM",
+        "tag": "NASA",
+        "title": "A Greener Anatahan",
+        "summary": "More than 20 years after its first recorded eruption, the Northern Mariana Islands’ Anatahan volcano is green again.",
+        "time": "2h ago",
+        "link": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/"
+      },
+      {
+        "cat": "STEM",
         "tag": "SCIENCEDAILY",
         "title": "The same physics that holds matter together could be driving the universe apart",
-        "summary": "One of the greatest mysteries in modern physics may have an unexpectedly familiar explanation. Researchers at the University of British Columbia and the University of Sheffield propose that dark energy, the mysterious force driving the accelerating expansion of the universe,...",
-        "time": "22h ago",
+        "summary": "One of the greatest mysteries in modern physics may have an unexpectedly familiar explanation.",
+        "time": "23h ago",
         "link": "https://www.sciencedaily.com/releases/2026/12/261201005902.htm"
       },
       {
         "cat": "STEM",
         "tag": "SCIENCEDAILY",
         "title": "Two quantum clues could crack the mystery of high-temperature superconductivity",
-        "summary": "Chinese scientists have uncovered two critical clues that could help solve the decades-old mystery of high-temperature superconductivity. Studying nickel-based materials, researchers discovered a distinctive superconducting energy gap and evidence of interactions that may...",
-        "time": "23h ago",
-        "link": "https://www.sciencedaily.com/releases/2026/11/261130075038.htm"
-      },
-      {
-        "cat": "STEM",
-        "tag": "SCIENCEDAILY",
-        "title": "Nuclear fusion breakthrough could help unlock the power of the Sun on Earth",
-        "summary": "Scientists at EPFL have developed a new theory that could help overcome one of the biggest challenges in nuclear fusion: keeping superheated plasma stable enough to produce energy efficiently.",
+        "summary": "Chinese scientists have uncovered two critical clues that could help solve the decades-old mystery of high-temperature superconductivity.",
         "time": "1d ago",
-        "link": "https://www.sciencedaily.com/releases/2026/12/261202080914.htm"
-      },
-      {
-        "cat": "STEM",
-        "tag": "SCIENCEDAILY",
-        "title": "Light reveals the invisible flaws in next-generation semiconductors",
-        "summary": "A new analytical technique reveals hidden imperfections in ultra-thin semiconductors by decoding subtle patterns in the light they emit. The discovery could help scientists engineer more reliable materials for advanced electronics, optical devices, and quantum technologies.",
-        "time": "2d ago",
-        "link": "https://www.sciencedaily.com/releases/2026/12/261201010141.htm"
+        "link": "https://www.sciencedaily.com/releases/2026/11/261130075038.htm"
       }
     ]
   }
