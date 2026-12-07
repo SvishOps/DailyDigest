@@ -506,7 +506,7 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|space|orbit|telescope|vaccine|crispr|gene|cancer|battery|semiconductor|chip|robot|physics|climate|solar|launch|moon|mars|neural|superconduct)\b/gi;
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
-const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
+const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
 const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
 
 function scoreNewsText(text, re) {
@@ -514,11 +514,11 @@ function scoreNewsText(text, re) {
   return matches ? new Set(matches.map((m) => m.toLowerCase())).size : 0;
 }
 
-function scoreAndPickNews(pool, scoreRe, limit = 4) {
+function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36) {
   const clean = pool.filter((item) => !NOISE_NEWS_RE.test(`${item.title} ${item.summary}`));
   const base = clean.length >= limit ? clean : pool;
   const now = Date.now();
-  const recent = base.filter((item) => item.pubTs && (now - item.pubTs) <= 36 * 3600 * 1000);
+  const recent = base.filter((item) => item.pubTs && (now - item.pubTs) <= maxAgeHrs * 3600 * 1000);
   const source = recent.length >= limit ? recent : [...base];
 
   source.sort((a, b) => {
@@ -638,7 +638,7 @@ async function fetchMarketDrivers(prevDrivers = {}) {
       }
     }
     const scoreRe = k === 'india' ? INDIA_CATALYST_RE : ECON_CATALYST_RE;
-    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), scoreRe, 3);
+    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), scoreRe, 3, 96);
     out[k] = picked.length
       ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
       : (prevDrivers[k] || []);
