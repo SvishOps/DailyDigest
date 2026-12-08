@@ -532,13 +532,26 @@ function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36) {
     return (b.pubTs || 0) - (a.pubTs || 0);
   });
   const seen = new Set();
+  const tagCounts = new Map();
   const out = [];
   for (const item of source) {
     if (out.length >= limit) break;
     if (seen.has(item.title)) continue;
+    const count = tagCounts.get(item.tag) || 0;
+    if (count >= 2) continue;
     seen.add(item.title);
+    tagCounts.set(item.tag, count + 1);
     const { pubTs, hasRealSummary, ...rest } = item;
     out.push(rest);
+  }
+  if (out.length < limit) {
+    for (const item of source) {
+      if (out.length >= limit) break;
+      if (seen.has(item.title)) continue;
+      seen.add(item.title);
+      const { pubTs, hasRealSummary, ...rest } = item;
+      out.push(rest);
+    }
   }
   return out;
 }
@@ -561,6 +574,7 @@ async function fetchNews() {
       sources: [
         { tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
         { tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
+        { tag: 'NPR US', url: 'https://feeds.npr.org/1003/rss.xml' },
         { tag: 'CNBC', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114' },
       ],
     },
@@ -607,7 +621,9 @@ async function fetchNews() {
       console.warn(`[warn] STEM RSS fetch failed (${sf.url}): ${err.message}`);
     }
   }
-  buckets.stem = scoreAndPickNews(metrics.deduplicateNews(stemPool, 0.42), BREAKTHROUGH_RE, 4);
+  const stemDedup = metrics.deduplicateNews(stemPool, 0.30);
+  const stemCandidates = stemDedup.length >= 4 ? stemDedup : metrics.deduplicateNews(stemPool, 0.42);
+  buckets.stem = scoreAndPickNews(stemCandidates, BREAKTHROUGH_RE, 4);
   return buckets;
 }
 

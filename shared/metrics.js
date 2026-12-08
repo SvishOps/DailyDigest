@@ -593,6 +593,7 @@
   ];
 
   var VARA_LORDS = ['Surya (Sun)', 'Chandra (Moon)', 'Mangala (Mars)', 'Budha (Mercury)', 'Guru (Jupiter)', 'Shukra (Venus)', 'Shani (Saturn)'];
+  var IST_WEEKDAY_IDX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
   function computePanchang(date) {
     var dt = date || new Date();
@@ -600,6 +601,8 @@
     var dayLabel = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
     }).format(dt);
+    var istWd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' }).format(dt);
+    var varaIdx = Object.prototype.hasOwnProperty.call(IST_WEEKDAY_IDX, istWd) ? IST_WEEKDAY_IDX[istWd] : dt.getDay();
     var daysJ2k = (dt.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
     var siderealMoonDeg = ((218.316 + 13.176396 * daysJ2k - 23.85) % 360 + 360) % 360;
     var nakIdx = Math.floor(siderealMoonDeg / (360 / 27)) % 27;
@@ -609,7 +612,7 @@
     var lunarPhase = ((synodicDays % 29.53058867) + 29.53058867) % 29.53058867;
     var tithiIdx = Math.floor((lunarPhase / 29.53058867) * 30) % 30;
     var paksha = tithiIdx < 15 ? 'Shukla' : 'Krishna';
-    var vara = VARA_LORDS[dt.getDay()];
+    var vara = VARA_LORDS[varaIdx];
 
     return {
       iso: iso,
@@ -781,6 +784,20 @@
     return kept;
   }
 
+  function getSentimentLabel(score) {
+    var s = Math.max(0, Math.min(100, Math.round(Number(score) || 50)));
+    var band = s < 25 ? 'Extreme Fear' : s < 45 ? 'Fear' : s <= 55 ? 'Neutral' : s < 75 ? 'Greed' : 'Extreme Greed';
+    return band + ' (' + s + '/100)';
+  }
+
+  function computeMarketSentiment(vix, changePct, baselineVix) {
+    var v = typeof vix === 'number' && Number.isFinite(vix) ? vix : (baselineVix || 18);
+    var base = baselineVix || 18;
+    var chg = typeof changePct === 'number' && Number.isFinite(changePct) ? changePct : 0;
+    var score = 50 - (v - base) * 1.8 + chg * 6;
+    return Math.max(5, Math.min(95, Math.round(score)));
+  }
+
   return {
     roundNum: roundNum,
     formatCurrencyValue: formatCurrencyValue,
@@ -792,6 +809,8 @@
     computeAssetMetrics: computeAssetMetrics,
     getMarketStatus: getMarketStatus,
     formatRelativeFreshness: formatRelativeFreshness,
+    getSentimentLabel: getSentimentLabel,
+    computeMarketSentiment: computeMarketSentiment,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

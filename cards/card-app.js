@@ -52,9 +52,9 @@
       ETH: { name: 'Ethereum (ETH / USD)', symbol: 'ETH / USD', price: 1728, changePct: 2.34, decimals: 0, fg: 18, iv: 'DVOL 64.20', vol1d: '±3.36%', vol1w: '±8.90%', drivers: ['Outperformed BTC on 24h rebound as ETH/BTC bounced off multi-month lows.', 'Layer-2 blob throughput remains elevated while spot ETF flows stay muted.', 'Reclaiming $1,800 is required to neutralize the broader downtrend.'] },
       SOL: { name: 'Solana (SOL / USD)', symbol: 'SOL / USD', price: 138.40, changePct: 3.12, decimals: 2, fg: 28, iv: 'IV 74.50', vol1d: '±3.90%', vol1w: '±10.30%', drivers: ['High on-chain DEX volume and stablecoin inflows keep SOL among top rebounders.', 'High beta to BTC makes $130 a critical near-term structural floor.', 'Breakout above $144 targets the $152–$158 supply pocket.'] },
       BNB: { name: 'BNB (BNB / USD)', symbol: 'BNB / USD', price: 548.20, changePct: 1.15, decimals: 2, fg: 32, iv: 'IV 49.80', vol1d: '±2.60%', vol1w: '±6.90%', drivers: ['Displayed lower drawdown than most large-cap altcoins during macro selloffs.', 'Steady BNB Chain TVL and token burn mechanics support floor near $520.', 'Watch $565 resistance for trend resumption.'] },
-      XRP: { name: 'XRP (XRP / USD)', symbol: 'XRP / USD', price: 1.42, changePct: 2.88, decimals: 3, fg: 35, iv: 'IV 68.00', vol1d: '±3.55%', vol1w: '±9.20%', drivers: ['Cross-border settlement flows and regulatory clarity keep spot demand active.', 'Consolidating above $1.35 structural pivot.', 'Break above $1.50 opens momentum toward $1.65.'] },
+      XRP: { name: 'XRP (XRP / USD)', symbol: 'XRP / USD', price: 1.42, changePct: 2.88, decimals: 4, fg: 35, iv: 'IV 68.00', vol1d: '±3.55%', vol1w: '±9.20%', drivers: ['Cross-border settlement flows and regulatory clarity keep spot demand active.', 'Consolidating above $1.35 structural pivot.', 'Break above $1.50 opens momentum toward $1.65.'] },
       DOGE: { name: 'Dogecoin (DOGE / USD)', symbol: 'DOGE / USD', price: 0.194, changePct: 3.74, decimals: 4, fg: 30, iv: 'IV 82.00', vol1d: '±4.28%', vol1w: '±11.40%', drivers: ['High-beta retail sentiment proxy tracking Bitcoin intraday direction.', 'Support holds near $0.180.', 'Resistance cluster sits at $0.210.'] },
-      ADA: { name: 'Cardano (ADA / USD)', symbol: 'ADA / USD', price: 0.584, changePct: 1.92, decimals: 4, fg: 26, iv: 'IV 71.00', vol1d: '±3.71%', vol1w: '±9.80%', drivers: ['Governance upgrades and staking participation keep circulating float tight.', 'Tracking broader altcoin liquidity rotation.', 'Key level to reclaim sits at $0.620.'] },
+      ADA: { name: 'Cardano (ADA / USD)', symbol: 'ADA / USD', price: 0.584, changePct: 1.92, decimals: 3, fg: 26, iv: 'IV 71.00', vol1d: '±3.71%', vol1w: '±9.80%', drivers: ['Governance upgrades and staking participation keep circulating float tight.', 'Tracking broader altcoin liquidity rotation.', 'Key level to reclaim sits at $0.620.'] },
       LINK: { name: 'Chainlink (LINK / USD)', symbol: 'LINK / USD', price: 14.85, changePct: 2.45, decimals: 2, fg: 34, iv: 'IV 66.50', vol1d: '±3.47%', vol1w: '±9.10%', drivers: ['CCIP institutional tokenization integrations underpin fundamental demand.', 'Defending $14.00 demand zone.', 'Upside resistance at $15.80.'] }
     },
     commodities: {
@@ -617,8 +617,10 @@
         const dec = d.decimals ?? 2;
         const pct = d.changePct ?? 0;
         const isPos = pct >= 0;
-        const fgScore = cardKey === 'crypto' && brief?.crypto?.fearGreed?.value ? brief.crypto.fearGreed.value : (d.fg || 52);
         const vixVal = cardKey === 'india' ? (brief?.india?.INDIAVIX?.price || 16.5) : cardKey === 'crypto' ? 55 : (brief?.us?.VIX?.price || 18.0);
+        const fgScore = cardKey === 'crypto' && brief?.crypto?.fearGreed?.value != null
+          ? brief.crypto.fearGreed.value
+          : (brief ? window.DailyDigestMetrics.computeMarketSentiment(vixVal, pct, cardKey === 'india' ? 16.5 : cardKey === 'crypto' ? 55 : 18.0) : (d.fg || 52));
 
         const computed = window.DailyDigestMetrics.computeAssetMetrics({
           market: cardKey,
@@ -777,7 +779,7 @@
                   <span class="uppercase tracking-wider txt-muted font-semibold">Expected Vol<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
                   <div class="flex items-center gap-1">
                     <span class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase border ${volState.cls}">${volState.label}</span>
-                    <span class="px-1.5 py-0.5 rounded font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">${d.iv || 'IV ' + vixVal.toFixed(2)}</span>
+                    <span class="px-1.5 py-0.5 rounded font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">${cardKey === 'india' && brief?.india?.INDIAVIX?.price && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(currentTicker) ? `INDIA VIX ${vixVal.toFixed(2)}` : cardKey === 'us' && brief?.us?.VIX?.price && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(currentTicker) ? `CBOE VIX ${vixVal.toFixed(2)}` : (typeof vol.vix === 'number' ? `IV ${vol.vix.toFixed(1)}` : (d.iv || 'IV ' + vixVal.toFixed(2)))}</span>
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
@@ -821,7 +823,7 @@
                 if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
                 if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
               } else if (cardKey === 'india') {
-                if (cues.giftNifty != null) list.push(tile('GIFT / Nifty', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+                if (cues.giftNifty != null) list.push(tile('Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`));
                 if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`));
@@ -842,7 +844,7 @@
                   const titleHtml = titleTxt ? `<div class="text-sm font-bold txt-primary leading-snug">${titleTxt}</div>` : '';
                   const rawBody = (typeof drv === 'object' && drv.summary) ? drv.summary : drv;
                   const bodyTxt = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
-                  const isDup = titleTxt && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase());
+                  const isDup = Boolean(titleTxt && bodyTxt && bodyTxt.length <= titleTxt.length + 20 && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase()));
                   const metaSub = (typeof drv === 'object' && drv.time && isDup) ? drv.time : '';
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">

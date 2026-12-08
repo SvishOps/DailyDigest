@@ -977,7 +977,7 @@
     <section id="panel-intel" class="card-panel terminal-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b divider-line">
         <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">DAILY BRIEFING &bull; 06:30 IST</span>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">DAILY BRIEFING &bull; LIVE 24/7</span>
           <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights from BBC, NPR, Al Jazeera, CNBC, The Hindu, Livemint, NASA, and Ars Technica." aria-label="Info">i</button></h2>
         </div>
 
@@ -1513,7 +1513,7 @@
         usdPrice: 1.42, changePct: 2.88, novPerf: 'Nov Performance: -18.60%',
         band: '$1.37 – $1.46', dominance: 'Payments Leader',
         dvol: 'IV 71.20', vol1d: '±3.72%', vol1dSub: '±$0.05', vol7d: '±9.85%', vol7dSub: 'Cross-Border',
-        bear: 1.28, base: 1.43, bull: 1.58, decimals: 2,
+        bear: 1.28, base: 1.43, bull: 1.58, decimals: 4,
         catalysts: [
           'Institutional settlement corridors and regulatory clarity remain supportive long-term tailwinds.',
           'Short-term momentum turns constructive on daily closes above $1.48.',
@@ -1526,7 +1526,7 @@
         usdPrice: 0.194, changePct: 3.74, novPerf: 'Nov Performance: -31.50%',
         band: '$0.185 – $0.199', dominance: 'Meme Bellwether',
         dvol: 'IV 88.00', vol1d: '±4.60%', vol1dSub: '±$0.009', vol7d: '±12.20%', vol7dSub: 'Retail Beta',
-        bear: 0.172, base: 0.195, bull: 0.220, decimals: 3,
+        bear: 0.172, base: 0.195, bull: 0.220, decimals: 4,
         catalysts: [
           'High retail beta amplified the Thanksgiving relief bounce across meme tokens.',
           'Funding rates have reset to neutral, reducing forced-liquidation risk.',
@@ -2271,7 +2271,7 @@
         const title = (typeof c === 'object' && (c.title || c.header)) ? String(c.title || c.header).replace(/&nbsp;/gi, ' ').trim() : hdr.label;
         const rawBody = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
         const body = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
-        const isDup = typeof c === 'object' && c.title && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
+        const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
         const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
         return `
           <li class="p-4 rounded-xl inner-panel space-y-2">
@@ -2306,7 +2306,7 @@
         const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
         const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
         const parts = [];
-        if (gift != null) parts.push(tile('GIFT / Nifty 50', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+        if (gift != null) parts.push(tile('Nifty 50', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
         if (inr != null) parts.push(tile('USD / INR', `₹${Number(inr).toFixed(2)}`));
         if (brent != null) parts.push(tile('Brent Crude', `$${Number(brent).toFixed(2)}`));
         if (spy != null) parts.push(tile('U.S. SPY Close', `$${Number(spy).toFixed(2)}`));
@@ -2426,7 +2426,10 @@
       document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('india');
 
-      renderFearGreedDial('india-fg-dial', window.__indiaFgScore || 56);
+      const indiaFg = window.__indiaFgScore ?? 56;
+      const indiaFgLbl = document.getElementById('india-fg-label');
+      if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
+      renderFearGreedDial('india-fg-dial', indiaFg);
     }
 
     function renderUSCard(key) {
@@ -2475,7 +2478,10 @@
       document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('us');
 
-      renderFearGreedDial('us-fg-dial', window.__usFgScore || 34);
+      const usFg = window.__usFgScore ?? 34;
+      const usFgLbl = document.getElementById('us-fg-label');
+      if (usFgLbl) usFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(usFg);
+      renderFearGreedDial('us-fg-dial', usFg);
       renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
     }
 
@@ -2719,6 +2725,7 @@
           const nifty = brief.india.NIFTY50;
           const sensex = brief.india.SENSEX;
           const vixVal = brief.india.INDIAVIX?.price || 16.5;
+          window.__indiaFgScore = DailyDigestMetrics.computeMarketSentiment(vixVal, nifty?.changePct, 16.5);
           Object.keys(INDIA_ASSETS).forEach((k) => {
             const q = brief.india[k];
             if (!q || typeof q.price !== 'number') return;
@@ -2743,6 +2750,14 @@
             if (k === 'NIFTYBEES' && nifty?.price) d.indexReadout = `Nifty 50: <strong class="txt-primary">${nifty.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
             if (k === 'SENSEXIETF' && sensex?.price) d.indexReadout = `Sensex: <strong class="txt-primary">${sensex.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
             if (vixVal && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(k)) d.vixBadge = `INDIA VIX ${vixVal.toFixed(2)}`;
+            const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
+            d.fgScore = commFg;
+            d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
+            if (typeof computed.vol?.vix === 'number') {
+              d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            } else {
+              d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+            }
             if (computed.vol) {
               d.vol1d = computed.vol.vol1dStr;
               d.vol1dSub = computed.vol.vol1dSub;
@@ -2769,6 +2784,7 @@
           if (brief.us) {
           const sp500 = brief.us.SP500;
           const vixVal = brief.us.VIX?.price || 18.0;
+          window.__usFgScore = DailyDigestMetrics.computeMarketSentiment(vixVal, sp500?.changePct, 18.0);
           Object.keys(US_ASSETS).forEach((k) => {
             const q = brief.us[k];
             if (!q || typeof q.price !== 'number') return;
@@ -2794,6 +2810,14 @@
             d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
             if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
             if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+            const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
+            d.fgScore = commFg;
+            d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
+            if (typeof computed.vol?.vix === 'number') {
+              d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            } else {
+              d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+            }
             if (computed.vol) {
               d.vol1d = computed.vol.vol1dStr;
               d.vol1dSub = computed.vol.vol1dSub;
@@ -2815,7 +2839,7 @@
             if (Array.isArray(q.support)) d.support = q.support;
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
-              const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
+              const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
@@ -2851,7 +2875,11 @@
               d.regimeType = computed.regimeType;
               d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
               d.regimeProbabilities = computed.regimeProbabilities;
+              if (typeof q.marketCap === 'number' && q.marketCap > 0) {
+                d.dominance = `MCap $${(q.marketCap / 1e9).toFixed(1)}B`;
+              }
               if (computed.vol) {
+                if (typeof computed.vol.vix === 'number') d.dvol = `IV ${computed.vol.vix.toFixed(1)}`;
                 d.vol1d = computed.vol.vol1dStr;
                 d.vol1dSub = computed.vol.vol1dSub;
                 d.rawMove1d = computed.vol.move1d;
@@ -2909,6 +2937,14 @@
             d.regimeType = computed.regimeType;
             d.changeStr = `${sign}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
             d.dayRange = `${fmtUsdVal(computed.sessionLow, dec)} – ${fmtUsdVal(computed.sessionHigh, dec)}`;
+            const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
+            d.fgScore = commFg;
+            d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
+            if (typeof computed.vol?.vix === 'number') {
+              d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            } else {
+              d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+            }
             if (computed.vol) {
               d.vol1d = computed.vol.vol1dStr;
               d.vol1dSub = computed.vol.vol1dSub;
@@ -2930,7 +2966,7 @@
             if (Array.isArray(q.support)) d.support = q.support;
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
-              const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
+              const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
               d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
