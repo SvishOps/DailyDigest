@@ -509,7 +509,8 @@ const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|s
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
 const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
-const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
+const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|commodity|commodities|energy|refinery|pipeline|tariff|fed|dollar)\b/gi;
+const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|assault|affair|alleged spy|corruption trial|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
 
 function scoreNewsText(text, re) {
   const matches = text.match(re);
@@ -632,7 +633,6 @@ async function fetchMarketDrivers(prevDrivers = {}) {
     us: [
       { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
       { cat: 'US', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
-      { cat: 'US', tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
     ],
     india: [
       { cat: 'INDIA', tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
@@ -642,6 +642,10 @@ async function fetchMarketDrivers(prevDrivers = {}) {
     crypto: [
       { cat: 'CRYPTO', tag: 'COINDESK', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
       { cat: 'CRYPTO', tag: 'COINTELEGRAPH', url: 'https://cointelegraph.com/rss' },
+    ],
+    commodities: [
+      { cat: 'COMMODITIES', tag: 'CNBC ENERGY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768' },
+      { cat: 'COMMODITIES', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
     ],
   };
   const out = {};
@@ -655,8 +659,11 @@ async function fetchMarketDrivers(prevDrivers = {}) {
         console.warn(`[warn] Market drivers RSS failed (${k}/${cfg.tag}): ${err.message}`);
       }
     }
-    const scoreRe = k === 'india' ? INDIA_CATALYST_RE : ECON_CATALYST_RE;
-    const picked = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), scoreRe, 3, 96);
+    const scoreRe = k === 'india' ? INDIA_CATALYST_RE : k === 'commodities' ? COMMODITY_CATALYST_RE : ECON_CATALYST_RE;
+    const deduped = metrics.deduplicateNews(pool, 0.42);
+    const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
+    const candidatePool = relevant.length >= 2 ? relevant : deduped;
+    const picked = scoreAndPickNews(candidatePool, scoreRe, 2, 96);
     out[k] = picked.length
       ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
       : (prevDrivers[k] || []);
@@ -914,12 +921,16 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       vol1dPct: computed.vol?.vol1dPct || 1.1,
     });
     const sr = computeSupportResistance(q.candles, q.price, dec);
-    const structuredDrivers = Array.isArray(marketDriversList) && marketDriversList.length
-      ? marketDriversList.slice(0, 3).map((d) => ({ title: d.title, summary: d.summary }))
-      : computed.drivers.map((txt, idx) => ({
-          title: ['Macro & Flows', 'Catalyst & Sentiment', 'Technical Pivot'][idx] || 'Market Driver',
-          summary: txt,
-        }));
+    const fallbackDrivers = computed.drivers.map((txt, idx) => ({
+      title: ['Macro & Flows', 'Catalyst & Sentiment', 'Technical Pivot'][idx] || 'Market Driver',
+      summary: txt,
+    }));
+    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 2).map((d) => ({ title: d.title, summary: d.summary })) : [];
+    const structuredDrivers = [
+      newsDrivers[0] || fallbackDrivers[0],
+      newsDrivers[1] || fallbackDrivers[1],
+      fallbackDrivers[2],
+    ].filter(Boolean);
     out[key] = {
       ...q,
       dayLow: computed.sessionLow,
@@ -976,7 +987,7 @@ async function main() {
 
   const india = enrichAssetMap(indiaSource, 'india', indiaVix, 55, () => 2, marketDrivers.india);
   const us = enrichAssetMap(usSource, 'us', usVix, 45, () => 2, marketDrivers.us);
-  const commodities = enrichAssetMap(commSource, 'commodities', usVix, 55, (k) => (k === 'NATGAS' ? 3 : 2));
+  const commodities = enrichAssetMap(commSource, 'commodities', usVix, 55, (k) => (k === 'NATGAS' ? 3 : 2), marketDrivers.commodities);
   const crypto = {
     ...cryptoSource,
     assets: enrichAssetMap(

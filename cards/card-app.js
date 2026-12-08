@@ -178,7 +178,7 @@
       ADA: 'BINANCE:ADAUSDT', LINK: 'BINANCE:LINKUSDT'
     };
     const commMap = {
-      GOLD: 'OANDA:XAUUSD', SILVER: 'OANDA:XAGUSD'
+      GOLD: 'TVC:GOLD', SILVER: 'TVC:SILVER'
     };
     if (cardKey === 'us') return usMap[tickerKey] || (tickerKey ? tickerKey : null);
     if (cardKey === 'crypto') return cryptoMap[tickerKey] || (tickerKey ? `BINANCE:${tickerKey}USDT` : null);
