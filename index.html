@@ -303,7 +303,7 @@
             <option value="CAD" class="text-slate-900">CAD (C$)</option>
             <option value="AUD" class="text-slate-900">AUD (A$)</option>
           </select>
-          <button type="button" class="dd-tip-btn" data-tip="Live USD spot conversion rate from Frankfurter / Yahoo Finance. Switch currency to re-price U.S., Crypto, and Commodity targets." aria-label="Info">i</button>
+          <button type="button" class="dd-tip-btn" data-tip="Live USD spot conversion rate from Frankfurter / Yahoo Finance." aria-label="Info">i</button>
         </div>
 
         <button type="button" id="theme-toggle-desktop" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-90 transition cursor-pointer">
@@ -1075,10 +1075,7 @@
     }
 
     function formatTargetUsd(usdAmount, baseDecimals = 2) {
-      const fx = getTargetFx();
-      const converted = convertUsdToTarget(usdAmount);
-      const dec = activeFxTarget === 'JPY' ? 0 : activeFxTarget === 'USD' ? baseDecimals : Math.max(baseDecimals, 2);
-      return DailyDigestMetrics.formatCurrencyValue(converted, fx.prefix, dec);
+      return DailyDigestMetrics.formatCurrencyValue(Number(usdAmount), '$', baseDecimals);
     }
 
     function updateFreshnessPill() {
@@ -3277,7 +3274,7 @@
       if (mobBtn) mobBtn.addEventListener('click', toggleTheme);
       if (deskBtn) deskBtn.addEventListener('click', toggleTheme);
 
-      // Forex selector (persisted in localStorage + converts USD prices dynamically)
+      // Forex selector (persisted in localStorage; displays live 1 USD = target rate in header only)
       const savedFx = (() => { try { return localStorage.getItem('dd_fx_target'); } catch (e) { return null; } })();
       if (savedFx && USD_FX[savedFx]) activeFxTarget = savedFx;
       const fxSelect = document.getElementById('fx-target-select');
@@ -3287,9 +3284,6 @@
           activeFxTarget = e.target.value;
           try { localStorage.setItem('dd_fx_target', activeFxTarget); } catch (err) {}
           renderFxBadge();
-          if (['us', 'crypto', 'commodities'].includes(activeTab)) {
-            setActiveTab(activeTab);
-          }
         });
       }
 

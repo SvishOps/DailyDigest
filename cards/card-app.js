@@ -104,10 +104,7 @@
     if (currency === 'INR') {
       return window.DailyDigestMetrics.formatCurrencyValue(val, '₹', dec);
     }
-    const fx = FALLBACK_FX[activeFx] || FALLBACK_FX.INR;
-    const converted = Number(val) * (fx ? fx.value : 1);
-    const outDec = activeFx === 'JPY' ? 0 : activeFx === 'USD' ? dec : Math.max(dec, 2);
-    return window.DailyDigestMetrics.formatCurrencyValue(converted, fx.prefix, outDec);
+    return window.DailyDigestMetrics.formatCurrencyValue(Number(val), '$', dec);
   }
 
   function renderDialSvg(score) {
@@ -424,7 +421,6 @@
       activeFx = e.target.value;
       try { localStorage.setItem('dd_fx_target', activeFx); } catch {}
       renderFx();
-      if (onFxChange) onFxChange();
       tryFetchLiveFx();
     });
     renderFx();
