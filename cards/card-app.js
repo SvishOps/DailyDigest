@@ -1067,12 +1067,14 @@
         if (cardKey !== 'crypto') renderCurrent();
       }, 60000);
     }
-    setInterval(async () => {
+    const refreshBriefJson = async () => {
       try {
-        let res = await fetch('../data/digest.json', { cache: 'no-store' });
-        if (!res.ok) res = await fetch('../data/live-brief.json', { cache: 'no-store' });
+        const qs = `?t=${Date.now()}`;
+        let res = await fetch(`../data/live-brief.json${qs}`, { cache: 'no-store' });
+        if (!res.ok) res = await fetch(`../data/digest.json${qs}`, { cache: 'no-store' });
         if (res.ok) {
           const fresh = await res.json();
+          if (fresh.generatedAt && fresh.generatedAt === generatedAt) return;
           if (cardKey === 'crypto' && brief?.crypto?.assets && fresh?.crypto?.assets) {
             fresh.crypto.assets = { ...fresh.crypto.assets, ...brief.crypto.assets };
           }
@@ -1082,7 +1084,11 @@
           renderCurrent();
         }
       } catch {}
-    }, 120000);
+    };
+    setInterval(refreshBriefJson, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshBriefJson();
+    });
     window.addEventListener('resize', () => {
       const el = document.getElementById('card-chart-container');
       if (chartInstance && el && el.clientWidth > 0) {

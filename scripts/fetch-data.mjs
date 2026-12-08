@@ -106,6 +106,8 @@ async function fetchTextWithMeta(url, timeoutMs = 12000) {
     };
     if (url.includes('ganeshaspeaks.com')) {
       headers.Referer = 'https://www.ganeshaspeaks.com/';
+      headers['Cache-Control'] = 'no-cache';
+      headers.Pragma = 'no-cache';
     }
     const res = await fetch(url, {
       signal: controller.signal,

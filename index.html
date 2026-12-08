@@ -2688,7 +2688,7 @@
      */
     async function tryLoadLiveBrief(forceBust = false) {
       try {
-        const qs = forceBust ? `?t=${Date.now()}` : '';
+        const qs = `?t=${Date.now()}`;
         let res = await fetch(`./data/live-brief.json${qs}`, { cache: 'no-store' });
         if (!res.ok) res = await fetch(`./data/digest.json${qs}`, { cache: 'no-store' });
         if (!res.ok) return;
@@ -3380,14 +3380,21 @@
       renderMarketBadges();
       updateClock();
       updateFreshnessPill();
-      setInterval(() => { updateClock(); renderMarketBadges(); updateFreshnessPill(); }, 30000);
+      setInterval(() => { updateClock(); renderMarketBadges(); updateFreshnessPill(); }, 15000);
       setActiveTab(initialTab);
       tryLoadLiveBrief();
-      setInterval(tryLoadLiveBrief, 120000);
+      setInterval(tryLoadLiveBrief, 60000);
       tryFetchLiveFx();
       setInterval(tryFetchLiveFx, 60000);
       tryFetchLiveCrypto();
       setInterval(tryFetchLiveCrypto, 20000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          tryLoadLiveBrief();
+          tryFetchLiveFx();
+          tryFetchLiveCrypto();
+        }
+      });
 
       // Floating info tooltip handler (hover, focus, and tap)
       const tipEl = document.createElement('div');
