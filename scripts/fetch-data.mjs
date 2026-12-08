@@ -662,8 +662,8 @@ async function fetchMarketDrivers(prevDrivers = {}) {
     const scoreRe = k === 'india' ? INDIA_CATALYST_RE : k === 'commodities' ? COMMODITY_CATALYST_RE : ECON_CATALYST_RE;
     const deduped = metrics.deduplicateNews(pool, 0.42);
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
-    const candidatePool = relevant.length >= 2 ? relevant : deduped;
-    const picked = scoreAndPickNews(candidatePool, scoreRe, 2, 96);
+    const candidatePool = relevant.length >= 3 ? relevant : deduped;
+    const picked = scoreAndPickNews(candidatePool, scoreRe, 3, 96);
     out[k] = picked.length
       ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
       : (prevDrivers[k] || []);
@@ -922,14 +922,14 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
     });
     const sr = computeSupportResistance(q.candles, q.price, dec);
     const fallbackDrivers = computed.drivers.map((txt, idx) => ({
-      title: ['Macro & Flows', 'Catalyst & Sentiment', 'Technical Pivot'][idx] || 'Market Driver',
+      title: ['Macro & Flows', 'Catalyst & Policy', 'Risk & Volatility'][idx] || 'Market Driver',
       summary: txt,
     }));
-    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 2).map((d) => ({ title: d.title, summary: d.summary })) : [];
+    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 3).map((d) => ({ title: d.title, summary: d.summary })) : [];
     const structuredDrivers = [
       newsDrivers[0] || fallbackDrivers[0],
       newsDrivers[1] || fallbackDrivers[1],
-      fallbackDrivers[2],
+      newsDrivers[2] || fallbackDrivers[2],
     ].filter(Boolean);
     out[key] = {
       ...q,
