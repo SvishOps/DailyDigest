@@ -3,8 +3,14 @@ name: Update Daily Digest Data
 on:
   workflow_dispatch:
   schedule:
-    # Every 20 minutes off-peak (:07, :27, :47) to reduce GitHub Actions cron throttling
-    - cron: '7,27,47 * * * *'
+    # Targeted off-peak runs ~1h before each market session (reduces GitHub cron throttling):
+    # - 02:43 UTC Mon-Fri (~08:13 IST, ~1h before India NSE/BSE 09:15 IST open)
+    # - 12:23 & 13:23 UTC Mon-Fri (~1h before U.S. 09:30 EDT/EST open)
+    # - 21:43 UTC Sun-Thu (~1h before Commodities 23:00/22:00 UTC reopen)
+    - cron: '43 2 * * 1-5'
+    - cron: '23 12 * * 1-5'
+    - cron: '23 13 * * 1-5'
+    - cron: '43 21 * * 0-4'
 
 concurrency:
   group: update-digest
