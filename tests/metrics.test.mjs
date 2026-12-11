@@ -67,3 +67,14 @@ test('computeAssetMetrics clamps session range and attaches calibrated regimePro
     100
   );
 });
+
+test('computeNextSessionBias returns valid bias and bounded confidence with or without candles', () => {
+  const upCandles = Array.from({ length: 25 }, (_, i) => ({ close: 100 + i * 1.2 }));
+  const bull = metrics.computeNextSessionBias({ spotPrice: 132, candles: upCandles, vix: 15, fearGreed: 62, changePct: 0.6 });
+  assert.equal(bull.bias, 'BULLISH');
+  assert.ok(bull.confidence >= 51 && bull.confidence <= 72);
+
+  const fallback = metrics.computeNextSessionBias({ spotPrice: 100, candles: [], vix: 20, changePct: 0 });
+  assert.ok(['BULLISH', 'NEUTRAL', 'BEARISH'].includes(fallback.bias));
+  assert.ok(fallback.label.startsWith('Next: '));
+});

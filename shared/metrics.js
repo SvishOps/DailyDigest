@@ -798,6 +798,63 @@
     return Math.max(5, Math.min(95, Math.round(score)));
   }
 
+  function computeEma(closes, period) {
+    if (!Array.isArray(closes) || !closes.length) return null;
+    var k = 2 / (period + 1);
+    var ema = closes[0];
+    for (var i = 1; i < closes.length; i += 1) {
+      ema = closes[i] * k + ema * (1 - k);
+    }
+    return ema;
+  }
+
+  function computeNextSessionBias(opts) {
+    var spot = Number(opts && opts.spotPrice);
+    var candles = Array.isArray(opts && opts.candles) ? opts.candles : [];
+    var closes = candles.map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
+    var vix = Number(opts && opts.vix);
+    var fg = Number(opts && opts.fearGreed);
+    var chgPct = Number(opts && opts.changePct) || 0;
+
+    var ema10 = closes.length >= 10 ? computeEma(closes.slice(-20), 10) : null;
+    var ema20 = closes.length >= 20 ? computeEma(closes.slice(-35), 20) : null;
+    var lastClose = closes.length ? closes[closes.length - 1] : null;
+    var refPrice = Number.isFinite(spot) && spot > 0 ? spot : lastClose;
+
+    var trendScore = 0;
+    if (refPrice && ema10) trendScore += refPrice >= ema10 ? 0.45 : -0.45;
+    if (refPrice && ema20) trendScore += refPrice >= ema20 ? 0.35 : -0.35;
+    if (ema10 && ema20) trendScore += ema10 >= ema20 ? 0.25 : -0.25;
+
+    // Temper extreme single-day moves (mean-reversion factor)
+    var revScore = Math.abs(chgPct) >= 2.2 ? (chgPct > 0 ? -0.25 : 0.25) : 0;
+    var fgAdj = Number.isFinite(fg) ? ((fg - 50) / 50) * 0.15 : 0;
+    var vixPenalty = Number.isFinite(vix) && vix > 24 ? 0.85 : 1.0;
+
+    var net = (trendScore + revScore + fgAdj) * vixPenalty;
+    var bias = net >= 0.22 ? 'BULLISH' : net <= -0.22 ? 'BEARISH' : 'NEUTRAL';
+    var conf = Math.max(51, Math.min(72, Math.round(52 + Math.abs(net) * 16)));
+    var label = bias === 'BULLISH' ? ('Next: ▲ Bullish ' + conf + '%')
+      : bias === 'BEARISH' ? ('Next: ▼ Bearish ' + conf + '%')
+      : ('Next: ◆ Neutral ' + conf + '%');
+
+    var parts = [];
+    if (refPrice && ema10 && ema20) {
+      parts.push(refPrice >= ema10 && refPrice >= ema20 ? 'Above 10D & 20D EMA' : (refPrice < ema10 && refPrice < ema20 ? 'Below 10D & 20D EMA' : 'Mixed 10D/20D EMA'));
+    } else {
+      parts.push('Spot & vol baseline');
+    }
+    if (revScore !== 0) parts.push('mean-reversion caution');
+    if (Number.isFinite(vix)) parts.push('VIX ' + vix.toFixed(1));
+
+    return {
+      bias: bias,
+      confidence: conf,
+      label: label,
+      basis: parts.join(' • ')
+    };
+  }
+
   return {
     roundNum: roundNum,
     formatCurrencyValue: formatCurrencyValue,
@@ -811,6 +868,7 @@
     formatRelativeFreshness: formatRelativeFreshness,
     getSentimentLabel: getSentimentLabel,
     computeMarketSentiment: computeMarketSentiment,
+    computeNextSessionBias: computeNextSessionBias,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,
