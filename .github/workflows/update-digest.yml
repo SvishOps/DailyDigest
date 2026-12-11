@@ -3,14 +3,22 @@ name: Update Daily Digest Data
 on:
   workflow_dispatch:
   schedule:
-    # Targeted off-peak runs ~1h before each market session (reduces GitHub cron throttling):
-    # - 02:43 UTC Mon-Fri (~08:13 IST, ~1h before India NSE/BSE 09:15 IST open)
-    # - 12:23 & 13:23 UTC Mon-Fri (~1h before U.S. 09:30 EDT/EST open)
-    # - 21:43 UTC Sun-Thu (~1h before Commodities 23:00/22:00 UTC reopen)
+    # Targeted off-peak runs before, at ~1h pre-market, and after/post-close for each market:
+    # India (09:15 IST = 03:45 UTC): 07:49, 08:13, 08:41 IST + 15:47 IST post-close
+    - cron: '19 2 * * 1-5'
     - cron: '43 2 * * 1-5'
+    - cron: '11 3 * * 1-5'
+    - cron: '17 10 * * 1-5'
+    # U.S. (09:30 ET = 13:30/14:30 UTC): 17:23, 17:53, 18:53, 19:23 IST + 02:47 IST post-close
+    - cron: '53 11 * * 1-5'
     - cron: '23 12 * * 1-5'
     - cron: '23 13 * * 1-5'
+    - cron: '53 13 * * 1-5'
+    - cron: '17 21 * * 1-5'
+    # Commodities (18:00 ET = 22:00/23:00 UTC): 02:43, 03:13, 03:43 IST
+    - cron: '13 21 * * 0-4'
     - cron: '43 21 * * 0-4'
+    - cron: '13 22 * * 0-4'
 
 concurrency:
   group: update-digest
