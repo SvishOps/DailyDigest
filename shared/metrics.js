@@ -248,6 +248,30 @@
     ];
   }
 
+  var POS_NEWS_RE = /\b(rally|rallies|surge|surges|gain|gains|rebound|rebounds|beat|beats|dovish|rate cut|rate cuts|inflow|inflows|boom|upgrade|record high|easing|truce|ceasefire|breakout|optimism|higher|recovery|stimulus|soars|jumps)\b/gi;
+  var NEG_NEWS_RE = /\b(selloff|sell-off|plunge|plunges|drop|drops|fall|falls|slump|slumps|sink|sinks|hawkish|rate hike|rate hikes|tariff|tariffs|outflow|outflows|inflation|deficit|war|conflict|recession|downgrade|warning|default|crash|lower|slide|slides|fear|deterioration|tumble|tumbles)\b/gi;
+
+  function computeNewsSentiment(items) {
+    if (!Array.isArray(items) || !items.length) return 0;
+    var score = 0;
+    var counted = 0;
+    for (var i = 0; i < items.length; i += 1) {
+      var it = items[i];
+      var txt = typeof it === 'string'
+        ? it
+        : ((it && it.title ? it.title : '') + ' ' + (it && it.summary ? it.summary : ''));
+      if (!txt.trim()) continue;
+      var pos = (txt.match(POS_NEWS_RE) || []).length;
+      var neg = (txt.match(NEG_NEWS_RE) || []).length;
+      if (pos > 0 || neg > 0) {
+        score += (pos - neg) / (pos + neg);
+        counted += 1;
+      }
+    }
+    if (!counted) return 0;
+    return Math.max(-1, Math.min(1, score / counted));
+  }
+
   /**
    * Calibrated softmax probability scoring across Bullish / Flat / Bearish.
    * Clamps each state to [15, 80] and guarantees integer sum === 100.
@@ -270,8 +294,13 @@
     var fgSignal = Number.isFinite(fearGreed)
       ? Math.max(-1, Math.min(1, (fearGreed - 50) / 50))
       : 0;
+    var rawNewsSig = (opts && typeof opts.newsSignal === 'number' && Number.isFinite(opts.newsSignal))
+      ? Math.max(-1, Math.min(1, opts.newsSignal))
+      : computeNewsSentiment((opts && opts.news) || (opts && opts.drivers));
 
-    var dirScore = 0.60 * momSignal + 0.25 * rangeSignal + 0.15 * fgSignal;
+    var dirScore = rawNewsSig !== 0
+      ? (0.50 * momSignal + 0.20 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig)
+      : (0.60 * momSignal + 0.25 * rangeSignal + 0.15 * fgSignal);
 
     var bullLogit = 1.15 * dirScore;
     var bearLogit = -1.15 * dirScore;
@@ -462,7 +491,10 @@
       vol1dPct: vol ? vol.vol1dPct : 1.1,
       sessionLow: clamped.low,
       sessionHigh: clamped.high,
-      fearGreed: opts && opts.fearGreed
+      fearGreed: opts && opts.fearGreed,
+      newsSignal: opts && opts.newsSignal,
+      news: opts && opts.news,
+      drivers: opts && opts.drivers
     });
     var regimeType = probs.primaryRegime;
 
@@ -999,6 +1031,7 @@
     formatRelativeFreshness: formatRelativeFreshness,
     getSentimentLabel: getSentimentLabel,
     computeMarketSentiment: computeMarketSentiment,
+    computeNewsSentiment: computeNewsSentiment,
     computeNextSessionBias: computeNextSessionBias,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,

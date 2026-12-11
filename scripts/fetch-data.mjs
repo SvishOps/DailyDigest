@@ -911,16 +911,16 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       candles: q.candles,
       vix: vixVal,
       fearGreed: fearGreedVal,
+      drivers: marketDriversList,
       tradingDays: isCrypto ? 365 : 252,
       currency,
       decimals: dec,
       isCrypto,
     });
-    const regime = computeRegimeProbabilities({
-      changePct: q.changePct || 0,
-      fgScore: fearGreedVal,
-      vol1dPct: computed.vol?.vol1dPct || 1.1,
-    });
+    const regime = {
+      regimeProbs: computed.regimeProbabilities.regimeProbs,
+      regimeType: computed.regimeType,
+    };
     const sr = computeSupportResistance(q.candles, q.price, dec);
     const fallbackDrivers = computed.drivers.map((txt, idx) => ({
       title: ['Macro & Flows', 'Catalyst & Policy', 'Risk & Volatility'][idx] || 'Market Driver',

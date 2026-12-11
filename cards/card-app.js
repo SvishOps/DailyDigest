@@ -618,6 +618,9 @@
           ? brief.crypto.fearGreed.value
           : (brief ? window.DailyDigestMetrics.computeMarketSentiment(vixVal, pct, cardKey === 'india' ? 16.5 : cardKey === 'crypto' ? 55 : 18.0) : (d.fg || 52));
 
+        const marketNews = brief?.news && !Array.isArray(brief.news)
+          ? (cardKey === 'india' ? brief.news.india : cardKey === 'us' ? brief.news.us : brief.news.world)
+          : null;
         const computed = window.DailyDigestMetrics.computeAssetMetrics({
           market: cardKey,
           symbol: currentTicker,
@@ -628,6 +631,8 @@
           candles: d.candles,
           vix: vixVal,
           fearGreed: fgScore,
+          drivers: d.drivers,
+          news: marketNews,
           tradingDays: cardKey === 'crypto' ? 365 : 252,
           currency: curSym,
           decimals: dec,
@@ -639,18 +644,11 @@
           pct,
           fgScore
         );
-        const nextBias = window.DailyDigestMetrics.computeNextSessionBias({
-          spotPrice: d.price,
-          candles: d.candles,
-          vix: vixVal,
-          fearGreed: fgScore,
-          changePct: pct
-        });
-        const reg = nextBias.bias === 'BULLISH'
-          ? { label: `▲ BULLISH ${nextBias.confidence}%`, cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
-          : nextBias.bias === 'BEARISH'
-            ? { label: `▼ BEARISH ${nextBias.confidence}%`, cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
-            : { label: `◆ NEUTRAL ${nextBias.confidence}%`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
+        const reg = probs.primaryRegime === 'BULLISH'
+          ? { label: `▲ BULLISH ${probs.primaryProb}%`, cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
+          : probs.primaryRegime === 'BEARISH'
+            ? { label: `▼ BEARISH ${probs.primaryProb}%`, cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
+            : { label: `◆ FLAT ${probs.primaryProb}%`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
         const changeText = cardKey === 'crypto'
           ? `${isPos ? '+' : ''}${pct.toFixed(2)}%`
           : `${isPos ? '+' : '-'}${fmtPrice(Math.abs(d.change || 0), cur, dec)} (${isPos ? '+' : ''}${pct.toFixed(2)}%)`;
@@ -754,7 +752,7 @@
               <div class="flex flex-wrap items-baseline gap-3">
                 <span class="text-3xl sm:text-4xl font-bold font-mono tracking-tight txt-primary tabular-nums">${fmtPrice(d.price, cur, dec)}</span>
                 <span class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}">${changeText}</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}" title="${nextBias.basis}">${reg.label}<button type="button" class="dd-tip-btn" data-tip="Market trend &amp; next-session outlook (${nextBias.basis})." aria-label="Info">i</button></span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}" title="${probs.driverLine || ''}">${reg.label}<button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button></span>
               </div>
               <div></div>
               <div class="flex flex-wrap items-center gap-4 text-xs font-mono txt-muted tabular-nums">
@@ -796,15 +794,15 @@
               </div>
               <div class="lg:col-span-4 grid grid-cols-1 gap-2 font-mono tabular-nums">
                 <div class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear (${nextBias.bearishProb}%)</span><span class="text-[12px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase">▼ Bear (${probs.bearish}%)</span><span class="text-[12px] text-rose-700/80 dark:text-rose-300/80">${fmtExpPct(bearVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-rose-800 dark:text-rose-300">${bear}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base (${nextBias.flatProb}%)</span><span class="text-[12px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase">◆ Base (${probs.flat}%)</span><span class="text-[12px] text-amber-700/80 dark:text-amber-300/80">${fmtExpPct(baseVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300">${base}</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull (${nextBias.bullishProb}%)</span><span class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
+                  <div class="flex items-center gap-2"><span class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase">▲ Bull (${probs.bullish}%)</span><span class="text-[12px] text-emerald-700/80 dark:text-emerald-300/80">${fmtExpPct(bullVal)}</span></div>
                   <span class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">${bull}</span>
                 </div>
               </div>

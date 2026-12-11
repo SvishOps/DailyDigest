@@ -94,3 +94,20 @@ test('computeImpliedVol computes OHLC Garman-Klass vol, ATR14, and 1sigma Bear/B
   assert.ok(vol.bear < vol.base && vol.base < vol.bull);
   assert.ok(typeof vol.bandCoveragePct === 'number');
 });
+
+test('computeNewsSentiment scores headlines and nudges computeRegimeProbabilities safely', () => {
+  const bullSig = metrics.computeNewsSentiment([
+    { title: 'Stocks rally on dovish Fed rate cut optimism and strong inflows', summary: 'Broad recovery continues.' }
+  ]);
+  const bearSig = metrics.computeNewsSentiment([
+    { title: 'Markets plunge on tariff warning and inflation selloff', summary: 'Heavy outflows and recession fear.' }
+  ]);
+  assert.ok(bullSig > 0 && bullSig <= 1);
+  assert.ok(bearSig < 0 && bearSig >= -1);
+
+  const pBull = metrics.computeRegimeProbabilities({ spotPrice: 100, changePct: 0.2, vol1dPct: 1.0, newsSignal: bullSig });
+  const pBear = metrics.computeRegimeProbabilities({ spotPrice: 100, changePct: 0.2, vol1dPct: 1.0, newsSignal: bearSig });
+  assert.ok(pBull.bullishProb > pBear.bullishProb);
+  assert.equal(pBull.bullishProb + pBull.flatProb + pBull.bearishProb, 100);
+  assert.equal(pBear.bullishProb + pBear.flatProb + pBear.bearishProb, 100);
+});
