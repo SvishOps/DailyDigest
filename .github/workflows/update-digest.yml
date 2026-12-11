@@ -3,8 +3,8 @@ name: Update Daily Digest Data
 on:
   workflow_dispatch:
   schedule:
-    # Every 10 minutes, 24/7 (markets, crypto, FX, news, and GaneshaSpeaks astro)
-    - cron: '*/10 * * * *'
+    # Every 20 minutes off-peak (:07, :27, :47) to reduce GitHub Actions cron throttling
+    - cron: '7,27,47 * * * *'
 
 concurrency:
   group: update-digest
