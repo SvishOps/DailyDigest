@@ -56,13 +56,30 @@
    * Unified Implied Volatility, Symmetric Bands, and Scenario Targets.
    * Uses tradingDays = 252 for equities/commodities, 365 for crypto.
    */
+  function computeRealizedVol(candles, tradingDays) {
+    if (!Array.isArray(candles) || candles.length < 6) return null;
+    var closes = candles.slice(-22).map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
+    if (closes.length < 6) return null;
+    var rets = [];
+    for (var i = 1; i < closes.length; i += 1) {
+      rets.push(Math.log(closes[i] / closes[i - 1]));
+    }
+    var mean = rets.reduce(function (a, b) { return a + b; }, 0) / rets.length;
+    var variance = rets.reduce(function (a, r) { return a + (r - mean) * (r - mean); }, 0) / Math.max(1, rets.length - 1);
+    var dailyStd = Math.sqrt(variance);
+    var annVol = dailyStd * Math.sqrt(tradingDays) * 100;
+    return Number.isFinite(annVol) && annVol > 1 ? Math.min(180, annVol) : null;
+  }
+
   function computeImpliedVol(opts) {
     var spotPrice = Number(opts && opts.spotPrice);
     var isCrypto = Boolean((opts && opts.isCrypto) || (opts && opts.tradingDays === 365));
     var tradingDays = Number(opts && opts.tradingDays) || (isCrypto ? 365 : 252);
     var defaultVix = isCrypto ? 55 : 18;
     var rawVix = Number(opts && opts.vix);
-    var vix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : defaultVix;
+    var baseVix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : defaultVix;
+    var realizedVix = computeRealizedVol(opts && opts.candles, tradingDays);
+    var vix = realizedVix !== null ? (0.65 * realizedVix + 0.35 * baseVix) : baseVix;
     var currency = (opts && opts.currency) || '$';
     var decimals = typeof (opts && opts.decimals) === 'number' ? opts.decimals : 2;
 
@@ -80,9 +97,9 @@
     var bandLow = Math.max(0, spotPrice - move1d);
     var bandHigh = spotPrice + move1d;
 
-    var bear = spotPrice * 0.985; // LOSS -1.50%
-    var base = spotPrice * 1.003; // BASE +0.30%
-    var bull = spotPrice * 1.020; // BULL +2.00%
+    var bear = Math.max(0, spotPrice * (1 - 1.15 * (vol1dPct / 100)));
+    var base = spotPrice * (1 + 0.15 * (vol1dPct / 100));
+    var bull = spotPrice * (1 + 1.35 * (vol1dPct / 100));
 
     return {
       vix: roundNum(vix, 2),
@@ -342,6 +359,7 @@
     var vol = computeImpliedVol({
       spotPrice: spotPrice,
       vix: opts && opts.vix,
+      candles: opts && opts.candles,
       tradingDays: tradingDays,
       currency: currency,
       decimals: decimals,
@@ -834,9 +852,9 @@
     var net = (trendScore + revScore + fgAdj) * vixPenalty;
     var bias = net >= 0.22 ? 'BULLISH' : net <= -0.22 ? 'BEARISH' : 'NEUTRAL';
     var conf = Math.max(51, Math.min(72, Math.round(52 + Math.abs(net) * 16)));
-    var label = bias === 'BULLISH' ? ('Next: ▲ Bullish ' + conf + '%')
-      : bias === 'BEARISH' ? ('Next: ▼ Bearish ' + conf + '%')
-      : ('Next: ◆ Neutral ' + conf + '%');
+    var label = bias === 'BULLISH' ? '▲ BULLISH'
+      : bias === 'BEARISH' ? '▼ BEARISH'
+      : '◆ NEUTRAL';
 
     var parts = [];
     if (refPrice && ema10 && ema20) {

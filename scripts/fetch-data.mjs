@@ -908,6 +908,7 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       changePct: q.changePct || 0,
       sessionLow: q.dayLow,
       sessionHigh: q.dayHigh,
+      candles: q.candles,
       vix: vixVal,
       fearGreed: fearGreedVal,
       tradingDays: isCrypto ? 365 : 252,

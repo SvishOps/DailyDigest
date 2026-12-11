@@ -625,6 +625,7 @@
           changePct: pct,
           sessionLow: d.dayLow,
           sessionHigh: d.dayHigh,
+          candles: d.candles,
           vix: vixVal,
           fearGreed: fgScore,
           tradingDays: cardKey === 'crypto' ? 365 : 252,
@@ -638,11 +639,6 @@
           pct,
           fgScore
         );
-        const reg = probs.primaryRegime === 'BULLISH'
-          ? { label: 'LIVE: ▲ BULLISH', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
-          : probs.primaryRegime === 'BEARISH'
-            ? { label: 'LIVE: ▼ BEARISH', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
-            : { label: 'LIVE: ◆ FLAT', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
         const nextBias = window.DailyDigestMetrics.computeNextSessionBias({
           spotPrice: d.price,
           candles: d.candles,
@@ -650,16 +646,11 @@
           fearGreed: fgScore,
           changePct: pct
         });
-        const nextCls = nextBias.bias === 'BULLISH'
-          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
+        const reg = nextBias.bias === 'BULLISH'
+          ? { label: '▲ BULLISH', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
           : nextBias.bias === 'BEARISH'
-            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35'
-            : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35';
-        const nextText = nextBias.bias === 'BULLISH'
-          ? 'NEXT SESSION: ▲ BULLISH'
-          : nextBias.bias === 'BEARISH'
-            ? 'NEXT SESSION: ▼ BEARISH'
-            : 'NEXT SESSION: ◆ NEUTRAL';
+            ? { label: '▼ BEARISH', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
+            : { label: '◆ NEUTRAL', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
         const changeText = cardKey === 'crypto'
           ? `${isPos ? '+' : ''}${pct.toFixed(2)}%`
           : `${isPos ? '+' : '-'}${fmtPrice(Math.abs(d.change || 0), cur, dec)} (${isPos ? '+' : ''}${pct.toFixed(2)}%)`;
@@ -763,11 +754,9 @@
               <div class="flex flex-wrap items-baseline gap-3">
                 <span class="text-3xl sm:text-4xl font-bold font-mono tracking-tight txt-primary tabular-nums">${fmtPrice(d.price, cur, dec)}</span>
                 <span class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}">${changeText}</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}">${reg.label}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}" title="${nextBias.basis}">${reg.label}<button type="button" class="dd-tip-btn" data-tip="Market trend &amp; next-session outlook (${nextBias.basis})." aria-label="Info">i</button></span>
               </div>
-              <div class="text-[12px] font-mono txt-muted tabular-nums">
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${nextCls}">${nextText}<button type="button" class="dd-tip-btn" data-tip="Next-session trend bias (${nextBias.basis}). Heuristic using 10D/20D EMA trend, mean-reversion, and VIX — not a guarantee." aria-label="Info">i</button></span>
-              </div>
+              <div></div>
               <div class="flex flex-wrap items-center gap-4 text-xs font-mono txt-muted tabular-nums">
                 <span>Day: <strong class="txt-primary">${dayRangeStr}</strong></span>
                 <span>52W: <strong class="txt-primary">${w52RangeStr}</strong></span>

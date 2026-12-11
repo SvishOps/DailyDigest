@@ -76,5 +76,5 @@ test('computeNextSessionBias returns valid bias and bounded confidence with or w
 
   const fallback = metrics.computeNextSessionBias({ spotPrice: 100, candles: [], vix: 20, changePct: 0 });
   assert.ok(['BULLISH', 'NEUTRAL', 'BEARISH'].includes(fallback.bias));
-  assert.ok(fallback.label.startsWith('Next: '));
+  assert.ok(fallback.label.includes('BULLISH') || fallback.label.includes('NEUTRAL') || fallback.label.includes('BEARISH'));
 });
