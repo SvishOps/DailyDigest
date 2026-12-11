@@ -81,3 +81,16 @@ test('computeNextSessionBias returns valid bias and bounded confidence with or w
   assert.equal(fallback.bullishProb + fallback.flatProb + fallback.bearishProb, 100);
   assert.ok(fallback.label.includes('BULLISH') || fallback.label.includes('NEUTRAL') || fallback.label.includes('BEARISH'));
 });
+
+test('computeImpliedVol computes OHLC Garman-Klass vol, ATR14, and 1sigma Bear/Bull bounds', () => {
+  const ohlc = Array.from({ length: 28 }, (_, i) => {
+    const base = 100 + i * 0.5;
+    return { open: base - 0.8, high: base + 2.0, low: base - 2.0, close: base + 0.4 };
+  });
+  const vol = metrics.computeImpliedVol({ spotPrice: 114, vix: 15, candles: ohlc, tradingDays: 252, currency: '$', decimals: 2 });
+  assert.ok(vol.vol1dPct > 1.0, 'OHLC range vol should lift 1D vol above flat VIX baseline');
+  assert.ok(vol.atr14Pct > 0);
+  assert.equal(vol.base, 114);
+  assert.ok(vol.bear < vol.base && vol.base < vol.bull);
+  assert.ok(typeof vol.bandCoveragePct === 'number');
+});

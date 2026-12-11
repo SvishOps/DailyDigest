@@ -58,17 +58,96 @@
    */
   function computeRealizedVol(candles, tradingDays) {
     if (!Array.isArray(candles) || candles.length < 6) return null;
-    var closes = candles.slice(-22).map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
-    if (closes.length < 6) return null;
-    var rets = [];
-    for (var i = 1; i < closes.length; i += 1) {
-      rets.push(Math.log(closes[i] / closes[i - 1]));
+    var slice = candles.slice(-30);
+    var lambda = 0.94;
+    var weightedVar = 0;
+    var weightSum = 0;
+    var validBars = 0;
+    var k2ln2 = 2 * Math.LN2 - 1;
+
+    for (var i = 1; i < slice.length; i += 1) {
+      var prev = slice[i - 1];
+      var cur = slice[i];
+      var prevC = Number(prev && prev.close);
+      var o = Number(cur && cur.open);
+      var h = Number(cur && cur.high);
+      var l = Number(cur && cur.low);
+      var c = Number(cur && cur.close);
+      if (!Number.isFinite(c) || c <= 0 || !Number.isFinite(prevC) || prevC <= 0) continue;
+
+      var dailyVar;
+      if (Number.isFinite(o) && o > 0 && Number.isFinite(h) && h > 0 && Number.isFinite(l) && l > 0 && h >= l) {
+        var hl = Math.log(h / l);
+        var co = Math.log(c / o);
+        var oc = Math.log(o / prevC);
+        var gk = Math.max(0, 0.5 * hl * hl - k2ln2 * co * co);
+        // Combine overnight gap (oc^2) with Garman-Klass intraday variance
+        dailyVar = gk + oc * oc;
+      } else {
+        var ret = Math.log(c / prevC);
+        dailyVar = ret * ret;
+      }
+      var age = slice.length - 1 - i;
+      var w = Math.pow(lambda, age);
+      weightedVar += w * dailyVar;
+      weightSum += w;
+      validBars += 1;
     }
-    var mean = rets.reduce(function (a, b) { return a + b; }, 0) / rets.length;
-    var variance = rets.reduce(function (a, r) { return a + (r - mean) * (r - mean); }, 0) / Math.max(1, rets.length - 1);
-    var dailyStd = Math.sqrt(variance);
+
+    if (validBars < 5 || weightSum <= 0) return null;
+    var dailyStd = Math.sqrt(weightedVar / weightSum);
     var annVol = dailyStd * Math.sqrt(tradingDays) * 100;
     return Number.isFinite(annVol) && annVol > 1 ? Math.min(180, annVol) : null;
+  }
+
+  function computeAtrPct(candles) {
+    if (!Array.isArray(candles) || candles.length < 5) return null;
+    var slice = candles.slice(-15);
+    var trSum = 0;
+    var count = 0;
+    for (var i = 1; i < slice.length; i += 1) {
+      var prevC = Number(slice[i - 1] && slice[i - 1].close);
+      var h = Number(slice[i] && slice[i].high);
+      var l = Number(slice[i] && slice[i].low);
+      if (!Number.isFinite(prevC) || prevC <= 0 || !Number.isFinite(h) || !Number.isFinite(l)) continue;
+      var tr = Math.max(h - l, Math.abs(h - prevC), Math.abs(l - prevC));
+      trSum += tr / prevC;
+      count += 1;
+    }
+    return count > 0 ? roundNum((trSum / count) * 100, 2) : null;
+  }
+
+  function computeWalkForwardStats(candles, vol1dPct) {
+    if (!Array.isArray(candles) || candles.length < 22) return null;
+    var closes = candles.map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
+    if (closes.length < 22) return null;
+    var inside1s = 0;
+    var bandTotal = 0;
+    var dirHits = 0;
+    var dirTotal = 0;
+    var sigma = Math.max(0.3, Number(vol1dPct) || 1.1) / 100;
+
+    for (var t = 15; t < closes.length - 1; t += 1) {
+      var retNext = (closes[t + 1] - closes[t]) / closes[t];
+      bandTotal += 1;
+      if (Math.abs(retNext) <= sigma) inside1s += 1;
+
+      var e10 = computeEma(closes.slice(Math.max(0, t - 19), t + 1), 10);
+      var e20 = computeEma(closes.slice(Math.max(0, t - 29), t + 1), 20);
+      if (e10 && e20 && Math.abs(retNext) > 0.0005) {
+        var predUp = closes[t] >= e10 && e10 >= e20;
+        var predDn = closes[t] < e10 && e10 < e20;
+        if (predUp || predDn) {
+          dirTotal += 1;
+          if ((predUp && retNext > 0) || (predDn && retNext < 0)) dirHits += 1;
+        }
+      }
+    }
+    return {
+      bandCoveragePct: bandTotal >= 10 ? Math.round((inside1s / bandTotal) * 100) : null,
+      trendHitRate: dirTotal >= 8 ? Math.round((dirHits / dirTotal) * 100) : null,
+      samples: bandTotal
+    };
   }
 
   function computeImpliedVol(opts) {
@@ -96,20 +175,29 @@
 
     var bandLow = Math.max(0, spotPrice - move1d);
     var bandHigh = spotPrice + move1d;
+    var band2Low = Math.max(0, spotPrice - 2 * move1d);
+    var band2High = spotPrice + 2 * move1d;
 
-    var bear = Math.max(0, spotPrice * (1 - 1.15 * (vol1dPct / 100)));
-    var base = spotPrice * (1 + 0.15 * (vol1dPct / 100));
-    var bull = spotPrice * (1 + 1.35 * (vol1dPct / 100));
+    // 1-day ±1σ options/futures bounds
+    var bear = Math.max(0, spotPrice * (1 - vol1dPct / 100));
+    var base = spotPrice;
+    var bull = spotPrice * (1 + vol1dPct / 100);
+    var atr14Pct = computeAtrPct(opts && opts.candles);
+    var wf = computeWalkForwardStats(opts && opts.candles, vol1dPct);
 
     return {
       vix: roundNum(vix, 2),
       tradingDays: tradingDays,
       vol1dPct: roundNum(vol1dPct, 2),
       vol1wPct: roundNum(vol1wPct, 2),
+      atr14Pct: atr14Pct,
+      bandCoveragePct: wf ? wf.bandCoveragePct : null,
       move1d: roundNum(move1d, decimals),
       move1w: roundNum(move1w, decimals),
       bandLow: roundNum(bandLow, decimals),
       bandHigh: roundNum(bandHigh, decimals),
+      band2Low: roundNum(band2Low, decimals),
+      band2High: roundNum(band2High, decimals),
       bear: roundNum(bear, decimals),
       base: roundNum(base, decimals),
       bull: roundNum(bull, decimals),
@@ -118,6 +206,7 @@
       vol1wStr: '±' + vol1wPct.toFixed(2) + '%',
       vol1wSub: '±' + formatCurrencyValue(move1w, currency, decimals),
       volBandStr: formatCurrencyValue(bandLow, currency, decimals) + ' – ' + formatCurrencyValue(bandHigh, currency, decimals),
+      volBand2Str: formatCurrencyValue(band2Low, currency, decimals) + ' – ' + formatCurrencyValue(band2High, currency, decimals),
       bearStr: formatCurrencyValue(bear, currency, decimals),
       baseStr: formatCurrencyValue(base, currency, decimals),
       bullStr: formatCurrencyValue(bull, currency, decimals)
@@ -851,7 +940,12 @@
 
     var net = (trendScore + revScore + fgAdj) * vixPenalty;
     var bias = net >= 0.22 ? 'BULLISH' : net <= -0.22 ? 'BEARISH' : 'NEUTRAL';
-    var conf = Math.max(46, Math.min(72, Math.round(50 + Math.abs(net) * 18)));
+    var rawConf = 50 + Math.abs(net) * 14;
+    var wf = computeWalkForwardStats(candles, Number.isFinite(vix) ? vix / Math.sqrt(252) : 1.1);
+    var calibratedConf = wf && typeof wf.trendHitRate === 'number'
+      ? (0.5 * rawConf + 0.5 * wf.trendHitRate)
+      : rawConf;
+    var conf = Math.max(46, Math.min(66, Math.round(calibratedConf)));
     var rem = 100 - conf;
     var bullishProb, flatProb, bearishProb;
     if (bias === 'BULLISH') {
@@ -878,6 +972,7 @@
       parts.push('Spot & vol baseline');
     }
     if (revScore !== 0) parts.push('mean-reversion caution');
+    if (wf && typeof wf.bandCoveragePct === 'number') parts.push(wf.bandCoveragePct + '% 1σ hit');
     if (Number.isFinite(vix)) parts.push('VIX ' + vix.toFixed(1));
 
     return {
