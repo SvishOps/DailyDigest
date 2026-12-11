@@ -639,10 +639,10 @@
           fgScore
         );
         const reg = probs.primaryRegime === 'BULLISH'
-          ? { label: `▲ BULLISH ${probs.primaryProb}%`, cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
+          ? { label: 'LIVE: ▲ BULLISH', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
           : probs.primaryRegime === 'BEARISH'
-            ? { label: `▼ BEARISH ${probs.primaryProb}%`, cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
-            : { label: `◆ FLAT ${probs.primaryProb}%`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
+            ? { label: 'LIVE: ▼ BEARISH', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
+            : { label: 'LIVE: ◆ FLAT', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
         const nextBias = window.DailyDigestMetrics.computeNextSessionBias({
           spotPrice: d.price,
           candles: d.candles,
@@ -655,6 +655,11 @@
           : nextBias.bias === 'BEARISH'
             ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35'
             : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35';
+        const nextText = nextBias.bias === 'BULLISH'
+          ? 'NEXT SESSION: ▲ BULLISH'
+          : nextBias.bias === 'BEARISH'
+            ? 'NEXT SESSION: ▼ BEARISH'
+            : 'NEXT SESSION: ◆ NEUTRAL';
         const changeText = cardKey === 'crypto'
           ? `${isPos ? '+' : ''}${pct.toFixed(2)}%`
           : `${isPos ? '+' : '-'}${fmtPrice(Math.abs(d.change || 0), cur, dec)} (${isPos ? '+' : ''}${pct.toFixed(2)}%)`;
@@ -761,15 +766,7 @@
                 <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}">${reg.label}</span>
               </div>
               <div class="text-[12px] font-mono txt-muted tabular-nums">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span>Live: Bull ${probs.bullish}% &middot; Flat ${probs.flat}% &middot; Bear ${probs.bearish}%</span>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${nextCls}">${nextBias.label}<button type="button" class="dd-tip-btn" data-tip="Next-session trend bias (${nextBias.basis}). Heuristic using 10D/20D EMA trend, mean-reversion, and VIX — not a guarantee." aria-label="Info">i</button></span>
-                </div>
-                <div class="mt-1 w-full max-w-xs h-1.5 rounded-full overflow-hidden flex bg-slate-500/20">
-                  <div style="width:${probs.bullish}%" class="bg-emerald-500 h-full"></div>
-                  <div style="width:${probs.flat}%" class="bg-amber-500 h-full"></div>
-                  <div style="width:${probs.bearish}%" class="bg-rose-500 h-full"></div>
-                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${nextCls}">${nextText}<button type="button" class="dd-tip-btn" data-tip="Next-session trend bias (${nextBias.basis}). Heuristic using 10D/20D EMA trend, mean-reversion, and VIX — not a guarantee." aria-label="Info">i</button></span>
               </div>
               <div class="flex flex-wrap items-center gap-4 text-xs font-mono txt-muted tabular-nums">
                 <span>Day: <strong class="txt-primary">${dayRangeStr}</strong></span>
