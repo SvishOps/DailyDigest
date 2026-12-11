@@ -2055,7 +2055,7 @@
 
     async function fetchCustomEquityQuote(marketKey, sym, assetsObj, renderFn) {
       const ySym = marketKey === 'india' ? `${sym}.NS` : (marketKey === 'comm' ? `${sym}=F` : sym);
-      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=5d&interval=1d`;
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=1d&interval=1d`;
       const proxies = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
         `https://corsproxy.io/?url=${encodeURIComponent(target)}`
