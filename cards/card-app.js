@@ -647,10 +647,10 @@
           changePct: pct
         });
         const reg = nextBias.bias === 'BULLISH'
-          ? { label: '▲ BULLISH', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
+          ? { label: `▲ BULLISH ${nextBias.confidence}%`, cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' }
           : nextBias.bias === 'BEARISH'
-            ? { label: '▼ BEARISH', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
-            : { label: '◆ NEUTRAL', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
+            ? { label: `▼ BEARISH ${nextBias.confidence}%`, cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35' }
+            : { label: `◆ NEUTRAL ${nextBias.confidence}%`, cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35' };
         const changeText = cardKey === 'crypto'
           ? `${isPos ? '+' : ''}${pct.toFixed(2)}%`
           : `${isPos ? '+' : '-'}${fmtPrice(Math.abs(d.change || 0), cur, dec)} (${isPos ? '+' : ''}${pct.toFixed(2)}%)`;
