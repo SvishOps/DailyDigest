@@ -851,10 +851,25 @@
 
     var net = (trendScore + revScore + fgAdj) * vixPenalty;
     var bias = net >= 0.22 ? 'BULLISH' : net <= -0.22 ? 'BEARISH' : 'NEUTRAL';
-    var conf = Math.max(51, Math.min(72, Math.round(52 + Math.abs(net) * 16)));
-    var label = bias === 'BULLISH' ? '▲ BULLISH'
-      : bias === 'BEARISH' ? '▼ BEARISH'
-      : '◆ NEUTRAL';
+    var conf = Math.max(46, Math.min(72, Math.round(50 + Math.abs(net) * 18)));
+    var rem = 100 - conf;
+    var bullishProb, flatProb, bearishProb;
+    if (bias === 'BULLISH') {
+      bullishProb = conf;
+      flatProb = Math.ceil(rem * 0.55);
+      bearishProb = rem - flatProb;
+    } else if (bias === 'BEARISH') {
+      bearishProb = conf;
+      flatProb = Math.ceil(rem * 0.55);
+      bullishProb = rem - flatProb;
+    } else {
+      flatProb = conf;
+      bullishProb = net >= 0 ? Math.ceil(rem / 2) : Math.floor(rem / 2);
+      bearishProb = rem - bullishProb;
+    }
+    var label = bias === 'BULLISH' ? ('▲ BULLISH ' + conf + '%')
+      : bias === 'BEARISH' ? ('▼ BEARISH ' + conf + '%')
+      : ('◆ NEUTRAL ' + conf + '%');
 
     var parts = [];
     if (refPrice && ema10 && ema20) {
@@ -868,6 +883,9 @@
     return {
       bias: bias,
       confidence: conf,
+      bullishProb: bullishProb,
+      flatProb: flatProb,
+      bearishProb: bearishProb,
       label: label,
       basis: parts.join(' • ')
     };

@@ -2379,9 +2379,9 @@
         const bearLbl = document.getElementById(`${prefix}-bear-label`);
         const baseLbl = document.getElementById(`${prefix}-base-label`);
         const bullLbl = document.getElementById(`${prefix}-bull-label`);
-        if (bearLbl) bearLbl.textContent = `▼ Bear (${probs.bearish}%)`;
-        if (baseLbl) baseLbl.textContent = `◆ Base (${probs.flat}%)`;
-        if (bullLbl) bullLbl.textContent = `▲ Bull (${probs.bullish}%)`;
+        if (bearLbl) bearLbl.textContent = `▼ Bear (${nextBias.bearishProb}%)`;
+        if (baseLbl) baseLbl.textContent = `◆ Base (${nextBias.flatProb}%)`;
+        if (bullLbl) bullLbl.textContent = `▲ Bull (${nextBias.bullishProb}%)`;
       }
       const metaEl = document.getElementById(metaId);
       if (metaEl) metaEl.innerHTML = '';
