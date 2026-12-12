@@ -1018,6 +1018,22 @@
     };
   }
 
+  var ASTRO_COLOR_SWATCHES = {
+    cream: '#f5f0dc', white: '#f1f5f9', pearl: '#f1f5f9', green: '#10b981', emerald: '#10b981',
+    gold: '#f59e0b', yellow: '#eab308', blue: '#38bdf8', sky: '#38bdf8', red: '#ef4444',
+    coral: '#ef4444', pink: '#f472b6', orange: '#fb923c', purple: '#a855f7', silver: '#cbd5e1'
+  };
+
+  function resolveAstroSwatch(colorName, fallbackHex) {
+    if (!colorName) return fallbackHex || '#f59e0b';
+    var lc = String(colorName).toLowerCase();
+    var keys = Object.keys(ASTRO_COLOR_SWATCHES);
+    for (var i = 0; i < keys.length; i += 1) {
+      if (lc.indexOf(keys[i]) !== -1) return ASTRO_COLOR_SWATCHES[keys[i]];
+    }
+    return fallbackHex || '#f59e0b';
+  }
+
   return {
     roundNum: roundNum,
     formatCurrencyValue: formatCurrencyValue,
@@ -1036,6 +1052,7 @@
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,
+    resolveAstroSwatch: resolveAstroSwatch,
     classifyNewsTopic: classifyNewsTopic,
     deduplicateNews: deduplicateNews
   };

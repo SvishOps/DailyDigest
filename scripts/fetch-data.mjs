@@ -523,7 +523,9 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
     if (items.length >= limit) break;
     const titleRaw = raw.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
     const descRaw = raw.match(/<description\b[^>]*>([\s\S]*?)<\/description>/i)?.[1] || '';
-    const linkRaw = raw.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i)?.[1] || '';
+    const linkRaw = raw.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i)?.[1]
+      || raw.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]
+      || '';
     const pubRaw = raw.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] || '';
     const sourceRaw = raw.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i)?.[1] || '';
 

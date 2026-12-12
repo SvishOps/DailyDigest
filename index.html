@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
   <script src="./shared/metrics.js"></script>
+  <script src="./shared/live-refresh.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1670,17 +1671,7 @@
         return { ...base, sourceLabel: 'Source: Panchang Cache', stale: false };
       }
 
-      const colorMap = {
-        cream: '#f5f0dc', white: '#f1f5f9', pearl: '#f1f5f9', green: '#10b981', emerald: '#10b981',
-        gold: '#f59e0b', yellow: '#eab308', blue: '#38bdf8', sky: '#38bdf8', red: '#ef4444',
-        coral: '#ef4444', pink: '#f472b6', orange: '#fb923c', purple: '#a855f7', silver: '#cbd5e1'
-      };
-      let swatch = base.swatch;
-      if (gs.luckyColor) {
-        const lcLower = gs.luckyColor.toLowerCase();
-        const matched = Object.keys(colorMap).find((k) => lcLower.includes(k));
-        if (matched) swatch = colorMap[matched];
-      }
+      const swatch = DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, base.swatch);
 
       return {
         ...base,
@@ -1866,12 +1857,6 @@
     }
 
     function getTradingViewSymbol(marketKey, tickerKey) {
-      const indiaMap = {
-        NIFTYBEES: 'NSE:NIFTYBEES', SENSEXIETF: 'BSE:SENSEXIETF', BANKBEES: 'NSE:BANKBEES',
-        GOLDBEES: 'NSE:GOLDBEES', RELIANCE: 'BSE:RELIANCE', HDFCBANK: 'BSE:HDFCBANK',
-        TCS: 'BSE:TCS', INFY: 'BSE:INFY', ICICIBANK: 'BSE:ICICIBANK',
-        SBIN: 'BSE:SBIN', ITC: 'BSE:ITC'
-      };
       const usMap = {
         SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ', DIA: 'AMEX:DIA', IWM: 'AMEX:IWM',
         NVDA: 'NASDAQ:NVDA', AAPL: 'NASDAQ:AAPL', MSFT: 'NASDAQ:MSFT',
@@ -2052,7 +2037,8 @@
     }
 
     async function fetchCustomEquityQuote(marketKey, sym, assetsObj, renderFn) {
-      const ySym = marketKey === 'india' ? `${sym}.NS` : (marketKey === 'comm' ? `${sym}=F` : sym);
+      const commYahooMap = { PLATINUM: 'PL=F', PALLADIUM: 'PA=F', WHEAT: 'ZW=F', CORN: 'ZC=F', COFFEE: 'KC=F' };
+      const ySym = marketKey === 'india' ? `${sym}.NS` : (marketKey === 'comm' ? (commYahooMap[sym] || `${sym}=F`) : sym);
       const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=1d&interval=1d`;
       const proxies = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
@@ -2087,6 +2073,18 @@
           d.rawChange = chg;
           d.rawChangePct = chgPct;
           d.isPositive = chg >= 0;
+          d.rawLow = computed.sessionLow;
+          d.rawHigh = computed.sessionHigh;
+          d.dayRange = `${cur}${computed.sessionLow.toFixed(2)} – ${cur}${computed.sessionHigh.toFixed(2)}`;
+          if (typeof meta.fiftyTwoWeekLow === 'number' && typeof meta.fiftyTwoWeekHigh === 'number') {
+            d.raw52Low = meta.fiftyTwoWeekLow;
+            d.raw52High = meta.fiftyTwoWeekHigh;
+            d.w52Range = `${cur}${meta.fiftyTwoWeekLow.toFixed(2)} – ${cur}${meta.fiftyTwoWeekHigh.toFixed(2)}`;
+          }
+          if (typeof computed.vol?.vix === 'number') {
+            d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+          }
           d.regimeType = computed.regimeType;
           d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
           d.regimeProbabilities = computed.regimeProbabilities;
@@ -3110,6 +3108,180 @@
       } catch (e) { /* retain fallback */ }
     }
 
+    function applyLiveQuoteToMarket(market, key, q) {
+      const fmtInr = (n) => DailyDigestMetrics.formatCurrencyValue(n, '₹', 2);
+      const fmtUsdVal = (n, d = 2) => DailyDigestMetrics.formatCurrencyValue(n, '$', d);
+      if (market === 'india') {
+        if (key === 'NIFTY50' && q.price) {
+          if (window.__cues?.india) { window.__cues.india.giftNifty = q.price; window.__cues.india.giftNiftyChangePct = q.changePct; }
+          if (INDIA_ASSETS.NIFTYBEES) INDIA_ASSETS.NIFTYBEES.indexReadout = `Nifty 50: <strong class="txt-primary">${q.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
+          return;
+        }
+        if (key === 'SENSEX' && q.price) {
+          if (INDIA_ASSETS.SENSEXIETF) INDIA_ASSETS.SENSEXIETF.indexReadout = `Sensex: <strong class="txt-primary">${q.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
+          return;
+        }
+        if (key === 'INDIAVIX' && q.price) { window.__indiaVixLive = q.price; return; }
+        const d = INDIA_ASSETS[key];
+        if (!d || typeof q.price !== 'number') return;
+        const vixVal = window.__indiaVixLive || 16.5;
+        const computed = DailyDigestMetrics.computeAssetMetrics({
+          market: 'india', symbol: d.symbol || key, spotPrice: q.price, changePct: q.changePct || 0,
+          sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__indiaFgScore || 56,
+          drivers: d.catalysts, news: window.__newsBuckets?.india, tradingDays: 252, currency: '₹', decimals: 2
+        });
+        d.price = q.price;
+        d.rawChangePct = q.changePct;
+        d.isPositive = q.change >= 0;
+        d.regimeType = computed.regimeType;
+        d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
+        d.regimeProbabilities = computed.regimeProbabilities;
+        d.changeStr = `${q.change >= 0 ? '+' : '-'}₹${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
+        d.dayRange = `${fmtInr(computed.sessionLow)} – ${fmtInr(computed.sessionHigh)}`;
+        if (q.w52Low && q.w52High) d.w52Range = `${fmtInr(q.w52Low)} – ${fmtInr(q.w52High)}`;
+        if (computed.vol) {
+          d.vol1d = computed.vol.vol1dStr; d.vol1dSub = computed.vol.vol1dSub;
+          d.vol1w = computed.vol.vol1wStr; d.vol1wSub = computed.vol.vol1wSub;
+          d.volBand = computed.vol.volBandStr; d.bear = computed.vol.bearStr; d.base = computed.vol.baseStr; d.bull = computed.vol.bullStr;
+        }
+      } else if (market === 'us') {
+        if (key === 'SP500' && q.price) {
+          if (US_ASSETS.SPY) US_ASSETS.SPY.indexReadout = `S&amp;P 500: <strong class="txt-primary">${q.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
+          return;
+        }
+        if (key === 'VIX' && q.price) { window.__usVixLive = q.price; return; }
+        if (key === 'TNX10Y' && q.price) { if (window.__cues?.us) window.__cues.us.tnx10y = q.price; return; }
+        if (key === 'ES_FUT' && q.changePct != null) { if (window.__cues?.us) window.__cues.us.futuresDelta = q.changePct; return; }
+        const d = US_ASSETS[key];
+        if (!d || typeof q.price !== 'number') return;
+        const vixVal = window.__usVixLive || 18.0;
+        const usSt = getMarketStatus('us');
+        const useExt = !usSt.open && typeof q.extPrice === 'number';
+        const displayPrice = useExt ? q.extPrice : q.price;
+        const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
+        const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
+        const computed = DailyDigestMetrics.computeAssetMetrics({
+          market: 'us', symbol: d.symbol || key, spotPrice: displayPrice, changePct: displayChgPct,
+          sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
+          drivers: d.catalysts, news: window.__newsBuckets?.us, tradingDays: 252, currency: '$', decimals: 2
+        });
+        d.price = displayPrice; d.extPrice = useExt ? q.extPrice : null; d.extLabel = q.extLabel;
+        d.rawChange = displayChg; d.rawChangePct = displayChgPct; d.isPositive = displayChg >= 0;
+        d.regimeType = computed.regimeType; d.regimeProbs = computed.regimeProbabilities?.regimeProbs; d.regimeProbabilities = computed.regimeProbabilities;
+        d.rawLow = computed.sessionLow; d.rawHigh = computed.sessionHigh;
+        if (q.w52Low && q.w52High) { d.raw52Low = q.w52Low; d.raw52High = q.w52High; d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`; }
+        d.changeStr = `${displayChg >= 0 ? '+' : '-'}$${Math.abs(displayChg).toFixed(2)} (${displayChgPct >= 0 ? '+' : ''}${displayChgPct.toFixed(2)}%)`;
+        d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
+        if (computed.vol) {
+          d.vol1d = computed.vol.vol1dStr; d.vol1dSub = computed.vol.vol1dSub; d.rawMove1d = computed.vol.move1d;
+          d.vol1w = computed.vol.vol1wStr; d.vol1wSub = computed.vol.vol1wSub; d.rawMove1w = computed.vol.move1w;
+          d.volBand = computed.vol.volBandStr; d.rawBandLow = computed.vol.bandLow; d.rawBandHigh = computed.vol.bandHigh;
+          d.bear = computed.vol.bearStr; d.base = computed.vol.baseStr; d.bull = computed.vol.bullStr;
+          d.rawBear = computed.vol.bear; d.rawBase = computed.vol.base; d.rawBull = computed.vol.bull;
+        }
+        if (key === 'SPY' && window.__cues?.india) { window.__cues.india.usSpyClose = q.price; window.__cues.india.usSpyChangePct = q.changePct; }
+      } else if (market === 'commodities') {
+        const d = COMMODITIES_ASSETS[key];
+        if (!d || typeof q.price !== 'number') return;
+        const dec = d.decimals || 2;
+        const vixVal = window.__usVixLive || 18.0;
+        const computed = DailyDigestMetrics.computeAssetMetrics({
+          market: 'commodities', symbol: d.symbol || key, spotPrice: q.price, changePct: q.changePct || 0,
+          sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: d.fgScore || 55,
+          drivers: d.catalysts, news: window.__newsBuckets?.world, tradingDays: 252, currency: '$', decimals: dec
+        });
+        d.price = q.price; d.rawChange = q.change; d.rawChangePct = q.changePct; d.isPositive = q.change >= 0;
+        d.regimeType = computed.regimeType; d.regimeProbs = computed.regimeProbabilities?.regimeProbs; d.regimeProbabilities = computed.regimeProbabilities;
+        d.rawLow = computed.sessionLow; d.rawHigh = computed.sessionHigh;
+        if (q.w52Low && q.w52High) { d.raw52Low = q.w52Low; d.raw52High = q.w52High; d.w52Range = `${fmtUsdVal(q.w52Low, dec)} – ${fmtUsdVal(q.w52High, dec)}`; }
+        d.changeStr = `${q.change >= 0 ? '+' : '-'}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
+        d.dayRange = `${fmtUsdVal(computed.sessionLow, dec)} – ${fmtUsdVal(computed.sessionHigh, dec)}`;
+        if (computed.vol) {
+          d.vol1d = computed.vol.vol1dStr; d.vol1dSub = computed.vol.vol1dSub; d.rawMove1d = computed.vol.move1d;
+          d.vol1w = computed.vol.vol1wStr; d.vol1wSub = computed.vol.vol1wSub; d.rawMove1w = computed.vol.move1w;
+          d.volBand = computed.vol.volBandStr; d.rawBandLow = computed.vol.bandLow; d.rawBandHigh = computed.vol.bandHigh;
+          d.bear = computed.vol.bearStr; d.base = computed.vol.baseStr; d.bull = computed.vol.bullStr;
+          d.rawBear = computed.vol.bear; d.rawBase = computed.vol.base; d.rawBull = computed.vol.bull;
+        }
+        if (key === 'BRENT') {
+          if (window.__cues?.us) window.__cues.us.brent = q.price;
+          if (window.__cues?.india) window.__cues.india.brent = q.price;
+        }
+      }
+    }
+
+    async function refreshLiveAstro(signKey, dayKey) {
+      if (!window.DailyDigestLiveRefresh) return;
+      try {
+        const res = await DailyDigestLiveRefresh.fetchLiveAstroSign(signKey, dayKey);
+        if (res) {
+          if (!window.__astroCache) window.__astroCache = {};
+          const sk = signKey.toLowerCase();
+          if (!window.__astroCache[sk]) window.__astroCache[sk] = {};
+          window.__astroCache[sk][dayKey.toLowerCase()] = res;
+          window.__digestGeneratedAt = new Date().toISOString();
+          updateFreshnessPill();
+          if (activeTab === 'astro') renderAstroCard();
+        }
+      } catch (e) {}
+    }
+
+    async function tryLiveRefreshAll() {
+      const lr = window.DailyDigestLiveRefresh;
+      if (!lr || window.__liveRefreshRunning) return;
+      window.__liveRefreshRunning = true;
+      try {
+        const marketOrder = ['us', 'india', 'commodities'].sort((a, b) => (a === activeTab ? -1 : b === activeTab ? 1 : 0));
+        const refreshMarket = async (m) => {
+          const list = [...(lr.MARKET_SYMBOLS[m] || [])];
+          const activeTk = activeTickers[m];
+          list.sort((a, b) => (a.key === activeTk ? -1 : b.key === activeTk ? 1 : 0));
+          const usClosed = m === 'us' && !getMarketStatus('us').open;
+          let anyUpdated = false;
+          await lr.runBatched(list, 4, async (item) => {
+            try {
+              const q = await lr.fetchYahooLiveQuote(item.symbol, usClosed && !item.isIndex, item.decimals || 2);
+              applyLiveQuoteToMarket(m, item.key, q);
+              anyUpdated = true;
+            } catch (e) {}
+          });
+          if (anyUpdated) {
+            window.__digestGeneratedAt = new Date().toISOString();
+            updateFreshnessPill();
+            if (activeTab === m) setActiveTab(m);
+          }
+        };
+
+        // Run active market + news + active astro in parallel first, then remaining markets
+        await Promise.allSettled([
+          refreshMarket(marketOrder[0]),
+          (async () => {
+            try {
+              const buckets = await lr.fetchLiveNewsBuckets();
+              if (buckets && (buckets.world.length || buckets.us.length || buckets.india.length || buckets.stem.length)) {
+                window.__newsBuckets = {
+                  world: buckets.world.length ? buckets.world : (window.__newsBuckets?.world || []),
+                  us: buckets.us.length ? buckets.us : (window.__newsBuckets?.us || []),
+                  india: buckets.india.length ? buckets.india : (window.__newsBuckets?.india || []),
+                  stem: buckets.stem.length ? buckets.stem : (window.__newsBuckets?.stem || [])
+                };
+                window.__digestGeneratedAt = new Date().toISOString();
+                updateFreshnessPill();
+                if (activeTab === 'intel') renderNewsCard();
+              }
+            } catch (e) {}
+          })(),
+          refreshLiveAstro(activeAstroSign, activeAstroDay)
+        ]);
+
+        for (let i = 1; i < marketOrder.length; i += 1) {
+          await refreshMarket(marketOrder[i]);
+        }
+      } finally {
+        window.__liveRefreshRunning = false;
+      }
+    }
+
     /**
      * =========================================================================
      * 8. TAB SWITCHING, THEME TOGGLE, CLOCK & INITIALIZATION
@@ -3216,6 +3388,7 @@
           activeAstroSign = e.target.value;
           try { localStorage.setItem('dd_astro_sign', activeAstroSign); } catch (err) {}
           renderAstroCard();
+          refreshLiveAstro(activeAstroSign, activeAstroDay);
         });
       }
 
@@ -3244,6 +3417,7 @@
 
       document.getElementById('astro-refresh-btn')?.addEventListener('click', () => {
         tryLoadLiveBrief(true);
+        refreshLiveAstro(activeAstroSign, activeAstroDay);
       });
 
       // News category tabs
@@ -3419,7 +3593,7 @@
       updateFreshnessPill();
       setInterval(() => { updateClock(); renderMarketBadges(); updateFreshnessPill(); }, 15000);
       setActiveTab(initialTab);
-      tryLoadLiveBrief();
+      tryLoadLiveBrief().then(() => tryLiveRefreshAll());
       setInterval(tryLoadLiveBrief, 60000);
       tryFetchLiveFx();
       setInterval(tryFetchLiveFx, 60000);

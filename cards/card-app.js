@@ -158,12 +158,6 @@
   }
 
   function getTradingViewSymbol(cardKey, tickerKey) {
-    const indiaMap = {
-      NIFTYBEES: 'NSE:NIFTYBEES', SENSEXIETF: 'BSE:SENSEXIETF', BANKBEES: 'NSE:BANKBEES',
-      GOLDBEES: 'NSE:GOLDBEES', RELIANCE: 'BSE:RELIANCE', HDFCBANK: 'BSE:HDFCBANK',
-      TCS: 'BSE:TCS', INFY: 'BSE:INFY', ICICIBANK: 'BSE:ICICIBANK',
-      SBIN: 'BSE:SBIN', ITC: 'BSE:ITC'
-    };
     const usMap = {
       SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ', DIA: 'AMEX:DIA', IWM: 'AMEX:IWM',
       NVDA: 'NASDAQ:NVDA', AAPL: 'NASDAQ:AAPL', MSFT: 'NASDAQ:MSFT',
@@ -912,7 +906,11 @@
         document.getElementById('standalone-search-form')?.addEventListener('submit', (e) => {
           e.preventDefault();
           const val = sInput?.value.trim().toUpperCase();
-          if (val && assets[val]) { currentTicker = val; renderCurrent(); }
+          if (!val) return;
+          const match = assets[val]
+            ? val
+            : keys.find((k) => k.includes(val) || (assets[k].name && assets[k].name.toUpperCase().includes(val)));
+          if (match) { currentTicker = match; renderCurrent(); }
         });
         root.querySelectorAll('[data-tk]').forEach((b) => {
           b.addEventListener('click', () => { currentTicker = b.getAttribute('data-tk'); renderCurrent(); });
@@ -937,6 +935,7 @@
           ...baseAstro,
           luckyNum: gs.luckyNumber ?? baseAstro.luckyNum,
           luckyColor: gs.luckyColor || baseAstro.luckyColor,
+          swatch: window.DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, baseAstro.swatch),
           sourceLabel: gs.stale ? 'Source: GaneshaSpeaks (Cached)' : 'Source: GaneshaSpeaks',
           blocks: [
             { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
@@ -1010,11 +1009,13 @@
               renderCurrent();
             }
           } catch {}
+          tryLiveRefreshAstro();
         });
         document.getElementById('standalone-astro-sign')?.addEventListener('change', (e) => {
           currentSign = e.target.value;
           try { localStorage.setItem('dd_astro_sign', currentSign); } catch {}
           renderCurrent();
+          tryLiveRefreshAstro();
         });
         root.querySelectorAll('[data-sys]').forEach((b) => b.addEventListener('click', () => { currentSys = b.getAttribute('data-sys'); renderCurrent(); }));
         root.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { currentDay = b.getAttribute('data-day'); renderCurrent(); }));
@@ -1061,7 +1062,73 @@
       }
     }
 
+    async function tryLiveRefreshAstro() {
+      const lr = window.DailyDigestLiveRefresh;
+      if (!lr || cardKey !== 'astro') return;
+      try {
+        const res = await lr.fetchLiveAstroSign(currentSign, currentDay);
+        if (res) {
+          if (!brief) brief = {};
+          if (!brief.astro) brief.astro = {};
+          const sk = currentSign.toLowerCase();
+          if (!brief.astro[sk]) brief.astro[sk] = {};
+          brief.astro[sk][currentDay.toLowerCase()] = res;
+          generatedAt = new Date().toISOString();
+          updateFreshness();
+          renderCurrent();
+        }
+      } catch {}
+    }
+
+    async function tryLiveRefreshCard() {
+      const lr = window.DailyDigestLiveRefresh;
+      if (!lr) return;
+      if (['india', 'us', 'commodities'].includes(cardKey)) {
+        const list = [...(lr.MARKET_SYMBOLS[cardKey] || [])];
+        list.sort((a, b) => (a.key === currentTicker ? -1 : b.key === currentTicker ? 1 : 0));
+        const usClosed = cardKey === 'us' && !getMarketStatus('us').open;
+        let updated = false;
+        await lr.runBatched(list, 4, async (item) => {
+          try {
+            const q = await lr.fetchYahooLiveQuote(item.symbol, usClosed && !item.isIndex, item.decimals || 2);
+            if (!brief) brief = {};
+            if (!brief[cardKey]) brief[cardKey] = {};
+            brief[cardKey][item.key] = { ...(brief[cardKey][item.key] || {}), ...q };
+            if (cardKey === 'us' && item.key === 'TNX10Y' && brief.cues?.us) brief.cues.us.tnx10y = q.price;
+            if (cardKey === 'us' && item.key === 'ES_FUT' && brief.cues?.us && q.changePct != null) brief.cues.us.futuresDelta = q.changePct;
+            if (cardKey === 'india' && item.key === 'NIFTY50' && brief.cues?.india) brief.cues.india.giftNifty = q.price;
+            updated = true;
+          } catch {}
+        });
+        if (updated) {
+          generatedAt = new Date().toISOString();
+          updateFreshness();
+          if (document.activeElement?.id !== 'standalone-search-input') renderCurrent();
+        }
+      } else if (cardKey === 'news') {
+        try {
+          const buckets = await lr.fetchLiveNewsBuckets();
+          if (buckets && (buckets.world.length || buckets.us.length || buckets.india.length || buckets.stem.length)) {
+            if (!brief) brief = {};
+            const prev = (brief.news && !Array.isArray(brief.news)) ? brief.news : {};
+            brief.news = {
+              world: buckets.world.length ? buckets.world : (prev.world || []),
+              us: buckets.us.length ? buckets.us : (prev.us || []),
+              india: buckets.india.length ? buckets.india : (prev.india || []),
+              stem: buckets.stem.length ? buckets.stem : (prev.stem || [])
+            };
+            generatedAt = new Date().toISOString();
+            updateFreshness();
+            renderCurrent();
+          }
+        } catch {}
+      } else if (cardKey === 'astro') {
+        await tryLiveRefreshAstro();
+      }
+    }
+
     renderCurrent();
+    tryLiveRefreshCard();
     document.addEventListener('click', (e) => {
       const sMenu = document.getElementById('standalone-search-dropdown');
       if (sMenu && !e.target.closest('#standalone-search-wrap')) sMenu.classList.add('hidden');
