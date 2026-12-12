@@ -588,14 +588,17 @@
           Object.keys(assets).forEach((k) => {
             const q = brief[cardKey][k];
             if (q?.price) {
-              assets[k].price = q.price;
-              assets[k].change = q.change ?? 0;
-              assets[k].changePct = q.changePct ?? 0;
+              const useExt = cardKey === 'us' && !getMarketStatus('us').open && typeof q.extPrice === 'number';
+              assets[k].price = useExt ? q.extPrice : q.price;
+              assets[k].change = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
+              assets[k].changePct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
+              assets[k].regPrice = q.price;
+              assets[k].regChangePct = q.changePct;
               assets[k].dayLow = q.dayLow;
               assets[k].dayHigh = q.dayHigh;
               assets[k].w52Low = q.w52Low;
               assets[k].w52High = q.w52High;
-              assets[k].extPrice = q.extPrice;
+              assets[k].extPrice = useExt ? q.extPrice : null;
               assets[k].extChangePct = q.extChangePct;
               assets[k].extLabel = q.extLabel;
               assets[k].candles = q.candles;
@@ -755,7 +758,7 @@
                 <span class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}">${changeText}</span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}" title="${probs.driverLine || ''}">${reg.label}<button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button></span>
               </div>
-              ${typeof d.extPrice === 'number' ? `<div class="text-xs font-mono txt-muted tabular-nums">${d.extLabel || 'After-Hrs'}: <strong class="txt-primary">${fmtPrice(d.extPrice, cur, dec)}</strong> <span class="${(d.extChangePct || 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">(${(d.extChangePct || 0) >= 0 ? '+' : ''}${Number(d.extChangePct || 0).toFixed(2)}%)</span></div>` : '<div></div>'}
+              ${typeof d.extPrice === 'number' && typeof d.regPrice === 'number' ? `<div class="text-xs font-mono txt-muted tabular-nums">${d.extLabel || 'After-Hrs'} Quote • Reg Close: <strong class="txt-primary">${fmtPrice(d.regPrice, cur, dec)}</strong> <span class="${(d.regChangePct || 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">(${(d.regChangePct || 0) >= 0 ? '+' : ''}${Number(d.regChangePct || 0).toFixed(2)}%)</span></div>` : '<div></div>'}
               <div class="flex flex-wrap items-center gap-4 text-xs font-mono txt-muted tabular-nums">
                 <span>Day: <strong class="txt-primary">${dayRangeStr}</strong></span>
                 <span>52W: <strong class="txt-primary">${w52RangeStr}</strong></span>

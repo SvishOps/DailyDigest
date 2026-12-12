@@ -2425,8 +2425,9 @@
       renderChips('us-chip-list', Object.keys(US_ASSETS), key, (k) => renderUSCard(k), US_ASSETS);
 
       const usSt = getMarketStatus('us');
+      const hasExt = !usSt.open && typeof d.extPrice === 'number';
       const uqLbl = document.getElementById('us-quote-label');
-      if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : (usSt.isPre ? 'Prev Regular Close' : 'Last Regular Close');
+      if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : (hasExt ? `${d.extLabel || 'After-Hrs'} Quote` : (usSt.isPre ? 'Prev Regular Close' : 'Last Regular Close'));
       const urLbl = document.getElementById('us-range-label');
       if (urLbl) urLbl.textContent = usSt.open ? 'Day Range' : 'Session Range';
       const u52 = document.getElementById('us-52w-range');
@@ -2782,21 +2783,28 @@
           const sp500 = brief.us.SP500;
           const vixVal = brief.us.VIX?.price || 18.0;
           window.__usFgScore = DailyDigestMetrics.computeMarketSentiment(vixVal, sp500?.changePct, 18.0);
+          const usSt = getMarketStatus('us');
           Object.keys(US_ASSETS).forEach((k) => {
             const q = brief.us[k];
             if (!q || typeof q.price !== 'number') return;
             const d = US_ASSETS[k];
+            const useExt = !usSt.open && typeof q.extPrice === 'number';
+            const displayPrice = useExt ? q.extPrice : q.price;
+            const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
+            const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
             const computed = DailyDigestMetrics.computeAssetMetrics({
-                  market: 'us', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
+                  market: 'us', symbol: q.symbol || k, spotPrice: displayPrice, changePct: displayChgPct,
                   sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
                   drivers: q.drivers, news: brief.news?.us,
                   tradingDays: 252, currency: '$', decimals: 2
                 });
-            d.price = q.price;
-            d.rawChange = q.change;
-            d.rawChangePct = q.changePct;
+            d.price = displayPrice;
+            d.extPrice = useExt ? q.extPrice : null;
+            d.extLabel = q.extLabel;
+            d.rawChange = displayChg;
+            d.rawChangePct = displayChgPct;
             d.regimeType = computed.regimeType;
-            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
             d.regimeProbabilities = computed.regimeProbabilities;
             d.rawLow = computed.sessionLow;
             d.rawHigh = computed.sessionHigh;
@@ -2805,9 +2813,9 @@
               d.raw52High = q.w52High;
               d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`;
             }
-            const sign = q.change >= 0 ? '+' : '-';
-            d.isPositive = q.change >= 0;
-            d.changeStr = `${sign}$${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
+            const sign = displayChg >= 0 ? '+' : '-';
+            d.isPositive = displayChg >= 0;
+            d.changeStr = `${sign}$${Math.abs(displayChg).toFixed(2)} (${displayChgPct >= 0 ? '+' : ''}${displayChgPct.toFixed(2)}%)`;
             d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
             if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
             if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
@@ -2841,10 +2849,10 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              const extStr = typeof q.extPrice === 'number'
-                ? `${q.extLabel || 'After-Hrs'}: $${q.extPrice.toFixed(2)} (${q.extChangePct >= 0 ? '+' : ''}${Number(q.extChangePct || 0).toFixed(2)}%) • `
+              const regLine = useExt
+                ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
                 : '';
-              d.subprice = `${extStr}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
@@ -2974,10 +2982,10 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              const extStr = typeof q.extPrice === 'number'
-                ? `${q.extLabel || 'After-Hrs'}: $${q.extPrice.toFixed(2)} (${q.extChangePct >= 0 ? '+' : ''}${Number(q.extChangePct || 0).toFixed(2)}%) • `
+              const regLine = useExt
+                ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
                 : '';
-              d.subprice = `${extStr}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
