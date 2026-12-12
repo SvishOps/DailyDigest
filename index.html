@@ -2825,7 +2825,10 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              const extStr = typeof q.extPrice === 'number'
+                ? `${q.extLabel || 'After-Hrs'}: $${q.extPrice.toFixed(2)} (${q.extChangePct >= 0 ? '+' : ''}${Number(q.extChangePct || 0).toFixed(2)}%) • `
+                : '';
+              d.subprice = `${extStr}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
@@ -2950,7 +2953,10 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              const extStr = typeof q.extPrice === 'number'
+                ? `${q.extLabel || 'After-Hrs'}: $${q.extPrice.toFixed(2)} (${q.extChangePct >= 0 ? '+' : ''}${Number(q.extChangePct || 0).toFixed(2)}%) • `
+                : '';
+              d.subprice = `${extStr}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });

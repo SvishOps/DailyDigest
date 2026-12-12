@@ -262,13 +262,56 @@ async function fetchYahooChart(symbol, decimals = 2) {
   };
 }
 
-async function fetchYahooBatch(items, decimalsFn = () => 2) {
+async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIso, decimals = 2) {
+  try {
+    const encoded = encodeURIComponent(symbol);
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?range=2d&interval=5m&includePrePost=true`;
+    const data = await fetchJson(url, 7000);
+    const result = data?.chart?.result?.[0];
+    const ts = result?.timestamp || [];
+    const closes = result?.indicators?.quote?.[0]?.close || [];
+    const regSec = regularMarketTimeIso ? Math.floor(Date.parse(regularMarketTimeIso) / 1000) : 0;
+
+    let lastExtPrice = null;
+    let lastExtTs = 0;
+    for (let i = ts.length - 1; i >= 0; i -= 1) {
+      if (typeof closes[i] === 'number' && Number.isFinite(closes[i]) && ts[i] > regSec + 60) {
+        lastExtPrice = closes[i];
+        lastExtTs = ts[i];
+        break;
+      }
+    }
+    if (lastExtPrice === null || !regularPrice) return null;
+
+    const extPrice = roundNum(lastExtPrice, decimals);
+    const extChange = roundNum(extPrice - regularPrice, decimals);
+    const extChangePct = roundNum(((extPrice - regularPrice) / regularPrice) * 100, 2);
+    const etHour = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }).format(new Date(lastExtTs * 1000))) % 24;
+    const extLabel = etHour >= 4 && etHour < 10 ? 'Pre-Mkt' : 'After-Hrs';
+
+    return {
+      extPrice,
+      extChange,
+      extChangePct,
+      extLabel,
+      extTime: new Date(lastExtTs * 1000).toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchYahooBatch(items, decimalsFn = () => 2, includeExtended = false) {
   const out = {};
   const results = await Promise.allSettled(
     items.map(async (item) => {
       const dec = decimalsFn(item.key);
       const quote = await fetchYahooChart(item.symbol, dec);
-      return { item, quote };
+      let ext = null;
+      if (includeExtended && !item.isIndex && quote?.price != null) {
+        ext = await fetchYahooExtendedQuote(item.symbol, quote.price, quote.marketTime, dec);
+      }
+      return { item, quote: ext ? { ...quote, ...ext } : quote };
     })
   );
 
@@ -966,7 +1009,7 @@ async function main() {
 
   const [indiaRaw, usRaw, commoditiesRaw, cryptoRaw, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
-    fetchYahooBatch(US_SYMBOLS, () => 2),
+    fetchYahooBatch(US_SYMBOLS, () => 2, true),
     fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2)),
     fetchCrypto(),
     fetchForex(),

@@ -754,7 +754,7 @@
                 <span class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}">${changeText}</span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${reg.cls}" title="${probs.driverLine || ''}">${reg.label}<button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button></span>
               </div>
-              <div></div>
+              ${typeof d.extPrice === 'number' ? `<div class="text-xs font-mono txt-muted tabular-nums">${d.extLabel || 'After-Hrs'}: <strong class="txt-primary">${fmtPrice(d.extPrice, cur, dec)}</strong> <span class="${(d.extChangePct || 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">(${(d.extChangePct || 0) >= 0 ? '+' : ''}${Number(d.extChangePct || 0).toFixed(2)}%)</span></div>` : '<div></div>'}
               <div class="flex flex-wrap items-center gap-4 text-xs font-mono txt-muted tabular-nums">
                 <span>Day: <strong class="txt-primary">${dayRangeStr}</strong></span>
                 <span>52W: <strong class="txt-primary">${w52RangeStr}</strong></span>
