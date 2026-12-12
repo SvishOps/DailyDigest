@@ -19,6 +19,11 @@ on:
     - cron: '13 21 * * 0-4'
     - cron: '43 21 * * 0-4'
     - cron: '13 22 * * 0-4'
+    # Weekends (Astro, Panchang, World News, Crypto 24/7): 07:49, 13:13, 18:53, 01:47 IST
+    - cron: '19 2 * * 6,0'
+    - cron: '43 7 * * 6,0'
+    - cron: '23 13 * * 6,0'
+    - cron: '17 20 * * 6,0'
 
 concurrency:
   group: update-digest
