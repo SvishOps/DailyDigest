@@ -372,7 +372,7 @@
       primaryLabel = 'Bullish';
       primaryProb = bullishProb;
       secondaryText = 'Flat: ' + flatProb + '% | Bearish: ' + bearishProb + '%';
-    } else if (bearishProb >= flatProb && bearishProb > bullishProb) {
+    } else if (bearishProb >= flatProb && bearishProb >= bullishProb) {
       primaryRegime = 'BEARISH';
       primaryLabel = 'Bearish';
       primaryProb = bearishProb;

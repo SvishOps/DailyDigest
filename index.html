@@ -279,9 +279,8 @@
         </div>
 
         <!-- Mobile Theme Toggle -->
-        <button type="button" id="theme-toggle-mobile" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary cursor-pointer">
+        <button type="button" id="theme-toggle-mobile" aria-label="Toggle theme" title="Toggle theme" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm inner-panel txt-primary cursor-pointer">
           <span class="theme-icon text-amber-500">☀</span>
-          <span class="theme-label">Light Mode</span>
         </button>
       </div>
 
@@ -306,9 +305,8 @@
           <button type="button" class="dd-tip-btn" data-tip="Live USD spot conversion rate from Frankfurter / Yahoo Finance." aria-label="Info">i</button>
         </div>
 
-        <button type="button" id="theme-toggle-desktop" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-90 transition cursor-pointer">
+        <button type="button" id="theme-toggle-desktop" aria-label="Toggle theme" title="Toggle theme" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm inner-panel txt-primary hover:opacity-90 transition cursor-pointer">
           <span class="theme-icon text-amber-500">☀</span>
-          <span class="theme-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -1955,7 +1953,7 @@
       const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
       if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
 
-      const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}`;
+      const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
       if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
         return;
       }
@@ -2740,7 +2738,7 @@
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
             d.regimeType = computed.regimeType;
-            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
             d.regimeProbabilities = computed.regimeProbabilities;
             d.changeStr = `${sign}₹${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
             d.dayRange = `${fmtInr(computed.sessionLow)} – ${fmtInr(computed.sessionHigh)}`;
@@ -2748,14 +2746,10 @@
             if (k === 'NIFTYBEES' && nifty?.price) d.indexReadout = `Nifty 50: <strong class="txt-primary">${nifty.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
             if (k === 'SENSEXIETF' && sensex?.price) d.indexReadout = `Sensex: <strong class="txt-primary">${sensex.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
             if (vixVal && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(k)) d.vixBadge = `INDIA VIX ${vixVal.toFixed(2)}`;
-            const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
-            d.fgScore = commFg;
-            d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
-            if (typeof computed.vol?.vix === 'number') {
-              d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-            } else {
-              d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
-            }
+            else if (typeof computed.vol?.vix === 'number') d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            const indFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 16.5);
+            d.fgScore = indFg;
+            d.fgLabel = DailyDigestMetrics.getSentimentLabel(indFg);
             if (computed.vol) {
               d.vol1d = computed.vol.vol1dStr;
               d.vol1dSub = computed.vol.vol1dSub;
@@ -2819,14 +2813,10 @@
             d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
             if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
             if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
-            const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
-            d.fgScore = commFg;
-            d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
-            if (typeof computed.vol?.vix === 'number') {
-              d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-            } else {
-              d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
-            }
+            else if (typeof computed.vol?.vix === 'number') d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
+            const usItemFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
+            d.fgScore = usItemFg;
+            d.fgLabel = DailyDigestMetrics.getSentimentLabel(usItemFg);
             if (computed.vol) {
               d.vol1d = computed.vol.vol1dStr;
               d.vol1dSub = computed.vol.vol1dSub;
@@ -2849,10 +2839,7 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              const regLine = useExt
-                ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
-                : '';
-              d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
@@ -2884,7 +2871,7 @@
               d.rawHigh = computed.sessionHigh;
               if (typeof q.changePct === 'number') d.changePct = q.changePct;
               d.regimeType = computed.regimeType;
-              d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+              d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
               d.regimeProbabilities = computed.regimeProbabilities;
               if (typeof q.marketCap === 'number' && q.marketCap > 0) {
                 d.dominance = `MCap $${(q.marketCap / 1e9).toFixed(1)}B`;
@@ -2933,15 +2920,10 @@
             d.rawChange = q.change;
             d.rawChangePct = q.changePct;
             d.regimeType = computed.regimeType;
-            d.regimeProbs = q.regimeProbs || computed.regimeProbabilities?.regimeProbs;
+            d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
             d.regimeProbabilities = computed.regimeProbabilities;
             d.rawLow = computed.sessionLow;
             d.rawHigh = computed.sessionHigh;
-            if (q.w52Low && q.w52High) {
-              d.raw52Low = q.w52Low;
-              d.raw52High = q.w52High;
-              d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`;
-            }
             if (q.w52Low && q.w52High) {
               d.raw52Low = q.w52Low;
               d.raw52High = q.w52High;
@@ -2949,7 +2931,6 @@
             }
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
-            d.regimeType = computed.regimeType;
             d.changeStr = `${sign}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
             d.dayRange = `${fmtUsdVal(computed.sessionLow, dec)} – ${fmtUsdVal(computed.sessionHigh, dec)}`;
             const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
@@ -2982,10 +2963,7 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              const regLine = useExt
-                ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
-                : '';
-              d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
@@ -3004,6 +2982,7 @@
         try {
           setActiveTab(activeTab);
         } catch (err) { console.warn('[DailyDigest] render error:', err); }
+        if (brief.crypto?.assets) tryFetchLiveCrypto();
       } catch (e) { console.warn('[DailyDigest] live brief fetch failed:', e); }
     }
 
@@ -3185,8 +3164,10 @@
         htmlEl.classList.remove('light-beige');
         htmlEl.classList.add('dark');
       }
-      document.querySelectorAll('.theme-label').forEach((el) => {
-        el.textContent = light ? 'Dark Mode' : 'Light Mode';
+      const labelText = light ? 'Switch to Dark Mode' : 'Switch to Beige Mode';
+      document.querySelectorAll('#theme-toggle-mobile, #theme-toggle-desktop').forEach((btn) => {
+        btn.setAttribute('aria-label', labelText);
+        btn.setAttribute('title', labelText);
       });
       document.querySelectorAll('.theme-icon').forEach((el) => {
         el.textContent = light ? '☾' : '☀';

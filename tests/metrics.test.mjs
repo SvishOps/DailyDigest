@@ -111,3 +111,34 @@ test('computeNewsSentiment scores headlines and nudges computeRegimeProbabilitie
   assert.equal(pBull.bullishProb + pBull.flatProb + pBull.bearishProb, 100);
   assert.equal(pBear.bullishProb + pBear.flatProb + pBear.bearishProb, 100);
 });
+
+test('computeRegimeProbabilities tie-breaks consistently and never picks smallest bucket', () => {
+  const res = metrics.computeRegimeProbabilities({
+    spotPrice: 100,
+    changePct: -0.01,
+    vol1dPct: 1.0,
+    sessionLow: 99,
+    sessionHigh: 101
+  });
+  const maxProb = Math.max(res.bullishProb, res.flatProb, res.bearishProb);
+  assert.equal(res.primaryProb, maxProb);
+  assert.equal(res.bullishProb + res.flatProb + res.bearishProb, 100);
+});
+
+test('getMarketStatus returns accurate OPEN, PRE-MARKET, CLOSED, and 24/7 LIVE badges', () => {
+  assert.equal(metrics.getMarketStatus('crypto', new Date('2026-12-12T10:00:00Z')).status, '24/7 LIVE');
+
+  // India: Mon 09:05 IST (03:35 UTC) -> PRE-MARKET; Mon 10:00 IST (04:30 UTC) -> OPEN; Sat -> CLOSED
+  assert.equal(metrics.getMarketStatus('india', new Date('2026-12-14T03:35:00Z')).status, 'PRE-MARKET');
+  assert.equal(metrics.getMarketStatus('india', new Date('2026-12-14T04:30:00Z')).status, 'OPEN');
+  assert.equal(metrics.getMarketStatus('india', new Date('2026-12-12T04:30:00Z')).status, 'CLOSED');
+
+  // U.S. (EST = UTC-5 in Dec): Mon 08:00 ET (13:00 UTC) -> PRE-MARKET; Mon 10:00 ET (15:00 UTC) -> OPEN; Mon 17:00 ET (22:00 UTC) -> CLOSED
+  assert.equal(metrics.getMarketStatus('us', new Date('2026-12-14T13:00:00Z')).status, 'PRE-MARKET');
+  assert.equal(metrics.getMarketStatus('us', new Date('2026-12-14T15:00:00Z')).status, 'OPEN');
+  assert.equal(metrics.getMarketStatus('us', new Date('2026-12-14T22:00:00Z')).status, 'CLOSED');
+
+  // Commodities (CME Globex): Mon 17:30 ET (22:30 UTC) -> CLOSED (daily break); Mon 18:30 ET (23:30 UTC) -> OPEN
+  assert.equal(metrics.getMarketStatus('commodities', new Date('2026-12-14T22:30:00Z')).status, 'CLOSED');
+  assert.equal(metrics.getMarketStatus('commodities', new Date('2026-12-14T23:30:00Z')).status, 'OPEN');
+});

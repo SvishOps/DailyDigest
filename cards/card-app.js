@@ -435,7 +435,11 @@
       isLight = light;
       document.documentElement.classList.toggle('dark', !light);
       document.documentElement.classList.toggle('light-beige', light);
-      document.querySelectorAll('.theme-label').forEach((el) => { el.textContent = light ? 'Dark Mode' : 'Light Mode'; });
+      const labelText = light ? 'Switch to Dark Mode' : 'Switch to Beige Mode';
+      document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+        btn.setAttribute('aria-label', labelText);
+        btn.setAttribute('title', labelText);
+      });
       document.querySelectorAll('.theme-icon').forEach((el) => { el.textContent = light ? '☾' : '☀'; });
       if (!skipCb && onThemeChange) onThemeChange();
     };
@@ -578,6 +582,8 @@
               assets[k].changePct = q.changePct ?? assets[k].changePct;
               assets[k].dayLow = q.dayLow;
               assets[k].dayHigh = q.dayHigh;
+              assets[k].w52Low = q.w52Low;
+              assets[k].w52High = q.w52High;
               assets[k].candles = q.candles;
               assets[k].support = q.support;
               assets[k].resistance = q.resistance;
@@ -903,9 +909,6 @@
         };
         sInput?.addEventListener('focus', () => populateStandaloneDropdown(sInput.value));
         sInput?.addEventListener('input', () => populateStandaloneDropdown(sInput.value));
-        document.addEventListener('click', (e) => {
-          if (sMenu && !e.target.closest('#standalone-search-wrap')) sMenu.classList.add('hidden');
-        });
         document.getElementById('standalone-search-form')?.addEventListener('submit', (e) => {
           e.preventDefault();
           const val = sInput?.value.trim().toUpperCase();
@@ -1059,13 +1062,22 @@
     }
 
     renderCurrent();
+    document.addEventListener('click', (e) => {
+      const sMenu = document.getElementById('standalone-search-dropdown');
+      if (sMenu && !e.target.closest('#standalone-search-wrap')) sMenu.classList.add('hidden');
+    });
     if (cardKey === 'crypto') {
       tryFetchLiveCrypto();
       setInterval(tryFetchLiveCrypto, 20000);
     }
-    if (['india', 'us', 'crypto', 'commodities'].includes(cardKey)) {
+    if (['india', 'us', 'commodities'].includes(cardKey)) {
+      let lastStatusLabel = getMarketStatus(cardKey).label;
       setInterval(() => {
-        if (cardKey !== 'crypto') renderCurrent();
+        const nextLabel = getMarketStatus(cardKey).label;
+        if (nextLabel !== lastStatusLabel && document.activeElement?.id !== 'standalone-search-input') {
+          lastStatusLabel = nextLabel;
+          renderCurrent();
+        }
       }, 60000);
     }
     const refreshBriefJson = async () => {
@@ -1076,13 +1088,11 @@
         if (res.ok) {
           const fresh = await res.json();
           if (fresh.generatedAt && fresh.generatedAt === generatedAt) return;
-          if (cardKey === 'crypto' && brief?.crypto?.assets && fresh?.crypto?.assets) {
-            fresh.crypto.assets = { ...fresh.crypto.assets, ...brief.crypto.assets };
-          }
           brief = fresh;
           generatedAt = fresh.generatedAt || new Date().toISOString();
           updateFreshness();
           renderCurrent();
+          if (cardKey === 'crypto') tryFetchLiveCrypto();
         }
       } catch {}
     };

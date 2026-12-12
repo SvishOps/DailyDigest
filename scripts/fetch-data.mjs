@@ -207,9 +207,11 @@ async function fetchYahooChart(symbol, decimals = 2) {
   const prevClose =
     typeof meta.chartPreviousClose === 'number' && candles.length <= 1
       ? meta.chartPreviousClose
-      : typeof meta.previousClose === 'number'
-        ? meta.previousClose
-        : prevCandle?.close ?? price;
+      : typeof meta.regularMarketPreviousClose === 'number'
+        ? meta.regularMarketPreviousClose
+        : typeof meta.previousClose === 'number'
+          ? meta.previousClose
+          : prevCandle?.close ?? price;
 
   const change = price !== null && prevClose !== null ? price - prevClose : 0;
   const changePct =
@@ -286,8 +288,16 @@ async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIs
     const extPrice = roundNum(lastExtPrice, decimals);
     const extChange = roundNum(extPrice - regularPrice, decimals);
     const extChangePct = roundNum(((extPrice - regularPrice) / regularPrice) * 100, 2);
-    const etHour = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }).format(new Date(lastExtTs * 1000))) % 24;
-    const extLabel = etHour >= 4 && etHour < 10 ? 'Pre-Mkt' : 'After-Hrs';
+    const etParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(lastExtTs * 1000));
+    const etHour = Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24;
+    const etMin = Number(etParts.find((p) => p.type === 'minute')?.value || 0);
+    const etMins = etHour * 60 + etMin;
+    const extLabel = etMins >= 4 * 60 && etMins < 9 * 60 + 30 ? 'Pre-Mkt' : 'After-Hrs';
 
     return {
       extPrice,
@@ -395,6 +405,9 @@ async function fetchCrypto() {
         result.assets[coin.key].candles = q.candles;
         result.assets[coin.key].dayLow = clamped.low;
         result.assets[coin.key].dayHigh = clamped.high;
+        result.assets[coin.key].w52Low = q.w52Low ?? null;
+        result.assets[coin.key].w52High = q.w52High ?? null;
+        result.assets[coin.key].marketTime = q.marketTime ?? null;
       }
     }
   }
@@ -473,8 +486,14 @@ function decodeXmlEntities(str = '') {
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+      const cp = parseInt(hex, 16);
+      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const cp = parseInt(dec, 10);
+      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+    })
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -1018,12 +1037,13 @@ async function main() {
     fetchAllAstro(prev?.astro || {}),
   ]);
 
-  const indiaSource = Object.keys(indiaRaw).length ? indiaRaw : prev?.india || {};
-  const usSource = Object.keys(usRaw).length ? usRaw : prev?.us || {};
-  const commSource = Object.keys(commoditiesRaw).length ? commoditiesRaw : prev?.commodities || {};
-  const cryptoSource = Object.keys(cryptoRaw.assets).length
-    ? cryptoRaw
-    : prev?.crypto || { assets: {}, fearGreed: null };
+  const indiaSource = { ...(prev?.india || {}), ...indiaRaw };
+  const usSource = { ...(prev?.us || {}), ...usRaw };
+  const commSource = { ...(prev?.commodities || {}), ...commoditiesRaw };
+  const cryptoSource = {
+    assets: { ...(prev?.crypto?.assets || {}), ...(cryptoRaw.assets || {}) },
+    fearGreed: cryptoRaw.fearGreed || prev?.crypto?.fearGreed || null,
+  };
 
   const indiaVix = indiaSource?.INDIAVIX?.price || 16.5;
   const usVix = usSource?.VIX?.price || 18.0;
