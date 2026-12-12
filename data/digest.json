@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-12T05:03:46.898Z",
+  "generatedAt": "2026-12-12T11:02:47.756Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
       "currency": "INR",
       "price": 295.95,
-      "prevClose": 296.03,
-      "change": -0.08,
-      "changePct": -0.03,
+      "prevClose": 294.05,
+      "change": 1.9,
+      "changePct": 0.65,
       "dayLow": 292,
       "dayHigh": 296.34,
       "w52Low": 251.7,
       "w52High": 298.99,
-      "volume": 7246260,
+      "volume": 7246334,
       "marketTime": "2026-12-11T10:00:03.000Z",
       "candles": [
         {
@@ -434,79 +434,86 @@
           "high": 296.75,
           "low": 293.55,
           "close": 294.05
+        },
+        {
+          "time": "2026-12-11",
+          "open": 292.91,
+          "high": 296.34,
+          "low": 292,
+          "close": 295.96
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 39,
-        "flat": 38,
-        "bearish": 23
+        "bullish": 45,
+        "flat": 35,
+        "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 38,
-          "bearish": 23
+          "bullish": 45,
+          "flat": 35,
+          "bearish": 20
         },
         "regimeType": "BULLISH",
-        "bullishProb": 39,
-        "flatProb": 38,
-        "bearishProb": 23,
+        "bullishProb": 45,
+        "flatProb": 35,
+        "bearishProb": 20,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 38% | Bearish: 23%",
-        "driverLine": "Driven by -0.03% move (-0.0σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 45,
+        "secondaryText": "Flat: 35% | Bearish: 20%",
+        "driverLine": "Driven by +0.65% move (0.7σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         295.1,
         293.55,
-        291.75
+        292
       ],
       "resistance": [
-        296.45,
+        296.34,
         298.37,
         300.39
       ],
       "vol": {
-        "vix": 15.78,
+        "vix": 15.69,
         "tradingDays": 252,
         "vol1dPct": 0.99,
-        "vol1wPct": 2.22,
-        "atr14Pct": 1.52,
-        "bandCoveragePct": 61,
-        "move1d": 2.94,
-        "move1w": 6.58,
-        "bandLow": 293.01,
-        "bandHigh": 298.89,
-        "band2Low": 290.07,
-        "band2High": 301.83,
-        "bear": 293.01,
+        "vol1wPct": 2.21,
+        "atr14Pct": 1.48,
+        "bandCoveragePct": 62,
+        "move1d": 2.92,
+        "move1w": 6.54,
+        "bandLow": 293.03,
+        "bandHigh": 298.87,
+        "band2Low": 290.1,
+        "band2High": 301.8,
+        "bear": 293.03,
         "base": 295.95,
-        "bull": 298.89,
+        "bull": 298.87,
         "vol1dStr": "±0.99%",
-        "vol1dSub": "±₹2.94",
-        "vol1wStr": "±2.22%",
-        "vol1wSub": "±₹6.58",
-        "volBandStr": "₹293.01 – ₹298.89",
-        "volBand2Str": "₹290.07 – ₹301.83",
-        "bearStr": "₹293.01",
+        "vol1dSub": "±₹2.92",
+        "vol1wStr": "±2.21%",
+        "vol1wSub": "±₹6.54",
+        "volBandStr": "₹293.03 – ₹298.87",
+        "volBand2Str": "₹290.10 – ₹301.80",
+        "bearStr": "₹293.03",
         "baseStr": "₹295.95",
-        "bullStr": "₹298.89"
+        "bullStr": "₹298.87"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -955,24 +962,24 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 55,
-        "flat": 29,
-        "bearish": 16
+        "bullish": 43,
+        "flat": 36,
+        "bearish": 21
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 55,
-          "flat": 29,
-          "bearish": 16
+          "bullish": 43,
+          "flat": 36,
+          "bearish": 21
         },
         "regimeType": "BULLISH",
-        "bullishProb": 55,
-        "flatProb": 29,
-        "bearishProb": 16,
+        "bullishProb": 43,
+        "flatProb": 36,
+        "bearishProb": 21,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 55,
-        "secondaryText": "Flat: 29% | Bearish: 16%",
+        "primaryProb": 43,
+        "secondaryText": "Flat: 36% | Bearish: 21%",
         "driverLine": "Driven by +0.55% move (0.6σ), upper-range spot, sentiment 55/100."
       },
       "support": [
@@ -1013,16 +1020,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -1030,14 +1037,14 @@
       "symbol": "BANKBEES.NS",
       "currency": "INR",
       "price": 667.51,
-      "prevClose": 665.33,
-      "change": 2.18,
-      "changePct": 0.33,
+      "prevClose": 663.12,
+      "change": 4.39,
+      "changePct": 0.66,
       "dayLow": 658.02,
       "dayHigh": 669,
       "w52Low": 515.98,
       "w52High": 676.64,
-      "volume": 608565,
+      "volume": 608605,
       "marketTime": "2026-12-11T10:00:03.000Z",
       "candles": [
         {
@@ -1459,35 +1466,42 @@
           "high": 667.75,
           "low": 662.12,
           "close": 663.12
+        },
+        {
+          "time": "2026-12-11",
+          "open": 660,
+          "high": 669,
+          "low": 658.02,
+          "close": 668.49
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 46,
-        "flat": 34,
-        "bearish": 20
+        "bullish": 42,
+        "flat": 37,
+        "bearish": 21
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 46,
-          "flat": 34,
-          "bearish": 20
+          "bullish": 42,
+          "flat": 37,
+          "bearish": 21
         },
         "regimeType": "BULLISH",
-        "bullishProb": 46,
-        "flatProb": 34,
-        "bearishProb": 20,
+        "bullishProb": 42,
+        "flatProb": 37,
+        "bearishProb": 21,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 34% | Bearish: 20%",
-        "driverLine": "Driven by +0.33% move (0.3σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 42,
+        "secondaryText": "Flat: 37% | Bearish: 21%",
+        "driverLine": "Driven by +0.66% move (0.6σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        664.33,
-        661.01,
-        656.52
+        665.17,
+        662.12,
+        658.02
       ],
       "resistance": [
         669,
@@ -1495,43 +1509,43 @@
         676.64
       ],
       "vol": {
-        "vix": 18.5,
+        "vix": 18.32,
         "tradingDays": 252,
-        "vol1dPct": 1.17,
-        "vol1wPct": 2.61,
-        "atr14Pct": 1.96,
-        "bandCoveragePct": 59,
-        "move1d": 7.78,
-        "move1w": 17.39,
-        "bandLow": 659.73,
-        "bandHigh": 675.29,
-        "band2Low": 651.96,
-        "band2High": 683.06,
-        "bear": 659.73,
+        "vol1dPct": 1.15,
+        "vol1wPct": 2.58,
+        "atr14Pct": 1.84,
+        "bandCoveragePct": 60,
+        "move1d": 7.7,
+        "move1w": 17.23,
+        "bandLow": 659.81,
+        "bandHigh": 675.21,
+        "band2Low": 652.1,
+        "band2High": 682.92,
+        "bear": 659.81,
         "base": 667.51,
-        "bull": 675.29,
-        "vol1dStr": "±1.17%",
-        "vol1dSub": "±₹7.78",
-        "vol1wStr": "±2.61%",
-        "vol1wSub": "±₹17.39",
-        "volBandStr": "₹659.73 – ₹675.29",
-        "volBand2Str": "₹651.96 – ₹683.06",
-        "bearStr": "₹659.73",
+        "bull": 675.21,
+        "vol1dStr": "±1.15%",
+        "vol1dSub": "±₹7.70",
+        "vol1wStr": "±2.58%",
+        "vol1wSub": "±₹17.23",
+        "volBandStr": "₹659.81 – ₹675.21",
+        "volBand2Str": "₹652.10 – ₹682.92",
+        "bearStr": "₹659.81",
         "baseStr": "₹667.51",
-        "bullStr": "₹675.29"
+        "bullStr": "₹675.21"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -1539,14 +1553,14 @@
       "symbol": "GOLDBEES.NS",
       "currency": "INR",
       "price": 104.51,
-      "prevClose": 105.57,
-      "change": -1.06,
-      "changePct": -1,
+      "prevClose": 105.45,
+      "change": -0.94,
+      "changePct": -0.89,
       "dayLow": 102.35,
       "dayHigh": 104.6,
       "w52Low": 99.88,
       "w52High": 148.14,
-      "volume": 44362961,
+      "volume": 44376430,
       "marketTime": "2026-12-11T09:59:59.000Z",
       "candles": [
         {
@@ -1968,79 +1982,86 @@
           "high": 106.5,
           "low": 105.2,
           "close": 105.45
+        },
+        {
+          "time": "2026-12-11",
+          "open": 102.88,
+          "high": 104.6,
+          "low": 102.35,
+          "close": 104.37
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 41,
-        "bearish": 33
+        "bullish": 22,
+        "flat": 38,
+        "bearish": 40
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 41,
-          "bearish": 33
+          "bullish": 22,
+          "flat": 38,
+          "bearish": 40
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 41,
-        "bearishProb": 33,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 26% | Bearish: 33%",
-        "driverLine": "Driven by -1.00% move (-0.7σ), upper-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 22,
+        "flatProb": 38,
+        "bearishProb": 40,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 38% | Bullish: 22%",
+        "driverLine": "Driven by -0.89% move (-0.6σ), upper-range spot, sentiment 55/100."
       },
       "support": [
+        103.77,
         102.6,
-        102.08,
-        101.28
+        102.08
       ],
       "resistance": [
-        105.25,
-        105.72,
+        104.84,
+        105.84,
         106.5
       ],
       "vol": {
-        "vix": 21.59,
+        "vix": 22.83,
         "tradingDays": 252,
-        "vol1dPct": 1.36,
-        "vol1wPct": 3.04,
-        "atr14Pct": 2.19,
-        "bandCoveragePct": 66,
-        "move1d": 1.42,
-        "move1w": 3.18,
-        "bandLow": 103.09,
-        "bandHigh": 105.93,
-        "band2Low": 101.67,
-        "band2High": 107.35,
-        "bear": 103.09,
+        "vol1dPct": 1.44,
+        "vol1wPct": 3.22,
+        "atr14Pct": 1.98,
+        "bandCoveragePct": 73,
+        "move1d": 1.5,
+        "move1w": 3.36,
+        "bandLow": 103.01,
+        "bandHigh": 106.01,
+        "band2Low": 101.5,
+        "band2High": 107.52,
+        "bear": 103.01,
         "base": 104.51,
-        "bull": 105.93,
-        "vol1dStr": "±1.36%",
-        "vol1dSub": "±₹1.42",
-        "vol1wStr": "±3.04%",
-        "vol1wSub": "±₹3.18",
-        "volBandStr": "₹103.09 – ₹105.93",
-        "volBand2Str": "₹101.67 – ₹107.35",
-        "bearStr": "₹103.09",
+        "bull": 106.01,
+        "vol1dStr": "±1.44%",
+        "vol1dSub": "±₹1.50",
+        "vol1wStr": "±3.22%",
+        "vol1wSub": "±₹3.36",
+        "volBandStr": "₹103.01 – ₹106.01",
+        "volBand2Str": "₹101.50 – ₹107.52",
+        "bearStr": "₹103.01",
         "baseStr": "₹104.51",
-        "bullStr": "₹105.93"
+        "bullStr": "₹106.01"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -2048,14 +2069,14 @@
       "symbol": "RELIANCE.NS",
       "currency": "INR",
       "price": 1284.7,
-      "prevClose": 1324.9,
-      "change": -40.2,
-      "changePct": -3.03,
+      "prevClose": 1278.8,
+      "change": 5.9,
+      "changePct": 0.46,
       "dayLow": 1269,
       "dayHigh": 1291,
       "w52Low": 1152.2,
       "w52High": 1611.8,
-      "volume": 13765575,
+      "volume": 13572546,
       "marketTime": "2026-12-11T10:09:06.000Z",
       "candles": [
         {
@@ -2477,79 +2498,86 @@
           "high": 1323.5,
           "low": 1275,
           "close": 1278.8
+        },
+        {
+          "time": "2026-12-11",
+          "open": 1274,
+          "high": 1291,
+          "low": 1269,
+          "close": 1284.7
         }
       ],
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 15,
-        "bearish": 70
+        "bullish": 33,
+        "flat": 42,
+        "bearish": 25
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 15,
-          "bearish": 70
+          "bullish": 33,
+          "flat": 42,
+          "bearish": 25
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 15,
-        "bearishProb": 70,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -3.03% move (-2.2σ), upper-range spot, sentiment 55/100."
+        "regimeType": "FLAT",
+        "bullishProb": 33,
+        "flatProb": 42,
+        "bearishProb": 25,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 42,
+        "secondaryText": "Bullish: 33% | Bearish: 25%",
+        "driverLine": "Driven by +0.46% move (0.3σ), upper-range spot, sentiment 55/100."
       },
       "support": [
+        1281.57,
         1275,
-        1265.43,
-        1246.16
+        1269
       ],
       "resistance": [
-        1292.43,
+        1291,
         1323.5,
         1341.5
       ],
       "vol": {
-        "vix": 21.74,
+        "vix": 21.46,
         "tradingDays": 252,
-        "vol1dPct": 1.37,
-        "vol1wPct": 3.06,
-        "atr14Pct": 2.25,
-        "bandCoveragePct": 75,
-        "move1d": 17.59,
-        "move1w": 39.33,
-        "bandLow": 1267.11,
-        "bandHigh": 1302.29,
-        "band2Low": 1249.52,
-        "band2High": 1319.88,
-        "bear": 1267.11,
+        "vol1dPct": 1.35,
+        "vol1wPct": 3.02,
+        "atr14Pct": 2.23,
+        "bandCoveragePct": 76,
+        "move1d": 17.37,
+        "move1w": 38.83,
+        "bandLow": 1267.33,
+        "bandHigh": 1302.07,
+        "band2Low": 1249.97,
+        "band2High": 1319.43,
+        "bear": 1267.33,
         "base": 1284.7,
-        "bull": 1302.29,
-        "vol1dStr": "±1.37%",
-        "vol1dSub": "±₹17.59",
-        "vol1wStr": "±3.06%",
-        "vol1wSub": "±₹39.33",
-        "volBandStr": "₹1,267.11 – ₹1,302.29",
-        "volBand2Str": "₹1,249.52 – ₹1,319.88",
-        "bearStr": "₹1,267.11",
+        "bull": 1302.07,
+        "vol1dStr": "±1.35%",
+        "vol1dSub": "±₹17.37",
+        "vol1wStr": "±3.02%",
+        "vol1wSub": "±₹38.83",
+        "volBandStr": "₹1,267.33 – ₹1,302.07",
+        "volBand2Str": "₹1,249.97 – ₹1,319.43",
+        "bearStr": "₹1,267.33",
         "baseStr": "₹1,284.70",
-        "bullStr": "₹1,302.29"
+        "bullStr": "₹1,302.07"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -2557,14 +2585,14 @@
       "symbol": "HDFCBANK.NS",
       "currency": "INR",
       "price": 867.65,
-      "prevClose": 866.5,
-      "change": 1.15,
-      "changePct": 0.13,
+      "prevClose": 854,
+      "change": 13.65,
+      "changePct": 1.6,
       "dayLow": 848,
       "dayHigh": 874,
       "w52Low": 669.2,
       "w52High": 1006.4,
-      "volume": 26257524,
+      "volume": 26261620,
       "marketTime": "2026-12-11T10:09:07.000Z",
       "candles": [
         {
@@ -2986,35 +3014,42 @@
           "high": 869.05,
           "low": 854,
           "close": 854
+        },
+        {
+          "time": "2026-12-11",
+          "open": 849,
+          "high": 874,
+          "low": 848,
+          "close": 867.65
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 39,
-        "flat": 38,
-        "bearish": 23
+        "bullish": 55,
+        "flat": 29,
+        "bearish": 16
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 38,
-          "bearish": 23
+          "bullish": 55,
+          "flat": 29,
+          "bearish": 16
         },
         "regimeType": "BULLISH",
-        "bullishProb": 39,
-        "flatProb": 38,
-        "bearishProb": 23,
+        "bullishProb": 55,
+        "flatProb": 29,
+        "bearishProb": 16,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 38% | Bearish: 23%",
-        "driverLine": "Driven by +0.13% move (0.1σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 55,
+        "secondaryText": "Flat: 29% | Bearish: 16%",
+        "driverLine": "Driven by +1.60% move (1.2σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        862.65,
-        859.02,
-        855.3
+        863.22,
+        859.5,
+        855.9
       ],
       "resistance": [
         869.05,
@@ -3022,43 +3057,43 @@
         877.95
       ],
       "vol": {
-        "vix": 21.6,
+        "vix": 21.78,
         "tradingDays": 252,
-        "vol1dPct": 1.36,
-        "vol1wPct": 3.04,
-        "atr14Pct": 2.46,
-        "bandCoveragePct": 59,
-        "move1d": 11.81,
-        "move1w": 26.4,
-        "bandLow": 855.84,
-        "bandHigh": 879.46,
-        "band2Low": 844.04,
-        "band2High": 891.26,
-        "bear": 855.84,
+        "vol1dPct": 1.37,
+        "vol1wPct": 3.07,
+        "atr14Pct": 2.37,
+        "bandCoveragePct": 58,
+        "move1d": 11.91,
+        "move1w": 26.62,
+        "bandLow": 855.74,
+        "bandHigh": 879.56,
+        "band2Low": 843.84,
+        "band2High": 891.46,
+        "bear": 855.74,
         "base": 867.65,
-        "bull": 879.46,
-        "vol1dStr": "±1.36%",
-        "vol1dSub": "±₹11.81",
-        "vol1wStr": "±3.04%",
-        "vol1wSub": "±₹26.40",
-        "volBandStr": "₹855.84 – ₹879.46",
-        "volBand2Str": "₹844.04 – ₹891.26",
-        "bearStr": "₹855.84",
+        "bull": 879.56,
+        "vol1dStr": "±1.37%",
+        "vol1dSub": "±₹11.91",
+        "vol1wStr": "±3.07%",
+        "vol1wSub": "±₹26.62",
+        "volBandStr": "₹855.74 – ₹879.56",
+        "volBand2Str": "₹843.84 – ₹891.46",
+        "bearStr": "₹855.74",
         "baseStr": "₹867.65",
-        "bullStr": "₹879.46"
+        "bullStr": "₹879.56"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -3066,14 +3101,14 @@
       "symbol": "TCS.NS",
       "currency": "INR",
       "price": 2646.6,
-      "prevClose": 2693,
-      "change": -46.4,
-      "changePct": -1.72,
+      "prevClose": 2670.1,
+      "change": -23.5,
+      "changePct": -0.88,
       "dayLow": 2634.9,
       "dayHigh": 2692.9,
       "w52Low": 1976.8,
       "w52High": 3350,
-      "volume": 2731653,
+      "volume": 2690706,
       "marketTime": "2026-12-11T10:09:06.000Z",
       "candles": [
         {
@@ -3495,79 +3530,86 @@
           "high": 2701.4,
           "low": 2630.2,
           "close": 2670.1
+        },
+        {
+          "time": "2026-12-11",
+          "open": 2661.6,
+          "high": 2692.9,
+          "low": 2634.9,
+          "close": 2646.6
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 28,
-        "bearish": 57
+        "bullish": 16,
+        "flat": 30,
+        "bearish": 54
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 28,
-          "bearish": 57
+          "bullish": 16,
+          "flat": 30,
+          "bearish": 54
         },
         "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 28,
-        "bearishProb": 57,
+        "bullishProb": 16,
+        "flatProb": 30,
+        "bearishProb": 54,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 57,
-        "secondaryText": "Flat: 28% | Bullish: 15%",
-        "driverLine": "Driven by -1.72% move (-1.1σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 54,
+        "secondaryText": "Flat: 30% | Bullish: 16%",
+        "driverLine": "Driven by -0.88% move (-0.5σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        2630.2,
+        2634.9,
         2609,
         2563.1
       ],
       "resistance": [
-        2665,
-        2701.4,
+        2658.13,
+        2692.9,
         2743
       ],
       "vol": {
-        "vix": 25.71,
+        "vix": 25.43,
         "tradingDays": 252,
-        "vol1dPct": 1.62,
-        "vol1wPct": 3.62,
-        "atr14Pct": 3.54,
-        "bandCoveragePct": 68,
-        "move1d": 42.86,
-        "move1w": 95.83,
-        "bandLow": 2603.74,
-        "bandHigh": 2689.46,
-        "band2Low": 2560.88,
-        "band2High": 2732.32,
-        "bear": 2603.74,
+        "vol1dPct": 1.6,
+        "vol1wPct": 3.58,
+        "atr14Pct": 3.4,
+        "bandCoveragePct": 69,
+        "move1d": 42.4,
+        "move1w": 94.81,
+        "bandLow": 2604.2,
+        "bandHigh": 2689,
+        "band2Low": 2561.8,
+        "band2High": 2731.4,
+        "bear": 2604.2,
         "base": 2646.6,
-        "bull": 2689.46,
-        "vol1dStr": "±1.62%",
-        "vol1dSub": "±₹42.86",
-        "vol1wStr": "±3.62%",
-        "vol1wSub": "±₹95.83",
-        "volBandStr": "₹2,603.74 – ₹2,689.46",
-        "volBand2Str": "₹2,560.88 – ₹2,732.32",
-        "bearStr": "₹2,603.74",
+        "bull": 2689,
+        "vol1dStr": "±1.60%",
+        "vol1dSub": "±₹42.40",
+        "vol1wStr": "±3.58%",
+        "vol1wSub": "±₹94.81",
+        "volBandStr": "₹2,604.20 – ₹2,689.00",
+        "volBand2Str": "₹2,561.80 – ₹2,731.40",
+        "bearStr": "₹2,604.20",
         "baseStr": "₹2,646.60",
-        "bullStr": "₹2,689.46"
+        "bullStr": "₹2,689.00"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -3575,14 +3617,14 @@
       "symbol": "INFY.NS",
       "currency": "INR",
       "price": 1204,
-      "prevClose": 1252.8,
-      "change": -48.8,
-      "changePct": -3.9,
+      "prevClose": 1228,
+      "change": -24,
+      "changePct": -1.95,
       "dayLow": 1201.8,
       "dayHigh": 1220,
       "w52Low": 980.4,
       "w52High": 1728,
-      "volume": 17731099,
+      "volume": 17554732,
       "marketTime": "2026-12-11T10:09:06.000Z",
       "candles": [
         {
@@ -4004,79 +4046,86 @@
           "high": 1238.9,
           "low": 1222.2,
           "close": 1228
+        },
+        {
+          "time": "2026-12-11",
+          "open": 1215,
+          "high": 1220,
+          "low": 1201.8,
+          "close": 1204
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 15,
-        "bearish": 70
+        "flat": 16,
+        "bearish": 69
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 15,
-          "bearish": 70
+          "flat": 16,
+          "bearish": 69
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 15,
-        "bearishProb": 70,
+        "flatProb": 16,
+        "bearishProb": 69,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -3.90% move (-2.3σ), lower-range spot, sentiment 55/100."
+        "primaryProb": 69,
+        "secondaryText": "Flat: 16% | Bullish: 15%",
+        "driverLine": "Driven by -1.95% move (-1.2σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        1200.4,
+        1201.8,
         1182.1,
-        1160.3
+        1162.94
       ],
       "resistance": [
-        1223,
-        1229.7,
+        1208.6,
+        1220,
         1238.9
       ],
       "vol": {
-        "vix": 26.41,
+        "vix": 26.08,
         "tradingDays": 252,
-        "vol1dPct": 1.66,
-        "vol1wPct": 3.72,
-        "atr14Pct": 3.33,
-        "bandCoveragePct": 43,
-        "move1d": 20.03,
-        "move1w": 44.79,
-        "bandLow": 1183.97,
-        "bandHigh": 1224.03,
-        "band2Low": 1163.94,
-        "band2High": 1244.06,
-        "bear": 1183.97,
+        "vol1dPct": 1.64,
+        "vol1wPct": 3.67,
+        "atr14Pct": 3.24,
+        "bandCoveragePct": 42,
+        "move1d": 19.78,
+        "move1w": 44.23,
+        "bandLow": 1184.22,
+        "bandHigh": 1223.78,
+        "band2Low": 1164.44,
+        "band2High": 1243.56,
+        "bear": 1184.22,
         "base": 1204,
-        "bull": 1224.03,
-        "vol1dStr": "±1.66%",
-        "vol1dSub": "±₹20.03",
-        "vol1wStr": "±3.72%",
-        "vol1wSub": "±₹44.79",
-        "volBandStr": "₹1,183.97 – ₹1,224.03",
-        "volBand2Str": "₹1,163.94 – ₹1,244.06",
-        "bearStr": "₹1,183.97",
+        "bull": 1223.78,
+        "vol1dStr": "±1.64%",
+        "vol1dSub": "±₹19.78",
+        "vol1wStr": "±3.67%",
+        "vol1wSub": "±₹44.23",
+        "volBandStr": "₹1,184.22 – ₹1,223.78",
+        "volBand2Str": "₹1,164.44 – ₹1,243.56",
+        "bearStr": "₹1,184.22",
         "baseStr": "₹1,204.00",
-        "bullStr": "₹1,224.03"
+        "bullStr": "₹1,223.78"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -4084,14 +4133,14 @@
       "symbol": "ICICIBANK.NS",
       "currency": "INR",
       "price": 1674,
-      "prevClose": 1665.3,
-      "change": 8.7,
-      "changePct": 0.52,
+      "prevClose": 1660,
+      "change": 14,
+      "changePct": 0.84,
       "dayLow": 1645.3,
       "dayHigh": 1678.1,
       "w52Low": 1187.6,
       "w52High": 1685.1,
-      "volume": 8238024,
+      "volume": 7872422,
       "marketTime": "2026-12-11T10:09:06.000Z",
       "candles": [
         {
@@ -4513,35 +4562,42 @@
           "high": 1678,
           "low": 1655.2,
           "close": 1660
+        },
+        {
+          "time": "2026-12-11",
+          "open": 1651.9,
+          "high": 1678.1,
+          "low": 1645.3,
+          "close": 1674
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 49,
-        "flat": 33,
-        "bearish": 18
+        "bullish": 45,
+        "flat": 35,
+        "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 49,
-          "flat": 33,
-          "bearish": 18
+          "bullish": 45,
+          "flat": 35,
+          "bearish": 20
         },
         "regimeType": "BULLISH",
-        "bullishProb": 49,
-        "flatProb": 33,
-        "bearishProb": 18,
+        "bullishProb": 45,
+        "flatProb": 35,
+        "bearishProb": 20,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 49,
-        "secondaryText": "Flat: 33% | Bearish: 18%",
-        "driverLine": "Driven by +0.52% move (0.4σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 45,
+        "secondaryText": "Flat: 35% | Bearish: 20%",
+        "driverLine": "Driven by +0.84% move (0.6σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        1664.4,
+        1665.8,
         1655.2,
-        1645.1
+        1645.3
       ],
       "resistance": [
         1678,
@@ -4549,43 +4605,43 @@
         1699.11
       ],
       "vol": {
-        "vix": 20.75,
+        "vix": 20.62,
         "tradingDays": 252,
-        "vol1dPct": 1.31,
-        "vol1wPct": 2.92,
-        "atr14Pct": 2.51,
+        "vol1dPct": 1.3,
+        "vol1wPct": 2.9,
+        "atr14Pct": 2.45,
         "bandCoveragePct": 73,
-        "move1d": 21.89,
-        "move1w": 48.94,
-        "bandLow": 1652.11,
-        "bandHigh": 1695.89,
-        "band2Low": 1630.23,
-        "band2High": 1717.77,
-        "bear": 1652.11,
+        "move1d": 21.74,
+        "move1w": 48.62,
+        "bandLow": 1652.26,
+        "bandHigh": 1695.74,
+        "band2Low": 1630.52,
+        "band2High": 1717.48,
+        "bear": 1652.26,
         "base": 1674,
-        "bull": 1695.89,
-        "vol1dStr": "±1.31%",
-        "vol1dSub": "±₹21.89",
-        "vol1wStr": "±2.92%",
-        "vol1wSub": "±₹48.94",
-        "volBandStr": "₹1,652.11 – ₹1,695.89",
-        "volBand2Str": "₹1,630.23 – ₹1,717.77",
-        "bearStr": "₹1,652.11",
+        "bull": 1695.74,
+        "vol1dStr": "±1.30%",
+        "vol1dSub": "±₹21.74",
+        "vol1wStr": "±2.90%",
+        "vol1wSub": "±₹48.62",
+        "volBandStr": "₹1,652.26 – ₹1,695.74",
+        "volBand2Str": "₹1,630.52 – ₹1,717.48",
+        "bearStr": "₹1,652.26",
         "baseStr": "₹1,674.00",
-        "bullStr": "₹1,695.89"
+        "bullStr": "₹1,695.74"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -4593,14 +4649,14 @@
       "symbol": "SBIN.NS",
       "currency": "INR",
       "price": 1141,
-      "prevClose": 1132.5,
-      "change": 8.5,
-      "changePct": 0.75,
+      "prevClose": 1130.5,
+      "change": 10.5,
+      "changePct": 0.93,
       "dayLow": 1119.2,
       "dayHigh": 1141,
       "w52Low": 933.9,
       "w52High": 1234.7,
-      "volume": 6726273,
+      "volume": 6618708,
       "marketTime": "2026-12-11T10:09:07.000Z",
       "candles": [
         {
@@ -5022,35 +5078,42 @@
           "high": 1142.9,
           "low": 1127,
           "close": 1130.5
+        },
+        {
+          "time": "2026-12-11",
+          "open": 1124,
+          "high": 1141,
+          "low": 1119.2,
+          "close": 1141
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 57,
-        "flat": 28,
-        "bearish": 15
+        "bullish": 50,
+        "flat": 32,
+        "bearish": 18
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 57,
-          "flat": 28,
-          "bearish": 15
+          "bullish": 50,
+          "flat": 32,
+          "bearish": 18
         },
         "regimeType": "BULLISH",
-        "bullishProb": 57,
-        "flatProb": 28,
-        "bearishProb": 15,
+        "bullishProb": 50,
+        "flatProb": 32,
+        "bearishProb": 18,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 57,
-        "secondaryText": "Flat: 28% | Bearish: 15%",
-        "driverLine": "Driven by +0.75% move (0.6σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 50,
+        "secondaryText": "Flat: 32% | Bearish: 18%",
+        "driverLine": "Driven by +0.93% move (0.7σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         1135,
-        1127.9,
-        1123.05
+        1130,
+        1125.1
       ],
       "resistance": [
         1142.65,
@@ -5058,43 +5121,43 @@
         1153.8
       ],
       "vol": {
-        "vix": 20.06,
+        "vix": 19.93,
         "tradingDays": 252,
         "vol1dPct": 1.26,
-        "vol1wPct": 2.83,
-        "atr14Pct": 2.22,
-        "bandCoveragePct": 57,
-        "move1d": 14.42,
-        "move1w": 32.24,
-        "bandLow": 1126.58,
-        "bandHigh": 1155.42,
-        "band2Low": 1112.16,
-        "band2High": 1169.84,
-        "bear": 1126.58,
+        "vol1wPct": 2.81,
+        "atr14Pct": 2.16,
+        "bandCoveragePct": 58,
+        "move1d": 14.32,
+        "move1w": 32.02,
+        "bandLow": 1126.68,
+        "bandHigh": 1155.32,
+        "band2Low": 1112.36,
+        "band2High": 1169.64,
+        "bear": 1126.68,
         "base": 1141,
-        "bull": 1155.42,
+        "bull": 1155.32,
         "vol1dStr": "±1.26%",
-        "vol1dSub": "±₹14.42",
-        "vol1wStr": "±2.83%",
-        "vol1wSub": "±₹32.24",
-        "volBandStr": "₹1,126.58 – ₹1,155.42",
-        "volBand2Str": "₹1,112.16 – ₹1,169.84",
-        "bearStr": "₹1,126.58",
+        "vol1dSub": "±₹14.32",
+        "vol1wStr": "±2.81%",
+        "vol1wSub": "±₹32.02",
+        "volBandStr": "₹1,126.68 – ₹1,155.32",
+        "volBand2Str": "₹1,112.36 – ₹1,169.64",
+        "bearStr": "₹1,126.68",
         "baseStr": "₹1,141.00",
-        "bullStr": "₹1,155.42"
+        "bullStr": "₹1,155.32"
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -5102,14 +5165,14 @@
       "symbol": "ITC.NS",
       "currency": "INR",
       "price": 305.5,
-      "prevClose": 300.5,
-      "change": 5,
-      "changePct": 1.66,
+      "prevClose": 301.1,
+      "change": 4.4,
+      "changePct": 1.46,
       "dayLow": 299.1,
       "dayHigh": 306.45,
       "w52Low": 252.8,
       "w52High": 409.5,
-      "volume": 15347036,
+      "volume": 15176116,
       "marketTime": "2026-12-11T10:09:06.000Z",
       "candles": [
         {
@@ -5531,30 +5594,37 @@
           "high": 303.25,
           "low": 299.25,
           "close": 301.1
+        },
+        {
+          "time": "2026-12-11",
+          "open": 301,
+          "high": 306.45,
+          "low": 299.1,
+          "close": 305.5
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 70,
-        "flat": 15,
+        "bullish": 59,
+        "flat": 26,
         "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 70,
-          "flat": 15,
+          "bullish": 59,
+          "flat": 26,
           "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 70,
-        "flatProb": 15,
+        "bullishProb": 59,
+        "flatProb": 26,
         "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bearish: 15%",
-        "driverLine": "Driven by +1.66% move (1.4σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bearish: 15%",
+        "driverLine": "Driven by +1.46% move (1.2σ), upper-range spot, sentiment 55/100."
       },
       "support": [
         304.1,
@@ -5562,7 +5632,7 @@
         300.5
       ],
       "resistance": [
-        306.65,
+        306.45,
         308.05,
         310.55
       ],
@@ -5571,8 +5641,8 @@
         "tradingDays": 252,
         "vol1dPct": 1.2,
         "vol1wPct": 2.69,
-        "atr14Pct": 1.88,
-        "bandCoveragePct": 66,
+        "atr14Pct": 1.9,
+        "bandCoveragePct": 64,
         "move1d": 3.68,
         "move1w": 8.23,
         "bandLow": 301.82,
@@ -5594,16 +5664,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -6052,24 +6122,24 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 61,
-        "flat": 24,
-        "bearish": 15
+        "bullish": 52,
+        "flat": 31,
+        "bearish": 17
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 61,
-          "flat": 24,
-          "bearish": 15
+          "bullish": 52,
+          "flat": 31,
+          "bearish": 17
         },
         "regimeType": "BULLISH",
-        "bullishProb": 61,
-        "flatProb": 24,
-        "bearishProb": 15,
+        "bullishProb": 52,
+        "flatProb": 31,
+        "bearishProb": 17,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 61,
-        "secondaryText": "Flat: 24% | Bearish: 15%",
+        "primaryProb": 52,
+        "secondaryText": "Flat: 31% | Bearish: 17%",
         "driverLine": "Driven by +0.79% move (0.9σ), upper-range spot, sentiment 55/100."
       },
       "support": [
@@ -6110,16 +6180,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -6568,24 +6638,24 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 63,
-        "flat": 22,
-        "bearish": 15
+        "bullish": 54,
+        "flat": 30,
+        "bearish": 16
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 63,
-          "flat": 22,
-          "bearish": 15
+          "bullish": 54,
+          "flat": 30,
+          "bearish": 16
         },
         "regimeType": "BULLISH",
-        "bullishProb": 63,
-        "flatProb": 22,
-        "bearishProb": 15,
+        "bullishProb": 54,
+        "flatProb": 30,
+        "bearishProb": 16,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 63,
-        "secondaryText": "Flat: 22% | Bearish: 15%",
+        "primaryProb": 54,
+        "secondaryText": "Flat: 30% | Bearish: 16%",
         "driverLine": "Driven by +0.91% move (1.0σ), upper-range spot, sentiment 55/100."
       },
       "support": [
@@ -6626,16 +6696,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -7082,26 +7152,26 @@
         }
       ],
       "isIndex": true,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 45,
-        "flat": 35,
-        "bearish": 20
+        "bullish": 34,
+        "flat": 41,
+        "bearish": 25
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 45,
-          "flat": 35,
-          "bearish": 20
+          "bullish": 34,
+          "flat": 41,
+          "bearish": 25
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 45,
-        "flatProb": 35,
-        "bearishProb": 20,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 45,
-        "secondaryText": "Flat: 35% | Bearish: 20%",
+        "regimeType": "FLAT",
+        "bullishProb": 34,
+        "flatProb": 41,
+        "bearishProb": 25,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 34% | Bearish: 25%",
         "driverLine": "Driven by +2.24% move (0.4σ), mid-range spot, sentiment 55/100."
       },
       "support": [
@@ -7142,16 +7212,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     },
@@ -7633,26 +7703,26 @@
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 24,
-        "flat": 41,
-        "bearish": 35
+        "bullish": 20,
+        "flat": 34,
+        "bearish": 46
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 24,
-          "flat": 41,
-          "bearish": 35
+          "bullish": 20,
+          "flat": 34,
+          "bearish": 46
         },
-        "regimeType": "FLAT",
-        "bullishProb": 24,
-        "flatProb": 41,
-        "bearishProb": 35,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 24% | Bearish: 35%",
+        "regimeType": "BEARISH",
+        "bullishProb": 20,
+        "flatProb": 34,
+        "bearishProb": 46,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 46,
+        "secondaryText": "Flat: 34% | Bullish: 20%",
         "driverLine": "Driven by -0.36% move (-0.5σ), mid-range spot, sentiment 55/100."
       },
       "support": [
@@ -7693,16 +7763,16 @@
       },
       "drivers": [
         {
-          "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-          "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be..."
+          "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+          "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR."
         },
         {
-          "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-          "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates."
+          "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+          "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated..."
         },
         {
-          "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-          "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into..."
+          "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+          "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the..."
         }
       ]
     }
@@ -14765,9 +14835,9 @@
       "prevClose": 4.93,
       "change": -0.05,
       "changePct": -0.95,
-      "dayLow": 4.85,
-      "dayHigh": 4.91,
-      "w52Low": 3.96,
+      "dayLow": 0,
+      "dayHigh": 4.88,
+      "w52Low": 0,
       "w52High": 5.36,
       "volume": 0,
       "marketTime": "2026-12-11T19:59:55.000Z",
@@ -15222,7 +15292,7 @@
         },
         {
           "time": "2026-12-11",
-          "open": 4.9,
+          "open": 4.91,
           "high": 4.91,
           "low": 4.85,
           "close": 4.88
@@ -15231,25 +15301,25 @@
       "isIndex": true,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 16,
-        "flat": 29,
-        "bearish": 55
+        "bullish": 20,
+        "flat": 35,
+        "bearish": 45
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 16,
-          "flat": 29,
-          "bearish": 55
+          "bullish": 20,
+          "flat": 35,
+          "bearish": 45
         },
         "regimeType": "BEARISH",
-        "bullishProb": 16,
-        "flatProb": 29,
-        "bearishProb": 55,
+        "bullishProb": 20,
+        "flatProb": 35,
+        "bearishProb": 45,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 55,
-        "secondaryText": "Flat: 29% | Bullish: 16%",
-        "driverLine": "Driven by -0.95% move (-0.8σ), mid-range spot, sentiment 45/100."
+        "primaryProb": 45,
+        "secondaryText": "Flat: 35% | Bullish: 20%",
+        "driverLine": "Driven by -0.95% move (-0.8σ), upper-range spot, sentiment 45/100."
       },
       "support": [
         4.85,
@@ -15262,14 +15332,14 @@
         4.98
       ],
       "vol": {
-        "vix": 19.72,
+        "vix": 19.63,
         "tradingDays": 252,
         "vol1dPct": 1.24,
-        "vol1wPct": 2.78,
+        "vol1wPct": 2.76,
         "atr14Pct": 1.46,
         "bandCoveragePct": 86,
         "move1d": 0.06,
-        "move1w": 0.14,
+        "move1w": 0.13,
         "bandLow": 4.82,
         "bandHigh": 4.94,
         "band2Low": 4.76,
@@ -15279,8 +15349,8 @@
         "bull": 4.94,
         "vol1dStr": "±1.24%",
         "vol1dSub": "±$0.06",
-        "vol1wStr": "±2.78%",
-        "vol1wSub": "±$0.14",
+        "vol1wStr": "±2.76%",
+        "vol1wSub": "±$0.13",
         "volBandStr": "$4.82 – $4.94",
         "volBand2Str": "$4.76 – $5.00",
         "bearStr": "$4.82",
@@ -15844,10 +15914,10 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3753.4,
+      "price": 3743.7,
       "prevClose": 3745.8,
-      "change": 7.6,
-      "changePct": 0.2,
+      "change": -2.1,
+      "changePct": -0.06,
       "dayLow": 3662.3,
       "dayHigh": 3763.1,
       "w52Low": 3425.2,
@@ -16307,30 +16377,30 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 43,
-        "bearish": 26
+        "bullish": 27,
+        "flat": 44,
+        "bearish": 29
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 43,
-          "bearish": 26
+          "bullish": 27,
+          "flat": 44,
+          "bearish": 29
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 43,
-        "bearishProb": 26,
+        "bullishProb": 27,
+        "flatProb": 44,
+        "bearishProb": 29,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 31% | Bearish: 26%",
-        "driverLine": "Driven by +0.20% move (0.1σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 44,
+        "secondaryText": "Bullish: 27% | Bearish: 29%",
+        "driverLine": "Driven by -0.06% move (-0.0σ), upper-range spot, sentiment 55/100."
       },
       "support": [
-        3740,
         3723.03,
-        3702.9
+        3702.9,
+        3662.9
       ],
       "resistance": [
         3759.5,
@@ -16344,33 +16414,33 @@
         "vol1wPct": 4.35,
         "atr14Pct": 3.42,
         "bandCoveragePct": 77,
-        "move1d": 73.09,
-        "move1w": 163.43,
-        "bandLow": 3680.31,
-        "bandHigh": 3826.49,
-        "band2Low": 3607.22,
-        "band2High": 3899.58,
-        "bear": 3680.31,
-        "base": 3753.4,
-        "bull": 3826.49,
+        "move1d": 72.9,
+        "move1w": 163.01,
+        "bandLow": 3670.8,
+        "bandHigh": 3816.6,
+        "band2Low": 3597.9,
+        "band2High": 3889.5,
+        "bear": 3670.8,
+        "base": 3743.7,
+        "bull": 3816.6,
         "vol1dStr": "±1.95%",
-        "vol1dSub": "±$73.09",
+        "vol1dSub": "±$72.90",
         "vol1wStr": "±4.35%",
-        "vol1wSub": "±$163.43",
-        "volBandStr": "$3,680.31 – $3,826.49",
-        "volBand2Str": "$3,607.22 – $3,899.58",
-        "bearStr": "$3,680.31",
-        "baseStr": "$3,753.40",
-        "bullStr": "$3,826.49"
+        "vol1wSub": "±$163.01",
+        "volBandStr": "$3,670.80 – $3,816.60",
+        "volBand2Str": "$3,597.90 – $3,889.50",
+        "bearStr": "$3,670.80",
+        "baseStr": "$3,743.70",
+        "bullStr": "$3,816.60"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -16381,10 +16451,10 @@
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 82.74,
+      "price": 83.04,
       "prevClose": 90.18,
-      "change": -7.44,
-      "changePct": -8.25,
+      "change": -7.14,
+      "changePct": -7.92,
       "dayLow": 82.02,
       "dayHigh": 87.62,
       "w52Low": 58.72,
@@ -16862,12 +16932,12 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -8.25% move (-3.5σ), lower-range spot, sentiment 55/100."
+        "driverLine": "Driven by -7.92% move (-3.3σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        81.5,
-        80.26,
-        78.6
+        81.79,
+        80.55,
+        78.89
       ],
       "resistance": [
         86.01,
@@ -16881,33 +16951,33 @@
         "vol1wPct": 5.35,
         "atr14Pct": 3.83,
         "bandCoveragePct": 69,
-        "move1d": 1.98,
-        "move1w": 4.42,
-        "bandLow": 80.76,
-        "bandHigh": 84.72,
-        "band2Low": 78.78,
-        "band2High": 86.7,
-        "bear": 80.76,
-        "base": 82.74,
-        "bull": 84.72,
+        "move1d": 1.99,
+        "move1w": 4.44,
+        "bandLow": 81.05,
+        "bandHigh": 85.03,
+        "band2Low": 79.07,
+        "band2High": 87.01,
+        "bear": 81.05,
+        "base": 83.04,
+        "bull": 85.03,
         "vol1dStr": "±2.39%",
-        "vol1dSub": "±$1.98",
+        "vol1dSub": "±$1.99",
         "vol1wStr": "±5.35%",
-        "vol1wSub": "±$4.42",
-        "volBandStr": "$80.76 – $84.72",
-        "volBand2Str": "$78.78 – $86.70",
-        "bearStr": "$80.76",
-        "baseStr": "$82.74",
-        "bullStr": "$84.72"
+        "vol1wSub": "±$4.44",
+        "volBandStr": "$81.05 – $85.03",
+        "volBand2Str": "$79.07 – $87.01",
+        "bearStr": "$81.05",
+        "baseStr": "$83.04",
+        "bullStr": "$85.03"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -16918,10 +16988,10 @@
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 76.95,
+      "price": 77.2,
       "prevClose": 81.91,
-      "change": -4.96,
-      "changePct": -6.06,
+      "change": -4.71,
+      "changePct": -5.75,
       "dayLow": 75.68,
       "dayHigh": 81.39,
       "w52Low": 54.98,
@@ -17399,12 +17469,12 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -6.06% move (-2.7σ), lower-range spot, sentiment 55/100."
+        "driverLine": "Driven by -5.75% move (-2.6σ), lower-range spot, sentiment 55/100."
       },
       "support": [
         75.68,
-        75.8,
-        74.64
+        76.04,
+        74.88
       ],
       "resistance": [
         78.09,
@@ -17418,33 +17488,33 @@
         "vol1wPct": 5.01,
         "atr14Pct": 4,
         "bandCoveragePct": 60,
-        "move1d": 1.72,
-        "move1w": 3.85,
-        "bandLow": 75.23,
-        "bandHigh": 78.67,
-        "band2Low": 73.5,
-        "band2High": 80.4,
-        "bear": 75.23,
-        "base": 76.95,
-        "bull": 78.67,
+        "move1d": 1.73,
+        "move1w": 3.87,
+        "bandLow": 75.47,
+        "bandHigh": 78.93,
+        "band2Low": 73.74,
+        "band2High": 80.66,
+        "bear": 75.47,
+        "base": 77.2,
+        "bull": 78.93,
         "vol1dStr": "±2.24%",
-        "vol1dSub": "±$1.72",
+        "vol1dSub": "±$1.73",
         "vol1wStr": "±5.01%",
-        "vol1wSub": "±$3.85",
-        "volBandStr": "$75.23 – $78.67",
-        "volBand2Str": "$73.50 – $80.40",
-        "bearStr": "$75.23",
-        "baseStr": "$76.95",
-        "bullStr": "$78.67"
+        "vol1wSub": "±$3.87",
+        "volBandStr": "$75.47 – $78.93",
+        "volBand2Str": "$73.74 – $80.66",
+        "bearStr": "$75.47",
+        "baseStr": "$77.20",
+        "bullStr": "$78.93"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -17455,10 +17525,10 @@
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 43.89,
+      "price": 43.68,
       "prevClose": 43.9,
-      "change": -0.02,
-      "changePct": -0.03,
+      "change": -0.22,
+      "changePct": -0.5,
       "dayLow": 42.51,
       "dayHigh": 44.55,
       "w52Low": 40.05,
@@ -17918,25 +17988,25 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 43,
-        "bearish": 31
+        "bullish": 23,
+        "flat": 40,
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 43,
-          "bearish": 31
+          "bullish": 23,
+          "flat": 40,
+          "bearish": 37
         },
         "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 43,
-        "bearishProb": 31,
+        "bullishProb": 23,
+        "flatProb": 40,
+        "bearishProb": 37,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 26% | Bearish: 31%",
-        "driverLine": "Driven by -0.03% move (-0.0σ), upper-range spot, sentiment 55/100."
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 23% | Bearish: 37%",
+        "driverLine": "Driven by -0.50% move (-0.2σ), mid-range spot, sentiment 55/100."
       },
       "support": [
         43.51,
@@ -17955,33 +18025,33 @@
         "vol1wPct": 5.75,
         "atr14Pct": 4.57,
         "bandCoveragePct": 65,
-        "move1d": 1.13,
-        "move1w": 2.52,
-        "bandLow": 42.76,
-        "bandHigh": 45.02,
-        "band2Low": 41.63,
-        "band2High": 46.15,
-        "bear": 42.76,
-        "base": 43.89,
-        "bull": 45.02,
+        "move1d": 1.12,
+        "move1w": 2.51,
+        "bandLow": 42.56,
+        "bandHigh": 44.8,
+        "band2Low": 41.44,
+        "band2High": 45.92,
+        "bear": 42.56,
+        "base": 43.68,
+        "bull": 44.8,
         "vol1dStr": "±2.57%",
-        "vol1dSub": "±$1.13",
+        "vol1dSub": "±$1.12",
         "vol1wStr": "±5.75%",
-        "vol1wSub": "±$2.52",
-        "volBandStr": "$42.76 – $45.02",
-        "volBand2Str": "$41.63 – $46.15",
-        "bearStr": "$42.76",
-        "baseStr": "$43.89",
-        "bullStr": "$45.02"
+        "vol1wSub": "±$2.51",
+        "volBandStr": "$42.56 – $44.80",
+        "volBand2Str": "$41.44 – $45.92",
+        "bearStr": "$42.56",
+        "baseStr": "$43.68",
+        "bullStr": "$44.80"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -17992,10 +18062,10 @@
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 4.001,
+      "price": 3.971,
       "prevClose": 3.974,
-      "change": 0.027,
-      "changePct": 0.68,
+      "change": -0.003,
+      "changePct": -0.08,
       "dayLow": 3.898,
       "dayHigh": 4.1,
       "w52Low": 2.483,
@@ -18455,35 +18525,35 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 43,
-        "bearish": 30
+        "bullish": 23,
+        "flat": 40,
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 43,
-          "bearish": 30
+          "bullish": 23,
+          "flat": 40,
+          "bearish": 37
         },
         "regimeType": "FLAT",
-        "bullishProb": 27,
-        "flatProb": 43,
-        "bearishProb": 30,
+        "bullishProb": 23,
+        "flatProb": 40,
+        "bearishProb": 37,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 27% | Bearish: 30%",
-        "driverLine": "Driven by +0.68% move (0.2σ), mid-range spot, sentiment 55/100."
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 23% | Bearish: 37%",
+        "driverLine": "Driven by -0.08% move (-0.0σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        3.99,
         3.898,
-        3.596
+        3.596,
+        3.552
       ],
       "resistance": [
+        3.99,
         4.039,
-        4.1,
-        4.061
+        4.1
       ],
       "vol": {
         "vix": 55.76,
@@ -18492,33 +18562,33 @@
         "vol1wPct": 7.85,
         "atr14Pct": 6.67,
         "bandCoveragePct": 67,
-        "move1d": 0.141,
-        "move1w": 0.314,
-        "bandLow": 3.86,
-        "bandHigh": 4.142,
-        "band2Low": 3.72,
-        "band2High": 4.282,
-        "bear": 3.86,
-        "base": 4.001,
-        "bull": 4.142,
+        "move1d": 0.139,
+        "move1w": 0.312,
+        "bandLow": 3.832,
+        "bandHigh": 4.11,
+        "band2Low": 3.692,
+        "band2High": 4.25,
+        "bear": 3.832,
+        "base": 3.971,
+        "bull": 4.11,
         "vol1dStr": "±3.51%",
-        "vol1dSub": "±$0.141",
+        "vol1dSub": "±$0.139",
         "vol1wStr": "±7.85%",
-        "vol1wSub": "±$0.314",
-        "volBandStr": "$3.860 – $4.142",
-        "volBand2Str": "$3.720 – $4.282",
-        "bearStr": "$3.860",
-        "baseStr": "$4.001",
-        "bullStr": "$4.142"
+        "vol1wSub": "±$0.312",
+        "volBandStr": "$3.832 – $4.110",
+        "volBand2Str": "$3.692 – $4.250",
+        "bearStr": "$3.832",
+        "baseStr": "$3.971",
+        "bullStr": "$4.110"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -18529,10 +18599,10 @@
     "COPPER": {
       "symbol": "HG=F",
       "currency": "USD",
-      "price": 5.49,
+      "price": 5.46,
       "prevClose": 5.47,
-      "change": 0.02,
-      "changePct": 0.35,
+      "change": -0.01,
+      "changePct": -0.11,
       "dayLow": 5.42,
       "dayHigh": 5.56,
       "w52Low": 5.21,
@@ -18990,37 +19060,37 @@
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 43,
-        "bearish": 30
+        "bullish": 22,
+        "flat": 38,
+        "bearish": 40
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 43,
-          "bearish": 30
+          "bullish": 22,
+          "flat": 38,
+          "bearish": 40
         },
-        "regimeType": "FLAT",
-        "bullishProb": 27,
-        "flatProb": 43,
-        "bearishProb": 30,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 27% | Bearish: 30%",
-        "driverLine": "Driven by +0.35% move (0.2σ), mid-range spot, sentiment 55/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 22,
+        "flatProb": 38,
+        "bearishProb": 40,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 38% | Bullish: 22%",
+        "driverLine": "Driven by -0.11% move (-0.1σ), lower-range spot, sentiment 55/100."
       },
       "support": [
-        5.47,
-        5.44,
-        5.42
+        5.45,
+        5.42,
+        5.39
       ],
       "resistance": [
+        5.47,
         5.55,
-        5.58,
-        5.61
+        5.58
       ],
       "vol": {
         "vix": 30.96,
@@ -19031,31 +19101,31 @@
         "bandCoveragePct": 79,
         "move1d": 0.11,
         "move1w": 0.24,
-        "bandLow": 5.38,
-        "bandHigh": 5.6,
-        "band2Low": 5.28,
-        "band2High": 5.7,
-        "bear": 5.38,
-        "base": 5.49,
-        "bull": 5.6,
+        "bandLow": 5.35,
+        "bandHigh": 5.57,
+        "band2Low": 5.25,
+        "band2High": 5.67,
+        "bear": 5.35,
+        "base": 5.46,
+        "bull": 5.57,
         "vol1dStr": "±1.95%",
         "vol1dSub": "±$0.11",
         "vol1wStr": "±4.36%",
         "vol1wSub": "±$0.24",
-        "volBandStr": "$5.38 – $5.60",
-        "volBand2Str": "$5.28 – $5.70",
-        "bearStr": "$5.38",
-        "baseStr": "$5.49",
-        "bullStr": "$5.60"
+        "volBandStr": "$5.35 – $5.57",
+        "volBand2Str": "$5.25 – $5.67",
+        "bearStr": "$5.35",
+        "baseStr": "$5.46",
+        "bullStr": "$5.57"
       },
       "drivers": [
         {
-          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
+          "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+          "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow."
         },
         {
-          "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-          "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict."
+          "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+          "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower."
         },
         {
           "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
@@ -19069,18 +19139,11 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 47561,
-        "changePct": 1.76,
-        "marketCap": 957256223713.187,
-        "volume24h": 27210479070.688396,
+        "price": 47654,
+        "changePct": 1.84,
+        "marketCap": 959026564004.401,
+        "volume24h": 24900541154.716125,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 77270.18,
-            "high": 77415.66,
-            "low": 76498.38,
-            "close": 76838.16
-          },
           {
             "time": "2026-09-14",
             "open": 76830.28,
@@ -19698,74 +19761,88 @@
             "close": 46876.63
           },
           {
+            "time": "2026-12-11",
+            "open": 46876.63,
+            "high": 47395.79,
+            "low": 45646.02,
+            "close": 46930.45
+          },
+          {
             "time": "2026-12-12",
             "open": 46934.47,
-            "high": 47618.05,
+            "high": 47722.41,
             "low": 46934.47,
-            "close": 47587.96
+            "close": 47639.31
           }
         ],
         "dayLow": 46934.47,
-        "dayHigh": 47618.06,
+        "dayHigh": 47722.41,
+        "w52Low": 40863.93,
+        "w52High": 97860.6,
+        "marketTime": "2026-12-12T11:02:41.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 36,
-          "bearish": 21
+          "bullish": 45,
+          "flat": 35,
+          "bearish": 20
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 43,
-            "flat": 36,
-            "bearish": 21
+            "bullish": 45,
+            "flat": 35,
+            "bearish": 20
           },
           "regimeType": "BULLISH",
-          "bullishProb": 43,
-          "flatProb": 36,
-          "bearishProb": 21,
+          "bullishProb": 45,
+          "flatProb": 35,
+          "bearishProb": 20,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 43,
-          "secondaryText": "Flat: 36% | Bearish: 21%",
-          "driverLine": "Driven by +1.76% move (0.4σ), upper-range spot, sentiment 7/100."
+          "primaryProb": 45,
+          "secondaryText": "Flat: 35% | Bearish: 20%",
+          "driverLine": "Driven by +1.84% move (0.4σ), upper-range spot, sentiment 7/100."
         },
         "support": [
-          47380.16,
+          47432.06,
           46934.47,
           46658.89
         ],
         "resistance": [
-          47618.05,
+          47722.41,
           48131.64,
           48720.71
         ],
         "vol": {
-          "vix": 82.82,
+          "vix": 81.4,
           "tradingDays": 365,
-          "vol1dPct": 4.34,
-          "vol1wPct": 11.47,
-          "atr14Pct": 7.45,
-          "bandCoveragePct": 86,
-          "move1d": 2061.83,
-          "move1w": 5455.1,
-          "bandLow": 45499.17,
-          "bandHigh": 49622.83,
-          "band2Low": 43437.34,
-          "band2High": 51684.66,
-          "bear": 45499.17,
-          "base": 47561,
-          "bull": 49622.83,
-          "vol1dStr": "±4.34%",
-          "vol1dSub": "±$2,061.83",
-          "vol1wStr": "±11.47%",
-          "vol1wSub": "±$5,455.10",
-          "volBandStr": "$45,499.17 – $49,622.83",
-          "volBand2Str": "$43,437.34 – $51,684.66",
-          "bearStr": "$45,499.17",
-          "baseStr": "$47,561.00",
-          "bullStr": "$49,622.83"
+          "vol1dPct": 4.26,
+          "vol1wPct": 11.27,
+          "atr14Pct": 7.57,
+          "bandCoveragePct": 85,
+          "move1d": 2030.26,
+          "move1w": 5371.57,
+          "bandLow": 45623.74,
+          "bandHigh": 49684.26,
+          "band2Low": 43593.47,
+          "band2High": 51714.53,
+          "bear": 45623.74,
+          "base": 47654,
+          "bull": 49684.26,
+          "vol1dStr": "±4.26%",
+          "vol1dSub": "±$2,030.26",
+          "vol1wStr": "±11.27%",
+          "vol1wSub": "±$5,371.57",
+          "volBandStr": "$45,623.74 – $49,684.26",
+          "volBand2Str": "$43,593.47 – $51,714.53",
+          "bearStr": "$45,623.74",
+          "baseStr": "$47,654.00",
+          "bullStr": "$49,684.26"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -19773,28 +19850,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1458.99,
-        "changePct": 0.46,
-        "marketCap": 178454506808.82523,
-        "volume24h": 7560134504.495506,
+        "price": 1461.76,
+        "changePct": 0.11,
+        "marketCap": 178782680325.26218,
+        "volume24h": 6956759916.893927,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 2525.94,
-            "high": 2526.85,
-            "low": 2462.84,
-            "close": 2477.02
-          },
           {
             "time": "2026-09-14",
             "open": 2476.6,
@@ -20412,74 +20478,88 @@
             "close": 1448.06
           },
           {
+            "time": "2026-12-11",
+            "open": 1448.06,
+            "high": 1465.95,
+            "low": 1411.85,
+            "close": 1448.63
+          },
+          {
             "time": "2026-12-12",
             "open": 1448.73,
-            "high": 1461.49,
+            "high": 1465.36,
             "low": 1448.73,
-            "close": 1459.27
+            "close": 1461.23
           }
         ],
         "dayLow": 1448.73,
-        "dayHigh": 1461.49,
+        "dayHigh": 1465.36,
+        "w52Low": 1245.52,
+        "w52High": 3397.9,
+        "marketTime": "2026-12-12T11:02:41.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 32,
-          "flat": 42,
-          "bearish": 26
+          "bullish": 29,
+          "flat": 44,
+          "bearish": 27
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 32,
-            "flat": 42,
-            "bearish": 26
+            "bullish": 29,
+            "flat": 44,
+            "bearish": 27
           },
           "regimeType": "FLAT",
-          "bullishProb": 32,
-          "flatProb": 42,
-          "bearishProb": 26,
+          "bullishProb": 29,
+          "flatProb": 44,
+          "bearishProb": 27,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 32% | Bearish: 26%",
-          "driverLine": "Driven by +0.46% move (0.1σ), upper-range spot, sentiment 7/100."
+          "primaryProb": 44,
+          "secondaryText": "Bullish: 29% | Bearish: 27%",
+          "driverLine": "Driven by +0.11% move (0.0σ), upper-range spot, sentiment 7/100."
         },
         "support": [
-          1456.5,
+          1458.44,
           1448.73,
           1436.7
         ],
         "resistance": [
-          1461.49,
+          1464.81,
           1510.21,
           1516.71
         ],
         "vol": {
-          "vix": 82.17,
+          "vix": 80.71,
           "tradingDays": 365,
-          "vol1dPct": 4.3,
-          "vol1wPct": 11.38,
-          "atr14Pct": 7,
+          "vol1dPct": 4.22,
+          "vol1wPct": 11.18,
+          "atr14Pct": 7.12,
           "bandCoveragePct": 84,
-          "move1d": 62.75,
-          "move1w": 166.03,
-          "bandLow": 1396.24,
-          "bandHigh": 1521.74,
-          "band2Low": 1333.48,
-          "band2High": 1584.5,
-          "bear": 1396.24,
-          "base": 1458.99,
-          "bull": 1521.74,
-          "vol1dStr": "±4.30%",
-          "vol1dSub": "±$62.75",
-          "vol1wStr": "±11.38%",
-          "vol1wSub": "±$166.03",
-          "volBandStr": "$1,396.24 – $1,521.74",
-          "volBand2Str": "$1,333.48 – $1,584.50",
-          "bearStr": "$1,396.24",
-          "baseStr": "$1,458.99",
-          "bullStr": "$1,521.74"
+          "move1d": 61.75,
+          "move1w": 163.38,
+          "bandLow": 1400.01,
+          "bandHigh": 1523.51,
+          "band2Low": 1338.26,
+          "band2High": 1585.26,
+          "bear": 1400.01,
+          "base": 1461.76,
+          "bull": 1523.51,
+          "vol1dStr": "±4.22%",
+          "vol1dSub": "±$61.75",
+          "vol1wStr": "±11.18%",
+          "vol1wSub": "±$163.38",
+          "volBandStr": "$1,400.01 – $1,523.51",
+          "volBand2Str": "$1,338.26 – $1,585.26",
+          "bearStr": "$1,400.01",
+          "baseStr": "$1,461.76",
+          "bullStr": "$1,523.51"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -20487,28 +20567,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 57.94,
-        "changePct": -0.03,
-        "marketCap": 34425640781.38672,
-        "volume24h": 3285907304.5932136,
+        "price": 57.91,
+        "changePct": 1.11,
+        "marketCap": 34414142439.62438,
+        "volume24h": 3188509420.9796205,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 101.79,
-            "high": 102.26,
-            "low": 99.24,
-            "close": 99.25
-          },
           {
             "time": "2026-09-14",
             "open": 99.25,
@@ -21126,36 +21195,46 @@
             "close": 57.88
           },
           {
+            "time": "2026-12-11",
+            "open": 57.88,
+            "high": 58.67,
+            "low": 55.98,
+            "close": 57.27
+          },
+          {
             "time": "2026-12-12",
             "open": 57.27,
-            "high": 58.03,
+            "high": 58.04,
             "low": 57.27,
-            "close": 57.98
+            "close": 57.93
           }
         ],
         "dayLow": 57.27,
-        "dayHigh": 58.03,
+        "dayHigh": 58.04,
+        "w52Low": 53.33,
+        "w52High": 148.22,
+        "marketTime": "2026-12-12T11:02:37.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 42,
-          "bearish": 27
+          "bullish": 37,
+          "flat": 39,
+          "bearish": 24
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 31,
-            "flat": 42,
-            "bearish": 27
+            "bullish": 37,
+            "flat": 39,
+            "bearish": 24
           },
           "regimeType": "FLAT",
-          "bullishProb": 31,
-          "flatProb": 42,
-          "bearishProb": 27,
+          "bullishProb": 37,
+          "flatProb": 39,
+          "bearishProb": 24,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 31% | Bearish: 27%",
-          "driverLine": "Driven by -0.03% move (-0.0σ), upper-range spot, sentiment 7/100."
+          "primaryProb": 39,
+          "secondaryText": "Bullish: 37% | Bearish: 24%",
+          "driverLine": "Driven by +1.11% move (0.3σ), upper-range spot, sentiment 7/100."
         },
         "support": [
           57.83,
@@ -21163,37 +21242,41 @@
           56.51
         ],
         "resistance": [
-          58.03,
-          61.06,
-          62.38
+          58.04,
+          58.67,
+          61.06
         ],
         "vol": {
-          "vix": 82.36,
+          "vix": 81.09,
           "tradingDays": 365,
-          "vol1dPct": 4.31,
-          "vol1wPct": 11.41,
-          "atr14Pct": 7.01,
+          "vol1dPct": 4.24,
+          "vol1wPct": 11.23,
+          "atr14Pct": 7.14,
           "bandCoveragePct": 84,
-          "move1d": 2.5,
-          "move1w": 6.61,
-          "bandLow": 55.44,
-          "bandHigh": 60.44,
-          "band2Low": 52.94,
-          "band2High": 62.94,
-          "bear": 55.44,
-          "base": 57.94,
-          "bull": 60.44,
-          "vol1dStr": "±4.31%",
-          "vol1dSub": "±$2.50",
-          "vol1wStr": "±11.41%",
-          "vol1wSub": "±$6.61",
-          "volBandStr": "$55.44 – $60.44",
-          "volBand2Str": "$52.94 – $62.94",
-          "bearStr": "$55.44",
-          "baseStr": "$57.94",
-          "bullStr": "$60.44"
+          "move1d": 2.46,
+          "move1w": 6.5,
+          "bandLow": 55.45,
+          "bandHigh": 60.37,
+          "band2Low": 52.99,
+          "band2High": 62.83,
+          "bear": 55.45,
+          "base": 57.91,
+          "bull": 60.37,
+          "vol1dStr": "±4.24%",
+          "vol1dSub": "±$2.46",
+          "vol1wStr": "±11.23%",
+          "vol1wSub": "±$6.50",
+          "volBandStr": "$55.45 – $60.37",
+          "volBand2Str": "$52.99 – $62.83",
+          "bearStr": "$55.45",
+          "baseStr": "$57.91",
+          "bullStr": "$60.37"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -21201,28 +21284,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 448.19,
-        "changePct": 1.33,
-        "marketCap": 58943375565.38553,
-        "volume24h": 577407497.0779737,
+        "price": 449.86,
+        "changePct": 1.44,
+        "marketCap": 59160293144.11281,
+        "volume24h": 507738871.8558437,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 727.45,
-            "high": 729.44,
-            "low": 713.5,
-            "close": 716.33
-          },
           {
             "time": "2026-09-14",
             "open": 716.34,
@@ -21840,15 +21912,25 @@
             "close": 440.23
           },
           {
+            "time": "2026-12-11",
+            "open": 440.23,
+            "high": 445.45,
+            "low": 433.81,
+            "close": 445.43
+          },
+          {
             "time": "2026-12-12",
             "open": 445.42,
-            "high": 448.67,
+            "high": 450.95,
             "low": 445.42,
-            "close": 448.5
+            "close": 449.63
           }
         ],
         "dayLow": 445.42,
-        "dayHigh": 448.67,
+        "dayHigh": 450.95,
+        "w52Low": 407.59,
+        "w52High": 954.86,
+        "marketTime": "2026-12-12T11:02:30.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
           "bullish": 41,
@@ -21869,45 +21951,49 @@
           "primaryLabel": "Bullish",
           "primaryProb": 41,
           "secondaryText": "Flat: 37% | Bearish: 22%",
-          "driverLine": "Driven by +1.33% move (0.4σ), upper-range spot, sentiment 7/100."
+          "driverLine": "Driven by +1.44% move (0.4σ), upper-range spot, sentiment 7/100."
         },
         "support": [
-          447.53,
-          445.42,
+          448.67,
+          446.06,
           440.24
         ],
         "resistance": [
-          448.67,
+          450.95,
           453.09,
           457.98
         ],
         "vol": {
-          "vix": 70.18,
+          "vix": 68.73,
           "tradingDays": 365,
-          "vol1dPct": 3.67,
-          "vol1wPct": 9.72,
-          "atr14Pct": 5.99,
+          "vol1dPct": 3.6,
+          "vol1wPct": 9.52,
+          "atr14Pct": 6.03,
           "bandCoveragePct": 86,
-          "move1d": 16.46,
-          "move1w": 43.56,
-          "bandLow": 431.73,
-          "bandHigh": 464.65,
-          "band2Low": 415.26,
-          "band2High": 481.12,
-          "bear": 431.73,
-          "base": 448.19,
-          "bull": 464.65,
-          "vol1dStr": "±3.67%",
-          "vol1dSub": "±$16.46",
-          "vol1wStr": "±9.72%",
-          "vol1wSub": "±$43.56",
-          "volBandStr": "$431.73 – $464.65",
-          "volBand2Str": "$415.26 – $481.12",
-          "bearStr": "$431.73",
-          "baseStr": "$448.19",
-          "bullStr": "$464.65"
+          "move1d": 16.18,
+          "move1w": 42.82,
+          "bandLow": 433.68,
+          "bandHigh": 466.04,
+          "band2Low": 417.49,
+          "band2High": 482.23,
+          "bear": 433.68,
+          "base": 449.86,
+          "bull": 466.04,
+          "vol1dStr": "±3.60%",
+          "vol1dSub": "±$16.18",
+          "vol1wStr": "±9.52%",
+          "vol1wSub": "±$42.82",
+          "volBandStr": "$433.68 – $466.04",
+          "volBand2Str": "$417.49 – $482.23",
+          "bearStr": "$433.68",
+          "baseStr": "$449.86",
+          "bullStr": "$466.04"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -21915,28 +22001,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7813,
-        "changePct": -0.37,
-        "marketCap": 49794359510.56763,
-        "volume24h": 1236068592.2160966,
+        "price": 0.7805,
+        "changePct": 0.16,
+        "marketCap": 49755977347.82341,
+        "volume24h": 1260229666.6964104,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 1.3666,
-            "high": 1.3692,
-            "low": 1.334,
-            "close": 1.3406
-          },
           {
             "time": "2026-09-14",
             "open": 1.3406,
@@ -22554,74 +22629,88 @@
             "close": 0.7805
           },
           {
+            "time": "2026-12-11",
+            "open": 0.7805,
+            "high": 0.7854,
+            "low": 0.7607,
+            "close": 0.7747
+          },
+          {
             "time": "2026-12-12",
             "open": 0.7747,
-            "high": 0.7816,
+            "high": 0.7825,
             "low": 0.7739,
-            "close": 0.7817
+            "close": 0.7807
           }
         ],
         "dayLow": 0.7739,
-        "dayHigh": 0.7817,
+        "dayHigh": 0.7825,
+        "w52Low": 0.6843,
+        "w52High": 2.4103,
+        "marketTime": "2026-12-12T11:02:37.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 43,
+          "bullish": 29,
+          "flat": 44,
           "bearish": 27
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 30,
-            "flat": 43,
+            "bullish": 29,
+            "flat": 44,
             "bearish": 27
           },
           "regimeType": "FLAT",
-          "bullishProb": 30,
-          "flatProb": 43,
+          "bullishProb": 29,
+          "flatProb": 44,
           "bearishProb": 27,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 30% | Bearish: 27%",
-          "driverLine": "Driven by -0.37% move (-0.1σ), upper-range spot, sentiment 7/100."
+          "primaryProb": 44,
+          "secondaryText": "Bullish: 29% | Bearish: 27%",
+          "driverLine": "Driven by +0.16% move (0.0σ), upper-range spot, sentiment 7/100."
         },
         "support": [
-          0.7802,
+          0.779,
           0.7739,
           0.7645
         ],
         "resistance": [
-          0.7845,
+          0.7825,
           0.8045,
           0.8142
         ],
         "vol": {
-          "vix": 77,
+          "vix": 75.6,
           "tradingDays": 365,
-          "vol1dPct": 4.03,
-          "vol1wPct": 10.66,
-          "atr14Pct": 5.86,
+          "vol1dPct": 3.96,
+          "vol1wPct": 10.47,
+          "atr14Pct": 5.94,
           "bandCoveragePct": 82,
-          "move1d": 0.0315,
-          "move1w": 0.0833,
-          "bandLow": 0.7498,
-          "bandHigh": 0.8128,
-          "band2Low": 0.7183,
-          "band2High": 0.8443,
-          "bear": 0.7498,
-          "base": 0.7813,
-          "bull": 0.8128,
-          "vol1dStr": "±4.03%",
-          "vol1dSub": "±$0.0315",
-          "vol1wStr": "±10.66%",
-          "vol1wSub": "±$0.0833",
-          "volBandStr": "$0.7498 – $0.8128",
-          "volBand2Str": "$0.7183 – $0.8443",
-          "bearStr": "$0.7498",
-          "baseStr": "$0.7813",
-          "bullStr": "$0.8128"
+          "move1d": 0.0309,
+          "move1w": 0.0817,
+          "bandLow": 0.7496,
+          "bandHigh": 0.8114,
+          "band2Low": 0.7187,
+          "band2High": 0.8423,
+          "bear": 0.7496,
+          "base": 0.7805,
+          "bull": 0.8114,
+          "vol1dStr": "±3.96%",
+          "vol1dSub": "±$0.0309",
+          "vol1wStr": "±10.47%",
+          "vol1wSub": "±$0.0817",
+          "volBandStr": "$0.7496 – $0.8114",
+          "volBand2Str": "$0.7187 – $0.8423",
+          "bearStr": "$0.7496",
+          "baseStr": "$0.7805",
+          "bullStr": "$0.8114"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -22629,28 +22718,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0479,
-        "changePct": 0.98,
-        "marketCap": 7515744723.909759,
-        "volume24h": 338096168.89384854,
+        "price": 0.0477,
+        "changePct": 0.39,
+        "marketCap": 7489480854.613653,
+        "volume24h": 312579688.3403272,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 0.0849,
-            "high": 0.0851,
-            "low": 0.0822,
-            "close": 0.0824
-          },
           {
             "time": "2026-09-14",
             "open": 0.0824,
@@ -23268,74 +23346,88 @@
             "close": 0.0469
           },
           {
+            "time": "2026-12-11",
+            "open": 0.0469,
+            "high": 0.0476,
+            "low": 0.046,
+            "close": 0.0473
+          },
+          {
             "time": "2026-12-12",
             "open": 0.0473,
             "high": 0.0479,
             "low": 0.0473,
-            "close": 0.0478
+            "close": 0.0477
           }
         ],
         "dayLow": 0.0473,
         "dayHigh": 0.0479,
-        "regimeType": "BULLISH",
+        "w52Low": 0.0418,
+        "w52High": 0.1561,
+        "marketTime": "2026-12-12T11:02:19.000Z",
+        "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 41,
-          "flat": 37,
-          "bearish": 22
+          "bullish": 29,
+          "flat": 43,
+          "bearish": 28
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 41,
-            "flat": 37,
-            "bearish": 22
+            "bullish": 29,
+            "flat": 43,
+            "bearish": 28
           },
-          "regimeType": "BULLISH",
-          "bullishProb": 41,
-          "flatProb": 37,
-          "bearishProb": 22,
-          "primaryRegime": "BULLISH",
-          "primaryLabel": "Bullish",
-          "primaryProb": 41,
-          "secondaryText": "Flat: 37% | Bearish: 22%",
-          "driverLine": "Driven by +0.98% move (0.2σ), upper-range spot, sentiment 7/100."
+          "regimeType": "FLAT",
+          "bullishProb": 29,
+          "flatProb": 43,
+          "bearishProb": 28,
+          "primaryRegime": "FLAT",
+          "primaryLabel": "Flat",
+          "primaryProb": 43,
+          "secondaryText": "Bullish: 29% | Bearish: 28%",
+          "driverLine": "Driven by +0.39% move (0.1σ), upper-range spot, sentiment 7/100."
         },
         "support": [
-          0.0478,
+          0.0476,
           0.0473,
           0.0469
         ],
         "resistance": [
+          0.0479,
           0.0493,
-          0.0498,
-          0.0507
+          0.0498
         ],
         "vol": {
-          "vix": 78.75,
+          "vix": 77.25,
           "tradingDays": 365,
-          "vol1dPct": 4.12,
-          "vol1wPct": 10.91,
-          "atr14Pct": 6.87,
+          "vol1dPct": 4.04,
+          "vol1wPct": 10.7,
+          "atr14Pct": 6.82,
           "bandCoveragePct": 84,
-          "move1d": 0.002,
-          "move1w": 0.0052,
-          "bandLow": 0.0459,
-          "bandHigh": 0.0499,
-          "band2Low": 0.044,
-          "band2High": 0.0518,
-          "bear": 0.0459,
-          "base": 0.0479,
-          "bull": 0.0499,
-          "vol1dStr": "±4.12%",
-          "vol1dSub": "±$0.0020",
-          "vol1wStr": "±10.91%",
-          "vol1wSub": "±$0.0052",
-          "volBandStr": "$0.0459 – $0.0499",
-          "volBand2Str": "$0.0440 – $0.0518",
-          "bearStr": "$0.0459",
-          "baseStr": "$0.0479",
-          "bullStr": "$0.0499"
+          "move1d": 0.0019,
+          "move1w": 0.0051,
+          "bandLow": 0.0458,
+          "bandHigh": 0.0496,
+          "band2Low": 0.0438,
+          "band2High": 0.0516,
+          "bear": 0.0458,
+          "base": 0.0477,
+          "bull": 0.0496,
+          "vol1dStr": "±4.04%",
+          "vol1dSub": "±$0.0019",
+          "vol1wStr": "±10.70%",
+          "vol1wSub": "±$0.0051",
+          "volBandStr": "$0.0458 – $0.0496",
+          "volBand2Str": "$0.0438 – $0.0516",
+          "bearStr": "$0.0458",
+          "baseStr": "$0.0477",
+          "bullStr": "$0.0496"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -23343,28 +23435,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1264,
-        "changePct": 0.72,
-        "marketCap": 4750381041.759569,
-        "volume24h": 153820412.46408233,
+        "price": 0.1253,
+        "changePct": -0.5,
+        "marketCap": 4712624423.672717,
+        "volume24h": 141266455.009412,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 0.2074,
-            "high": 0.2094,
-            "low": 0.2025,
-            "close": 0.2036
-          },
           {
             "time": "2026-09-14",
             "open": 0.2036,
@@ -23982,74 +24063,88 @@
             "close": 0.1242
           },
           {
+            "time": "2026-12-11",
+            "open": 0.1242,
+            "high": 0.1263,
+            "low": 0.1224,
+            "close": 0.1252
+          },
+          {
             "time": "2026-12-12",
             "open": 0.1252,
-            "high": 0.1263,
+            "high": 0.1264,
             "low": 0.1247,
-            "close": 0.1264
+            "close": 0.1253
           }
         ],
         "dayLow": 0.1247,
         "dayHigh": 0.1264,
-        "regimeType": "BULLISH",
+        "w52Low": 0.1137,
+        "w52High": 0.4357,
+        "marketTime": "2026-12-12T11:02:29.000Z",
+        "regimeType": "BEARISH",
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 38,
-          "bearish": 23
+          "bullish": 22,
+          "flat": 37,
+          "bearish": 41
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 39,
-            "flat": 38,
-            "bearish": 23
+            "bullish": 22,
+            "flat": 37,
+            "bearish": 41
           },
-          "regimeType": "BULLISH",
-          "bullishProb": 39,
-          "flatProb": 38,
-          "bearishProb": 23,
-          "primaryRegime": "BULLISH",
-          "primaryLabel": "Bullish",
-          "primaryProb": 39,
-          "secondaryText": "Flat: 38% | Bearish: 23%",
-          "driverLine": "Driven by +0.72% move (0.2σ), upper-range spot, sentiment 7/100."
+          "regimeType": "BEARISH",
+          "bullishProb": 22,
+          "flatProb": 37,
+          "bearishProb": 41,
+          "primaryRegime": "BEARISH",
+          "primaryLabel": "Bearish",
+          "primaryProb": 41,
+          "secondaryText": "Flat: 37% | Bullish: 22%",
+          "driverLine": "Driven by -0.50% move (-0.1σ), lower-range spot, sentiment 7/100."
         },
         "support": [
-          0.1259,
           0.1247,
-          0.1239
+          0.1239,
+          0.1224
         ],
         "resistance": [
-          0.1308,
-          0.1321,
-          0.1332
+          0.1255,
+          0.1263,
+          0.1308
         ],
         "vol": {
-          "vix": 73.67,
+          "vix": 72.33,
           "tradingDays": 365,
-          "vol1dPct": 3.86,
-          "vol1wPct": 10.2,
-          "atr14Pct": 5.95,
+          "vol1dPct": 3.79,
+          "vol1wPct": 10.02,
+          "atr14Pct": 5.92,
           "bandCoveragePct": 80,
-          "move1d": 0.0049,
-          "move1w": 0.0129,
-          "bandLow": 0.1215,
-          "bandHigh": 0.1313,
-          "band2Low": 0.1167,
-          "band2High": 0.1361,
-          "bear": 0.1215,
-          "base": 0.1264,
-          "bull": 0.1313,
-          "vol1dStr": "±3.86%",
-          "vol1dSub": "±$0.0049",
-          "vol1wStr": "±10.20%",
-          "vol1wSub": "±$0.0129",
-          "volBandStr": "$0.1215 – $0.1313",
-          "volBand2Str": "$0.1167 – $0.1361",
-          "bearStr": "$0.1215",
-          "baseStr": "$0.1264",
-          "bullStr": "$0.1313"
+          "move1d": 0.0047,
+          "move1w": 0.0126,
+          "bandLow": 0.1206,
+          "bandHigh": 0.13,
+          "band2Low": 0.1158,
+          "band2High": 0.1348,
+          "bear": 0.1206,
+          "base": 0.1253,
+          "bull": 0.13,
+          "vol1dStr": "±3.79%",
+          "vol1dSub": "±$0.0047",
+          "vol1wStr": "±10.02%",
+          "vol1wSub": "±$0.0126",
+          "volBandStr": "$0.1206 – $0.1300",
+          "volBand2Str": "$0.1158 – $0.1348",
+          "bearStr": "$0.1206",
+          "baseStr": "$0.1253",
+          "bullStr": "$0.1300"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -24057,28 +24152,17 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       },
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.28,
-        "changePct": 2.38,
-        "marketCap": 5579566125.488757,
-        "volume24h": 199518328.48935914,
+        "price": 7.22,
+        "changePct": 1.9,
+        "marketCap": 5537661534.943753,
+        "volume24h": 177094469.6689361,
         "candles": [
-          {
-            "time": "2026-09-13",
-            "open": 11.5,
-            "high": 11.56,
-            "low": 11.17,
-            "close": 11.2
-          },
           {
             "time": "2026-09-14",
             "open": 11.2,
@@ -24696,74 +24780,88 @@
             "close": 7.17
           },
           {
+            "time": "2026-12-11",
+            "open": 7.17,
+            "high": 7.26,
+            "low": 6.91,
+            "close": 7.23
+          },
+          {
             "time": "2026-12-12",
             "open": 7.23,
             "high": 7.28,
             "low": 7.21,
-            "close": 7.27
+            "close": 7.22
           }
         ],
         "dayLow": 7.21,
         "dayHigh": 7.28,
-        "regimeType": "BULLISH",
+        "w52Low": 6.92,
+        "w52High": 15.74,
+        "marketTime": "2026-12-12T11:02:29.000Z",
+        "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 52,
-          "flat": 31,
-          "bearish": 17
+          "bullish": 28,
+          "flat": 44,
+          "bearish": 28
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 52,
-            "flat": 31,
-            "bearish": 17
+            "bullish": 28,
+            "flat": 44,
+            "bearish": 28
           },
-          "regimeType": "BULLISH",
-          "bullishProb": 52,
-          "flatProb": 31,
-          "bearishProb": 17,
-          "primaryRegime": "BULLISH",
-          "primaryLabel": "Bullish",
-          "primaryProb": 52,
-          "secondaryText": "Flat: 31% | Bearish: 17%",
-          "driverLine": "Driven by +2.38% move (0.6σ), upper-range spot, sentiment 7/100."
+          "regimeType": "FLAT",
+          "bullishProb": 28,
+          "flatProb": 44,
+          "bearishProb": 28,
+          "primaryRegime": "FLAT",
+          "primaryLabel": "Flat",
+          "primaryProb": 44,
+          "secondaryText": "Bullish: 28% | Bearish: 28%",
+          "driverLine": "Driven by +1.90% move (0.5σ), lower-range spot, sentiment 7/100."
         },
         "support": [
-          7.27,
           7.21,
-          7.17
+          7.17,
+          7.12
         ],
         "resistance": [
-          7.56,
-          7.62,
-          7.66
+          7.2367,
+          7.28,
+          7.56
         ],
         "vol": {
-          "vix": 73.92,
+          "vix": 73.18,
           "tradingDays": 365,
-          "vol1dPct": 3.87,
-          "vol1wPct": 10.24,
+          "vol1dPct": 3.83,
+          "vol1wPct": 10.13,
           "atr14Pct": 6,
-          "bandCoveragePct": 77,
-          "move1d": 0.2817,
-          "move1w": 0.7453,
-          "bandLow": 6.9983,
-          "bandHigh": 7.5617,
-          "band2Low": 6.7166,
-          "band2High": 7.8434,
-          "bear": 6.9983,
-          "base": 7.28,
-          "bull": 7.5617,
-          "vol1dStr": "±3.87%",
-          "vol1dSub": "±$0.2817",
-          "vol1wStr": "±10.24%",
-          "vol1wSub": "±$0.7453",
-          "volBandStr": "$6.9983 – $7.5617",
-          "volBand2Str": "$6.7166 – $7.8434",
-          "bearStr": "$6.9983",
-          "baseStr": "$7.2800",
-          "bullStr": "$7.5617"
+          "bandCoveragePct": 78,
+          "move1d": 0.2766,
+          "move1w": 0.7317,
+          "bandLow": 6.9434,
+          "bandHigh": 7.4966,
+          "band2Low": 6.6669,
+          "band2High": 7.7731,
+          "bear": 6.9434,
+          "base": 7.22,
+          "bull": 7.4966,
+          "vol1dStr": "±3.83%",
+          "vol1dSub": "±$0.2766",
+          "vol1wStr": "±10.13%",
+          "vol1wSub": "±$0.7317",
+          "volBandStr": "$6.9434 – $7.4966",
+          "volBand2Str": "$6.6669 – $7.7731",
+          "bearStr": "$6.9434",
+          "baseStr": "$7.2200",
+          "bullStr": "$7.4966"
         },
         "drivers": [
+          {
+            "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+            "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored."
+          },
           {
             "title": "Here’s what happened in crypto today",
             "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
@@ -24771,10 +24869,6 @@
           {
             "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
             "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August."
-          },
-          {
-            "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-            "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts."
           }
         ]
       }
@@ -24789,21 +24883,21 @@
     "us": {
       "tnx10y": 4.88,
       "tnxChangePct": -0.95,
-      "brent": 82.74,
-      "brentChangePct": -8.25,
+      "brent": 83.04,
+      "brentChangePct": -7.92,
       "futuresDelta": 0.22
     },
     "india": {
       "giftNifty": 25921.8,
       "giftNiftyChangePct": 0.79,
       "usdInr": 92.42,
-      "brent": 82.74,
+      "brent": 83.04,
       "usSpyClose": 705.29,
       "usSpyChangePct": 0.25
     },
     "crypto": {
       "usdInr": 92.42,
-      "btcInr": 4395588,
+      "btcInr": 4404183,
       "fearGreed": {
         "value": 7,
         "classification": "Extreme Fear",
@@ -24814,42 +24908,42 @@
   "marketDrivers": {
     "crypto": [
       {
+        "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+        "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored.",
+        "link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "time": "2h ago"
+      },
+      {
         "title": "Here’s what happened in crypto today",
         "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
         "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "7h ago"
+        "time": "13h ago"
       },
       {
         "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
         "summary": "Bitcoin followed US stocks in recovering from early losses as oil prices fell to lowest level since early August.",
         "link": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "11h ago"
-      },
-      {
-        "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-        "summary": "The investment bank withdrew its ETF filing eight days after completing the NEOS acquisition, as its newly acquired Bitcoin funds face shrinking assets and payouts.",
-        "link": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "12h ago"
+        "time": "17h ago"
       }
     ],
     "india": [
       {
-        "title": "Nifty fails to hold 26,000 again, but analysts still see a record high if 25,475 holds",
-        "summary": "The benchmark has closed above 26000 only once since early Jan as the level has been a technical and psychological hurdle for more than two years and will take time to be...",
-        "link": "https://www.livemint.com/market/nifty-50-support-resistance-levels-axis-direct-outlook-11796984608519.html",
-        "time": "14h ago"
+        "title": "10 stocks that delivered the most consistent returns over 5 years, with up to 58% CAGR",
+        "summary": "​Motilal Oswal's wealth creation study identifies 10 stocks that consistently outperformed the Nifty over five years. Four are PSUs, with CG Power and BEL leading at 58% CAGR.",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/10-stocks-that-delivered-the-most-consistent-returns-over-5-years-with-up-to-58-cagr/slideshow/136677579.cms",
+        "time": "1h ago"
       },
       {
-        "title": "Pulse of the Street: Nifty defies global sell-off to gain 1% this week but struggles to cross 26,000",
-        "summary": "Indian equities rose nearly 1% this week, supported by foreign buying in IT stocks, even as global markets sold off amid concerns over AI spending and interest rates.",
-        "link": "https://www.livemint.com/market/stock-market-news/pulse-of-the-street-nifty-global-selloff-it-stocks-ai-spending-sticky-inflation-fresh-listings-range-bound-11796992685615.html",
-        "time": "15h ago"
+        "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+        "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated...",
+        "link": "https://www.livemint.com/market/commodities/gold-silver-rates-today-12-december-2026-mcx-gold-falls-2-silver-tanks-5-this-week-where-are-prices-headed-11797051830263.html",
+        "time": "6h ago"
       },
       {
-        "title": "Rupee gains on week as oil prices drop, AI worries draw foreign flows",
-        "summary": "The Indian rupee strengthened 0.4% to 92.42 against the US dollar on Friday, gaining 0.6% for the week, supported by falling crude oil prices and foreign fund inflows into...",
-        "link": "https://economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms",
-        "time": "19h ago"
+        "title": "Data recap: US Fed hike, agriculture census, SpiceJet’s woes",
+        "summary": "In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the...",
+        "link": "https://www.livemint.com/economy/us-fed-rate-hike-fomc-2027-tata-motors-pv-sales-spicejet-crisis-ipl-brand-value-11796889966092.html",
+        "time": "1d ago"
       }
     ],
     "us": [
@@ -24857,13 +24951,13 @@
         "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
         "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
         "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-        "time": "9h ago"
+        "time": "15h ago"
       },
       {
         "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
         "summary": "The CPI was expected to show an annual inflation rate in November of 3.7% on a monthly decrease of 0.1%, according to the Dow Jones consensus forecast.",
         "link": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
-        "time": "1d ago"
+        "time": "2d ago"
       },
       {
         "title": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
@@ -24874,22 +24968,22 @@
     ],
     "commodities": [
       {
+        "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+        "summary": "European startups are raising capital for batteries, storage and synthetic fuels as AI power demand and clean-tech supply risks grow.",
+        "link": "https://www.cnbc.com/2026/12/12/-europe-energy-startups-ai-power-demand.html",
+        "time": "5h ago"
+      },
+      {
         "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
         "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower.",
         "link": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-        "time": "9h ago"
-      },
-      {
-        "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-        "summary": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
-        "link": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-        "time": "9h ago"
+        "time": "15h ago"
       },
       {
         "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
         "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
         "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-        "time": "9h ago"
+        "time": "15h ago"
       }
     ]
   },
@@ -24913,7 +25007,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.911Z",
+        "fetchedAt": "2026-12-12T11:02:46.584Z",
         "luckyNumber": 1,
         "luckyColor": "Deep Crimson",
         "overall": "You feel like a champ! Your cherished goals will seem within your grasp today. Whatever stress you’re feeling will soon dissipate, as you will realise that even if you don’t have success, you have the love and support of your family, says Ganesha.",
@@ -24926,7 +25020,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.914Z",
+        "fetchedAt": "2026-12-12T11:02:46.581Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Sometimes, pressure is a good thing, as it brings out the best in you. You will outshine your colleagues in whatever you choose to do. But your expectations may far exceed the outcome. Ganesha asks that you have patience. Results take time.",
@@ -24941,7 +25035,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.931Z",
+        "fetchedAt": "2026-12-12T11:02:46.608Z",
         "luckyNumber": 2,
         "luckyColor": "Deep Cream",
         "overall": "You will tackle your problems with a human touch as your inner self reigns supreme today, predicts Ganesha. Worries and troubles will chide you but let the barking dogs lie and focus on spending quality time with loved ones. Just be approachable and outgoing tonight and it will appeal like never before to your lover, suggests Ganesha.",
@@ -24954,7 +25048,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.955Z",
+        "fetchedAt": "2026-12-12T11:02:46.613Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Planning your own milestones and celebrating the success of friends is the agenda for the day. Your thoughts will be progressive in business or at work, and any plans you make will make a rock-solid foundation for your future. Social gatherings and parties will beckon with bubbly and bruschetta.",
@@ -24969,7 +25063,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.986Z",
+        "fetchedAt": "2026-12-12T11:02:46.644Z",
         "luckyNumber": 3,
         "luckyColor": "Yellow",
         "overall": "God helps those who help themselves. Maybe. But He definitely helps those who help others. Support your colleagues and they will be grateful to you. This way, even your bosses will notice your talents, if they haven’t already. They will shower praise on you, and favours too. An entirely enjoyable evening with your loved ones will serve as the icing on the cake, says Ganesha.",
@@ -24982,7 +25076,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:44.991Z",
+        "fetchedAt": "2026-12-12T11:02:46.641Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You need to guard against hurting anyone’s feelings because of your ill-temper or harsh language. You need to help others in their troubles. You ought to reflect on the toll that the troubles that have visited you have taken on you, and accordingly empathise with others, says Ganesha.",
@@ -24997,7 +25091,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.008Z",
+        "fetchedAt": "2026-12-12T11:02:46.677Z",
         "luckyNumber": 4,
         "luckyColor": "Silver",
         "overall": "An auspicious to begin new ventures, which will be of long duration and also profitable. may buy a new house or car. Gain is also likely from friend circle. Students may excel and show concentration.",
@@ -25010,7 +25104,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.012Z",
+        "fetchedAt": "2026-12-12T11:02:46.667Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Intimate friends will be impressed with your attitude. You will try to make them happy and spend a happy evening with them. Affection and cordial ties will linger for long and prove fruitful.",
@@ -25025,7 +25119,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.023Z",
+        "fetchedAt": "2026-12-12T11:02:46.700Z",
         "luckyNumber": 3,
         "luckyColor": "Bright Yellow",
         "overall": "With Lady Luck smiling down on you, today promises to be rather special, forecasts Ganesha. Expect to find favourable conditions and come out with flying colours in whatever task you undertake, especially if it happens to be something like an interview. Bask in the kudos and appreciation at work, as your performance far exceeds the expectations of the management. On the personal front, you will feel lucky to have found a soul mate who is very accommodating, says Ganesha.",
@@ -25038,7 +25132,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.058Z",
+        "fetchedAt": "2026-12-12T11:02:46.692Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Your mind will be filled with conflicting emotions, says Ganesha. You will feel extreme happiness one moment, and then will be depressed the next. You need to guard against mood swings and find a balance to achieve success in your work today. Financial gains are indicated.",
@@ -25053,7 +25147,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.075Z",
+        "fetchedAt": "2026-12-12T11:02:46.718Z",
         "luckyNumber": 3,
         "luckyColor": "Brown",
         "overall": "Good luck will put you up against some friendly ghosts from some bygone era. The afternoon brings with it some wonderful marriage prospects and you will consider them with an open mind. However, Ganesha warns you to be extra careful when making decisions regarding advanced education.",
@@ -25066,7 +25160,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.072Z",
+        "fetchedAt": "2026-12-12T11:02:46.715Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "The remarkable manner in which you function at work will earn for you a lot of accolades and supporters. Your seniors will appreciate your dedication to work. There will be fun and entertainment in the evening. Ganesha says you can look forward to relaxing with some soft music.",
@@ -25081,7 +25175,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.090Z",
+        "fetchedAt": "2026-12-12T11:02:46.730Z",
         "luckyNumber": 6,
         "luckyColor": "Light Baby Pink",
         "overall": "Ganesha predicts that today you will receive that much-awaited good news from abroad. At the workplace, you will remain completely focused. You may devise and come up with some innovative method to speed up work, much to your relief.",
@@ -25094,7 +25188,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.087Z",
+        "fetchedAt": "2026-12-12T11:02:46.727Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha says governmental work will be beneficial today. Those of you who are officials in the government will be having a positive and good day ahead. Your family members will show their support for you and this is something that you will need from them. Children will progress in life. This is a good time to take important decisions.",
@@ -25109,7 +25203,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.106Z",
+        "fetchedAt": "2026-12-12T11:02:46.741Z",
         "luckyNumber": 7,
         "luckyColor": "Light Wine Red",
         "overall": "The day may be slightly challenging today. The day at field may be highly constructive, while in office your may be bogged down with a lot of work. However, romantic relationship may add some spice to your life and offer some surprises. Enjoy to the hilt!.",
@@ -25122,7 +25216,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.103Z",
+        "fetchedAt": "2026-12-12T11:02:46.743Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "The stars are aligned in a way that they produce a constructively favourable day for you today, predicts Ganesha. You know the importance of a team and treat everyone – seniors & juniors as equals. This will make the work environment harmonious.",
@@ -25137,7 +25231,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.116Z",
+        "fetchedAt": "2026-12-12T11:02:46.753Z",
         "luckyNumber": 9,
         "luckyColor": "Light Indigo",
         "overall": "Work while you work and play while you play, says Ganesha. On the professional front, you will outclass your rivals with sheer brilliance, leaving them flabbergasted and intimidated. On the personal front, you may spend quality time with loved ones or spend your evening being chased by the spotlight of a party.",
@@ -25150,7 +25244,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.139Z",
+        "fetchedAt": "2026-12-12T11:02:46.755Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Your imagination knows no boundaries. Your kind heart is ready to forget and forgive the evil. As Ganesha puts it, this attitude will take you a long way! Charity and donation, too are on your mind today. You enjoy a benevolent time today.",
@@ -25165,7 +25259,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.148Z",
+        "fetchedAt": "2026-12-12T11:02:46.764Z",
         "luckyNumber": 1,
         "luckyColor": "Deep Grey",
         "overall": "You have always believed in living in the present, but today you’ll think and plan about the future. The uncertainties of life make you understand the importance of saving for the future contingencies. You will forgive and forget about the pain some of your relationships and loved ones have given you earlier. Sometimes you may feel that others are taking you for a ride, but you’ll turn a blind eye to that after a while, as you know patience is your strength.",
@@ -25178,7 +25272,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.152Z",
+        "fetchedAt": "2026-12-12T11:02:46.767Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Aren’t you tired of doing the same thing again and again? Ganesha advises you to come out of your shell and breathe in some fresh air. Moving to a bigger and better house is on the cards for you, foretells Ganesha. It will take a major chunk out of your savings, but you are not complaining. You are not a spendthrift. You understand that money can’t buy you everything, but it can certainly add to your comforts.",
@@ -25193,7 +25287,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.165Z",
+        "fetchedAt": "2026-12-12T11:02:46.776Z",
         "luckyNumber": 2,
         "luckyColor": "Deep Electric Blue",
         "overall": "Today, you will speak and everyone else will listen! Your eloquence will bring you recognition. But you must take it a step further. You will also manage to impress someone, and Ganesha sees the beginning of a new relationship. But don’t forget to listen sometimes.",
@@ -25206,7 +25300,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.168Z",
+        "fetchedAt": "2026-12-12T11:02:46.779Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You are loaded with work, but you will be able to complete the pending assignments. It is, however, necessary that you keep on marching ahead otherwise your growth may become stagnant, advises Ganesha. Keep yourself guarded and watch the moves your opponents make to be prepared for any challenge.",
@@ -25221,7 +25315,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-12",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.186Z",
+        "fetchedAt": "2026-12-12T11:02:46.788Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Aqua Blue",
         "overall": "Good times are coming your way, and this could be in the form of a promotion or a pay hike, says Ganesha. You will devote time equally between your work and family, taking a little time off to take them out on a leisure trip. Enjoy!.",
@@ -25234,7 +25328,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-13",
         "stale": false,
-        "fetchedAt": "2026-12-12T05:03:45.193Z",
+        "fetchedAt": "2026-12-12T11:02:46.795Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will have no idea how time flies by today, while you struggle to complete an unceasing flow of tasks. You might end up missing out on the smaller details owing to your work load. Hence you need to concentrate on your daily routine. The good news is that this is a conducive time to complete all your pending projects, says Ganesha.",
@@ -25250,18 +25344,18 @@
       "iso": "2026-12-12",
       "dayLabel": "Sat, 12 Dec 2026",
       "transitNakshatra": "Uttara Ashadha",
-      "transitPada": 2,
+      "transitPada": 3,
       "transitRashi": "Makara (Capricorn)",
-      "tithi": "Shukla Tritiya",
+      "tithi": "Shukla Chaturthi",
       "vara": "Shani (Saturn)"
     },
     "tomorrow": {
       "iso": "2026-12-13",
       "dayLabel": "Sun, 13 Dec 2026",
       "transitNakshatra": "Shravana",
-      "transitPada": 2,
+      "transitPada": 3,
       "transitRashi": "Makara (Capricorn)",
-      "tithi": "Shukla Chaturthi",
+      "tithi": "Shukla Panchami",
       "vara": "Surya (Sun)"
     }
   },
@@ -25269,60 +25363,60 @@
     "world": [
       {
         "cat": "WORLD",
-        "tag": "AL JAZEERA",
-        "title": "Russia, Ukraine agree to Trump-mediated holiday ceasefires",
-        "summary": "US President Donald Trump says Russia has agreed to two holiday ceasefires. Ukraine has backed the proposals.",
-        "time": "58m ago",
-        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/russia-ukraine-agree-to-trump-mediated-holiday-ceasefires?traffic_source=rss"
-      },
-      {
-        "cat": "WORLD",
         "tag": "BBC WORLD",
         "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
         "summary": "Putin and Zelensky held separate calls with Trump to discuss a planned prisoner swap and ceasefire proposals.",
-        "time": "7h ago",
+        "time": "5h ago",
         "link": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss"
       },
       {
         "cat": "WORLD",
-        "tag": "BBC BUSINESS",
-        "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
-        "summary": "Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East.",
-        "time": "15h ago",
-        "link": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss"
+        "tag": "AL JAZEERA",
+        "title": "Pregnant woman and husband among five killed in Israeli attacks on Gaza",
+        "summary": "Israeli attacks on the enclave continue on second day of Eisenkot taking power.",
+        "time": "1h ago",
+        "link": "https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza?traffic_source=rss"
       },
       {
         "cat": "WORLD",
         "tag": "AL JAZEERA",
-        "title": "Iran war live: Houthi missiles target Riyadh as Yemen fighting escalates",
-        "summary": "Houthi ballistic missiles are downed near Riyadh while fighting rises in Yemen and pressure tightens on besieged Taiz.",
-        "time": "5h ago",
-        "link": "https://www.aljazeera.com/news/liveblog/2026/12/12/iran-war-live-houthi-missiles-target-riyadh-as-yemen-fighting-escalates?traffic_source=rss"
+        "title": "Palestinian basketball player Musa killed in Israeli attack on Gaza",
+        "summary": "Musa Khaled Musa, who had represented Palestine, was killed in an attack on the Maghazi refugee camp in central Gaza.",
+        "time": "4h ago",
+        "link": "https://www.aljazeera.com/sports/2026/12/12/palestinian-basketball-player-musa-killed-in-israeli-attack-on-gaza?traffic_source=rss"
+      },
+      {
+        "cat": "WORLD",
+        "tag": "NPR WORLD",
+        "title": "Women drivers love these autorickshaws. So does Prince William's Earthshot Prize",
+        "summary": "The makers of this electric rickshaw were one of the 2026 Earthshot Prize winners.",
+        "time": "1h ago",
+        "link": "https://www.npr.org/2026/12/12/g-s1-158133/earthshot-prize-prince-william-india-rickshaws"
       }
     ],
     "us": [
       {
         "cat": "US",
         "tag": "CNBC",
-        "title": "More inflation data, AI earnings next week as hopes of a year-end rally dim",
-        "summary": "Anything next week that revives some optimism could do much to lift the stock market, after this week's brutal sell-off.",
-        "time": "9h ago",
-        "link": "https://www.cnbc.com/2026/12/11/stock-market-next-week-outlook-for-dec-14-18-2026-.html"
+        "title": "Around 700 injured, others killed in Serbian defense facility blast",
+        "summary": "The blast sent a ball of flame and a mushroom cloud high into the night sky, images on social media showed.",
+        "time": "55m ago",
+        "link": "https://www.cnbc.com/2026/12/12/around-700-injured-others-killed-in-serbian-defense-facility-blast.html"
       },
       {
         "cat": "US",
         "tag": "CNBC",
-        "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-        "summary": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower.",
-        "time": "9h ago",
-        "link": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html"
+        "title": "Data breaches hit European budget airlines including Ryanair and Wizz Air",
+        "summary": "Ryanair said the data theft at a payment processor involved passenger names, contact details and booking references, but no payment information.",
+        "time": "2h ago",
+        "link": "https://www.cnbc.com/2026/12/12/data-breaches-hit-european-budget-airlines-including-ryanair-wizz-air.html"
       },
       {
         "cat": "US",
         "tag": "CNBC MARKETS",
         "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
         "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
-        "time": "9h ago",
+        "time": "15h ago",
         "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html"
       },
       {
@@ -25330,41 +25424,41 @@
         "tag": "CNBC ECONOMY",
         "title": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
         "summary": "Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ban on government officials owning stocks.",
-        "time": "8h ago",
+        "time": "14h ago",
         "link": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html"
       }
     ],
     "india": [
       {
         "cat": "INDIA",
-        "tag": "ET MARKETS",
-        "title": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
-        "summary": "Gold prices rebounded on Friday as a weaker dollar and falling Treasury yields supported bullion.",
-        "time": "1h ago",
-        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss/articleshow/136671799.cms"
-      },
-      {
-        "cat": "INDIA",
-        "tag": "THE HINDU",
-        "title": "T.N. forest department continues to track the tiger, says Minister | LIVE",
-        "summary": "Principal Chief Conservator of Forests-cum-Chief Wildlife Warden clarified to the Madras High Court that the permission to “hunt” the tiger did not mean to necessarily...",
-        "time": "9m ago",
-        "link": "https://www.thehindu.com/news/cities/chennai/vandalur-tiger-escape-live-updates-arignar-anna-zoological-park-vandalur-chennai-december-11-2026/article71802670.ece"
+        "tag": "LIVEMINT",
+        "title": "Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed?",
+        "summary": "Gold and silver recovered Friday after a steep sell-off but still posted weekly losses, pressured by the Federal Reserve’s rate hike, a stronger dollar and elevated...",
+        "time": "6h ago",
+        "link": "https://www.livemint.com/market/commodities/gold-silver-rates-today-12-december-2026-mcx-gold-falls-2-silver-tanks-5-this-week-where-are-prices-headed-11797051830263.html"
       },
       {
         "cat": "INDIA",
         "tag": "LIVEMINT",
-        "title": "Upcoming Bonus issue and reverse stock split record dates next week Dec 14-18 - Shreeji Global and Mittal Lifestyle",
-        "summary": "Shreeji Global FMCG announced a 1:1 bonus issue, while Mittal Life Style set December 15, 2026, as the record date for a 10:1 reverse stock split.",
-        "time": "9m ago",
-        "link": "https://www.livemint.com/market/stock-market-news/upcoming-bonus-issue-and-reverse-stock-split-record-dates-next-week-dec-14-18-shreeji-global-and-mittal-lifestyle-11797047874651.html"
+        "title": "Bitcoin down for second straight day, at $47,511 — Key things to watch for amid AI and security concerns",
+        "summary": "Bitcoin price today: The cryptocurrency token fell for a second straight day, briefly dipping back under $46,000 and missing out on a broader stock market rebound as AI...",
+        "time": "4h ago",
+        "link": "https://www.livemint.com/market/cryptocurrency/bitcoin-down-for-second-straight-day-at-47-511-key-things-to-watch-for-amid-ai-and-security-concerns-11797052486575.html"
+      },
+      {
+        "cat": "INDIA",
+        "tag": "THE HINDU",
+        "title": "Naidu reiterates commitment to uphold Ambedkar’s vision for social justice",
+        "summary": "Unveiling Ambedkar’s statue at Shantipuram, the Andhra Pradesh Chief Minister said the P4 initiative was designed to lift poor families out of poverty, and promised nearly...",
+        "time": "14m ago",
+        "link": "https://www.thehindu.com/news/national/andhra-pradesh/naidu-reiterates-commitment-to-uphold-ambedkars-vision-for-social-justice/article71807461.ece"
       },
       {
         "cat": "INDIA",
         "tag": "THE HINDU",
         "title": "PM Modi four-nation tour LIVE: Future of India-Canada partnership 'promising', says Modi at Toronto rally",
         "summary": "PM Mark Carney was not present, but PM Modi credited his \"visionary leadership\" for the new energy and momentum in bilateral ties",
-        "time": "28m ago",
+        "time": "32m ago",
         "link": "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece"
       }
     ],
@@ -25374,7 +25468,7 @@
         "tag": "MIT RESEARCH",
         "title": "From Earth, a new view of the universe",
         "summary": "With National Science Foundation support, MIT researchers are adapting fusion experiments to investigate stellar reactions and improve understanding of how stars form...",
-        "time": "10h ago",
+        "time": "16h ago",
         "link": "https://news.mit.edu/2026/from-earth-new-view-of-universe-1211"
       },
       {
@@ -25382,7 +25476,7 @@
         "tag": "SCIENCEDAILY",
         "title": "AI beats humans at creative writing but has one surprising weakness",
         "summary": "Scientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity.",
-        "time": "16h ago",
+        "time": "22h ago",
         "link": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm"
       },
       {
@@ -25390,7 +25484,7 @@
         "tag": "ARS SCIENCE",
         "title": "Want to avoid mosquito bites? Skip the beer and sleep alone.",
         "summary": "\"If you intend to minimize mosquito bites, perhaps go slow on the beer and add an extra layer of sunscreen.\"",
-        "time": "13h ago",
+        "time": "19h ago",
         "link": "https://arstechnica.com/culture/2026/12/mosquitoes-seem-to-have-a-taste-for-people-who-party-hard/"
       },
       {
@@ -25398,7 +25492,7 @@
         "tag": "ARS SCIENCE",
         "title": "We may have spotted the first exomoons",
         "summary": "We're not sure if the planet they're orbiting orbits a star.",
-        "time": "13h ago",
+        "time": "19h ago",
         "link": "https://arstechnica.com/science/2026/12/we-may-have-spotted-the-first-exomoons/"
       }
     ]
