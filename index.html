@@ -2836,7 +2836,10 @@
             if (Array.isArray(q.resistance)) d.resistance = q.resistance;
             if (q.marketTime) {
               const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-              d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+              const regLine = useExt
+                ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
+                : '';
+              d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
             }
             if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           });
@@ -3177,6 +3180,13 @@
           d.volBand = computed.vol.volBandStr; d.rawBandLow = computed.vol.bandLow; d.rawBandHigh = computed.vol.bandHigh;
           d.bear = computed.vol.bearStr; d.base = computed.vol.baseStr; d.bull = computed.vol.bullStr;
           d.rawBear = computed.vol.bear; d.rawBase = computed.vol.base; d.rawBull = computed.vol.bull;
+        }
+        if (q.marketTime) {
+          const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
+          const regLine = useExt
+            ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
+            : '';
+          d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (key === 'SPY' && window.__cues?.india) { window.__cues.india.usSpyClose = q.price; window.__cues.india.usSpyChangePct = q.changePct; }
       } else if (market === 'commodities') {
