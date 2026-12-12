@@ -527,7 +527,7 @@
       <div class="p-5 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div class="md:col-span-6">
           <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-mono uppercase txt-muted">Pre-Market Quote</span>
+            <span id="us-quote-label" class="text-xs font-mono uppercase txt-muted">Last Regular Close</span>
             <span id="us-index-readout" class="text-xs font-mono txt-secondary tabular-nums">S&amp;P 500: <strong class="txt-primary">7,182.78</strong></span>
           </div>
           <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
@@ -540,12 +540,12 @@
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
           <div>
-            <span class="block text-xs txt-muted uppercase">Pre-Market Range</span>
-            <span id="us-range" class="txt-primary font-semibold mt-1 block">$727.24 – $731.16</span>
+            <span id="us-range-label" class="block text-xs txt-muted uppercase">Session Range</span>
+            <span id="us-range" class="txt-primary font-semibold mt-1 block">$701.80 – $711.43</span>
           </div>
           <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">Early Close</span>
-            <span class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">1:00 PM ET (23:30 IST)</span>
+            <span class="block text-xs txt-muted uppercase">52-Week Range</span>
+            <span id="us-52w-range" class="txt-primary font-semibold mt-1 block">—</span>
           </div>
         </div>
       </div>
@@ -2424,6 +2424,17 @@
       activeTickers.us = key;
       renderChips('us-chip-list', Object.keys(US_ASSETS), key, (k) => renderUSCard(k), US_ASSETS);
 
+      const usSt = getMarketStatus('us');
+      const uqLbl = document.getElementById('us-quote-label');
+      if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : (usSt.isPre ? 'Prev Regular Close' : 'Last Regular Close');
+      const urLbl = document.getElementById('us-range-label');
+      if (urLbl) urLbl.textContent = usSt.open ? 'Day Range' : 'Session Range';
+      const u52 = document.getElementById('us-52w-range');
+      if (u52) {
+        u52.textContent = (typeof d.raw52Low === 'number' && typeof d.raw52High === 'number')
+          ? `${formatTargetUsd(d.raw52Low, 2)} – ${formatTargetUsd(d.raw52High, 2)}`
+          : (d.w52Range || '—');
+      }
       document.getElementById('us-etf-name').textContent = d.name;
       document.getElementById('us-index-readout').innerHTML = d.indexReadout;
       document.getElementById('us-price').textContent = formatTargetUsd(d.price, 2);
@@ -2789,6 +2800,11 @@
             d.regimeProbabilities = computed.regimeProbabilities;
             d.rawLow = computed.sessionLow;
             d.rawHigh = computed.sessionHigh;
+            if (q.w52Low && q.w52High) {
+              d.raw52Low = q.w52Low;
+              d.raw52High = q.w52High;
+              d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`;
+            }
             const sign = q.change >= 0 ? '+' : '-';
             d.isPositive = q.change >= 0;
             d.changeStr = `${sign}$${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
@@ -2913,6 +2929,11 @@
             d.regimeProbabilities = computed.regimeProbabilities;
             d.rawLow = computed.sessionLow;
             d.rawHigh = computed.sessionHigh;
+            if (q.w52Low && q.w52High) {
+              d.raw52Low = q.w52Low;
+              d.raw52High = q.w52High;
+              d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`;
+            }
             if (q.w52Low && q.w52High) {
               d.raw52Low = q.w52Low;
               d.raw52High = q.w52High;
