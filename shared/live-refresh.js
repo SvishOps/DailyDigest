@@ -7,10 +7,12 @@
 (function (root) {
   'use strict';
 
-  var PROXIES = [
-    function (u) { return 'https://corsproxy.io/?url=' + encodeURIComponent(u); },
-    function (u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); }
-  ];
+  // Optional: Paste your deployed Cloudflare Worker URL here (e.g. 'https://dailydigest-proxy.<your-subdomain>.workers.dev/?url=')
+  var CUSTOM_PROXY_URL = (typeof root.DD_CORS_PROXY === 'string' && root.DD_CORS_PROXY) || '';
+
+  var PROXIES = CUSTOM_PROXY_URL
+    ? [function (u) { return CUSTOM_PROXY_URL + encodeURIComponent(u); }]
+    : [];
 
   function roundNum(n, decimals) {
     if (decimals === undefined) decimals = 2;
@@ -20,6 +22,9 @@
   }
 
   async function fetchViaCorsProxy(targetUrl, timeoutMs) {
+    if (!PROXIES.length) {
+      throw new Error('No CORS proxy configured');
+    }
     var ms = timeoutMs || 6500;
     var lastErr = null;
     for (var i = 0; i < PROXIES.length; i += 1) {
@@ -224,6 +229,25 @@
     return out;
   }
 
+  function parseRss2JsonItems(data, cat, defaultTag, limit) {
+    if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return [];
+    var out = [];
+    for (var i = 0; i < data.items.length && out.length < (limit || 6); i += 1) {
+      var item = data.items[i];
+      var title = stripTags(item.title || '');
+      if (!title || /[\u0400-\u04FF\u0600-\u06FF\u0900-\u0D7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(title)) continue;
+      var desc = stripTags(item.description || item.content || '');
+      var link = (item.link || '').trim();
+      var rel = relTimeLabel(item.pubDate || '');
+      var src = stripTags(item.author || '').toUpperCase() || defaultTag;
+      var summary = desc && desc !== title && !desc.toLowerCase().startsWith(title.slice(0, 25).toLowerCase())
+        ? (desc.length > 175 ? desc.slice(0, 172).trim() + '...' : desc)
+        : (src + ' • ' + rel);
+      out.push({ cat: cat, tag: src.slice(0, 22), title: title, summary: summary, time: rel, link: link });
+    }
+    return out;
+  }
+
   async function fetchLiveNewsBuckets() {
     var feeds = {
       world: [
@@ -248,8 +272,24 @@
     await Promise.all(Object.keys(feeds).map(async function (bucket) {
       var pool = [];
       await Promise.allSettled(feeds[bucket].map(async function (f) {
-        var xml = await fetchViaCorsProxy(f.url, 6500);
-        pool.push.apply(pool, parseRssXmlBrowser(xml, f.cat, f.tag, 6));
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 6500);
+        try {
+          var apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url);
+          var res = await fetch(apiUrl, { signal: ctrl.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          if (res.ok) {
+            var json = await res.json();
+            pool.push.apply(pool, parseRss2JsonItems(json, f.cat, f.tag, 6));
+            return;
+          }
+        } catch (e) {
+          clearTimeout(timer);
+        }
+        if (PROXIES.length) {
+          var xml = await fetchViaCorsProxy(f.url, 6500);
+          pool.push.apply(pool, parseRssXmlBrowser(xml, f.cat, f.tag, 6));
+        }
       }));
       if (pool.length) {
         var dedup = root.DailyDigestMetrics ? root.DailyDigestMetrics.deduplicateNews(pool, 0.42) : pool;
@@ -316,6 +356,7 @@
 
   root.DailyDigestLiveRefresh = {
     MARKET_SYMBOLS: MARKET_SYMBOLS,
+    hasProxy: function () { return PROXIES.length > 0; },
     fetchYahooLiveQuote: fetchYahooLiveQuote,
     runBatched: runBatched,
     fetchLiveNewsBuckets: fetchLiveNewsBuckets,

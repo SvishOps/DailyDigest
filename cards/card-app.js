@@ -1064,7 +1064,7 @@
 
     async function tryLiveRefreshAstro() {
       const lr = window.DailyDigestLiveRefresh;
-      if (!lr || cardKey !== 'astro') return;
+      if (!lr || !lr.hasProxy() || cardKey !== 'astro') return;
       try {
         const res = await lr.fetchLiveAstroSign(currentSign, currentDay);
         if (res) {
@@ -1084,6 +1084,7 @@
       const lr = window.DailyDigestLiveRefresh;
       if (!lr) return;
       if (['india', 'us', 'commodities'].includes(cardKey)) {
+        if (!lr.hasProxy()) return;
         const list = [...(lr.MARKET_SYMBOLS[cardKey] || [])];
         list.sort((a, b) => (a.key === currentTicker ? -1 : b.key === currentTicker ? 1 : 0));
         const usClosed = cardKey === 'us' && !getMarketStatus('us').open;

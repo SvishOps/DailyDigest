@@ -2040,10 +2040,9 @@
       const commYahooMap = { PLATINUM: 'PL=F', PALLADIUM: 'PA=F', WHEAT: 'ZW=F', CORN: 'ZC=F', COFFEE: 'KC=F' };
       const ySym = marketKey === 'india' ? `${sym}.NS` : (marketKey === 'comm' ? (commYahooMap[sym] || `${sym}=F`) : sym);
       const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=1d&interval=1d`;
-      const proxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-        `https://corsproxy.io/?url=${encodeURIComponent(target)}`
-      ];
+      const proxies = window.DD_CORS_PROXY
+        ? [`${window.DD_CORS_PROXY}${encodeURIComponent(target)}`]
+        : [`https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`];
       for (const url of proxies) {
         try {
           const ctrl = new AbortController();
@@ -3211,7 +3210,7 @@
     }
 
     async function refreshLiveAstro(signKey, dayKey) {
-      if (!window.DailyDigestLiveRefresh) return;
+      if (!window.DailyDigestLiveRefresh || !window.DailyDigestLiveRefresh.hasProxy()) return;
       try {
         const res = await DailyDigestLiveRefresh.fetchLiveAstroSign(signKey, dayKey);
         if (res) {
@@ -3253,8 +3252,7 @@
         };
 
         // Run active market + news + active astro in parallel first, then remaining markets
-        await Promise.allSettled([
-          refreshMarket(marketOrder[0]),
+        const tasks = [
           (async () => {
             try {
               const buckets = await lr.fetchLiveNewsBuckets();
@@ -3270,12 +3268,18 @@
                 if (activeTab === 'intel') renderNewsCard();
               }
             } catch (e) {}
-          })(),
-          refreshLiveAstro(activeAstroSign, activeAstroDay)
-        ]);
+          })()
+        ];
+        if (lr.hasProxy()) {
+          tasks.push(refreshMarket(marketOrder[0]));
+          tasks.push(refreshLiveAstro(activeAstroSign, activeAstroDay));
+        }
+        await Promise.allSettled(tasks);
 
-        for (let i = 1; i < marketOrder.length; i += 1) {
-          await refreshMarket(marketOrder[i]);
+        if (lr.hasProxy()) {
+          for (let i = 1; i < marketOrder.length; i += 1) {
+            await refreshMarket(marketOrder[i]);
+          }
         }
       } finally {
         window.__liveRefreshRunning = false;
