@@ -579,7 +579,6 @@
               assets[k].dayLow = q.dayLow;
               assets[k].dayHigh = q.dayHigh;
               assets[k].candles = q.candles;
-              assets[k].regimeProbs = q.regimeProbs;
               assets[k].support = q.support;
               assets[k].resistance = q.resistance;
               if (Array.isArray(q.drivers) && q.drivers.length) assets[k].drivers = q.drivers;
@@ -596,8 +595,10 @@
               assets[k].dayHigh = q.dayHigh;
               assets[k].w52Low = q.w52Low;
               assets[k].w52High = q.w52High;
+              assets[k].extPrice = q.extPrice;
+              assets[k].extChangePct = q.extChangePct;
+              assets[k].extLabel = q.extLabel;
               assets[k].candles = q.candles;
-              assets[k].regimeProbs = q.regimeProbs;
               assets[k].support = q.support;
               assets[k].resistance = q.resistance;
               if (Array.isArray(q.drivers) && q.drivers.length) assets[k].drivers = q.drivers;

@@ -272,7 +272,7 @@
             <h1 id="header-active-title" class="font-bold text-lg sm:text-xl tracking-tight txt-primary leading-none">U.S. Markets</h1>
             <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums flex-wrap">
               <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
-              <span id="live-clock">FRI 27 NOV 2026 &bull; 19:44 IST</span>
+              <span id="live-clock">IST</span>
               <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[12px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
             </div>
           </div>
@@ -3074,14 +3074,17 @@
           const dec = d.decimals || 2;
           const computed = DailyDigestMetrics.computeAssetMetrics({
             market: 'crypto', symbol: k, spotPrice: d.usdPrice, changePct: d.changePct || 0,
-            sessionLow: d.rawLow, sessionHigh: d.rawHigh, vix: 55, fearGreed: fgVal,
+            sessionLow: d.rawLow, sessionHigh: d.rawHigh, candles: d.candles, vix: 55, fearGreed: fgVal,
+            drivers: d.catalysts, news: window.__newsBuckets?.world,
             tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
           });
           d.rawLow = computed.sessionLow;
           d.rawHigh = computed.sessionHigh;
           d.regimeType = computed.regimeType;
+          d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
           d.regimeProbabilities = computed.regimeProbabilities;
           if (computed.vol) {
+            if (typeof computed.vol.vix === 'number') d.dvol = `IV ${computed.vol.vix.toFixed(1)}`;
             d.vol1d = computed.vol.vol1dStr;
             d.vol1dSub = computed.vol.vol1dSub;
             d.rawMove1d = computed.vol.move1d;
@@ -3093,7 +3096,9 @@
             d.base = computed.vol.base;
             d.bull = computed.vol.bull;
           }
-          if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+          if (!Array.isArray(d.catalysts) || !d.catalysts.length) {
+            if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
+          }
         });
         window.__digestGeneratedAt = new Date().toISOString();
         updateFreshnessPill();
