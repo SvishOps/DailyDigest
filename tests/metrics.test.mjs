@@ -68,31 +68,14 @@ test('computeAssetMetrics clamps session range and attaches calibrated regimePro
   );
 });
 
-test('computeNextSessionBias returns valid bias and bounded confidence with or without candles', () => {
-  const upCandles = Array.from({ length: 25 }, (_, i) => ({ close: 100 + i * 1.2 }));
-  const bull = metrics.computeNextSessionBias({ spotPrice: 132, candles: upCandles, vix: 15, fearGreed: 62, changePct: 0.6 });
-  assert.equal(bull.bias, 'BULLISH');
-  assert.ok(bull.confidence >= 46 && bull.confidence <= 72);
-  assert.equal(bull.bullishProb, bull.confidence);
-  assert.equal(bull.bullishProb + bull.flatProb + bull.bearishProb, 100);
-
-  const fallback = metrics.computeNextSessionBias({ spotPrice: 100, candles: [], vix: 20, changePct: 0 });
-  assert.ok(['BULLISH', 'NEUTRAL', 'BEARISH'].includes(fallback.bias));
-  assert.equal(fallback.bullishProb + fallback.flatProb + fallback.bearishProb, 100);
-  assert.ok(fallback.label.includes('BULLISH') || fallback.label.includes('NEUTRAL') || fallback.label.includes('BEARISH'));
-});
-
-test('computeImpliedVol computes OHLC Garman-Klass vol, ATR14, and 1sigma Bear/Bull bounds', () => {
-  const ohlc = Array.from({ length: 28 }, (_, i) => {
-    const base = 100 + i * 0.5;
-    return { open: base - 0.8, high: base + 2.0, low: base - 2.0, close: base + 0.4 };
-  });
-  const vol = metrics.computeImpliedVol({ spotPrice: 114, vix: 15, candles: ohlc, tradingDays: 252, currency: '$', decimals: 2 });
-  assert.ok(vol.vol1dPct > 1.0, 'OHLC range vol should lift 1D vol above flat VIX baseline');
-  assert.ok(vol.atr14Pct > 0);
-  assert.equal(vol.base, 114);
+test('computeImpliedVol computes VIX-based 1D/1W vol and 1sigma Bear/Bull bounds', () => {
+  const vol = metrics.computeImpliedVol({ spotPrice: 100, vix: 18, tradingDays: 252, currency: '$', decimals: 2 });
+  assert.equal(vol.vix, 18);
+  assert.equal(vol.vol1dPct, Number((18 / Math.sqrt(252)).toFixed(2)));
+  assert.equal(vol.base, 100);
   assert.ok(vol.bear < vol.base && vol.base < vol.bull);
-  assert.ok(typeof vol.bandCoveragePct === 'number');
+  assert.equal(vol.bearStr, '$' + vol.bear.toFixed(2));
+  assert.equal(vol.bullStr, '$' + vol.bull.toFixed(2));
 });
 
 test('computeNewsSentiment scores headlines and nudges computeRegimeProbabilities safely', () => {

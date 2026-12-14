@@ -54,111 +54,16 @@
 
   /**
    * Unified Implied Volatility, Symmetric Bands, and Scenario Targets.
-   * Uses tradingDays = 252 for equities/commodities, 365 for crypto.
+   * Uses market VIX / implied volatility directly with tradingDays = 252
+   * for equities/commodities, 365 for crypto.
    */
-  function computeRealizedVol(candles, tradingDays) {
-    if (!Array.isArray(candles) || candles.length < 6) return null;
-    var slice = candles.slice(-30);
-    var lambda = 0.94;
-    var weightedVar = 0;
-    var weightSum = 0;
-    var validBars = 0;
-    var k2ln2 = 2 * Math.LN2 - 1;
-
-    for (var i = 1; i < slice.length; i += 1) {
-      var prev = slice[i - 1];
-      var cur = slice[i];
-      var prevC = Number(prev && prev.close);
-      var o = Number(cur && cur.open);
-      var h = Number(cur && cur.high);
-      var l = Number(cur && cur.low);
-      var c = Number(cur && cur.close);
-      if (!Number.isFinite(c) || c <= 0 || !Number.isFinite(prevC) || prevC <= 0) continue;
-
-      var dailyVar;
-      if (Number.isFinite(o) && o > 0 && Number.isFinite(h) && h > 0 && Number.isFinite(l) && l > 0 && h >= l) {
-        var hl = Math.log(h / l);
-        var co = Math.log(c / o);
-        var oc = Math.log(o / prevC);
-        var gk = Math.max(0, 0.5 * hl * hl - k2ln2 * co * co);
-        // Combine overnight gap (oc^2) with Garman-Klass intraday variance
-        dailyVar = gk + oc * oc;
-      } else {
-        var ret = Math.log(c / prevC);
-        dailyVar = ret * ret;
-      }
-      var age = slice.length - 1 - i;
-      var w = Math.pow(lambda, age);
-      weightedVar += w * dailyVar;
-      weightSum += w;
-      validBars += 1;
-    }
-
-    if (validBars < 5 || weightSum <= 0) return null;
-    var dailyStd = Math.sqrt(weightedVar / weightSum);
-    var annVol = dailyStd * Math.sqrt(tradingDays) * 100;
-    return Number.isFinite(annVol) && annVol > 1 ? Math.min(180, annVol) : null;
-  }
-
-  function computeAtrPct(candles) {
-    if (!Array.isArray(candles) || candles.length < 5) return null;
-    var slice = candles.slice(-15);
-    var trSum = 0;
-    var count = 0;
-    for (var i = 1; i < slice.length; i += 1) {
-      var prevC = Number(slice[i - 1] && slice[i - 1].close);
-      var h = Number(slice[i] && slice[i].high);
-      var l = Number(slice[i] && slice[i].low);
-      if (!Number.isFinite(prevC) || prevC <= 0 || !Number.isFinite(h) || !Number.isFinite(l)) continue;
-      var tr = Math.max(h - l, Math.abs(h - prevC), Math.abs(l - prevC));
-      trSum += tr / prevC;
-      count += 1;
-    }
-    return count > 0 ? roundNum((trSum / count) * 100, 2) : null;
-  }
-
-  function computeWalkForwardStats(candles, vol1dPct) {
-    if (!Array.isArray(candles) || candles.length < 22) return null;
-    var closes = candles.map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
-    if (closes.length < 22) return null;
-    var inside1s = 0;
-    var bandTotal = 0;
-    var dirHits = 0;
-    var dirTotal = 0;
-    var sigma = Math.max(0.3, Number(vol1dPct) || 1.1) / 100;
-
-    for (var t = 15; t < closes.length - 1; t += 1) {
-      var retNext = (closes[t + 1] - closes[t]) / closes[t];
-      bandTotal += 1;
-      if (Math.abs(retNext) <= sigma) inside1s += 1;
-
-      var e10 = computeEma(closes.slice(Math.max(0, t - 19), t + 1), 10);
-      var e20 = computeEma(closes.slice(Math.max(0, t - 29), t + 1), 20);
-      if (e10 && e20 && Math.abs(retNext) > 0.0005) {
-        var predUp = closes[t] >= e10 && e10 >= e20;
-        var predDn = closes[t] < e10 && e10 < e20;
-        if (predUp || predDn) {
-          dirTotal += 1;
-          if ((predUp && retNext > 0) || (predDn && retNext < 0)) dirHits += 1;
-        }
-      }
-    }
-    return {
-      bandCoveragePct: bandTotal >= 10 ? Math.round((inside1s / bandTotal) * 100) : null,
-      trendHitRate: dirTotal >= 8 ? Math.round((dirHits / dirTotal) * 100) : null,
-      samples: bandTotal
-    };
-  }
-
   function computeImpliedVol(opts) {
     var spotPrice = Number(opts && opts.spotPrice);
     var isCrypto = Boolean((opts && opts.isCrypto) || (opts && opts.tradingDays === 365));
     var tradingDays = Number(opts && opts.tradingDays) || (isCrypto ? 365 : 252);
     var defaultVix = isCrypto ? 55 : 18;
     var rawVix = Number(opts && opts.vix);
-    var baseVix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : defaultVix;
-    var realizedVix = computeRealizedVol(opts && opts.candles, tradingDays);
-    var vix = realizedVix !== null ? (0.65 * realizedVix + 0.35 * baseVix) : baseVix;
+    var vix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : defaultVix;
     var currency = (opts && opts.currency) || '$';
     var decimals = typeof (opts && opts.decimals) === 'number' ? opts.decimals : 2;
 
@@ -178,20 +83,16 @@
     var band2Low = Math.max(0, spotPrice - 2 * move1d);
     var band2High = spotPrice + 2 * move1d;
 
-    // 1-day ±1σ options/futures bounds
+    // 1-day ±1σ bounds
     var bear = Math.max(0, spotPrice * (1 - vol1dPct / 100));
     var base = spotPrice;
     var bull = spotPrice * (1 + vol1dPct / 100);
-    var atr14Pct = computeAtrPct(opts && opts.candles);
-    var wf = computeWalkForwardStats(opts && opts.candles, vol1dPct);
 
     return {
       vix: roundNum(vix, 2),
       tradingDays: tradingDays,
       vol1dPct: roundNum(vol1dPct, 2),
       vol1wPct: roundNum(vol1wPct, 2),
-      atr14Pct: atr14Pct,
-      bandCoveragePct: wf ? wf.bandCoveragePct : null,
       move1d: roundNum(move1d, decimals),
       move1w: roundNum(move1w, decimals),
       bandLow: roundNum(bandLow, decimals),
@@ -294,9 +195,12 @@
     var fgSignal = Number.isFinite(fearGreed)
       ? Math.max(-1, Math.min(1, (fearGreed - 50) / 50))
       : 0;
+    var combinedNews = [];
+    if (Array.isArray(opts && opts.news)) combinedNews = combinedNews.concat(opts.news);
+    if (Array.isArray(opts && opts.drivers)) combinedNews = combinedNews.concat(opts.drivers);
     var rawNewsSig = (opts && typeof opts.newsSignal === 'number' && Number.isFinite(opts.newsSignal))
       ? Math.max(-1, Math.min(1, opts.newsSignal))
-      : computeNewsSentiment((opts && opts.news) || (opts && opts.drivers));
+      : computeNewsSentiment(combinedNews);
 
     var dirScore = rawNewsSig !== 0
       ? (0.50 * momSignal + 0.20 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig)
@@ -937,87 +841,6 @@
     return Math.max(5, Math.min(95, Math.round(score)));
   }
 
-  function computeEma(closes, period) {
-    if (!Array.isArray(closes) || !closes.length) return null;
-    var k = 2 / (period + 1);
-    var ema = closes[0];
-    for (var i = 1; i < closes.length; i += 1) {
-      ema = closes[i] * k + ema * (1 - k);
-    }
-    return ema;
-  }
-
-  function computeNextSessionBias(opts) {
-    var spot = Number(opts && opts.spotPrice);
-    var candles = Array.isArray(opts && opts.candles) ? opts.candles : [];
-    var closes = candles.map(function (c) { return Number(c && c.close); }).filter(function (v) { return Number.isFinite(v) && v > 0; });
-    var vix = Number(opts && opts.vix);
-    var fg = Number(opts && opts.fearGreed);
-    var chgPct = Number(opts && opts.changePct) || 0;
-
-    var ema10 = closes.length >= 10 ? computeEma(closes.slice(-20), 10) : null;
-    var ema20 = closes.length >= 20 ? computeEma(closes.slice(-35), 20) : null;
-    var lastClose = closes.length ? closes[closes.length - 1] : null;
-    var refPrice = Number.isFinite(spot) && spot > 0 ? spot : lastClose;
-
-    var trendScore = 0;
-    if (refPrice && ema10) trendScore += refPrice >= ema10 ? 0.45 : -0.45;
-    if (refPrice && ema20) trendScore += refPrice >= ema20 ? 0.35 : -0.35;
-    if (ema10 && ema20) trendScore += ema10 >= ema20 ? 0.25 : -0.25;
-
-    // Temper extreme single-day moves (mean-reversion factor)
-    var revScore = Math.abs(chgPct) >= 2.2 ? (chgPct > 0 ? -0.25 : 0.25) : 0;
-    var fgAdj = Number.isFinite(fg) ? ((fg - 50) / 50) * 0.15 : 0;
-    var vixPenalty = Number.isFinite(vix) && vix > 24 ? 0.85 : 1.0;
-
-    var net = (trendScore + revScore + fgAdj) * vixPenalty;
-    var bias = net >= 0.22 ? 'BULLISH' : net <= -0.22 ? 'BEARISH' : 'NEUTRAL';
-    var rawConf = 50 + Math.abs(net) * 14;
-    var wf = computeWalkForwardStats(candles, Number.isFinite(vix) ? vix / Math.sqrt(252) : 1.1);
-    var calibratedConf = wf && typeof wf.trendHitRate === 'number'
-      ? (0.5 * rawConf + 0.5 * wf.trendHitRate)
-      : rawConf;
-    var conf = Math.max(46, Math.min(66, Math.round(calibratedConf)));
-    var rem = 100 - conf;
-    var bullishProb, flatProb, bearishProb;
-    if (bias === 'BULLISH') {
-      bullishProb = conf;
-      flatProb = Math.ceil(rem * 0.55);
-      bearishProb = rem - flatProb;
-    } else if (bias === 'BEARISH') {
-      bearishProb = conf;
-      flatProb = Math.ceil(rem * 0.55);
-      bullishProb = rem - flatProb;
-    } else {
-      flatProb = conf;
-      bullishProb = net >= 0 ? Math.ceil(rem / 2) : Math.floor(rem / 2);
-      bearishProb = rem - bullishProb;
-    }
-    var label = bias === 'BULLISH' ? ('▲ BULLISH ' + conf + '%')
-      : bias === 'BEARISH' ? ('▼ BEARISH ' + conf + '%')
-      : ('◆ NEUTRAL ' + conf + '%');
-
-    var parts = [];
-    if (refPrice && ema10 && ema20) {
-      parts.push(refPrice >= ema10 && refPrice >= ema20 ? 'Above 10D & 20D EMA' : (refPrice < ema10 && refPrice < ema20 ? 'Below 10D & 20D EMA' : 'Mixed 10D/20D EMA'));
-    } else {
-      parts.push('Spot & vol baseline');
-    }
-    if (revScore !== 0) parts.push('mean-reversion caution');
-    if (wf && typeof wf.bandCoveragePct === 'number') parts.push(wf.bandCoveragePct + '% 1σ hit');
-    if (Number.isFinite(vix)) parts.push('VIX ' + vix.toFixed(1));
-
-    return {
-      bias: bias,
-      confidence: conf,
-      bullishProb: bullishProb,
-      flatProb: flatProb,
-      bearishProb: bearishProb,
-      label: label,
-      basis: parts.join(' • ')
-    };
-  }
-
   var ASTRO_COLOR_SWATCHES = {
     cream: '#f5f0dc', white: '#f1f5f9', pearl: '#f1f5f9', green: '#10b981', emerald: '#10b981',
     gold: '#f59e0b', yellow: '#eab308', blue: '#38bdf8', sky: '#38bdf8', red: '#ef4444',
@@ -1048,7 +871,6 @@
     getSentimentLabel: getSentimentLabel,
     computeMarketSentiment: computeMarketSentiment,
     computeNewsSentiment: computeNewsSentiment,
-    computeNextSessionBias: computeNextSessionBias,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

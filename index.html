@@ -403,7 +403,7 @@
             <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span><button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button>
           </div>
           <div id="india-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
-          <div id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">27 Nov Close &bull; Vol: 7.65M &bull; Next Open Mon 09:15 IST</div>
+            <span id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Loading live data...</span>
         </div>
         <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
           <div>
@@ -1034,14 +1034,14 @@
 
     const USD_FX = {
       USD: { prefix: '$', value: 1, decimals: 2 },
-      INR: { prefix: '₹', value: 92.96, decimals: 2 },
-      EUR: { prefix: '€', value: 0.947, decimals: 3 },
-      GBP: { prefix: '£', value: 0.791, decimals: 3 },
-      JPY: { prefix: '¥', value: 152.39, decimals: 2 },
-      AED: { prefix: 'AED ', value: 3.672, decimals: 3 },
-      CHF: { prefix: 'Fr ', value: 0.884, decimals: 3 },
-      CAD: { prefix: 'C$', value: 1.398, decimals: 3 },
-      AUD: { prefix: 'A$', value: 1.536, decimals: 3 }
+      INR: { prefix: '₹', value: null, decimals: 2 },
+      EUR: { prefix: '€', value: null, decimals: 3 },
+      GBP: { prefix: '£', value: null, decimals: 3 },
+      JPY: { prefix: '¥', value: null, decimals: 2 },
+      AED: { prefix: 'AED ', value: null, decimals: 3 },
+      CHF: { prefix: 'Fr ', value: null, decimals: 3 },
+      CAD: { prefix: 'C$', value: null, decimals: 3 },
+      AUD: { prefix: 'A$', value: null, decimals: 3 }
     };
 
     let activeFxTarget = 'USD';
@@ -1087,7 +1087,7 @@
       const fx = USD_FX[activeFxTarget];
       const el = document.getElementById('fx-rate-value');
       if (el && fx) {
-        el.textContent = `${fx.prefix}${fx.value.toFixed(fx.decimals)}`;
+        el.textContent = typeof fx.value === 'number' ? `${fx.prefix}${fx.value.toFixed(fx.decimals)}` : '—';
       }
     }
 
@@ -1136,518 +1136,72 @@
      * 2. MARKET DATASETS (INDIA, U.S., CRYPTO, COMMODITIES)
      * =========================================================================
      */
+    const mkEqMeta = (symbol, name, indexReadout) => ({
+      symbol, name, price: null, changeStr: '—', isPositive: true, regimeType: 'FLAT',
+      indexReadout, subprice: 'Loading live data...', dayRange: '—', range: '—', w52Range: '—',
+      vixBadge: '—', vol1d: '—', vol1dSub: '—', vol1w: '—', vol1wSub: '—', volBand: '—',
+      bear: '—', base: '—', bull: '—', catalysts: []
+    });
+
     const INDIA_ASSETS = {
-      NIFTYBEES: {
-        symbol: 'NSE:NIFTYBEES', name: 'Nippon India ETF Nifty 50 BeES',
-        price: 292.00, changeStr: '-₹3.33 (-1.13%)', isPositive: false, regimeType: 'BEARISH',
-        indexReadout: 'Nifty 50: <strong class="txt-primary">25,607.20</strong>',
-        subprice: '27 Nov Close • Vol: 7.65M • Next Open Mon 09:15 IST',
-        dayRange: '₹291.75 – ₹295.44', w52Range: '₹251.70 – ₹302.25',
-        vixBadge: 'INDIA VIX 16.66', vol1d: '±0.87%', vol1dSub: '±₹2.54', vol1w: '±2.31%', vol1wSub: '±591 pts', volBand: '₹289.45 – ₹294.55',
-        bear: '₹288.20', base: '₹293.50', bull: '₹298.50',
-        catalysts: [
-          'Brent crude rebound above $96/bbl weighed on energy importers and PSU financials into Friday close.',
-          'Proposed 25% U.S. tariff headlines triggered defensive rotation out of export-heavy IT and pharma.',
-          'India VIX held steady at 16.66 while domestic institutional dip-buying cushioned 25,550 index support.'
-        ]
-      },
-      SENSEXIETF: {
-        symbol: 'BSE:SENSEXIETF', name: 'ICICI Prudential BSE Sensex ETF',
-        price: 955.99, changeStr: '-₹11.41 (-1.18%)', isPositive: false, regimeType: 'BEARISH',
-        indexReadout: 'Sensex: <strong class="txt-primary">83,339.26</strong>',
-        subprice: '27 Nov Close • 30-Stock Mega-Cap Benchmark',
-        dayRange: '₹954.10 – ₹967.20', w52Range: '₹828.00 – ₹992.40',
-        vixBadge: 'INDIA VIX 16.66', vol1d: '±0.89%', vol1dSub: '±₹8.51', vol1w: '±2.35%', vol1wSub: '±1,958 pts', volBand: '₹947.50 – ₹964.50',
-        bear: '₹942.00', base: '₹960.00', bull: '₹976.50',
-        catalysts: [
-          'Private banking heavyweights saw profit-booking after a 10% November index rally.',
-          'Reliance Industries and Bharti Airtel provided partial downside cushion near 83,200.',
-          'Foreign institutional flows remained net positive for November despite Friday softness.'
-        ]
-      },
-      BANKBEES: {
-        symbol: 'NSE:BANKBEES', name: 'Nippon India ETF Bank BeES',
-        price: 538.40, changeStr: '-₹5.80 (-1.07%)', isPositive: false, regimeType: 'NEUTRAL',
-        indexReadout: 'Nifty Bank: <strong class="txt-primary">52,410.80</strong>',
-        subprice: '27 Nov Close • Banking Sector ETF',
-        dayRange: '₹536.90 – ₹544.50', w52Range: '₹468.20 – ₹559.00',
-        vixBadge: 'INDIA VIX 16.66', vol1d: '±1.05%', vol1dSub: '±₹5.65', vol1w: '±2.72%', vol1wSub: '±1,425 pts', volBand: '₹532.75 – ₹544.05',
-        bear: '₹529.00', base: '₹541.00', bull: '₹552.50',
-        catalysts: [
-          'RBI data confirmed FY26 bank bad-loan write-offs declined 8.2% YoY, underpinning asset quality.',
-          'HDFC Bank relative strength offset mild profit-taking in ICICI Bank and SBI.',
-          'Credit growth stability keeps 52,000 as a strong structural demand zone.'
-        ]
-      },
-      GOLDBEES: {
-        symbol: 'NSE:GOLDBEES', name: 'Nippon India ETF Gold BeES',
-        price: 102.85, changeStr: '+₹1.18 (+1.16%)', isPositive: true, regimeType: 'BULLISH',
-        indexReadout: 'MCX Gold: <strong class="txt-primary">₹1,25,400/10g</strong>',
-        subprice: '27 Nov Close • Domestic Gold Bullion Tracker',
-        dayRange: '₹101.90 – ₹103.20', w52Range: '₹72.40 – ₹104.50',
-        vixBadge: 'GOLD IV 18.4', vol1d: '±0.95%', vol1dSub: '±₹0.98', vol1w: '±2.40%', vol1wSub: '±₹2.47', volBand: '₹101.85 – ₹103.85',
-        bear: '₹100.40', base: '₹103.00', bull: '₹105.80',
-        catalysts: [
-          'Global spot gold rally above $3,840/oz combined with USD/INR near ₹92.96 lifted domestic prices.',
-          'Safe-haven hedging accelerated amid West Asia tensions and global tariff uncertainty.',
-          'Strong festive and central bank accumulation keeps dip buyers active near ₹101.'
-        ]
-      },
-      RELIANCE: {
-        symbol: 'NSE:RELIANCE', name: 'Reliance Industries Ltd',
-        price: 1348.60, changeStr: '+₹12.40 (+0.93%)', isPositive: true, regimeType: 'BULLISH',
-        indexReadout: 'Sector: <strong class="txt-primary">Energy / Telecom / Retail</strong>',
-        subprice: '27 Nov Close • Index Heavyweight',
-        dayRange: '₹1,334.00 – ₹1,355.80', w52Range: '₹1,195.00 – ₹1,540.00',
-        vixBadge: 'STOCK IV 21.4', vol1d: '±1.12%', vol1dSub: '±₹15.10', vol1w: '±2.85%', vol1wSub: '±₹38.40', volBand: '₹1,333 – ₹1,364',
-        bear: '₹1,318.00', base: '₹1,352.00', bull: '₹1,390.00',
-        catalysts: [
-          'Higher refining margins and Jio ARPU expansion drove relative outperformance.',
-          'New energy gigafactory milestones remain a medium-term re-rating trigger.',
-          'Institutional accumulation visible above the ₹1,330 pivot.'
-        ]
-      },
-      HDFCBANK: {
-        symbol: 'NSE:HDFCBANK', name: 'HDFC Bank Ltd',
-        price: 1784.20, changeStr: '+₹9.15 (+0.52%)', isPositive: true, regimeType: 'BULLISH',
-        indexReadout: 'Sector: <strong class="txt-primary">Private Banking</strong>',
-        subprice: '27 Nov Close • Top Nifty Weight',
-        dayRange: '₹1,769.50 – ₹1,794.00', w52Range: '₹1,480.00 – ₹1,835.00',
-        vixBadge: 'STOCK IV 18.9', vol1d: '±0.98%', vol1dSub: '±₹17.48', vol1w: '±2.45%', vol1wSub: '±₹43.70', volBand: '₹1,766 – ₹1,802',
-        bear: '₹1,745.00', base: '₹1,788.00', bull: '₹1,835.00',
-        catalysts: [
-          'Improving credit-deposit ratio and steady NIMs drew sustained FII inflows.',
-          'Relative strength leader within Nifty Bank over the past five sessions.',
-          'Breakout above ₹1,800 opens room toward fresh all-time highs.'
-        ]
-      },
-      TCS: {
-        symbol: 'NSE:TCS', name: 'Tata Consultancy Services Ltd',
-        price: 4218.50, changeStr: '-₹54.30 (-1.27%)', isPositive: false, regimeType: 'BEARISH',
-        indexReadout: 'Sector: <strong class="txt-primary">IT Services</strong>',
-        subprice: '27 Nov Close • Large-Cap Tech',
-        dayRange: '₹4,202.00 – ₹4,279.00', w52Range: '₹3,690.00 – ₹4,592.00',
-        vixBadge: 'STOCK IV 22.1', vol1d: '±1.16%', vol1dSub: '±₹48.90', vol1w: '±2.95%', vol1wSub: '±₹124.40', volBand: '₹4,169 – ₹4,267',
-        bear: '₹4,120.00', base: '₹4,230.00', bull: '₹4,340.00',
-        catalysts: [
-          'U.S. tariff and visa-policy headlines weighed on Indian IT exporter sentiment.',
-          'Weak rupee near ₹92.96/USD offers partial operating margin cushion.',
-          'Enterprise AI deal pipeline remains resilient ahead of Q3 updates.'
-        ]
-      },
-      INFY: {
-        symbol: 'NSE:INFY', name: 'Infosys Ltd',
-        price: 1912.40, changeStr: '-₹21.60 (-1.12%)', isPositive: false, regimeType: 'BEARISH',
-        indexReadout: 'Sector: <strong class="txt-primary">IT Services</strong>',
-        subprice: '27 Nov Close • ADR / NSE Dual-Listed',
-        dayRange: '₹1,904.00 – ₹1,940.00', w52Range: '₹1,420.00 – ₹1,995.00',
-        vixBadge: 'STOCK IV 23.4', vol1d: '±1.22%', vol1dSub: '±₹23.33', vol1w: '±3.10%', vol1wSub: '±₹59.30', volBand: '₹1,889 – ₹1,936',
-        bear: '₹1,865.00', base: '₹1,918.00', bull: '₹1,975.00',
-        catalysts: [
-          'Tracked broader IT pullback following U.S. immigration and trade headlines.',
-          'U.S. discretionary BFSI spending recovery supports medium-term guidance.',
-          'Key technical support sits near the 20-DMA at ₹1,875.'
-        ]
-      },
-      ICICIBANK: {
-        symbol: 'NSE:ICICIBANK', name: 'ICICI Bank Ltd',
-        price: 1296.80, changeStr: '-₹18.40 (-1.40%)', isPositive: false, regimeType: 'NEUTRAL',
-        indexReadout: 'Sector: <strong class="txt-primary">Private Banking</strong>',
-        subprice: '27 Nov Close • Core Financial',
-        dayRange: '₹1,291.00 – ₹1,318.50', w52Range: '₹1,050.00 – ₹1,362.00',
-        vixBadge: 'STOCK IV 20.2', vol1d: '±1.05%', vol1dSub: '±₹13.60', vol1w: '±2.65%', vol1wSub: '±₹34.35', volBand: '₹1,283 – ₹1,310',
-        bear: '₹1,268.00', base: '₹1,302.00', bull: '₹1,340.00',
-        catalysts: [
-          'Short-term consolidation after outperforming banking peers through October.',
-          'Industry-leading RoA and granular retail deposit base keep analysts constructive.',
-          'Watch ₹1,280 as primary institutional buy zone.'
-        ]
-      },
-      SBIN: {
-        symbol: 'NSE:SBIN', name: 'State Bank of India',
-        price: 842.15, changeStr: '-₹9.85 (-1.16%)', isPositive: false, regimeType: 'NEUTRAL',
-        indexReadout: 'Sector: <strong class="txt-primary">PSU Banking</strong>',
-        subprice: '27 Nov Close • PSU Bellwether',
-        dayRange: '₹838.50 – ₹854.00', w52Range: '₹690.00 – ₹912.00',
-        vixBadge: 'STOCK IV 24.5', vol1d: '±1.28%', vol1dSub: '±₹10.78', vol1w: '±3.20%', vol1wSub: '±₹26.95', volBand: '₹831 – ₹853',
-        bear: '₹818.00', base: '₹846.00', bull: '₹878.00',
-        catalysts: [
-          'Higher crude prices sparked mild bond-yield pressure across PSU banks.',
-          'Corporate capex credit pipeline remains strong heading into Q4.',
-          'Support anchored near ₹820 with resistance at ₹868.'
-        ]
-      },
-      ITC: {
-        symbol: 'NSE:ITC', name: 'ITC Ltd',
-        price: 478.90, changeStr: '+₹3.10 (+0.65%)', isPositive: true, regimeType: 'BULLISH',
-        indexReadout: 'Sector: <strong class="txt-primary">FMCG / Diversified</strong>',
-        subprice: '27 Nov Close • Defensive Dividend Leader',
-        dayRange: '₹474.20 – ₹481.50', w52Range: '₹405.00 – ₹528.00',
-        vixBadge: 'STOCK IV 15.8', vol1d: '±0.82%', vol1dSub: '±₹3.93', vol1w: '±2.10%', vol1wSub: '±₹10.05', volBand: '₹475 – ₹483',
-        bear: '₹468.00', base: '₹480.00', bull: '₹496.00',
-        catalysts: [
-          'Defensive rotation into FMCG and high-dividend counters supported steady gains.',
-          'Rural demand recovery and steady paperboard margins bolster earnings visibility.',
-          'Low beta profile insulates against global tariff volatility.'
-        ]
-      }
+      NIFTYBEES: mkEqMeta('NSE:NIFTYBEES', 'Nippon India ETF Nifty 50 BeES', 'Nifty 50: <strong class="txt-primary">—</strong>'),
+      SENSEXIETF: mkEqMeta('BSE:SENSEXIETF', 'ICICI Prudential BSE Sensex ETF', 'Sensex: <strong class="txt-primary">—</strong>'),
+      BANKBEES: mkEqMeta('NSE:BANKBEES', 'Nippon India ETF Bank BeES', 'Sector: <strong class="txt-primary">Banking ETF</strong>'),
+      GOLDBEES: mkEqMeta('NSE:GOLDBEES', 'Nippon India ETF Gold BeES', 'Asset: <strong class="txt-primary">Gold Bullion ETF</strong>'),
+      RELIANCE: mkEqMeta('NSE:RELIANCE', 'Reliance Industries Ltd', 'Sector: <strong class="txt-primary">Energy / Telecom / Retail</strong>'),
+      HDFCBANK: mkEqMeta('NSE:HDFCBANK', 'HDFC Bank Ltd', 'Sector: <strong class="txt-primary">Private Banking</strong>'),
+      TCS: mkEqMeta('NSE:TCS', 'Tata Consultancy Services Ltd', 'Sector: <strong class="txt-primary">IT Services</strong>'),
+      INFY: mkEqMeta('NSE:INFY', 'Infosys Ltd', 'Sector: <strong class="txt-primary">IT Services</strong>'),
+      ICICIBANK: mkEqMeta('NSE:ICICIBANK', 'ICICI Bank Ltd', 'Sector: <strong class="txt-primary">Private Banking</strong>'),
+      SBIN: mkEqMeta('NSE:SBIN', 'State Bank of India', 'Sector: <strong class="txt-primary">PSU Banking</strong>'),
+      ITC: mkEqMeta('NSE:ITC', 'ITC Ltd', 'Sector: <strong class="txt-primary">FMCG / Diversified</strong>')
     };
 
     const US_ASSETS = {
-      SPY: {
-        symbol: 'AMEX:SPY', name: 'SPDR S&P 500 ETF Trust',
-        price: 728.87, changeStr: '+$10.09 (+1.40%)', isPositive: true,
-        indexReadout: 'S&P 500: <strong class="txt-primary">7,182.78</strong>',
-        subprice: 'Prev Close: $718.78 • Short Session: 20:00–23:30 IST',
-        range: '$727.24 – $731.16',
-        vixBadge: 'CBOE VIX 28.29', vol1d: '±1.78%', vol1dSub: '±$12.97', vol1w: '±3.92%', vol1wSub: '3.8% PCE', volBand: '$715.90 – $741.84',
-        bear: '$718.78', base: '$728.00', bull: '$736.50',
-        catalysts: [
-          'Post-Thanksgiving technical rebound lifted SPY over +1.4% in thin Black Friday pre-market trading.',
-          'Sticky 3.8% YoY PCE inflation keeps December Fed rate-hike pricing and CBOE VIX (28.29) elevated.',
-          'Early 1:00 PM ET (23:30 IST) close concentrates institutional order flow into the opening 90 minutes.'
-        ]
-      },
-      QQQ: {
-        symbol: 'NASDAQ:QQQ', name: 'Invesco QQQ Trust (Nasdaq-100)',
-        price: 649.26, changeStr: '+$11.16 (+1.75%)', isPositive: true,
-        indexReadout: 'Nasdaq-100: <strong class="txt-primary">26,710.40</strong>',
-        subprice: 'Prev Close: $638.10 • Mega-Cap Tech & AI',
-        range: '$645.10 – $651.80',
-        vixBadge: 'VXN 31.40', vol1d: '±1.98%', vol1dSub: '±$12.85', vol1w: '±4.40%', vol1wSub: 'Tech Beta', volBand: '$636.40 – $662.10',
-        bear: '$636.00', base: '$648.50', bull: '$661.00',
-        catalysts: [
-          'Semiconductor and hyperscaler dip-buying led the Black Friday pre-market bounce.',
-          'Treasury yield sensitivity remains elevated after Wednesday’s 3.8% PCE print.',
-          'Holding above $645 turns prior breakdown resistance into short-term support.'
-        ]
-      },
-      DIA: {
-        symbol: 'AMEX:DIA', name: 'SPDR Dow Jones Industrial Average ETF',
-        price: 508.10, changeStr: '+$8.34 (+1.67%)', isPositive: true,
-        indexReadout: 'Dow 30: <strong class="txt-primary">50,812.00</strong>',
-        subprice: 'Prev Close: $499.76 • Blue-Chip Industrials',
-        range: '$505.80 – $509.40',
-        vixBadge: 'VXD 23.10', vol1d: '±1.45%', vol1dSub: '±$7.36', vol1w: '±3.25%', vol1wSub: 'Cyclicals', volBand: '$500.75 – $515.45',
-        bear: '$499.75', base: '$508.00', bull: '$515.00',
-        catalysts: [
-          'Retail and consumer blue-chips rallied on early Black Friday e-commerce spending optimism.',
-          'Tariff rhetoric creates divergence between domestic industrials and multinational exporters.',
-          'Psychological 50,000 level on the Dow remains firmly defended.'
-        ]
-      },
-      IWM: {
-        symbol: 'AMEX:IWM', name: 'iShares Russell 2000 ETF',
-        price: 242.65, changeStr: '+$3.95 (+1.65%)', isPositive: true,
-        indexReadout: 'Russell 2000: <strong class="txt-primary">2,438.10</strong>',
-        subprice: 'Prev Close: $238.70 • U.S. Small Caps',
-        range: '$240.90 – $243.80',
-        vixBadge: 'RVX 30.80', vol1d: '±1.94%', vol1dSub: '±$4.70', vol1w: '±4.35%', vol1wSub: 'Rate Sensitive', volBand: '$237.95 – $247.35',
-        bear: '$237.50', base: '$242.50', bull: '$248.00',
-        catalysts: [
-          'Domestic-focused small caps caught a bid as a relative shelter from international tariff friction.',
-          'Higher-for-longer rate expectations remain the primary cap on multiple expansion.',
-          'Watch $244.00 breakout trigger for momentum follow-through.'
-        ]
-      },
-      NVDA: {
-        symbol: 'NASDAQ:NVDA', name: 'NVIDIA Corporation',
-        price: 186.40, changeStr: '+$4.82 (+2.65%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">AI Semiconductors</strong>',
-        subprice: 'Prev Close: $181.58 • Market Cap: $4.54T',
-        range: '$184.20 – $188.10',
-        vixBadge: 'STOCK IV 48.2', vol1d: '±3.04%', vol1dSub: '±$5.66', vol1w: '±6.80%', vol1wSub: 'High Beta', volBand: '$180.75 – $192.05',
-        bear: '$179.50', base: '$186.50', bull: '$194.00',
-        catalysts: [
-          'Data-center GPU demand and next-gen rack shipments continue to anchor mega-cap tech leadership.',
-          'Options positioning shows heavy call interest at the $190 strike into weekly expiry.',
-          'Supply chain tariff exemptions remain closely watched by semiconductor desks.'
-        ]
-      },
-      AAPL: {
-        symbol: 'NASDAQ:AAPL', name: 'Apple Inc.',
-        price: 254.80, changeStr: '+$2.95 (+1.17%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">Consumer Tech</strong>',
-        subprice: 'Prev Close: $251.85 • Holiday Hardware Cycle',
-        range: '$253.10 – $256.20',
-        vixBadge: 'STOCK IV 24.8', vol1d: '±1.56%', vol1dSub: '±$3.97', vol1w: '±3.50%', vol1wSub: 'Holiday Retail', volBand: '$250.85 – $258.75',
-        bear: '$249.50', base: '$255.00', bull: '$261.00',
-        catalysts: [
-          'Black Friday store traffic and Services ecosystem growth underpin steady defensive bids.',
-          'India manufacturing expansion helps diversify supply-chain tariff exposure.',
-          'Strong technical base established near $250.'
-        ]
-      },
-      MSFT: {
-        symbol: 'NASDAQ:MSFT', name: 'Microsoft Corporation',
-        price: 492.30, changeStr: '+$6.10 (+1.25%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">Cloud &amp; Enterprise AI</strong>',
-        subprice: 'Prev Close: $486.20 • Azure Cloud Leader',
-        range: '$489.50 – $494.80',
-        vixBadge: 'STOCK IV 23.5', vol1d: '±1.48%', vol1dSub: '±$7.28', vol1w: '±3.30%', vol1wSub: 'Cloud CapEx', volBand: '$485.00 – $499.60',
-        bear: '$483.00', base: '$492.50', bull: '$504.00',
-        catalysts: [
-          'Enterprise Copilot seat adoption and Azure AI workloads remain key revenue drivers.',
-          'Lower tariff sensitivity vs hardware peers attracts institutional quality flows.',
-          'Testing key $495–$500 psychological resistance band.'
-        ]
-      },
-      GOOGL: {
-        symbol: 'NASDAQ:GOOGL', name: 'Alphabet Inc.',
-        price: 214.15, changeStr: '+$3.40 (+1.61%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">Search / Cloud / AI</strong>',
-        subprice: 'Prev Close: $210.75 • Class A',
-        range: '$212.00 – $215.60',
-        vixBadge: 'STOCK IV 27.6', vol1d: '±1.74%', vol1dSub: '±$3.72', vol1w: '±3.88%', vol1wSub: 'Ad + Cloud', volBand: '$210.45 – $217.85',
-        bear: '$208.50', base: '$214.00', bull: '$221.00',
-        catalysts: [
-          'Holiday digital ad spend momentum and Google Cloud margin expansion lift sentiment.',
-          'Custom TPU efficiency continues to cushion AI infrastructure capex.',
-          'Reclaiming $215 sets up a retest of November highs.'
-        ]
-      },
-      AMZN: {
-        symbol: 'NASDAQ:AMZN', name: 'Amazon.com Inc.',
-        price: 238.90, changeStr: '+$4.65 (+1.99%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">E-Commerce &amp; AWS</strong>',
-        subprice: 'Prev Close: $234.25 • Black Friday Bellwether',
-        range: '$236.40 – $240.50',
-        vixBadge: 'STOCK IV 29.4', vol1d: '±1.85%', vol1dSub: '±$4.42', vol1w: '±4.15%', vol1wSub: 'Retail Peak', volBand: '$234.50 – $243.30',
-        bear: '$232.00', base: '$239.00', bull: '$246.50',
-        catalysts: [
-          'Record early Black Friday gross merchandise volume headlines boost retail sentiment.',
-          'AWS cloud backlog and retail robotics efficiencies drive operating margin expansion.',
-          'Leading Mega-Cap Consumer Discretionary gainer in pre-market deals.'
-        ]
-      },
-      META: {
-        symbol: 'NASDAQ:META', name: 'Meta Platforms Inc.',
-        price: 642.50, changeStr: '+$9.20 (+1.45%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">Digital Ads &amp; AI</strong>',
-        subprice: 'Prev Close: $633.30 • Class A',
-        range: '$638.00 – $645.90',
-        vixBadge: 'STOCK IV 32.1', vol1d: '±2.02%', vol1dSub: '±$12.98', vol1w: '±4.50%', vol1wSub: 'Ad Pricing', volBand: '$629.50 – $655.50',
-        bear: '$628.00', base: '$643.00', bull: '$660.00',
-        catalysts: [
-          'Holiday e-commerce advertiser demand boosts Reels and Advantage+ impression pricing.',
-          'Strong free cash flow supports ongoing share buybacks.',
-          'Holding above $635 keeps the medium-term uptrend intact.'
-        ]
-      },
-      TSLA: {
-        symbol: 'NASDAQ:TSLA', name: 'Tesla Inc.',
-        price: 368.20, changeStr: '+$7.90 (+2.19%)', isPositive: true,
-        indexReadout: 'Sector: <strong class="txt-primary">EV / Autonomy / Energy</strong>',
-        subprice: 'Prev Close: $360.30 • High-Beta Mover',
-        range: '$363.50 – $372.40',
-        vixBadge: 'STOCK IV 58.4', vol1d: '±3.68%', vol1dSub: '±$13.55', vol1w: '±8.20%', vol1wSub: 'High Volatility', volBand: '$354.65 – $381.75',
-        bear: '$350.00', base: '$368.00', bull: '$388.00',
-        catalysts: [
-          'Energy storage deployments and autonomous fleet updates remain primary valuation drivers.',
-          'High retail options volume amplifies intraday swings during half-day holiday sessions.',
-          'Watch $375 breakout level versus $355 near-term support.'
-        ]
-      }
+      SPY: mkEqMeta('AMEX:SPY', 'SPDR S&P 500 ETF Trust', 'S&amp;P 500: <strong class="txt-primary">—</strong>'),
+      QQQ: mkEqMeta('NASDAQ:QQQ', 'Invesco QQQ Trust (Nasdaq-100)', 'Index: <strong class="txt-primary">Nasdaq-100 ETF</strong>'),
+      DIA: mkEqMeta('AMEX:DIA', 'SPDR Dow Jones Industrial Average ETF', 'Index: <strong class="txt-primary">Dow 30 ETF</strong>'),
+      IWM: mkEqMeta('AMEX:IWM', 'iShares Russell 2000 ETF', 'Index: <strong class="txt-primary">Russell 2000 ETF</strong>'),
+      NVDA: mkEqMeta('NASDAQ:NVDA', 'NVIDIA Corporation', 'Sector: <strong class="txt-primary">AI Semiconductors</strong>'),
+      AAPL: mkEqMeta('NASDAQ:AAPL', 'Apple Inc.', 'Sector: <strong class="txt-primary">Consumer Tech</strong>'),
+      MSFT: mkEqMeta('NASDAQ:MSFT', 'Microsoft Corporation', 'Sector: <strong class="txt-primary">Cloud &amp; Enterprise AI</strong>'),
+      GOOGL: mkEqMeta('NASDAQ:GOOGL', 'Alphabet Inc.', 'Sector: <strong class="txt-primary">Search / Cloud / AI</strong>'),
+      AMZN: mkEqMeta('NASDAQ:AMZN', 'Amazon.com Inc.', 'Sector: <strong class="txt-primary">E-Commerce &amp; AWS</strong>'),
+      META: mkEqMeta('NASDAQ:META', 'Meta Platforms Inc.', 'Sector: <strong class="txt-primary">Digital Ads &amp; AI</strong>'),
+      TSLA: mkEqMeta('NASDAQ:TSLA', 'Tesla Inc.', 'Sector: <strong class="txt-primary">EV / Autonomy / Energy</strong>')
     };
+
+    const mkCryptoMeta = (id, symbol, name, iconSvg, decimals) => ({
+      id, symbol, name, iconSvg, usdPrice: null, changePct: 0, novPerf: 'Loading live data...',
+      band: '—', dominance: '—', dvol: '—', vol1d: '—', vol1dSub: '—', vol7d: '—', vol7dSub: '—',
+      bear: null, base: null, bull: null, decimals, catalysts: []
+    });
 
     const CRYPTO_ASSETS = {
-      BTC: {
-        id: 'bitcoin', symbol: 'BTC / USD', name: 'Bitcoin (BTC / USD)',
-        iconSvg: `<span class="font-mono font-bold text-amber-500 text-lg">₿</span>`,
-        usdPrice: 61484, changePct: 1.63, novPerf: 'Nov Performance: -22.85%',
-        band: '$60,459 – $61,806', dominance: 'BTC Dom: ~59.0%',
-        dvol: 'DVOL 55.45', vol1d: '±2.90%', vol1dSub: '±$1,783', vol7d: '±7.65%', vol7dSub: '$7.0B Expiry',
-        bear: 56830, base: 61750, bull: 64650, decimals: 0,
-        catalysts: [
-          'Technical relief bounce reclaimed $61,000+ in thin holiday liquidity despite Extreme Fear (12/100).',
-          'Record ~$4.7B–$5.0B November U.S. spot Bitcoin ETF outflows continue to cap rallies near $63K–$65K.',
-          'High Bitcoin dominance (~59%) signals defensive rotation out of higher-beta altcoins.'
-        ]
-      },
-      ETH: {
-        id: 'ethereum', symbol: 'ETH / USD', name: 'Ethereum (ETH / USD)',
-        iconSvg: `<span class="font-mono font-bold text-indigo-400 text-lg">Ξ</span>`,
-        usdPrice: 1728, changePct: 2.34, novPerf: 'Nov Performance: -28.40%',
-        band: '$1,685 – $1,752', dominance: 'ETH Dom: ~11.4%',
-        dvol: 'DVOL 64.20', vol1d: '±3.36%', vol1dSub: '±$58', vol7d: '±8.90%', vol7dSub: 'L2 Activity',
-        bear: 1590, base: 1740, bull: 1860, decimals: 0,
-        catalysts: [
-          'Outperformed BTC on the 24h rebound as ETH/BTC bounced off multi-month technical lows.',
-          'Layer-2 blob fee throughput remains high, though spot ETH ETF flows stayed muted.',
-          'Reclaiming $1,800 is required to neutralize the broader November downtrend.'
-        ]
-      },
-      SOL: {
-        id: 'solana', symbol: 'SOL / USD', name: 'Solana (SOL / USD)',
-        iconSvg: `<span class="font-mono font-bold text-emerald-400 text-sm">SOL</span>`,
-        usdPrice: 138.40, changePct: 3.12, novPerf: 'Nov Performance: -24.10%',
-        band: '$133.20 – $141.00', dominance: 'Rank #5 Global',
-        dvol: 'IV 74.50', vol1d: '±3.90%', vol1dSub: '±$5.40', vol7d: '±10.30%', vol7dSub: 'DEX Volume',
-        bear: 124.00, base: 139.00, bull: 152.00, decimals: 2,
-        catalysts: [
-          'High on-chain DEX volume and stablecoin inflows keep Solana among the fastest-rebounding majors.',
-          'High beta to BTC makes $130 a critical near-term structural floor.',
-          'Breakout above $144 targets the $152–$158 supply pocket.'
-        ]
-      },
-      BNB: {
-        id: 'binancecoin', symbol: 'BNB / USD', name: 'BNB (BNB / USD)',
-        iconSvg: `<span class="font-mono font-bold text-amber-400 text-sm">BNB</span>`,
-        usdPrice: 548.20, changePct: 1.15, novPerf: 'Nov Performance: -14.20%',
-        band: '$540.00 – $554.80', dominance: 'Rank #4 Global',
-        dvol: 'IV 49.80', vol1d: '±2.60%', vol1dSub: '±$14.25', vol7d: '±6.90%', vol7dSub: 'Low Beta',
-        bear: 515.00, base: 550.00, bull: 582.00, decimals: 2,
-        catalysts: [
-          'Displayed lower drawdown than most large-cap altcoins during November’s macro selloff.',
-          'Steady BNB Chain DeFi TVL and token burn mechanics support structural floor near $520.',
-          'Watch $565 resistance for trend resumption.'
-        ]
-      },
-      XRP: {
-        id: 'ripple', symbol: 'XRP / USD', name: 'XRP (XRP / USD)',
-        iconSvg: `<span class="font-mono font-bold text-sky-400 text-sm">XRP</span>`,
-        usdPrice: 1.42, changePct: 2.88, novPerf: 'Nov Performance: -18.60%',
-        band: '$1.37 – $1.46', dominance: 'Payments Leader',
-        dvol: 'IV 71.20', vol1d: '±3.72%', vol1dSub: '±$0.05', vol7d: '±9.85%', vol7dSub: 'Cross-Border',
-        bear: 1.28, base: 1.43, bull: 1.58, decimals: 4,
-        catalysts: [
-          'Institutional settlement corridors and regulatory clarity remain supportive long-term tailwinds.',
-          'Short-term momentum turns constructive on daily closes above $1.48.',
-          'Demand zone sits firmly between $1.28 and $1.34.'
-        ]
-      },
-      DOGE: {
-        id: 'dogecoin', symbol: 'DOGE / USD', name: 'Dogecoin (DOGE / USD)',
-        iconSvg: `<span class="font-mono font-bold text-amber-400 text-sm">Ð</span>`,
-        usdPrice: 0.194, changePct: 3.74, novPerf: 'Nov Performance: -31.50%',
-        band: '$0.185 – $0.199', dominance: 'Meme Bellwether',
-        dvol: 'IV 88.00', vol1d: '±4.60%', vol1dSub: '±$0.009', vol7d: '±12.20%', vol7dSub: 'Retail Beta',
-        bear: 0.172, base: 0.195, bull: 0.220, decimals: 4,
-        catalysts: [
-          'High retail beta amplified the Thanksgiving relief bounce across meme tokens.',
-          'Funding rates have reset to neutral, reducing forced-liquidation risk.',
-          'Resistance sits at $0.205–$0.215 with floor at $0.175.'
-        ]
-      },
-      ADA: {
-        id: 'cardano', symbol: 'ADA / USD', name: 'Cardano (ADA / USD)',
-        iconSvg: `<span class="font-mono font-bold text-blue-400 text-sm">ADA</span>`,
-        usdPrice: 0.584, changePct: 1.92, novPerf: 'Nov Performance: -26.40%',
-        band: '$0.568 – $0.596', dominance: 'L1 Smart Contracts',
-        dvol: 'IV 72.10', vol1d: '±3.77%', vol1dSub: '±$0.022', vol7d: '±10.00%', vol7dSub: 'Staking Yield',
-        bear: 0.530, base: 0.585, bull: 0.640, decimals: 3,
-        catalysts: [
-          'Governance upgrades and steady staking participation anchor long-term holders.',
-          'Tracking broader Layer-1 recovery alongside ETH and SOL.',
-          'Needs a break above $0.61 to shift market structure bullish.'
-        ]
-      },
-      LINK: {
-        id: 'chainlink', symbol: 'LINK / USD', name: 'Chainlink (LINK / USD)',
-        iconSvg: `<span class="font-mono font-bold text-sky-400 text-sm">⬡</span>`,
-        usdPrice: 14.85, changePct: 2.45, novPerf: 'Nov Performance: -19.80%',
-        band: '$14.40 – $15.15', dominance: 'Oracle / RWA Standard',
-        dvol: 'IV 69.50', vol1d: '±3.63%', vol1dSub: '±$0.54', vol7d: '±9.60%', vol7dSub: 'CCIP / RWA',
-        bear: 13.50, base: 14.90, bull: 16.40, decimals: 2,
-        catalysts: [
-          'Tokenized real-world asset (RWA) and bank CCIP pilots underpin fundamental demand.',
-          'Outperforming broader DeFi indices on a 30-day relative basis.',
-          'Watch $15.40 breakout for acceleration toward $16.50.'
-        ]
-      }
+      BTC: mkCryptoMeta('bitcoin', 'BTC / USD', 'Bitcoin (BTC / USD)', `<span class="font-mono font-bold text-amber-500 text-lg">₿</span>`, 0),
+      ETH: mkCryptoMeta('ethereum', 'ETH / USD', 'Ethereum (ETH / USD)', `<span class="font-mono font-bold text-indigo-400 text-lg">Ξ</span>`, 0),
+      SOL: mkCryptoMeta('solana', 'SOL / USD', 'Solana (SOL / USD)', `<span class="font-mono font-bold text-emerald-400 text-sm">SOL</span>`, 2),
+      BNB: mkCryptoMeta('binancecoin', 'BNB / USD', 'BNB (BNB / USD)', `<span class="font-mono font-bold text-amber-400 text-sm">BNB</span>`, 2),
+      XRP: mkCryptoMeta('ripple', 'XRP / USD', 'XRP (XRP / USD)', `<span class="font-mono font-bold text-sky-400 text-sm">XRP</span>`, 4),
+      DOGE: mkCryptoMeta('dogecoin', 'DOGE / USD', 'Dogecoin (DOGE / USD)', `<span class="font-mono font-bold text-amber-400 text-sm">Ð</span>`, 4),
+      ADA: mkCryptoMeta('cardano', 'ADA / USD', 'Cardano (ADA / USD)', `<span class="font-mono font-bold text-blue-400 text-sm">ADA</span>`, 3),
+      LINK: mkCryptoMeta('chainlink', 'LINK / USD', 'Chainlink (LINK / USD)', `<span class="font-mono font-bold text-sky-400 text-sm">⬡</span>`, 2)
     };
 
+    const mkCommMeta = (symbol, icon, name, unitReadout, decimals) => ({
+      symbol, icon, name, price: null, changeStr: '—', isPositive: true, regimeType: 'FLAT',
+      unitReadout, subprice: 'Loading live data...', dayRange: '—', w52Range: '—',
+      fgScore: 50, fgLabel: '—', ivBadge: '—', vol1d: '—', vol1dSub: '—', vol1w: '—', vol1wSub: '—', volBand: '—',
+      bear: '—', base: '—', bull: '—', decimals, catalysts: []
+    });
+
     const COMMODITIES_ASSETS = {
-      GOLD: {
-        symbol: 'XAU / USD', icon: '🥇', name: 'Gold Spot (XAU / USD)',
-        price: 3842.50, changeStr: '+$44.20 (+1.16%)', isPositive: true, regimeType: 'BULLISH',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / Troy Oz</strong>',
-        subprice: 'MCX Equivalent: ~₹1,25,400 / 10g',
-        dayRange: '$3,795.00 – $3,858.40', w52Range: '$2,680.00 – $3,910.00',
-        fgScore: 72, fgLabel: 'Greed / Risk Bid (72/100)',
-        ivBadge: 'GVZ 18.40', vol1d: '±1.16%', vol1dSub: '±$44.60', vol1w: '±2.60%', vol1wSub: 'Macro Hedge', volBand: '$3,798 – $3,887',
-        bear: '$3,765.00', base: '$3,845.00', bull: '$3,925.00', decimals: 2,
-        catalysts: [
-          'Geopolitical flare-ups in West Asia and tariff uncertainty fueled safe-haven gold inflows.',
-          'Central bank reserve diversification continues to absorb dips below $3,800/oz.',
-          'Sticky global inflation supports bullion even alongside elevated U.S. real yields.'
-        ]
-      },
-      BRENT: {
-        symbol: 'ICE:BRN', icon: '🛢️', name: 'Brent Crude Oil Futures',
-        price: 96.45, changeStr: '+$2.85 (+3.04%)', isPositive: true, regimeType: 'BULLISH',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / Barrel</strong>',
-        subprice: 'Global Benchmark • Strait of Hormuz Risk Premium',
-        dayRange: '$93.60 – $97.20', w52Range: '$68.40 – $101.80',
-        fgScore: 68, fgLabel: 'Supply Risk Bid (68/100)',
-        ivBadge: 'OVX 38.20', vol1d: '±2.40%', vol1dSub: '±$2.31', vol1w: '±5.35%', vol1wSub: 'Geopolitics', volBand: '$94.15 – $98.75',
-        bear: '$91.80', base: '$96.50', bull: '$101.50', decimals: 2,
-        catalysts: [
-          'Overnight drone attacks in West Asia revived supply-disruption premiums above $96/bbl.',
-          'Directly impacts India’s import bill, OMC marketing margins, and INR sentiment.',
-          'OPEC+ output discipline keeps $90/bbl as a firm near-term floor.'
-        ]
-      },
-      WTI: {
-        symbol: 'NYMEX:CL', icon: '⛽', name: 'WTI Crude Oil Futures',
-        price: 92.80, changeStr: '+$2.60 (+2.88%)', isPositive: true, regimeType: 'BULLISH',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / Barrel</strong>',
-        subprice: 'U.S. Benchmark • Cushing Delivery',
-        dayRange: '$90.15 – $93.55', w52Range: '$64.90 – $97.90',
-        fgScore: 66, fgLabel: 'Bullish Energy (66/100)',
-        ivBadge: 'OVX 38.20', vol1d: '±2.42%', vol1dSub: '±$2.25', vol1w: '±5.40%', vol1wSub: 'Inventory Draw', volBand: '$90.55 – $95.05',
-        bear: '$88.40', base: '$92.80', bull: '$97.50', decimals: 2,
-        catalysts: [
-          'Tracked Brent higher on West Asia escalation and tighter U.S. commercial crude stocks.',
-          'Higher energy prices add upside risk to headline U.S. CPI prints.',
-          'Key psychological resistance sits at $95.00/bbl.'
-        ]
-      },
-      SILVER: {
-        symbol: 'XAG / USD', icon: '🥈', name: 'Silver Spot (XAG / USD)',
-        price: 44.85, changeStr: '+$0.72 (+1.63%)', isPositive: true, regimeType: 'BULLISH',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / Troy Oz</strong>',
-        subprice: 'Gold/Silver Ratio: 85.7x • Industrial + Precious',
-        dayRange: '$44.05 – $45.30', w52Range: '$28.90 – $46.80',
-        fgScore: 69, fgLabel: 'Constructive (69/100)',
-        ivBadge: 'VXSLV 29.5', vol1d: '±1.86%', vol1dSub: '±$0.83', vol1w: '±4.15%', vol1wSub: 'Solar + Safe Haven', volBand: '$44.00 – $45.70',
-        bear: '$43.20', base: '$44.90', bull: '$46.80', decimals: 2,
-        catalysts: [
-          'Benefiting from both gold’s safe-haven rally and structural solar photovoltaic demand.',
-          'High beta relative to gold amplifies upside during precious-metals breakouts.',
-          'Support holds at $43.50 with breakout zone at $46.00.'
-        ]
-      },
-      NATGAS: {
-        symbol: 'NYMEX:NG', icon: '🔥', name: 'Natural Gas Futures',
-        price: 3.68, changeStr: '-$0.09 (-2.39%)', isPositive: false, regimeType: 'BEARISH',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / MMBtu</strong>',
-        subprice: 'Henry Hub • Winter Heating Season',
-        dayRange: '$3.62 – $3.81', w52Range: '$1.92 – $4.18',
-        fgScore: 44, fgLabel: 'Neutral / Weather (44/100)',
-        ivBadge: 'IV 62.0', vol1d: '±3.90%', vol1dSub: '±$0.14', vol1w: '±8.70%', vol1wSub: 'Winter Models', volBand: '$3.54 – $3.82',
-        bear: '$3.42', base: '$3.70', bull: '$3.98', decimals: 2,
-        catalysts: [
-          'Milder early-December U.S. weather forecasts trimmed winter heating demand expectations.',
-          'LNG export terminal feedgas flows remain near record highs, limiting steep drawdowns.',
-          'Expect sharp two-way swings around weekly EIA storage releases.'
-        ]
-      },
-      COPPER: {
-        symbol: 'COMEX:HG', icon: '⚡', name: 'Copper Futures (High Grade)',
-        price: 4.32, changeStr: '+$0.03 (+0.70%)', isPositive: true, regimeType: 'NEUTRAL',
-        unitReadout: 'Unit: <strong class="txt-primary">USD / Pound</strong>',
-        subprice: 'Dr. Copper • Grid &amp; AI Data Center Metal',
-        dayRange: '$4.27 – $4.36', w52Range: '$3.82 – $5.12',
-        fgScore: 54, fgLabel: 'Neutral (54/100)',
-        ivBadge: 'IV 24.1', vol1d: '±1.52%', vol1dSub: '±$0.07', vol1w: '±3.40%', vol1wSub: 'Trade Policy', volBand: '$4.25 – $4.39',
-        bear: '$4.15', base: '$4.32', bull: '$4.55', decimals: 2,
-        catalysts: [
-          'Power-grid electrification and AI data-center wiring support structural deficit narratives.',
-          'U.S. tariff rhetoric caps near-term industrial metals momentum.',
-          'Range-bound between $4.20 support and $4.48 resistance.'
-        ]
-      }
+      GOLD: mkCommMeta('XAU / USD', '🥇', 'Gold Spot (XAU / USD)', 'Unit: <strong class="txt-primary">USD / Troy Oz</strong>', 2),
+      BRENT: mkCommMeta('ICE:BRN', '🛢️', 'Brent Crude Oil Futures', 'Unit: <strong class="txt-primary">USD / Barrel</strong>', 2),
+      WTI: mkCommMeta('NYMEX:CL', '⛽', 'WTI Crude Oil Futures', 'Unit: <strong class="txt-primary">USD / Barrel</strong>', 2),
+      SILVER: mkCommMeta('XAG / USD', '🥈', 'Silver Spot (XAG / USD)', 'Unit: <strong class="txt-primary">USD / Troy Oz</strong>', 2),
+      NATGAS: mkCommMeta('NYMEX:NG', '🔥', 'Natural Gas Futures', 'Unit: <strong class="txt-primary">USD / MMBtu</strong>', 3),
+      COPPER: mkCommMeta('COMEX:HG', '⚡', 'Copper Futures (High Grade)', 'Unit: <strong class="txt-primary">USD / Pound</strong>', 2)
     };
 
     /**
@@ -1695,27 +1249,7 @@
      * 4. WORLD NEWS, U.S., INDIA & STEM (16 CURATED BRIEFS)
      * =========================================================================
      */
-    const NEWS_ITEMS = [
-      { cat: 'WORLD', tag: 'GEOPOLITICS', title: 'North Korea Vows Nuclear Expansion & Orders Swiss Office Closure', summary: 'Pyongyang pledged to expand its nuclear arsenal despite diplomatic overtures and gave Switzerland 48 hours to close its new diplomatic mission over sanctions.', time: '2h ago' },
-      { cat: 'WORLD', tag: 'EUROPE', title: 'EU Leaders Debate €1.6 Trillion Long-Term Budget for 2028–2034', summary: 'European capitals opened negotiations on a proposed €1.6T multi-year spending framework balancing defense, green transition, and sustained Ukraine aid.', time: '3h ago' },
-      { cat: 'WORLD', tag: 'WEST ASIA', title: 'Brent Crude Reclaims $96/bbl After Overnight Regional Drone Attacks', summary: 'Fresh infrastructure strikes in West Asia injected renewed geopolitical risk premium into energy markets and shipping corridors.', time: '4h ago' },
-      { cat: 'WORLD', tag: 'SOUTH ASIA', title: 'Nepal Initiates Legal Process for 213 Missing Indian Nationals After Floods', summary: 'Authorities in Kathmandu began formal proceedings following severe monsoon flooding, coordinating closely with Indian consular officials.', time: '6h ago' },
-
-      { cat: 'US', tag: 'TRADE POLICY', title: 'Trump Proposes 25% Tariff on Indian Goods Alongside Broader Trade Threats', summary: 'The White House outlined a proposed 25% tariff following trade-practice reviews, putting export-oriented emerging-market sectors on alert.', time: '2h ago' },
-      { cat: 'US', tag: 'MACRO / FED', title: 'U.S. PCE Inflation Prints 3.8% YoY, Keeping December Fed Risk Alive', summary: 'Higher-than-expected personal consumption expenditures data kept Treasury yields elevated and pushed CBOE VIX above 28 ahead of Black Friday.', time: '5h ago' },
-      { cat: 'US', tag: 'TECH / LABOR', title: 'IBM Halts U.S. Visa Sponsorship, Impacting Thousands of Tech Workers', summary: 'The policy shift leaves affected international employees facing abrupt compensation adjustments or relocation timelines.', time: '5h ago' },
-      { cat: 'US', tag: 'COURTS', title: 'Federal Judge Strikes Down New U.S. Birthright Citizenship Restrictions', summary: 'A federal court blocked the administration’s latest citizenship limits while a separate ruling halted an FCC action targeting broadcast affiliates.', time: '7h ago' },
-
-      { cat: 'INDIA', tag: 'CORPORATE', title: 'Tata Trusts Moves Bombay High Court Over Tata Sons Chair Reappointment', summary: 'Tata Trusts filed a legal challenge contesting N. Chandrasekaran’s reappointment as Executive Chairman of Tata Sons, drawing close market scrutiny.', time: '3h ago' },
-      { cat: 'INDIA', tag: 'REGULATION', title: 'Supreme Court Mandates Front-of-Pack Salt, Sugar & Fat Warning Labels', summary: 'India’s top court ordered distinct front-of-pack nutrition warnings on packaged foods to curb rising metabolic health risks.', time: '4h ago' },
-      { cat: 'INDIA', tag: 'BANKING / RBI', title: 'RBI Data Shows Bank Bad-Loan Write-Offs Fell 8.2% YoY to ₹1.44 Lakh Cr', summary: 'Improved corporate balance sheets and stronger recoveries lowered FY26 write-offs across scheduled commercial banks.', time: '6h ago' },
-      { cat: 'INDIA', tag: 'POLICY', title: 'Tamil Nadu Introduces 15 Days Paid Paternity Leave for Govt Staff', summary: 'Tamil Nadu became the first Indian state to roll out 15 days of paid paternity leave for married male government employees.', time: '7h ago' },
-
-      { cat: 'STEM', tag: 'SPACE', title: 'ESA’s Hera Spacecraft Captures First Close-Up of DART’s Asteroid Crater', summary: 'Newly released images from the Didymos binary system confirm a stadium-sized impact crater on Dimorphos from NASA’s 2022 planetary-defense test.', time: '3h ago' },
-      { cat: 'STEM', tag: 'PHYSICS', title: 'Northwestern Physicists Cool Single Trapped Positron Near Absolute Zero', summary: 'Wall-free antimatter trapping enables ultra-precise symmetry tests probing physics beyond the Standard Model.', time: '5h ago' },
-      { cat: 'STEM', tag: 'ASTROBIOLOGY', title: 'Researchers Grow Potatoes in Simulated Lunar Regolith With Organic Blend', summary: 'Controlled greenhouse trials demonstrated viable tuber growth in Moon-soil simulants, advancing closed-loop lunar habitat food systems.', time: '6h ago' },
-      { cat: 'STEM', tag: 'QUANTUM', title: 'SAP & Neutral-Atom Startup planqc Expand Enterprise Quantum Roadmap', summary: 'The expanded partnership targets enterprise optimization trials on neutral-atom quantum processors beginning in 2027.', time: '8h ago' }
-    ];
+    const NEWS_ITEMS = [];
 
     let activeNewsCat = 'ALL';
 
@@ -1809,44 +1343,6 @@
       wrap.querySelectorAll('[data-chip]').forEach((btn) => {
         btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
       });
-    }
-
-    function generateCandles(basePrice, symbol, tf) {
-      const countMap = { '1W': 14, '1M': 30, '3M': 65, '1Y': 120 };
-      const count = countMap[tf] || 30;
-      let seed = 0;
-      for (let i = 0; i < symbol.length; i++) seed = (seed * 31 + symbol.charCodeAt(i)) % 9973;
-      const rand = () => {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
-      };
-
-      const candles = [];
-      const vol = basePrice > 10000 ? 0.022 : 0.014;
-      let price = basePrice * (0.94 + rand() * 0.08);
-      const endDate = new Date();
-
-      for (let i = count - 1; i >= 0; i--) {
-        const dt = new Date(endDate.getTime() - i * 86400000);
-        const yyyy = dt.getFullYear();
-        const mm = String(dt.getMonth() + 1).padStart(2, '0');
-        const dd = String(dt.getDate()).padStart(2, '0');
-        const drift = (basePrice - price) * (i === 0 ? 1 : 0.14);
-        const move = (rand() - 0.48) * basePrice * vol + drift;
-        const open = price;
-        const close = i === 0 ? basePrice : Math.max(basePrice * 0.5, open + move);
-        const high = Math.max(open, close) + rand() * basePrice * vol * 0.6;
-        const low = Math.min(open, close) - rand() * basePrice * vol * 0.6;
-        candles.push({
-          time: `${yyyy}-${mm}-${dd}`,
-          open: Number(open.toFixed(4)),
-          high: Number(high.toFixed(4)),
-          low: Number(low.toFixed(4)),
-          close: Number(close.toFixed(4))
-        });
-        price = close;
-      }
-      return candles;
     }
 
     function parseNumericLevel(val) {
@@ -2382,7 +1878,9 @@
 
       document.getElementById('india-etf-name').textContent = d.name;
       document.getElementById('india-index-readout').innerHTML = d.indexReadout;
-      document.getElementById('india-price').textContent = `₹${d.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('india-price').textContent = typeof d.price === 'number'
+        ? `₹${d.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        : '—';
 
       const chEl = document.getElementById('india-change');
       chEl.textContent = d.changeStr;
@@ -2433,7 +1931,7 @@
       }
       document.getElementById('us-etf-name').textContent = d.name;
       document.getElementById('us-index-readout').innerHTML = d.indexReadout;
-      document.getElementById('us-price').textContent = formatTargetUsd(d.price, 2);
+      document.getElementById('us-price').textContent = typeof d.price === 'number' ? formatTargetUsd(d.price, 2) : '—';
 
       const chEl = document.getElementById('us-change');
       if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
@@ -2491,7 +1989,7 @@
       const isPos = d.changePct >= 0;
       document.getElementById('crypto-coin-icon').innerHTML = d.iconSvg;
       document.getElementById('crypto-name').textContent = d.name;
-      document.getElementById('crypto-price').textContent = formatUsd(d.usdPrice, d.decimals);
+      document.getElementById('crypto-price').textContent = typeof d.usdPrice === 'number' ? formatUsd(d.usdPrice, d.decimals) : '—';
 
       const chEl = document.getElementById('crypto-change');
       chEl.textContent = `${isPos ? '+' : ''}${d.changePct.toFixed(2)}%`;
@@ -2510,16 +2008,16 @@
       document.getElementById('crypto-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
       document.getElementById('crypto-vol-7d').textContent = d.vol7d;
       document.getElementById('crypto-vol-7d-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol7dSub;
-      document.getElementById('crypto-bear').textContent = formatUsd(d.bear, d.decimals);
-      document.getElementById('crypto-base').textContent = formatUsd(d.base, d.decimals);
-      document.getElementById('crypto-bull').textContent = formatUsd(d.bull, d.decimals);
+      document.getElementById('crypto-bear').textContent = typeof d.bear === 'number' ? formatUsd(d.bear, d.decimals) : '—';
+      document.getElementById('crypto-base').textContent = typeof d.base === 'number' ? formatUsd(d.base, d.decimals) : '—';
+      document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
       renderExpectedPct('crypto', d.usdPrice, d.bear, d.base, d.bull);
       document.getElementById('crypto-chart-label').textContent = d.symbol;
 
       document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('crypto');
 
-      renderFearGreedDial('crypto-fg-dial', window.__cryptoFgScore || 12);
+      renderFearGreedDial('crypto-fg-dial', window.__cryptoFgScore ?? 50);
       renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
     }
 
@@ -2531,7 +2029,7 @@
       document.getElementById('comm-icon').textContent = d.icon;
       document.getElementById('comm-name').textContent = d.name;
       document.getElementById('comm-unit-readout').innerHTML = d.unitReadout;
-      document.getElementById('comm-price').textContent = formatUsd(d.price, d.decimals);
+      document.getElementById('comm-price').textContent = typeof d.price === 'number' ? formatUsd(d.price, d.decimals) : '—';
 
       const chEl = document.getElementById('comm-change');
       if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
@@ -2677,8 +2175,8 @@
       const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
       const grid = document.getElementById('news-grid');
       grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-      grid.innerHTML = items.map(renderItem).join('');
-      document.getElementById('news-count-label').textContent = `Showing ${items.length} brief${items.length === 1 ? '' : 's'}`;
+      grid.innerHTML = items.length ? items.map(renderItem).join('') : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
+      document.getElementById('news-count-label').textContent = items.length ? `Showing ${items.length} brief${items.length === 1 ? '' : 's'}` : 'Loading live briefs...';
     }
 
     /**
@@ -3058,6 +2556,7 @@
         const fgVal = window.__cryptoFgScore || 50;
         Object.keys(CRYPTO_ASSETS).forEach((k) => {
           const d = CRYPTO_ASSETS[k];
+          if (typeof d.usdPrice !== 'number' || !Number.isFinite(d.usdPrice)) return;
           const dec = d.decimals || 2;
           const computed = DailyDigestMetrics.computeAssetMetrics({
             market: 'crypto', symbol: k, spotPrice: d.usdPrice, changePct: d.changePct || 0,

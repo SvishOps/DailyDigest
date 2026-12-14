@@ -6,7 +6,7 @@
  * and writes data/live-brief.json.
  */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import metrics from '../shared/metrics.js';
@@ -692,7 +692,7 @@ async function fetchNews() {
   return buckets;
 }
 
-async function fetchMarketDrivers(prevDrivers = {}) {
+async function fetchMarketDrivers() {
   const sources = {
     us: [
       { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
@@ -728,9 +728,7 @@ async function fetchMarketDrivers(prevDrivers = {}) {
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 3 ? relevant : deduped;
     const picked = scoreAndPickNews(candidatePool, scoreRe, 3, 96);
-    out[k] = picked.length
-      ? picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }))
-      : (prevDrivers[k] || []);
+    out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
   return out;
 }
@@ -859,7 +857,7 @@ function parseGaneshaSpeaksHtml(html, targetDate) {
   };
 }
 
-async function fetchGaneshaSignDay(signObj, dayKey, prevEntry) {
+async function fetchGaneshaSignDay(signObj, dayKey) {
   const isToday = dayKey === 'today';
   const targetDate = getIstDateYmd(isToday ? 0 : 1);
   const pathSeg = isToday ? 'daily-horoscope' : 'tomorrow-horoscope';
@@ -877,23 +875,16 @@ async function fetchGaneshaSignDay(signObj, dayKey, prevEntry) {
     throw new Error(`HTTP ${status} but unable to parse GaneshaSpeaks blocks`);
   } catch (err) {
     console.warn(`[warn] GaneshaSpeaks fetch failed (${signObj.slug}/${dayKey}): ${err.message}`);
-    if (prevEntry && prevEntry.source === 'GaneshaSpeaks') {
-      return {
-        ...prevEntry,
-        stale: prevEntry.date !== targetDate,
-      };
-    }
     return null;
   }
 }
 
-async function fetchAllAstro(prevAstro = {}) {
+async function fetchAllAstro() {
   const astro = {};
   for (const s of ASTRO_SIGN_SLUGS) {
-    const prevSign = prevAstro?.[s.key] || prevAstro?.[s.upper] || {};
     const [todayData, tomorrowData] = await Promise.all([
-      fetchGaneshaSignDay(s, 'today', prevSign.today),
-      fetchGaneshaSignDay(s, 'tomorrow', prevSign.tomorrow),
+      fetchGaneshaSignDay(s, 'today'),
+      fetchGaneshaSignDay(s, 'tomorrow'),
     ]);
     astro[s.key] = {
       today: todayData,
@@ -1012,48 +1003,48 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
   return out;
 }
 
-async function readExistingBrief() {
-  for (const filePath of [LEGACY_FILE, OUT_FILE]) {
-    try {
-      const raw = await readFile(filePath, 'utf8');
-      return JSON.parse(raw);
-    } catch {
-      // try next fallback
-    }
-  }
-  return null;
-}
-
 async function main() {
   console.log('Fetching live markets, crypto, forex, news, astro, and panchang...');
-  const prev = await readExistingBrief();
 
-  const [indiaRaw, usRaw, commoditiesRaw, cryptoRaw, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
+  const [indiaSource, usSource, commSource, cryptoSource, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
     fetchYahooBatch(US_SYMBOLS, () => 2, true),
     fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2)),
     fetchCrypto(),
     fetchForex(),
     fetchNews(),
-    fetchMarketDrivers(prev?.marketDrivers || {}),
-    fetchAllAstro(prev?.astro || {}),
+    fetchMarketDrivers(),
+    fetchAllAstro(),
   ]);
 
-  const indiaSource = { ...(prev?.india || {}), ...indiaRaw };
-  const usSource = { ...(prev?.us || {}), ...usRaw };
-  const commSource = { ...(prev?.commodities || {}), ...commoditiesRaw };
-  const cryptoSource = {
-    assets: { ...(prev?.crypto?.assets || {}), ...(cryptoRaw.assets || {}) },
-    fearGreed: cryptoRaw.fearGreed || prev?.crypto?.fearGreed || null,
-  };
+  const indiaVix = indiaSource?.INDIAVIX?.price ?? null;
+  const usVix = usSource?.VIX?.price ?? null;
+  const cryptoFg = cryptoSource?.fearGreed?.value ?? null;
 
-  const indiaVix = indiaSource?.INDIAVIX?.price || 16.5;
-  const usVix = usSource?.VIX?.price || 18.0;
-  const cryptoFg = cryptoSource?.fearGreed?.value ?? 50;
-
-  const india = enrichAssetMap(indiaSource, 'india', indiaVix, 55, () => 2, marketDrivers.india);
-  const us = enrichAssetMap(usSource, 'us', usVix, 45, () => 2, marketDrivers.us);
-  const commodities = enrichAssetMap(commSource, 'commodities', usVix, 55, (k) => (k === 'NATGAS' ? 3 : 2), marketDrivers.commodities);
+  const india = enrichAssetMap(
+    indiaSource,
+    'india',
+    indiaVix,
+    indiaVix != null ? metrics.computeMarketSentiment(indiaVix, indiaSource?.NIFTY50?.changePct ?? 0, 16.5) : null,
+    () => 2,
+    marketDrivers.india
+  );
+  const us = enrichAssetMap(
+    usSource,
+    'us',
+    usVix,
+    usVix != null ? metrics.computeMarketSentiment(usVix, usSource?.SP500?.changePct ?? 0, 18.0) : null,
+    () => 2,
+    marketDrivers.us
+  );
+  const commodities = enrichAssetMap(
+    commSource,
+    'commodities',
+    usVix,
+    usVix != null ? metrics.computeMarketSentiment(usVix, 0, 18.0) : null,
+    (k) => (k === 'NATGAS' ? 3 : 2),
+    marketDrivers.commodities
+  );
   const crypto = {
     ...cryptoSource,
     assets: enrichAssetMap(
@@ -1066,7 +1057,7 @@ async function main() {
     ),
   };
 
-  const usdInr = india?.USDINR?.price ?? forex?.rates?.INR ?? prev?.cues?.india?.usdInr ?? 92.96;
+  const usdInr = india?.USDINR?.price ?? forex?.rates?.INR ?? null;
   const btcUsd = crypto?.assets?.BTC?.price ?? null;
   const cues = {
     us: {
@@ -1079,14 +1070,14 @@ async function main() {
     india: {
       giftNifty: india?.NIFTY50?.price ?? null,
       giftNiftyChangePct: india?.NIFTY50?.changePct ?? null,
-      usdInr: metrics.roundNum(usdInr, 2),
+      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
       brent: commodities?.BRENT?.price ?? null,
       usSpyClose: us?.SPY?.price ?? null,
       usSpyChangePct: us?.SPY?.changePct ?? null,
     },
     crypto: {
-      usdInr: metrics.roundNum(usdInr, 2),
-      btcInr: btcUsd ? metrics.roundNum(btcUsd * usdInr, 0) : null,
+      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
+      btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
       fearGreed: crypto?.fearGreed ?? null,
     },
   };
@@ -1096,9 +1087,6 @@ async function main() {
     tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000)),
   };
 
-  const hasNewsBuckets = newsBuckets && (newsBuckets.world.length || newsBuckets.us.length || newsBuckets.india.length || newsBuckets.stem.length);
-  const prevNewsBuckets = prev?.news && !Array.isArray(prev.news) ? prev.news : null;
-
   const payload = {
     generatedAt: new Date().toISOString(),
     india,
@@ -1107,10 +1095,10 @@ async function main() {
     crypto,
     cues,
     marketDrivers,
-    forex: forex || prev?.forex || null,
+    forex: forex || null,
     astro,
     panchang,
-    news: hasNewsBuckets ? newsBuckets : (prevNewsBuckets || { world: [], us: [], india: [], stem: [] }),
+    news: newsBuckets || { world: [], us: [], india: [], stem: [] },
   };
 
   const jsonOut = JSON.stringify(payload, null, 2) + '\n';
