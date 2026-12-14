@@ -1077,10 +1077,17 @@
       return DailyDigestMetrics.formatCurrencyValue(Number(usdAmount), '$', baseDecimals);
     }
 
+    function setTabUpdatedAt(tabKey, isoTs) {
+      if (!window.__tabUpdatedAt) window.__tabUpdatedAt = {};
+      window.__tabUpdatedAt[tabKey] = isoTs || new Date().toISOString();
+      if (activeTab === tabKey) updateFreshnessPill();
+    }
+
     function updateFreshnessPill() {
       const el = document.getElementById('freshness-pill');
       if (!el) return;
-      el.textContent = DailyDigestMetrics.formatRelativeFreshness(window.__digestGeneratedAt);
+      const ts = window.__tabUpdatedAt?.[activeTab] || window.__digestGeneratedAt;
+      el.textContent = DailyDigestMetrics.formatRelativeFreshness(ts);
     }
 
     function renderFxBadge() {
@@ -2192,7 +2199,15 @@
         if (!res.ok) return;
         const brief = await res.json();
 
-        window.__digestGeneratedAt = brief.generatedAt || new Date().toISOString();
+        const briefTs = brief.generatedAt || new Date().toISOString();
+        window.__digestGeneratedAt = briefTs;
+        if (!window.__tabUpdatedAt) window.__tabUpdatedAt = {};
+        ['us', 'india', 'commodities', 'crypto', 'astro', 'intel'].forEach((t) => {
+          const prevTs = window.__tabUpdatedAt[t];
+          if (!prevTs || Date.parse(briefTs) > Date.parse(prevTs)) {
+            window.__tabUpdatedAt[t] = briefTs;
+          }
+        });
         updateFreshnessPill();
         if (!forceBust && brief.generatedAt && window.__lastBriefGenAt === brief.generatedAt) return;
         window.__lastBriefGenAt = brief.generatedAt;
@@ -2586,8 +2601,7 @@
             if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = computed.drivers;
           }
         });
-        window.__digestGeneratedAt = new Date().toISOString();
-        updateFreshnessPill();
+        setTabUpdatedAt('crypto');
         if (activeTab === 'crypto') renderCryptoCard(activeTickers.crypto);
       }
 
@@ -2727,8 +2741,7 @@
           const sk = signKey.toLowerCase();
           if (!window.__astroCache[sk]) window.__astroCache[sk] = {};
           window.__astroCache[sk][dayKey.toLowerCase()] = res;
-          window.__digestGeneratedAt = new Date().toISOString();
-          updateFreshnessPill();
+          setTabUpdatedAt('astro');
           if (activeTab === 'astro') renderAstroCard();
         }
       } catch (e) {}
@@ -2754,8 +2767,7 @@
             } catch (e) {}
           });
           if (anyUpdated) {
-            window.__digestGeneratedAt = new Date().toISOString();
-            updateFreshnessPill();
+            setTabUpdatedAt(m);
             if (activeTab === m) setActiveTab(m);
           }
         };
@@ -2772,8 +2784,7 @@
                   india: buckets.india.length ? buckets.india : (window.__newsBuckets?.india || []),
                   stem: buckets.stem.length ? buckets.stem : (window.__newsBuckets?.stem || [])
                 };
-                window.__digestGeneratedAt = new Date().toISOString();
-                updateFreshnessPill();
+                setTabUpdatedAt('intel');
                 if (activeTab === 'intel') renderNewsCard();
               }
             } catch (e) {}
@@ -2803,6 +2814,7 @@
     function setActiveTab(tabKey) {
       if (!TAB_META[tabKey]) tabKey = 'us';
       activeTab = tabKey;
+      updateFreshnessPill();
       try { localStorage.setItem('dd_active_tab', tabKey); } catch (e) {}
 
       const meta = TAB_META[tabKey];
