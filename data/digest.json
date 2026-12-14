@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-14T05:03:02.624Z",
+  "generatedAt": "2026-12-14T07:13:18.712Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
       "currency": "INR",
-      "price": 295.65,
+      "price": 295.09,
       "prevClose": 295.96,
-      "change": -0.31,
-      "changePct": -0.1,
-      "dayLow": 295.3,
+      "change": -0.87,
+      "changePct": -0.29,
+      "dayLow": 294.4,
       "dayHigh": 297.38,
       "w52Low": 251.7,
       "w52High": 298.99,
-      "volume": 1829351,
-      "marketTime": "2026-12-14T05:02:58.000Z",
+      "volume": 4536063,
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -439,66 +439,66 @@
           "time": "2026-12-14",
           "open": 295.96,
           "high": 297.38,
-          "low": 295.3,
-          "close": 295.65
+          "low": 294.4,
+          "close": 295.09
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 41,
-        "bearish": 33
+        "bullish": 21,
+        "flat": 36,
+        "bearish": 43
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 41,
-          "bearish": 33
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 41,
-        "bearishProb": 33,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 26% | Bearish: 33%",
-        "driverLine": "Driven by -0.10% move (-0.1σ), lower-range spot, sentiment 53/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 21,
+        "flatProb": 36,
+        "bearishProb": 43,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 43,
+        "secondaryText": "Flat: 36% | Bullish: 21%",
+        "driverLine": "Driven by -0.29% move (-0.3σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        295.3,
-        293.55,
-        292
+        294.4,
+        293.01,
+        291.75
       ],
       "resistance": [
-        296.03,
-        297.38,
-        298.99
+        295.44,
+        296.75,
+        298.37
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
+        "vol1wPct": 2.1,
         "move1d": 2.77,
-        "move1w": 6.18,
-        "bandLow": 292.88,
-        "bandHigh": 298.42,
-        "band2Low": 290.12,
-        "band2High": 301.18,
-        "bear": 292.88,
-        "base": 295.65,
-        "bull": 298.42,
+        "move1w": 6.19,
+        "bandLow": 292.32,
+        "bandHigh": 297.86,
+        "band2Low": 289.55,
+        "band2High": 300.63,
+        "bear": 292.32,
+        "base": 295.09,
+        "bull": 297.86,
         "vol1dStr": "±0.94%",
         "vol1dSub": "±₹2.77",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹6.18",
-        "volBandStr": "₹292.88 – ₹298.42",
-        "volBand2Str": "₹290.12 – ₹301.18",
-        "bearStr": "₹292.88",
-        "baseStr": "₹295.65",
-        "bullStr": "₹298.42"
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹6.19",
+        "volBandStr": "₹292.32 – ₹297.86",
+        "volBand2Str": "₹289.55 – ₹300.63",
+        "bearStr": "₹292.32",
+        "baseStr": "₹295.09",
+        "bullStr": "₹297.86"
       },
       "drivers": [
         {
@@ -506,513 +506,513 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "SENSEXIETF": {
       "symbol": "SENSEXIETF.BO",
       "currency": "INR",
-      "price": 975.2,
+      "price": 970.48,
       "prevClose": 973.13,
-      "change": 2.07,
-      "changePct": 0.21,
-      "dayLow": 973,
+      "change": -2.65,
+      "changePct": -0.27,
+      "dayLow": 970.48,
       "dayHigh": 978.72,
-      "w52Low": 973,
+      "w52Low": 970.48,
       "w52High": 978.72,
-      "volume": 548,
-      "marketTime": "2026-12-14T04:47:52.000Z",
+      "volume": 599,
+      "marketTime": "2026-12-14T06:46:16.000Z",
       "candles": [
         {
           "time": "2026-09-15",
-          "open": 868.82,
-          "high": 869.59,
-          "low": 852.96,
-          "close": 853.08
+          "open": 868.58,
+          "high": 869.35,
+          "low": 852.72,
+          "close": 852.84
         },
         {
           "time": "2026-09-16",
-          "open": 855.91,
-          "high": 858.86,
-          "low": 852.82,
-          "close": 856.91
-        },
-        {
-          "time": "2026-09-17",
-          "open": 855.14,
-          "high": 860.84,
-          "low": 854.92,
-          "close": 856.66
-        },
-        {
-          "time": "2026-09-18",
-          "open": 859.66,
-          "high": 861.43,
-          "low": 856.43,
-          "close": 856.43
-        },
-        {
-          "time": "2026-09-21",
-          "open": 859.2,
-          "high": 864.42,
-          "low": 858.27,
-          "close": 862.94
-        },
-        {
-          "time": "2026-09-22",
-          "open": 863.43,
-          "high": 865.01,
-          "low": 857.92,
-          "close": 859.13
-        },
-        {
-          "time": "2026-09-23",
-          "open": 860.51,
-          "high": 864.26,
-          "low": 859.95,
-          "close": 862.58
-        },
-        {
-          "time": "2026-09-24",
-          "open": 856.17,
-          "high": 857.21,
-          "low": 848.01,
-          "close": 848.2
-        },
-        {
-          "time": "2026-09-25",
-          "open": 847.57,
-          "high": 852.66,
-          "low": 847.01,
-          "close": 851.83
-        },
-        {
-          "time": "2026-09-28",
-          "open": 849.98,
-          "high": 850.05,
-          "low": 838.23,
-          "close": 838.87
-        },
-        {
-          "time": "2026-09-29",
-          "open": 837.28,
-          "high": 837.87,
-          "low": 830.72,
-          "close": 836.08
-        },
-        {
-          "time": "2026-09-30",
-          "open": 835.06,
-          "high": 842.22,
-          "low": 834.2,
-          "close": 835.51
-        },
-        {
-          "time": "2026-10-01",
-          "open": 832.2,
-          "high": 836.58,
-          "low": 821.83,
-          "close": 828.94
-        },
-        {
-          "time": "2026-10-05",
-          "open": 833.91,
-          "high": 837.26,
-          "low": 828.14,
-          "close": 834.39
-        },
-        {
-          "time": "2026-10-06",
-          "open": 835.83,
-          "high": 842.29,
-          "low": 834.41,
-          "close": 842.29
-        },
-        {
-          "time": "2026-10-07",
-          "open": 841.11,
-          "high": 841.72,
-          "low": 835.38,
-          "close": 837.34
-        },
-        {
-          "time": "2026-10-08",
-          "open": 837.68,
-          "high": 837.98,
-          "low": 822.23,
-          "close": 825.29
-        },
-        {
-          "time": "2026-10-09",
-          "open": 827.4,
-          "high": 837.69,
-          "low": 826.98,
-          "close": 835.42
-        },
-        {
-          "time": "2026-10-12",
-          "open": 838.87,
-          "high": 840.17,
-          "low": 826.24,
-          "close": 829.11
-        },
-        {
-          "time": "2026-10-13",
-          "open": 829.42,
-          "high": 842.03,
-          "low": 826.56,
-          "close": 841.9
-        },
-        {
-          "time": "2026-10-14",
-          "open": 842.08,
-          "high": 843.76,
-          "low": 836.65,
-          "close": 838.99
-        },
-        {
-          "time": "2026-10-15",
-          "open": 841.11,
-          "high": 856.84,
-          "low": 840.31,
+          "open": 855.66,
+          "high": 858.62,
+          "low": 852.58,
           "close": 856.67
         },
         {
+          "time": "2026-09-17",
+          "open": 854.9,
+          "high": 860.6,
+          "low": 854.68,
+          "close": 856.42
+        },
+        {
+          "time": "2026-09-18",
+          "open": 859.42,
+          "high": 861.19,
+          "low": 856.19,
+          "close": 856.19
+        },
+        {
+          "time": "2026-09-21",
+          "open": 858.96,
+          "high": 864.17,
+          "low": 858.03,
+          "close": 862.69
+        },
+        {
+          "time": "2026-09-22",
+          "open": 863.18,
+          "high": 864.76,
+          "low": 857.67,
+          "close": 858.89
+        },
+        {
+          "time": "2026-09-23",
+          "open": 860.26,
+          "high": 864.01,
+          "low": 859.7,
+          "close": 862.34
+        },
+        {
+          "time": "2026-09-24",
+          "open": 855.93,
+          "high": 856.97,
+          "low": 847.77,
+          "close": 847.96
+        },
+        {
+          "time": "2026-09-25",
+          "open": 847.33,
+          "high": 852.42,
+          "low": 846.77,
+          "close": 851.59
+        },
+        {
+          "time": "2026-09-28",
+          "open": 849.74,
+          "high": 849.81,
+          "low": 838,
+          "close": 838.64
+        },
+        {
+          "time": "2026-09-29",
+          "open": 837.05,
+          "high": 837.64,
+          "low": 830.48,
+          "close": 835.84
+        },
+        {
+          "time": "2026-09-30",
+          "open": 834.83,
+          "high": 841.98,
+          "low": 833.97,
+          "close": 835.28
+        },
+        {
+          "time": "2026-10-01",
+          "open": 831.97,
+          "high": 836.35,
+          "low": 821.59,
+          "close": 828.7
+        },
+        {
+          "time": "2026-10-05",
+          "open": 833.67,
+          "high": 837.03,
+          "low": 827.9,
+          "close": 834.15
+        },
+        {
+          "time": "2026-10-06",
+          "open": 835.6,
+          "high": 842.05,
+          "low": 834.18,
+          "close": 842.05
+        },
+        {
+          "time": "2026-10-07",
+          "open": 840.87,
+          "high": 841.48,
+          "low": 835.14,
+          "close": 837.1
+        },
+        {
+          "time": "2026-10-08",
+          "open": 837.44,
+          "high": 837.74,
+          "low": 822,
+          "close": 825.06
+        },
+        {
+          "time": "2026-10-09",
+          "open": 827.17,
+          "high": 837.46,
+          "low": 826.74,
+          "close": 835.19
+        },
+        {
+          "time": "2026-10-12",
+          "open": 838.63,
+          "high": 839.93,
+          "low": 826.01,
+          "close": 828.88
+        },
+        {
+          "time": "2026-10-13",
+          "open": 829.19,
+          "high": 841.79,
+          "low": 826.33,
+          "close": 841.66
+        },
+        {
+          "time": "2026-10-14",
+          "open": 841.84,
+          "high": 843.52,
+          "low": 836.41,
+          "close": 838.75
+        },
+        {
+          "time": "2026-10-15",
+          "open": 840.87,
+          "high": 856.6,
+          "low": 840.07,
+          "close": 856.43
+        },
+        {
           "time": "2026-10-16",
-          "open": 856.96,
-          "high": 862.01,
-          "low": 853.18,
-          "close": 861.44
+          "open": 856.72,
+          "high": 861.77,
+          "low": 852.94,
+          "close": 861.2
         },
         {
           "time": "2026-10-19",
-          "open": 862.82,
-          "high": 862.83,
-          "low": 849.67,
-          "close": 851.34
+          "open": 862.58,
+          "high": 862.58,
+          "low": 849.43,
+          "close": 851.1
         },
         {
           "time": "2026-10-21",
-          "open": 856.93,
-          "high": 860.9,
-          "low": 844.15,
-          "close": 849.69
+          "open": 856.69,
+          "high": 860.65,
+          "low": 843.91,
+          "close": 849.45
         },
         {
           "time": "2026-10-22",
-          "open": 845.46,
-          "high": 849.82,
-          "low": 841.56,
-          "close": 844.38
+          "open": 845.22,
+          "high": 849.57,
+          "low": 841.33,
+          "close": 844.14
         },
         {
           "time": "2026-10-23",
-          "open": 849.18,
-          "high": 850.34,
-          "low": 835.19,
-          "close": 842.93
+          "open": 848.94,
+          "high": 850.1,
+          "low": 834.96,
+          "close": 842.69
         },
         {
           "time": "2026-10-26",
-          "open": 841.39,
-          "high": 848.5,
-          "low": 835.91,
-          "close": 848.5
+          "open": 841.15,
+          "high": 848.26,
+          "low": 835.67,
+          "close": 848.26
         },
         {
           "time": "2026-10-27",
-          "open": 847.09,
-          "high": 850.3,
-          "low": 843.57,
-          "close": 848.41
+          "open": 846.85,
+          "high": 850.06,
+          "low": 843.34,
+          "close": 848.17
         },
         {
           "time": "2026-10-28",
-          "open": 844.43,
-          "high": 847.56,
-          "low": 836.94,
-          "close": 844.34
+          "open": 844.19,
+          "high": 847.32,
+          "low": 836.7,
+          "close": 844.1
         },
         {
           "time": "2026-10-29",
-          "open": 844.6,
-          "high": 854.95,
-          "low": 843.6,
-          "close": 854.77
+          "open": 844.36,
+          "high": 854.71,
+          "low": 843.36,
+          "close": 854.53
         },
         {
           "time": "2026-10-30",
-          "open": 855.34,
-          "high": 861.59,
-          "low": 853.98,
-          "close": 858.33
+          "open": 855.09,
+          "high": 861.35,
+          "low": 853.74,
+          "close": 858.09
         },
         {
           "time": "2026-11-02",
-          "open": 866.62,
-          "high": 872.55,
-          "low": 864.31,
-          "close": 872.55
+          "open": 866.37,
+          "high": 872.3,
+          "low": 864.06,
+          "close": 872.3
         },
         {
           "time": "2026-11-03",
-          "open": 879.42,
-          "high": 886.67,
-          "low": 876.48,
-          "close": 886.67
+          "open": 879.17,
+          "high": 886.42,
+          "low": 876.23,
+          "close": 886.42
         },
         {
           "time": "2026-11-04",
-          "open": 885.92,
-          "high": 892.18,
-          "low": 883.06,
-          "close": 891.09
+          "open": 885.67,
+          "high": 891.93,
+          "low": 882.81,
+          "close": 890.84
         },
         {
           "time": "2026-11-05",
-          "open": 909.64,
-          "high": 916.09,
-          "low": 905.14,
-          "close": 914.24
+          "open": 909.39,
+          "high": 915.83,
+          "low": 904.89,
+          "close": 913.99
         },
         {
           "time": "2026-11-06",
-          "open": 915.44,
-          "high": 934.05,
-          "low": 910.86,
-          "close": 934.05
+          "open": 915.18,
+          "high": 933.78,
+          "low": 910.6,
+          "close": 933.78
         },
         {
           "time": "2026-11-09",
-          "open": 937.5,
-          "high": 937.64,
-          "low": 928.18,
-          "close": 934.95
+          "open": 937.23,
+          "high": 937.37,
+          "low": 927.92,
+          "close": 934.69
         },
         {
           "time": "2026-11-11",
-          "open": 948.12,
-          "high": 951.25,
-          "low": 938.54,
-          "close": 943.86
+          "open": 947.85,
+          "high": 950.98,
+          "low": 938.27,
+          "close": 943.6
         },
         {
           "time": "2026-11-12",
-          "open": 942.51,
-          "high": 949.01,
-          "low": 940.37,
-          "close": 944.23
+          "open": 942.25,
+          "high": 948.74,
+          "low": 940.1,
+          "close": 943.96
         },
         {
           "time": "2026-11-13",
-          "open": 943.34,
-          "high": 943.86,
-          "low": 937.05,
-          "close": 940.55
+          "open": 943.07,
+          "high": 943.6,
+          "low": 936.79,
+          "close": 940.29
         },
         {
           "time": "2026-11-16",
-          "open": 943.07,
-          "high": 948.85,
-          "low": 942.52,
-          "close": 946.46
+          "open": 942.81,
+          "high": 948.58,
+          "low": 942.25,
+          "close": 946.19
         },
         {
           "time": "2026-11-17",
-          "open": 946.99,
-          "high": 955.6,
-          "low": 946.31,
-          "close": 951.39
+          "open": 946.72,
+          "high": 955.33,
+          "low": 946.04,
+          "close": 951.12
         },
         {
           "time": "2026-11-18",
-          "open": 949.59,
-          "high": 951.93,
-          "low": 942.72,
-          "close": 945.62
+          "open": 949.33,
+          "high": 951.66,
+          "low": 942.46,
+          "close": 945.35
         },
         {
           "time": "2026-11-19",
-          "open": 946.11,
-          "high": 957.29,
-          "low": 941.78,
-          "close": 957.03
+          "open": 945.84,
+          "high": 957.02,
+          "low": 941.51,
+          "close": 956.76
         },
         {
           "time": "2026-11-20",
-          "open": 951.69,
-          "high": 968.75,
-          "low": 949.9,
-          "close": 967.38
+          "open": 951.42,
+          "high": 968.47,
+          "low": 949.63,
+          "close": 967.11
         },
         {
           "time": "2026-11-23",
-          "open": 973.17,
-          "high": 975.95,
-          "low": 949.82,
-          "close": 950.28
+          "open": 972.9,
+          "high": 975.67,
+          "low": 949.55,
+          "close": 950.01
         },
         {
           "time": "2026-11-25",
-          "open": 961.82,
-          "high": 974.05,
-          "low": 961.17,
-          "close": 967.6
+          "open": 961.54,
+          "high": 973.78,
+          "low": 960.9,
+          "close": 967.32
         },
         {
           "time": "2026-11-26",
-          "open": 971.78,
-          "high": 974.67,
-          "low": 965.48,
-          "close": 972.1
+          "open": 971.51,
+          "high": 974.39,
+          "low": 965.21,
+          "close": 971.82
         },
         {
           "time": "2026-11-27",
-          "open": 969.38,
-          "high": 971.61,
-          "low": 959.18,
-          "close": 960.69
+          "open": 969.11,
+          "high": 971.33,
+          "low": 958.91,
+          "close": 960.42
         },
         {
           "time": "2026-11-30",
-          "open": 968.07,
-          "high": 980.08,
-          "low": 965.62,
-          "close": 980.08
+          "open": 967.79,
+          "high": 979.8,
+          "low": 965.35,
+          "close": 979.8
         },
         {
           "time": "2026-12-01",
-          "open": 978.65,
-          "high": 979.63,
-          "low": 970.98,
-          "close": 973.88
+          "open": 978.37,
+          "high": 979.35,
+          "low": 970.71,
+          "close": 973.6
         },
         {
           "time": "2026-12-02",
-          "open": 969.18,
-          "high": 969.72,
-          "low": 959.26,
-          "close": 964.05
+          "open": 968.91,
+          "high": 969.44,
+          "low": 958.99,
+          "close": 963.78
         },
         {
           "time": "2026-12-03",
-          "open": 969.85,
-          "high": 970.35,
-          "low": 956.79,
-          "close": 961.02
+          "open": 969.58,
+          "high": 970.07,
+          "low": 956.52,
+          "close": 960.74
         },
         {
           "time": "2026-12-04",
-          "open": 964.65,
-          "high": 970.36,
-          "low": 956.35,
-          "close": 965.97
+          "open": 964.38,
+          "high": 970.09,
+          "low": 956.07,
+          "close": 965.69
         },
         {
           "time": "2026-12-07",
-          "open": 967.64,
-          "high": 974.13,
-          "low": 964.79,
-          "close": 973.82
+          "open": 967.36,
+          "high": 973.85,
+          "low": 964.51,
+          "close": 973.54
         },
         {
           "time": "2026-12-08",
-          "open": 973.36,
-          "high": 982.5,
-          "low": 972.06,
-          "close": 973
+          "open": 973.09,
+          "high": 982.22,
+          "low": 971.79,
+          "close": 972.72
         },
         {
           "time": "2026-12-09",
-          "open": 976.29,
-          "high": 978.98,
-          "low": 970.87,
-          "close": 974.22
+          "open": 976.01,
+          "high": 978.7,
+          "low": 970.59,
+          "close": 973.94
         },
         {
           "time": "2026-12-10",
-          "open": 975.23,
-          "high": 977.58,
-          "low": 965.92,
-          "close": 966.46
+          "open": 974.95,
+          "high": 977.31,
+          "low": 965.65,
+          "close": 966.19
         },
         {
           "time": "2026-12-11",
-          "open": 963.09,
-          "high": 976.47,
-          "low": 960.44,
-          "close": 975.28
+          "open": 962.82,
+          "high": 976.2,
+          "low": 960.17,
+          "close": 975.01
         },
         {
           "time": "2026-12-14",
-          "open": 978.87,
-          "high": 979.61,
-          "low": 972.93,
-          "close": 975.2
+          "open": 978.59,
+          "high": 979.33,
+          "low": 969.17,
+          "close": 970.48
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 35,
-        "flat": 40,
-        "bearish": 25
+        "bullish": 19,
+        "flat": 33,
+        "bearish": 48
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 40,
-          "bearish": 25
+          "bullish": 19,
+          "flat": 33,
+          "bearish": 48
         },
-        "regimeType": "FLAT",
-        "bullishProb": 35,
-        "flatProb": 40,
-        "bearishProb": 25,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 35% | Bearish: 25%",
-        "driverLine": "Driven by +0.21% move (0.2σ), mid-range spot, sentiment 53/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 19,
+        "flatProb": 33,
+        "bearishProb": 48,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 48,
+        "secondaryText": "Flat: 33% | Bullish: 19%",
+        "driverLine": "Driven by -0.27% move (-0.3σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        972.93,
-        965.92,
-        961.17
+        969.17,
+        965.21,
+        960.9
       ],
       "resistance": [
-        976.47,
-        982.5,
-        989.83
+        972.99,
+        977.31,
+        982.22
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 9.12,
-        "move1w": 20.4,
-        "bandLow": 966.08,
-        "bandHigh": 984.32,
-        "band2Low": 956.95,
-        "band2High": 993.45,
-        "bear": 966.08,
-        "base": 975.2,
-        "bull": 984.32,
+        "vol1wPct": 2.1,
+        "move1d": 9.1,
+        "move1w": 20.35,
+        "bandLow": 961.38,
+        "bandHigh": 979.58,
+        "band2Low": 952.27,
+        "band2High": 988.69,
+        "bear": 961.38,
+        "base": 970.48,
+        "bull": 979.58,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹9.12",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹20.40",
-        "volBandStr": "₹966.08 – ₹984.32",
-        "volBand2Str": "₹956.95 – ₹993.45",
-        "bearStr": "₹966.08",
-        "baseStr": "₹975.20",
-        "bullStr": "₹984.32"
+        "vol1dSub": "±₹9.10",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹20.35",
+        "volBandStr": "₹961.38 – ₹979.58",
+        "volBand2Str": "₹952.27 – ₹988.69",
+        "bearStr": "₹961.38",
+        "baseStr": "₹970.48",
+        "bullStr": "₹979.58"
       },
       "drivers": [
         {
@@ -1020,28 +1020,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "BANKBEES": {
       "symbol": "BANKBEES.NS",
       "currency": "INR",
-      "price": 665.71,
+      "price": 664.9,
       "prevClose": 668.49,
-      "change": -2.78,
-      "changePct": -0.42,
-      "dayLow": 665.53,
+      "change": -3.59,
+      "changePct": -0.54,
+      "dayLow": 662.6,
       "dayHigh": 672.73,
       "w52Low": 515.98,
       "w52High": 676.64,
-      "volume": 123551,
-      "marketTime": "2026-12-14T05:02:41.000Z",
+      "volume": 262043,
+      "marketTime": "2026-12-14T07:13:11.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -1467,32 +1467,32 @@
           "time": "2026-12-14",
           "open": 667.52,
           "high": 672.73,
-          "low": 665.53,
-          "close": 665.71
+          "low": 662.6,
+          "close": 664.9
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 21,
-        "flat": 36,
-        "bearish": 43
+        "bullish": 17,
+        "flat": 31,
+        "bearish": 52
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 21,
-          "flat": 36,
-          "bearish": 43
+          "bullish": 17,
+          "flat": 31,
+          "bearish": 52
         },
         "regimeType": "BEARISH",
-        "bullishProb": 21,
-        "flatProb": 36,
-        "bearishProb": 43,
+        "bullishProb": 17,
+        "flatProb": 31,
+        "bearishProb": 52,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 36% | Bullish: 21%",
-        "driverLine": "Driven by -0.42% move (-0.4σ), lower-range spot, sentiment 53/100."
+        "primaryProb": 52,
+        "secondaryText": "Flat: 31% | Bullish: 17%",
+        "driverLine": "Driven by -0.54% move (-0.6σ), lower-range spot, sentiment 52/100."
       },
       "support": [
         663.11,
@@ -1500,33 +1500,33 @@
         656.52
       ],
       "resistance": [
-        666.86,
-        670,
-        672.73
+        665.68,
+        669,
+        672.04
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 6.23,
-        "move1w": 13.93,
-        "bandLow": 659.48,
-        "bandHigh": 671.94,
-        "band2Low": 653.26,
-        "band2High": 678.16,
-        "bear": 659.48,
-        "base": 665.71,
-        "bull": 671.94,
+        "vol1wPct": 2.1,
+        "move1d": 6.24,
+        "move1w": 13.95,
+        "bandLow": 658.66,
+        "bandHigh": 671.14,
+        "band2Low": 652.43,
+        "band2High": 677.37,
+        "bear": 658.66,
+        "base": 664.9,
+        "bull": 671.14,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹6.23",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹13.93",
-        "volBandStr": "₹659.48 – ₹671.94",
-        "volBand2Str": "₹653.26 – ₹678.16",
-        "bearStr": "₹659.48",
-        "baseStr": "₹665.71",
-        "bullStr": "₹671.94"
+        "vol1dSub": "±₹6.24",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹13.95",
+        "volBandStr": "₹658.66 – ₹671.14",
+        "volBand2Str": "₹652.43 – ₹677.37",
+        "bearStr": "₹658.66",
+        "baseStr": "₹664.90",
+        "bullStr": "₹671.14"
       },
       "drivers": [
         {
@@ -1534,28 +1534,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "GOLDBEES": {
       "symbol": "GOLDBEES.NS",
       "currency": "INR",
-      "price": 103.71,
+      "price": 103.66,
       "prevClose": 104.37,
-      "change": -0.66,
-      "changePct": -0.63,
-      "dayLow": 103.51,
-      "dayHigh": 103.79,
+      "change": -0.71,
+      "changePct": -0.68,
+      "dayLow": 103.33,
+      "dayHigh": 103.94,
       "w52Low": 99.88,
       "w52High": 148.14,
-      "volume": 6945118,
-      "marketTime": "2026-12-14T05:02:55.000Z",
+      "volume": 15039993,
+      "marketTime": "2026-12-14T07:13:12.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -1980,67 +1980,67 @@
         {
           "time": "2026-12-14",
           "open": 103.69,
-          "high": 103.79,
-          "low": 103.51,
-          "close": 103.71
+          "high": 103.94,
+          "low": 103.33,
+          "close": 103.66
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 24,
-        "flat": 40,
-        "bearish": 36
+        "bullish": 19,
+        "flat": 33,
+        "bearish": 48
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 24,
-          "flat": 40,
-          "bearish": 36
+          "bullish": 19,
+          "flat": 33,
+          "bearish": 48
         },
-        "regimeType": "FLAT",
-        "bullishProb": 24,
-        "flatProb": 40,
-        "bearishProb": 36,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 24% | Bearish: 36%",
-        "driverLine": "Driven by -0.63% move (-0.7σ), upper-range spot, sentiment 53/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 19,
+        "flatProb": 33,
+        "bearishProb": 48,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 48,
+        "secondaryText": "Flat: 33% | Bullish: 19%",
+        "driverLine": "Driven by -0.68% move (-0.7σ), mid-range spot, sentiment 52/100."
       },
       "support": [
-        103.51,
+        103.33,
         102.6,
         102.08
       ],
       "resistance": [
-        103.96,
-        104.43,
+        103.79,
+        104.42,
         105.84
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
+        "vol1wPct": 2.1,
         "move1d": 0.97,
         "move1w": 2.17,
-        "bandLow": 102.74,
-        "bandHigh": 104.68,
-        "band2Low": 101.77,
-        "band2High": 105.65,
-        "bear": 102.74,
-        "base": 103.71,
-        "bull": 104.68,
+        "bandLow": 102.69,
+        "bandHigh": 104.63,
+        "band2Low": 101.72,
+        "band2High": 105.6,
+        "bear": 102.69,
+        "base": 103.66,
+        "bull": 104.63,
         "vol1dStr": "±0.94%",
         "vol1dSub": "±₹0.97",
-        "vol1wStr": "±2.09%",
+        "vol1wStr": "±2.10%",
         "vol1wSub": "±₹2.17",
-        "volBandStr": "₹102.74 – ₹104.68",
-        "volBand2Str": "₹101.77 – ₹105.65",
-        "bearStr": "₹102.74",
-        "baseStr": "₹103.71",
-        "bullStr": "₹104.68"
+        "volBandStr": "₹102.69 – ₹104.63",
+        "volBand2Str": "₹101.72 – ₹105.60",
+        "bearStr": "₹102.69",
+        "baseStr": "₹103.66",
+        "bullStr": "₹104.63"
       },
       "drivers": [
         {
@@ -2048,28 +2048,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "RELIANCE": {
       "symbol": "RELIANCE.NS",
       "currency": "INR",
-      "price": 1288.7,
+      "price": 1283.3,
       "prevClose": 1284.7,
-      "change": 4,
-      "changePct": 0.31,
-      "dayLow": 1279,
+      "change": -1.4,
+      "changePct": -0.11,
+      "dayLow": 1277.2,
       "dayHigh": 1294.1,
       "w52Low": 1152.2,
       "w52High": 1611.8,
-      "volume": 2585324,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "volume": 4600256,
+      "marketTime": "2026-12-14T07:13:13.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -2495,66 +2495,66 @@
           "time": "2026-12-14",
           "open": 1285.5,
           "high": 1294.1,
-          "low": 1279,
-          "close": 1288.7
+          "low": 1277.2,
+          "close": 1283.3
         }
       ],
       "isIndex": false,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 36,
-        "bearish": 21
+        "bullish": 25,
+        "flat": 41,
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 36,
-          "bearish": 21
+          "bullish": 25,
+          "flat": 41,
+          "bearish": 34
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 43,
-        "flatProb": 36,
-        "bearishProb": 21,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 36% | Bearish: 21%",
-        "driverLine": "Driven by +0.31% move (0.3σ), upper-range spot, sentiment 53/100."
+        "regimeType": "FLAT",
+        "bullishProb": 25,
+        "flatProb": 41,
+        "bearishProb": 34,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 25% | Bearish: 34%",
+        "driverLine": "Driven by -0.11% move (-0.1σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        1287.27,
-        1279,
-        1269
+        1277.2,
+        1269,
+        1264.05
       ],
       "resistance": [
+        1284.87,
         1291,
-        1323.5,
-        1341.5
+        1323.5
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 12.06,
-        "move1w": 26.96,
-        "bandLow": 1276.64,
-        "bandHigh": 1300.76,
-        "band2Low": 1264.59,
-        "band2High": 1312.81,
-        "bear": 1276.64,
-        "base": 1288.7,
-        "bull": 1300.76,
+        "vol1wPct": 2.1,
+        "move1d": 12.04,
+        "move1w": 26.92,
+        "bandLow": 1271.26,
+        "bandHigh": 1295.34,
+        "band2Low": 1259.23,
+        "band2High": 1307.37,
+        "bear": 1271.26,
+        "base": 1283.3,
+        "bull": 1295.34,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹12.06",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹26.96",
-        "volBandStr": "₹1,276.64 – ₹1,300.76",
-        "volBand2Str": "₹1,264.59 – ₹1,312.81",
-        "bearStr": "₹1,276.64",
-        "baseStr": "₹1,288.70",
-        "bullStr": "₹1,300.76"
+        "vol1dSub": "±₹12.04",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹26.92",
+        "volBandStr": "₹1,271.26 – ₹1,295.34",
+        "volBand2Str": "₹1,259.23 – ₹1,307.37",
+        "bearStr": "₹1,271.26",
+        "baseStr": "₹1,283.30",
+        "bullStr": "₹1,295.34"
       },
       "drivers": [
         {
@@ -2562,28 +2562,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "HDFCBANK": {
       "symbol": "HDFCBANK.NS",
       "currency": "INR",
-      "price": 870.05,
+      "price": 871.75,
       "prevClose": 867.65,
-      "change": 2.4,
-      "changePct": 0.28,
-      "dayLow": 870,
+      "change": 4.1,
+      "changePct": 0.47,
+      "dayLow": 865.05,
       "dayHigh": 879.9,
       "w52Low": 669.2,
       "w52High": 1006.4,
-      "volume": 4602485,
-      "marketTime": "2026-12-14T05:03:00.000Z",
+      "volume": 8297946,
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -3009,32 +3009,32 @@
           "time": "2026-12-14",
           "open": 874.55,
           "high": 879.9,
-          "low": 870,
-          "close": 870.05
+          "low": 865.05,
+          "close": 871.75
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 30,
-        "flat": 43,
-        "bearish": 27
+        "bullish": 41,
+        "flat": 37,
+        "bearish": 22
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 43,
-          "bearish": 27
+          "bullish": 41,
+          "flat": 37,
+          "bearish": 22
         },
-        "regimeType": "FLAT",
-        "bullishProb": 30,
-        "flatProb": 43,
-        "bearishProb": 27,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 30% | Bearish: 27%",
-        "driverLine": "Driven by +0.28% move (0.3σ), lower-range spot, sentiment 53/100."
+        "regimeType": "BULLISH",
+        "bullishProb": 41,
+        "flatProb": 37,
+        "bearishProb": 22,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 41,
+        "secondaryText": "Flat: 37% | Bearish: 22%",
+        "driverLine": "Driven by +0.47% move (0.5σ), mid-range spot, sentiment 52/100."
       },
       "support": [
         867.05,
@@ -3042,33 +3042,33 @@
         855.9
       ],
       "resistance": [
-        871.6,
+        873.2,
         877.95,
-        883.1
+        884.83
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 8.14,
-        "move1w": 18.2,
-        "bandLow": 861.91,
-        "bandHigh": 878.19,
-        "band2Low": 853.77,
-        "band2High": 886.33,
-        "bear": 861.91,
-        "base": 870.05,
-        "bull": 878.19,
+        "vol1wPct": 2.1,
+        "move1d": 8.18,
+        "move1w": 18.28,
+        "bandLow": 863.57,
+        "bandHigh": 879.93,
+        "band2Low": 855.4,
+        "band2High": 888.1,
+        "bear": 863.57,
+        "base": 871.75,
+        "bull": 879.93,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹8.14",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹18.20",
-        "volBandStr": "₹861.91 – ₹878.19",
-        "volBand2Str": "₹853.77 – ₹886.33",
-        "bearStr": "₹861.91",
-        "baseStr": "₹870.05",
-        "bullStr": "₹878.19"
+        "vol1dSub": "±₹8.18",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹18.28",
+        "volBandStr": "₹863.57 – ₹879.93",
+        "volBand2Str": "₹855.40 – ₹888.10",
+        "bearStr": "₹863.57",
+        "baseStr": "₹871.75",
+        "bullStr": "₹879.93"
       },
       "drivers": [
         {
@@ -3076,28 +3076,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "TCS": {
       "symbol": "TCS.NS",
       "currency": "INR",
-      "price": 2620.6,
+      "price": 2623.6,
       "prevClose": 2646.6,
-      "change": -26,
-      "changePct": -0.98,
+      "change": -23,
+      "changePct": -0.87,
       "dayLow": 2611.1,
       "dayHigh": 2645.4,
       "w52Low": 1976.8,
       "w52High": 3350,
-      "volume": 669302,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "volume": 1208679,
+      "marketTime": "2026-12-14T07:13:14.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -3524,65 +3524,65 @@
           "open": 2628,
           "high": 2645.4,
           "low": 2611.1,
-          "close": 2620.6
+          "close": 2623.6
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 16,
-        "flat": 30,
-        "bearish": 54
+        "bullish": 15,
+        "flat": 26,
+        "bearish": 59
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 16,
-          "flat": 30,
-          "bearish": 54
+          "bullish": 15,
+          "flat": 26,
+          "bearish": 59
         },
         "regimeType": "BEARISH",
-        "bullishProb": 16,
-        "flatProb": 30,
-        "bearishProb": 54,
+        "bullishProb": 15,
+        "flatProb": 26,
+        "bearishProb": 59,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 54,
-        "secondaryText": "Flat: 30% | Bullish: 16%",
-        "driverLine": "Driven by -0.98% move (-1.0σ), lower-range spot, sentiment 53/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bullish: 15%",
+        "driverLine": "Driven by -0.87% move (-0.9σ), lower-range spot, sentiment 52/100."
       },
       "support": [
         2611.1,
         2563.1,
-        2542.78
+        2542.93
       ],
       "resistance": [
-        2625.7,
+        2626.7,
         2640.3,
         2665
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 24.51,
-        "move1w": 54.82,
-        "bandLow": 2596.09,
-        "bandHigh": 2645.11,
-        "band2Low": 2571.57,
-        "band2High": 2669.63,
-        "bear": 2596.09,
-        "base": 2620.6,
-        "bull": 2645.11,
+        "vol1wPct": 2.1,
+        "move1d": 24.61,
+        "move1w": 55.03,
+        "bandLow": 2598.99,
+        "bandHigh": 2648.21,
+        "band2Low": 2574.38,
+        "band2High": 2672.82,
+        "bear": 2598.99,
+        "base": 2623.6,
+        "bull": 2648.21,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹24.51",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹54.82",
-        "volBandStr": "₹2,596.09 – ₹2,645.11",
-        "volBand2Str": "₹2,571.57 – ₹2,669.63",
-        "bearStr": "₹2,596.09",
-        "baseStr": "₹2,620.60",
-        "bullStr": "₹2,645.11"
+        "vol1dSub": "±₹24.61",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹55.03",
+        "volBandStr": "₹2,598.99 – ₹2,648.21",
+        "volBand2Str": "₹2,574.38 – ₹2,672.82",
+        "bearStr": "₹2,598.99",
+        "baseStr": "₹2,623.60",
+        "bullStr": "₹2,648.21"
       },
       "drivers": [
         {
@@ -3590,28 +3590,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "INFY": {
       "symbol": "INFY.NS",
       "currency": "INR",
-      "price": 1197,
+      "price": 1191.8,
       "prevClose": 1204,
-      "change": -7,
-      "changePct": -0.58,
-      "dayLow": 1189.3,
+      "change": -12.2,
+      "changePct": -1.01,
+      "dayLow": 1187.3,
       "dayHigh": 1205.7,
       "w52Low": 980.4,
       "w52High": 1728,
-      "volume": 3106422,
-      "marketTime": "2026-12-14T05:02:58.000Z",
+      "volume": 8570878,
+      "marketTime": "2026-12-14T07:13:14.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -4037,66 +4037,66 @@
           "time": "2026-12-14",
           "open": 1195.8,
           "high": 1205.7,
-          "low": 1189.3,
-          "close": 1197
+          "low": 1187.3,
+          "close": 1191.8
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 23,
-        "flat": 38,
-        "bearish": 39
+        "bullish": 15,
+        "flat": 21,
+        "bearish": 64
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 23,
-          "flat": 38,
-          "bearish": 39
+          "bullish": 15,
+          "flat": 21,
+          "bearish": 64
         },
         "regimeType": "BEARISH",
-        "bullishProb": 23,
-        "flatProb": 38,
-        "bearishProb": 39,
+        "bullishProb": 15,
+        "flatProb": 21,
+        "bearishProb": 64,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 38% | Bullish: 23%",
-        "driverLine": "Driven by -0.58% move (-0.6σ), mid-range spot, sentiment 53/100."
+        "primaryProb": 64,
+        "secondaryText": "Flat: 21% | Bullish: 15%",
+        "driverLine": "Driven by -1.01% move (-1.1σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        1189.3,
+        1187.3,
         1182.1,
-        1165.71
+        1165.46
       ],
       "resistance": [
+        1194.7,
         1205.7,
-        1220,
-        1238.9
+        1220
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 11.2,
-        "move1w": 25.04,
-        "bandLow": 1185.8,
-        "bandHigh": 1208.2,
-        "band2Low": 1174.61,
-        "band2High": 1219.39,
-        "bear": 1185.8,
-        "base": 1197,
-        "bull": 1208.2,
+        "vol1wPct": 2.1,
+        "move1d": 11.18,
+        "move1w": 25,
+        "bandLow": 1180.62,
+        "bandHigh": 1202.98,
+        "band2Low": 1169.44,
+        "band2High": 1214.16,
+        "bear": 1180.62,
+        "base": 1191.8,
+        "bull": 1202.98,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹11.20",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹25.04",
-        "volBandStr": "₹1,185.80 – ₹1,208.20",
-        "volBand2Str": "₹1,174.61 – ₹1,219.39",
-        "bearStr": "₹1,185.80",
-        "baseStr": "₹1,197.00",
-        "bullStr": "₹1,208.20"
+        "vol1dSub": "±₹11.18",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹25.00",
+        "volBandStr": "₹1,180.62 – ₹1,202.98",
+        "volBand2Str": "₹1,169.44 – ₹1,214.16",
+        "bearStr": "₹1,180.62",
+        "baseStr": "₹1,191.80",
+        "bullStr": "₹1,202.98"
       },
       "drivers": [
         {
@@ -4104,28 +4104,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "ICICIBANK": {
       "symbol": "ICICIBANK.NS",
       "currency": "INR",
-      "price": 1672.5,
+      "price": 1670.2,
       "prevClose": 1674,
-      "change": -1.5,
-      "changePct": -0.09,
-      "dayLow": 1670.8,
+      "change": -3.8,
+      "changePct": -0.23,
+      "dayLow": 1663.6,
       "dayHigh": 1682.9,
       "w52Low": 1187.6,
       "w52High": 1685.1,
-      "volume": 1813738,
-      "marketTime": "2026-12-14T05:02:54.000Z",
+      "volume": 4114102,
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -4551,66 +4551,66 @@
           "time": "2026-12-14",
           "open": 1679,
           "high": 1682.9,
-          "low": 1670.8,
-          "close": 1672.5
+          "low": 1663.6,
+          "close": 1670.2
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 41,
-        "bearish": 33
+        "bullish": 23,
+        "flat": 39,
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 41,
-          "bearish": 33
+          "bullish": 23,
+          "flat": 39,
+          "bearish": 38
         },
         "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 41,
-        "bearishProb": 33,
+        "bullishProb": 23,
+        "flatProb": 39,
+        "bearishProb": 38,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 26% | Bearish: 33%",
-        "driverLine": "Driven by -0.09% move (-0.1σ), lower-range spot, sentiment 53/100."
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 23% | Bearish: 38%",
+        "driverLine": "Driven by -0.23% move (-0.2σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        1670.8,
-        1660.1,
+        1663.6,
+        1655.2,
         1645.3
       ],
       "resistance": [
-        1675.4,
-        1682.9,
-        1697.59
+        1672.23,
+        1681,
+        1695.25
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 15.65,
-        "move1w": 34.98,
-        "bandLow": 1656.85,
-        "bandHigh": 1688.15,
-        "band2Low": 1641.21,
-        "band2High": 1703.79,
-        "bear": 1656.85,
-        "base": 1672.5,
-        "bull": 1688.15,
+        "vol1wPct": 2.1,
+        "move1d": 15.67,
+        "move1w": 35.03,
+        "bandLow": 1654.53,
+        "bandHigh": 1685.87,
+        "band2Low": 1638.87,
+        "band2High": 1701.53,
+        "bear": 1654.53,
+        "base": 1670.2,
+        "bull": 1685.87,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹15.65",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹34.98",
-        "volBandStr": "₹1,656.85 – ₹1,688.15",
-        "volBand2Str": "₹1,641.21 – ₹1,703.79",
-        "bearStr": "₹1,656.85",
-        "baseStr": "₹1,672.50",
-        "bullStr": "₹1,688.15"
+        "vol1dSub": "±₹15.67",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹35.03",
+        "volBandStr": "₹1,654.53 – ₹1,685.87",
+        "volBand2Str": "₹1,638.87 – ₹1,701.53",
+        "bearStr": "₹1,654.53",
+        "baseStr": "₹1,670.20",
+        "bullStr": "₹1,685.87"
       },
       "drivers": [
         {
@@ -4618,28 +4618,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "SBIN": {
       "symbol": "SBIN.NS",
       "currency": "INR",
-      "price": 1121.8,
+      "price": 1119.5,
       "prevClose": 1141,
-      "change": -19.2,
-      "changePct": -1.68,
-      "dayLow": 1121,
+      "change": -21.5,
+      "changePct": -1.88,
+      "dayLow": 1115.4,
       "dayHigh": 1137.7,
       "w52Low": 933.9,
       "w52High": 1234.7,
-      "volume": 3352119,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "volume": 7656504,
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -5065,8 +5065,8 @@
           "time": "2026-12-14",
           "open": 1135,
           "high": 1137.7,
-          "low": 1121,
-          "close": 1121.8
+          "low": 1115.4,
+          "close": 1119.5
         }
       ],
       "isIndex": false,
@@ -5090,41 +5090,41 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -1.68% move (-1.8σ), lower-range spot, sentiment 53/100."
+        "driverLine": "Driven by -1.88% move (-2.0σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        1119.2,
-        1113,
-        1106.8
+        1115.4,
+        1106.8,
+        1091.95
       ],
       "resistance": [
-        1126.83,
+        1124.2,
         1131.6,
         1136.8
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 10.49,
-        "move1w": 23.47,
-        "bandLow": 1111.31,
-        "bandHigh": 1132.29,
-        "band2Low": 1100.81,
-        "band2High": 1142.79,
-        "bear": 1111.31,
-        "base": 1121.8,
-        "bull": 1132.29,
+        "vol1wPct": 2.1,
+        "move1d": 10.5,
+        "move1w": 23.48,
+        "bandLow": 1109,
+        "bandHigh": 1130,
+        "band2Low": 1098.5,
+        "band2High": 1140.5,
+        "bear": 1109,
+        "base": 1119.5,
+        "bull": 1130,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹10.49",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹23.47",
-        "volBandStr": "₹1,111.31 – ₹1,132.29",
-        "volBand2Str": "₹1,100.81 – ₹1,142.79",
-        "bearStr": "₹1,111.31",
-        "baseStr": "₹1,121.80",
-        "bullStr": "₹1,132.29"
+        "vol1dSub": "±₹10.50",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹23.48",
+        "volBandStr": "₹1,109.00 – ₹1,130.00",
+        "volBand2Str": "₹1,098.50 – ₹1,140.50",
+        "bearStr": "₹1,109.00",
+        "baseStr": "₹1,119.50",
+        "bullStr": "₹1,130.00"
       },
       "drivers": [
         {
@@ -5132,28 +5132,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "ITC": {
       "symbol": "ITC.NS",
       "currency": "INR",
-      "price": 301.9,
+      "price": 300.65,
       "prevClose": 305.5,
-      "change": -3.6,
-      "changePct": -1.18,
-      "dayLow": 300.8,
+      "change": -4.85,
+      "changePct": -1.59,
+      "dayLow": 299.9,
       "dayHigh": 306.6,
       "w52Low": 252.8,
       "w52High": 409.5,
-      "volume": 2349977,
-      "marketTime": "2026-12-14T05:02:55.000Z",
+      "volume": 5684716,
+      "marketTime": "2026-12-14T07:13:12.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -5579,66 +5579,66 @@
           "time": "2026-12-14",
           "open": 305.5,
           "high": 306.6,
-          "low": 300.8,
-          "close": 301.9
+          "low": 299.9,
+          "close": 300.65
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 24,
-        "bearish": 61
+        "flat": 15,
+        "bearish": 70
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 24,
-          "bearish": 61
+          "flat": 15,
+          "bearish": 70
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 24,
-        "bearishProb": 61,
+        "flatProb": 15,
+        "bearishProb": 70,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 61,
-        "secondaryText": "Flat: 24% | Bullish: 15%",
-        "driverLine": "Driven by -1.18% move (-1.3σ), lower-range spot, sentiment 53/100."
+        "primaryProb": 70,
+        "secondaryText": "Flat: 15% | Bullish: 15%",
+        "driverLine": "Driven by -1.59% move (-1.7σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        301.25,
         299.9,
-        298.5
+        298.5,
+        296.65
       ],
       "resistance": [
-        302.29,
-        303.5,
-        304.75
+        301,
+        302.23,
+        303.5
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
+        "vol1wPct": 2.1,
         "move1d": 2.82,
-        "move1w": 6.32,
-        "bandLow": 299.08,
-        "bandHigh": 304.72,
-        "band2Low": 296.25,
-        "band2High": 307.55,
-        "bear": 299.08,
-        "base": 301.9,
-        "bull": 304.72,
+        "move1w": 6.31,
+        "bandLow": 297.83,
+        "bandHigh": 303.47,
+        "band2Low": 295.01,
+        "band2High": 306.29,
+        "bear": 297.83,
+        "base": 300.65,
+        "bull": 303.47,
         "vol1dStr": "±0.94%",
         "vol1dSub": "±₹2.82",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹6.32",
-        "volBandStr": "₹299.08 – ₹304.72",
-        "volBand2Str": "₹296.25 – ₹307.55",
-        "bearStr": "₹299.08",
-        "baseStr": "₹301.90",
-        "bullStr": "₹304.72"
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹6.31",
+        "volBandStr": "₹297.83 – ₹303.47",
+        "volBand2Str": "₹295.01 – ₹306.29",
+        "bearStr": "₹297.83",
+        "baseStr": "₹300.65",
+        "bullStr": "₹303.47"
       },
       "drivers": [
         {
@@ -5646,28 +5646,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "NIFTY50": {
       "symbol": "^NSEI",
       "currency": "INR",
-      "price": 25914.55,
+      "price": 25884.8,
       "prevClose": 25921.8,
-      "change": -7.25,
-      "changePct": -0.03,
-      "dayLow": 25878.4,
+      "change": -37,
+      "changePct": -0.14,
+      "dayLow": 25798.1,
       "dayHigh": 26046.4,
       "w52Low": 22179.9,
       "w52High": 26373.2,
       "volume": 0,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -6093,66 +6093,66 @@
           "time": "2026-12-14",
           "open": 25989.15,
           "high": 26046.4,
-          "low": 25878.4,
-          "close": 25914.55
+          "low": 25798.1,
+          "close": 25884.8
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 43,
-        "bearish": 30
+        "bullish": 24,
+        "flat": 41,
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 43,
-          "bearish": 30
+          "bullish": 24,
+          "flat": 41,
+          "bearish": 35
         },
         "regimeType": "FLAT",
-        "bullishProb": 27,
-        "flatProb": 43,
-        "bearishProb": 30,
+        "bullishProb": 24,
+        "flatProb": 41,
+        "bearishProb": 35,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 27% | Bearish: 30%",
-        "driverLine": "Driven by -0.03% move (-0.0σ), lower-range spot, sentiment 53/100."
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 24% | Bearish: 35%",
+        "driverLine": "Driven by -0.14% move (-0.1σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        25878.4,
+        25840.2,
         25733.5,
         25619
       ],
       "resistance": [
-        25946.45,
-        26077.15,
-        26303.27
+        25921.2,
+        26041.85,
+        26150.55
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 242.42,
-        "move1w": 542.07,
-        "bandLow": 25672.13,
-        "bandHigh": 26156.97,
-        "band2Low": 25429.71,
-        "band2High": 26399.39,
-        "bear": 25672.13,
-        "base": 25914.55,
-        "bull": 26156.97,
+        "vol1wPct": 2.1,
+        "move1d": 242.79,
+        "move1w": 542.91,
+        "bandLow": 25642.01,
+        "bandHigh": 26127.59,
+        "band2Low": 25399.21,
+        "band2High": 26370.39,
+        "bear": 25642.01,
+        "base": 25884.8,
+        "bull": 26127.59,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹242.42",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹542.07",
-        "volBandStr": "₹25,672.13 – ₹26,156.97",
-        "volBand2Str": "₹25,429.71 – ₹26,399.39",
-        "bearStr": "₹25,672.13",
-        "baseStr": "₹25,914.55",
-        "bullStr": "₹26,156.97"
+        "vol1dSub": "±₹242.79",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹542.91",
+        "volBandStr": "₹25,642.01 – ₹26,127.59",
+        "volBand2Str": "₹25,399.21 – ₹26,370.39",
+        "bearStr": "₹25,642.01",
+        "baseStr": "₹25,884.80",
+        "bullStr": "₹26,127.59"
       },
       "drivers": [
         {
@@ -6160,28 +6160,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "SENSEX": {
       "symbol": "^BSESN",
       "currency": "INR",
-      "price": 84597.88,
+      "price": 84212.26,
       "prevClose": 84605.19,
-      "change": -7.31,
-      "changePct": -0.01,
-      "dayLow": 84401.33,
+      "change": -392.93,
+      "changePct": -0.46,
+      "dayLow": 84098.32,
       "dayHigh": 84980.45,
       "w52Low": 71292.88,
       "w52High": 85883.5,
       "volume": 0,
-      "marketTime": "2026-12-14T04:47:59.000Z",
+      "marketTime": "2026-12-14T06:58:14.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -6607,66 +6607,66 @@
           "time": "2026-12-14",
           "open": 84916.24,
           "high": 84980.45,
-          "low": 84401.33,
-          "close": 84597.88
+          "low": 84098.32,
+          "close": 84212.26
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 29,
-        "flat": 43,
-        "bearish": 28
+        "bullish": 17,
+        "flat": 31,
+        "bearish": 52
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 29,
-          "flat": 43,
-          "bearish": 28
+          "bullish": 17,
+          "flat": 31,
+          "bearish": 52
         },
-        "regimeType": "FLAT",
-        "bullishProb": 29,
-        "flatProb": 43,
-        "bearishProb": 28,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 29% | Bearish: 28%",
-        "driverLine": "Driven by -0.01% move (-0.0σ), lower-range spot, sentiment 53/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 17,
+        "flatProb": 31,
+        "bearishProb": 52,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 52,
+        "secondaryText": "Flat: 31% | Bullish: 17%",
+        "driverLine": "Driven by -0.46% move (-0.5σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        84401.33,
-        83792.71,
+        84098.32,
+        83754.66,
         83380.75
       ],
       "resistance": [
-        84708.39,
-        85230.97,
-        85866.85
+        84430.34,
+        84804.73,
+        85230.97
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
-        "move1d": 791.38,
-        "move1w": 1769.58,
-        "bandLow": 83806.5,
-        "bandHigh": 85389.26,
-        "band2Low": 83015.12,
-        "band2High": 86180.64,
-        "bear": 83806.5,
-        "base": 84597.88,
-        "bull": 85389.26,
+        "vol1wPct": 2.1,
+        "move1d": 789.9,
+        "move1w": 1766.26,
+        "bandLow": 83422.36,
+        "bandHigh": 85002.16,
+        "band2Low": 82632.47,
+        "band2High": 85792.05,
+        "bear": 83422.36,
+        "base": 84212.26,
+        "bull": 85002.16,
         "vol1dStr": "±0.94%",
-        "vol1dSub": "±₹791.38",
-        "vol1wStr": "±2.09%",
-        "vol1wSub": "±₹1,769.58",
-        "volBandStr": "₹83,806.50 – ₹85,389.26",
-        "volBand2Str": "₹83,015.12 – ₹86,180.64",
-        "bearStr": "₹83,806.50",
-        "baseStr": "₹84,597.88",
-        "bullStr": "₹85,389.26"
+        "vol1dSub": "±₹789.90",
+        "vol1wStr": "±2.10%",
+        "vol1wSub": "±₹1,766.26",
+        "volBandStr": "₹83,422.36 – ₹85,002.16",
+        "volBand2Str": "₹82,632.47 – ₹85,792.05",
+        "bearStr": "₹83,422.36",
+        "baseStr": "₹84,212.26",
+        "bullStr": "₹85,002.16"
       },
       "drivers": [
         {
@@ -6674,28 +6674,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "INDIAVIX": {
       "symbol": "^INDIAVIX",
       "currency": "INR",
-      "price": 14.85,
+      "price": 14.89,
       "prevClose": 14.85,
-      "change": 0,
-      "changePct": 0,
+      "change": 0.04,
+      "changePct": 0.28,
       "dayLow": 14.37,
       "dayHigh": 15.38,
       "w52Low": 8.86,
       "w52High": 28.91,
       "volume": 0,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-15",
@@ -7122,31 +7122,31 @@
           "open": 14.85,
           "high": 15.38,
           "low": 14.36,
-          "close": 14.85
+          "close": 14.89
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 43,
-        "bearish": 26
+        "bullish": 37,
+        "flat": 39,
+        "bearish": 24
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 43,
-          "bearish": 26
+          "bullish": 37,
+          "flat": 39,
+          "bearish": 24
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 43,
-        "bearishProb": 26,
+        "bullishProb": 37,
+        "flatProb": 39,
+        "bearishProb": 24,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 31% | Bearish: 26%",
-        "driverLine": "Driven by +0.00% move (0.0σ), mid-range spot, sentiment 53/100."
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 37% | Bearish: 24%",
+        "driverLine": "Driven by +0.28% move (0.3σ), mid-range spot, sentiment 52/100."
       },
       "support": [
         14.59,
@@ -7159,28 +7159,28 @@
         15.68
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
+        "vol1wPct": 2.1,
         "move1d": 0.14,
         "move1w": 0.31,
-        "bandLow": 14.71,
-        "bandHigh": 14.99,
-        "band2Low": 14.57,
-        "band2High": 15.13,
-        "bear": 14.71,
-        "base": 14.85,
-        "bull": 14.99,
+        "bandLow": 14.75,
+        "bandHigh": 15.03,
+        "band2Low": 14.61,
+        "band2High": 15.17,
+        "bear": 14.75,
+        "base": 14.89,
+        "bull": 15.03,
         "vol1dStr": "±0.94%",
         "vol1dSub": "±₹0.14",
-        "vol1wStr": "±2.09%",
+        "vol1wStr": "±2.10%",
         "vol1wSub": "±₹0.31",
-        "volBandStr": "₹14.71 – ₹14.99",
-        "volBand2Str": "₹14.57 – ₹15.13",
-        "bearStr": "₹14.71",
-        "baseStr": "₹14.85",
-        "bullStr": "₹14.99"
+        "volBandStr": "₹14.75 – ₹15.03",
+        "volBand2Str": "₹14.61 – ₹15.17",
+        "bearStr": "₹14.75",
+        "baseStr": "₹14.89",
+        "bullStr": "₹15.03"
       },
       "drivers": [
         {
@@ -7188,28 +7188,28 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     },
     "USDINR": {
       "symbol": "INR=X",
       "currency": "INR",
-      "price": 92.4,
+      "price": 92.12,
       "prevClose": 92.75,
-      "change": -0.35,
-      "changePct": -0.38,
-      "dayLow": 92.2,
+      "change": -0.63,
+      "changePct": -0.68,
+      "dayLow": 92.05,
       "dayHigh": 92.44,
       "w52Low": 85.86,
       "w52High": 97.05,
       "volume": 0,
-      "marketTime": "2026-12-14T05:02:59.000Z",
+      "marketTime": "2026-12-14T07:13:15.000Z",
       "candles": [
         {
           "time": "2026-09-13",
@@ -7670,66 +7670,66 @@
           "time": "2026-12-14",
           "open": 92.42,
           "high": 92.43,
-          "low": 92.19,
-          "close": 92.4
+          "low": 92.05,
+          "close": 92.12
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 29,
-        "flat": 43,
-        "bearish": 28
+        "bullish": 15,
+        "flat": 28,
+        "bearish": 57
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 29,
-          "flat": 43,
-          "bearish": 28
+          "bullish": 15,
+          "flat": 28,
+          "bearish": 57
         },
-        "regimeType": "FLAT",
-        "bullishProb": 29,
-        "flatProb": 43,
-        "bearishProb": 28,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 43,
-        "secondaryText": "Bullish: 29% | Bearish: 28%",
-        "driverLine": "Driven by -0.38% move (-0.4σ), upper-range spot, sentiment 53/100."
+        "regimeType": "BEARISH",
+        "bullishProb": 15,
+        "flatProb": 28,
+        "bearishProb": 57,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 57,
+        "secondaryText": "Flat: 28% | Bullish: 15%",
+        "driverLine": "Driven by -0.68% move (-0.7σ), lower-range spot, sentiment 52/100."
       },
       "support": [
-        92.29,
         91.62,
-        91.12
+        91.12,
+        90.74
       ],
       "resistance": [
-        92.52,
-        93,
-        93.39
+        92.43,
+        92.81,
+        93.18
       ],
       "vol": {
-        "vix": 14.85,
+        "vix": 14.89,
         "tradingDays": 252,
         "vol1dPct": 0.94,
-        "vol1wPct": 2.09,
+        "vol1wPct": 2.1,
         "move1d": 0.86,
         "move1w": 1.93,
-        "bandLow": 91.54,
-        "bandHigh": 93.26,
-        "band2Low": 90.67,
-        "band2High": 94.13,
-        "bear": 91.54,
-        "base": 92.4,
-        "bull": 93.26,
+        "bandLow": 91.26,
+        "bandHigh": 92.98,
+        "band2Low": 90.39,
+        "band2High": 93.85,
+        "bear": 91.26,
+        "base": 92.12,
+        "bull": 92.98,
         "vol1dStr": "±0.94%",
         "vol1dSub": "±₹0.86",
-        "vol1wStr": "±2.09%",
+        "vol1wStr": "±2.10%",
         "vol1wSub": "±₹1.93",
-        "volBandStr": "₹91.54 – ₹93.26",
-        "volBand2Str": "₹90.67 – ₹94.13",
-        "bearStr": "₹91.54",
-        "baseStr": "₹92.40",
-        "bullStr": "₹93.26"
+        "volBandStr": "₹91.26 – ₹92.98",
+        "volBand2Str": "₹90.39 – ₹93.85",
+        "bearStr": "₹91.26",
+        "baseStr": "₹92.12",
+        "bullStr": "₹92.98"
       },
       "drivers": [
         {
@@ -7737,12 +7737,12 @@
           "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of..."
         },
         {
-          "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-          "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve"
+          "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening."
         },
         {
-          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-          "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal."
+          "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+          "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining."
         }
       ]
     }
@@ -14230,9 +14230,9 @@
       "prevClose": 26.23,
       "change": -2.98,
       "changePct": -11.36,
-      "dayLow": 22.68,
-      "dayHigh": 27.95,
-      "w52Low": 13.38,
+      "dayLow": 0,
+      "dayHigh": 23.25,
+      "w52Low": 0,
       "w52High": 40.03,
       "volume": 0,
       "marketTime": "2026-12-11T21:15:01.000Z",
@@ -14721,7 +14721,7 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -11.36% move (-7.8σ), lower-range spot, sentiment 42/100."
+        "driverLine": "Driven by -11.36% move (-7.8σ), upper-range spot, sentiment 42/100."
       },
       "support": [
         22.68,
@@ -15317,16 +15317,16 @@
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7110,
-      "prevClose": 7053,
-      "change": 57,
-      "changePct": 0.81,
+      "price": 7118,
+      "prevClose": 7068.75,
+      "change": 49.25,
+      "changePct": 0.7,
       "dayLow": 7090.25,
       "dayHigh": 7121.75,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 2140161,
-      "marketTime": "2026-12-14T04:52:55.000Z",
+      "volume": 59738,
+      "marketTime": "2026-12-14T07:03:14.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -15775,64 +15775,71 @@
           "high": 7128.75,
           "low": 6990.5,
           "close": 7068.75
+        },
+        {
+          "time": "2026-12-14",
+          "open": 7099,
+          "high": 7121.75,
+          "low": 7090.25,
+          "close": 7118
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 35,
-        "flat": 40,
-        "bearish": 25
+        "bullish": 38,
+        "flat": 39,
+        "bearish": 23
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 40,
-          "bearish": 25
+          "bullish": 38,
+          "flat": 39,
+          "bearish": 23
         },
         "regimeType": "FLAT",
-        "bullishProb": 35,
-        "flatProb": 40,
-        "bearishProb": 25,
+        "bullishProb": 38,
+        "flatProb": 39,
+        "bearishProb": 23,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 35% | Bearish: 25%",
-        "driverLine": "Driven by +0.81% move (0.6σ), upper-range spot, sentiment 42/100."
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 38% | Bearish: 23%",
+        "driverLine": "Driven by +0.70% move (0.5σ), upper-range spot, sentiment 42/100."
       },
       "support": [
-        7062.67,
+        7110,
         7033.5,
         6992
       ],
       "resistance": [
         7128.75,
         7216.75,
-        7277.5
+        7257.25
       ],
       "vol": {
         "vix": 23.25,
         "tradingDays": 252,
         "vol1dPct": 1.46,
         "vol1wPct": 3.27,
-        "move1d": 104.13,
-        "move1w": 232.85,
-        "bandLow": 7005.87,
-        "bandHigh": 7214.13,
-        "band2Low": 6901.73,
-        "band2High": 7318.27,
-        "bear": 7005.87,
-        "base": 7110,
-        "bull": 7214.13,
+        "move1d": 104.25,
+        "move1w": 233.11,
+        "bandLow": 7013.75,
+        "bandHigh": 7222.25,
+        "band2Low": 6909.5,
+        "band2High": 7326.5,
+        "bear": 7013.75,
+        "base": 7118,
+        "bull": 7222.25,
         "vol1dStr": "±1.46%",
-        "vol1dSub": "±$104.13",
+        "vol1dSub": "±$104.25",
         "vol1wStr": "±3.27%",
-        "vol1wSub": "±$232.85",
-        "volBandStr": "$7,005.87 – $7,214.13",
-        "volBand2Str": "$6,901.73 – $7,318.27",
-        "bearStr": "$7,005.87",
-        "baseStr": "$7,110.00",
-        "bullStr": "$7,214.13"
+        "vol1wSub": "±$233.11",
+        "volBandStr": "$7,013.75 – $7,222.25",
+        "volBand2Str": "$6,909.50 – $7,326.50",
+        "bearStr": "$7,013.75",
+        "baseStr": "$7,118.00",
+        "bullStr": "$7,222.25"
       },
       "drivers": [
         {
@@ -15854,16 +15861,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3723.5,
-      "prevClose": 3745.8,
-      "change": -22.3,
-      "changePct": -0.6,
-      "dayLow": 3721.3,
+      "price": 3737.1,
+      "prevClose": 3743.7,
+      "change": -6.6,
+      "changePct": -0.18,
+      "dayLow": 3720.7,
       "dayHigh": 3770.5,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 173549,
-      "marketTime": "2026-12-14T04:52:36.000Z",
+      "volume": 26198,
+      "marketTime": "2026-12-14T07:03:14.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -16312,38 +16319,45 @@
           "high": 3763.1,
           "low": 3662.3,
           "close": 3743.7
+        },
+        {
+          "time": "2026-12-14",
+          "open": 3756.3,
+          "high": 3770.5,
+          "low": 3720.7,
+          "close": 3737.1
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 28,
-        "bearish": 57
+        "bullish": 21,
+        "flat": 36,
+        "bearish": 43
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 28,
-          "bearish": 57
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
         "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 28,
-        "bearishProb": 57,
+        "bullishProb": 21,
+        "flatProb": 36,
+        "bearishProb": 43,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 57,
-        "secondaryText": "Flat: 28% | Bullish: 15%",
-        "driverLine": "Driven by -0.60% move (-0.4σ), lower-range spot, sentiment 41/100."
+        "primaryProb": 43,
+        "secondaryText": "Flat: 36% | Bullish: 21%",
+        "driverLine": "Driven by -0.18% move (-0.1σ), lower-range spot, sentiment 41/100."
       },
       "support": [
-        3716.77,
-        3662.9,
-        3634.6
+        3721.8,
+        3702.9,
+        3662.9
       ],
       "resistance": [
-        3731.3,
+        3742.77,
         3759.5,
         3803.6
       ],
@@ -16352,24 +16366,24 @@
         "tradingDays": 252,
         "vol1dPct": 1.46,
         "vol1wPct": 3.27,
-        "move1d": 54.53,
-        "move1w": 121.94,
-        "bandLow": 3668.97,
-        "bandHigh": 3778.03,
-        "band2Low": 3614.43,
-        "band2High": 3832.57,
-        "bear": 3668.97,
-        "base": 3723.5,
-        "bull": 3778.03,
+        "move1d": 54.73,
+        "move1w": 122.39,
+        "bandLow": 3682.37,
+        "bandHigh": 3791.83,
+        "band2Low": 3627.63,
+        "band2High": 3846.57,
+        "bear": 3682.37,
+        "base": 3737.1,
+        "bull": 3791.83,
         "vol1dStr": "±1.46%",
-        "vol1dSub": "±$54.53",
+        "vol1dSub": "±$54.73",
         "vol1wStr": "±3.27%",
-        "vol1wSub": "±$121.94",
-        "volBandStr": "$3,668.97 – $3,778.03",
-        "volBand2Str": "$3,614.43 – $3,832.57",
-        "bearStr": "$3,668.97",
-        "baseStr": "$3,723.50",
-        "bullStr": "$3,778.03"
+        "vol1wSub": "±$122.39",
+        "volBandStr": "$3,682.37 – $3,791.83",
+        "volBand2Str": "$3,627.63 – $3,846.57",
+        "bearStr": "$3,682.37",
+        "baseStr": "$3,737.10",
+        "bullStr": "$3,791.83"
       },
       "drivers": [
         {
@@ -16389,16 +16403,16 @@
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 83.89,
-      "prevClose": 90.18,
-      "change": -6.29,
-      "changePct": -6.97,
+      "price": 83.82,
+      "prevClose": 84.77,
+      "change": -0.95,
+      "changePct": -1.12,
       "dayLow": 82.59,
-      "dayHigh": 84.08,
+      "dayHigh": 84.09,
       "w52Low": 58.72,
       "w52High": 126.1,
-      "volume": 25055,
-      "marketTime": "2026-12-14T04:51:10.000Z",
+      "volume": 1775,
+      "marketTime": "2026-12-14T07:03:13.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -16847,38 +16861,45 @@
           "high": 89.53,
           "low": 83.74,
           "close": 84.77
+        },
+        {
+          "time": "2026-12-14",
+          "open": 83,
+          "high": 84.09,
+          "low": 82.59,
+          "close": 83.82
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 15,
-        "bearish": 70
+        "bullish": 18,
+        "flat": 33,
+        "bearish": 49
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 15,
-          "bearish": 70
+          "bullish": 18,
+          "flat": 33,
+          "bearish": 49
         },
         "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 15,
-        "bearishProb": 70,
+        "bullishProb": 18,
+        "flatProb": 33,
+        "bearishProb": 49,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -6.97% move (-4.8σ), upper-range spot, sentiment 41/100."
+        "primaryProb": 49,
+        "secondaryText": "Flat: 33% | Bullish: 18%",
+        "driverLine": "Driven by -1.12% move (-0.8σ), upper-range spot, sentiment 41/100."
       },
       "support": [
-        83.74,
-        82.63,
-        81.37
+        83.5,
+        82.59,
+        82.56
       ],
       "resistance": [
-        86.01,
+        84.09,
         89.53,
         90.85
       ],
@@ -16889,22 +16910,22 @@
         "vol1wPct": 3.27,
         "move1d": 1.23,
         "move1w": 2.75,
-        "bandLow": 82.66,
-        "bandHigh": 85.12,
-        "band2Low": 81.43,
-        "band2High": 86.35,
-        "bear": 82.66,
-        "base": 83.89,
-        "bull": 85.12,
+        "bandLow": 82.59,
+        "bandHigh": 85.05,
+        "band2Low": 81.36,
+        "band2High": 86.28,
+        "bear": 82.59,
+        "base": 83.82,
+        "bull": 85.05,
         "vol1dStr": "±1.46%",
         "vol1dSub": "±$1.23",
         "vol1wStr": "±3.27%",
         "vol1wSub": "±$2.75",
-        "volBandStr": "$82.66 – $85.12",
-        "volBand2Str": "$81.43 – $86.35",
-        "bearStr": "$82.66",
-        "baseStr": "$83.89",
-        "bullStr": "$85.12"
+        "volBandStr": "$82.59 – $85.05",
+        "volBand2Str": "$81.36 – $86.28",
+        "bearStr": "$82.59",
+        "baseStr": "$83.82",
+        "bullStr": "$85.05"
       },
       "drivers": [
         {
@@ -16924,16 +16945,16 @@
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 77.98,
-      "prevClose": 81.91,
-      "change": -3.93,
-      "changePct": -4.8,
-      "dayLow": 76.8,
-      "dayHigh": 78.1,
+      "price": 77.87,
+      "prevClose": 77.2,
+      "change": 0.67,
+      "changePct": 0.87,
+      "dayLow": 76.78,
+      "dayHigh": 78.14,
       "w52Low": 54.98,
       "w52High": 119.48,
-      "volume": 207821,
-      "marketTime": "2026-12-14T04:52:51.000Z",
+      "volume": 16956,
+      "marketTime": "2026-12-14T07:03:13.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -17382,38 +17403,45 @@
           "high": 81.39,
           "low": 75.68,
           "close": 77.2
+        },
+        {
+          "time": "2026-12-14",
+          "open": 76.81,
+          "high": 78.14,
+          "low": 76.78,
+          "close": 77.87
         }
       ],
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 15,
-        "bearish": 70
+        "bullish": 39,
+        "flat": 38,
+        "bearish": 23
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 15,
-          "bearish": 70
+          "bullish": 39,
+          "flat": 38,
+          "bearish": 23
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 15,
-        "bearishProb": 70,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 70,
-        "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Driven by -4.80% move (-3.3σ), upper-range spot, sentiment 41/100."
+        "regimeType": "BULLISH",
+        "bullishProb": 39,
+        "flatProb": 38,
+        "bearishProb": 23,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 39,
+        "secondaryText": "Flat: 38% | Bearish: 23%",
+        "driverLine": "Driven by +0.87% move (0.6σ), upper-range spot, sentiment 41/100."
       },
       "support": [
-        75.68,
-        76.81,
-        75.64
+        77.6,
+        76.78,
+        75.68
       ],
       "resistance": [
-        78.09,
+        78.14,
         81.39,
         82.13
       ],
@@ -17424,22 +17452,22 @@
         "vol1wPct": 3.27,
         "move1d": 1.14,
         "move1w": 2.55,
-        "bandLow": 76.84,
-        "bandHigh": 79.12,
-        "band2Low": 75.7,
-        "band2High": 80.26,
-        "bear": 76.84,
-        "base": 77.98,
-        "bull": 79.12,
+        "bandLow": 76.73,
+        "bandHigh": 79.01,
+        "band2Low": 75.59,
+        "band2High": 80.15,
+        "bear": 76.73,
+        "base": 77.87,
+        "bull": 79.01,
         "vol1dStr": "±1.46%",
         "vol1dSub": "±$1.14",
         "vol1wStr": "±3.27%",
         "vol1wSub": "±$2.55",
-        "volBandStr": "$76.84 – $79.12",
-        "volBand2Str": "$75.70 – $80.26",
-        "bearStr": "$76.84",
-        "baseStr": "$77.98",
-        "bullStr": "$79.12"
+        "volBandStr": "$76.73 – $79.01",
+        "volBand2Str": "$75.59 – $80.15",
+        "bearStr": "$76.73",
+        "baseStr": "$77.87",
+        "bullStr": "$79.01"
       },
       "drivers": [
         {
@@ -17459,16 +17487,16 @@
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 43.37,
-      "prevClose": 43.9,
-      "change": -0.53,
-      "changePct": -1.21,
-      "dayLow": 43.34,
+      "price": 43.48,
+      "prevClose": 43.29,
+      "change": 0.19,
+      "changePct": 0.44,
+      "dayLow": 43.19,
       "dayHigh": 44.34,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 184,
-      "marketTime": "2026-12-14T04:51:33.000Z",
+      "volume": 7122,
+      "marketTime": "2026-12-14T07:03:14.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -17917,40 +17945,47 @@
           "high": 43.49,
           "low": 42.24,
           "close": 43.29
+        },
+        {
+          "time": "2026-12-14",
+          "open": 44.08,
+          "high": 44.33,
+          "low": 43.19,
+          "close": 43.48
         }
       ],
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 20,
-        "bearish": 65
+        "bullish": 25,
+        "flat": 41,
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 20,
-          "bearish": 65
+          "bullish": 25,
+          "flat": 41,
+          "bearish": 34
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 20,
-        "bearishProb": 65,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 65,
-        "secondaryText": "Flat: 20% | Bullish: 15%",
-        "driverLine": "Driven by -1.21% move (-0.8σ), lower-range spot, sentiment 41/100."
+        "regimeType": "FLAT",
+        "bullishProb": 25,
+        "flatProb": 41,
+        "bearishProb": 34,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 25% | Bearish: 34%",
+        "driverLine": "Driven by +0.44% move (0.3σ), lower-range spot, sentiment 41/100."
       },
       "support": [
-        43.01,
+        43.19,
         42.81,
         42.5
       ],
       "resistance": [
-        43.49,
-        43.96,
-        44.22
+        43.67,
+        43.94,
+        44.3
       ],
       "vol": {
         "vix": 23.25,
@@ -17959,22 +17994,22 @@
         "vol1wPct": 3.27,
         "move1d": 0.64,
         "move1w": 1.42,
-        "bandLow": 42.73,
-        "bandHigh": 44.01,
-        "band2Low": 42.1,
-        "band2High": 44.64,
-        "bear": 42.73,
-        "base": 43.37,
-        "bull": 44.01,
+        "bandLow": 42.84,
+        "bandHigh": 44.12,
+        "band2Low": 42.21,
+        "band2High": 44.75,
+        "bear": 42.84,
+        "base": 43.48,
+        "bull": 44.12,
         "vol1dStr": "±1.46%",
         "vol1dSub": "±$0.64",
         "vol1wStr": "±3.27%",
         "vol1wSub": "±$1.42",
-        "volBandStr": "$42.73 – $44.01",
-        "volBand2Str": "$42.10 – $44.64",
-        "bearStr": "$42.73",
-        "baseStr": "$43.37",
-        "bullStr": "$44.01"
+        "volBandStr": "$42.84 – $44.12",
+        "volBand2Str": "$42.21 – $44.75",
+        "bearStr": "$42.84",
+        "baseStr": "$43.48",
+        "bullStr": "$44.12"
       },
       "drivers": [
         {
@@ -17994,16 +18029,16 @@
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 3.91,
-      "prevClose": 3.974,
-      "change": -0.064,
-      "changePct": -1.61,
+      "price": 3.918,
+      "prevClose": 3.971,
+      "change": -0.053,
+      "changePct": -1.33,
       "dayLow": 3.864,
-      "dayHigh": 3.934,
+      "dayHigh": 3.973,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 323839,
-      "marketTime": "2026-12-14T04:52:48.000Z",
+      "volume": 15635,
+      "marketTime": "2026-12-14T07:03:12.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -18452,38 +18487,45 @@
           "high": 4.1,
           "low": 3.898,
           "close": 3.971
+        },
+        {
+          "time": "2026-12-14",
+          "open": 3.906,
+          "high": 3.973,
+          "low": 3.864,
+          "close": 3.918
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 25,
-        "bearish": 60
+        "flat": 26,
+        "bearish": 59
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 25,
-          "bearish": 60
+          "flat": 26,
+          "bearish": 59
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 25,
-        "bearishProb": 60,
+        "flatProb": 26,
+        "bearishProb": 59,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 60,
-        "secondaryText": "Flat: 25% | Bullish: 15%",
-        "driverLine": "Driven by -1.61% move (-1.1σ), upper-range spot, sentiment 41/100."
+        "primaryProb": 59,
+        "secondaryText": "Flat: 26% | Bullish: 15%",
+        "driverLine": "Driven by -1.33% move (-0.9σ), mid-range spot, sentiment 41/100."
       },
       "support": [
         3.898,
-        3.596,
-        3.552
+        3.864,
+        3.596
       ],
       "resistance": [
-        3.99,
+        3.973,
         4.039,
         4.1
       ],
@@ -18494,22 +18536,22 @@
         "vol1wPct": 3.27,
         "move1d": 0.057,
         "move1w": 0.128,
-        "bandLow": 3.853,
-        "bandHigh": 3.967,
-        "band2Low": 3.795,
-        "band2High": 4.025,
-        "bear": 3.853,
-        "base": 3.91,
-        "bull": 3.967,
+        "bandLow": 3.861,
+        "bandHigh": 3.975,
+        "band2Low": 3.803,
+        "band2High": 4.033,
+        "bear": 3.861,
+        "base": 3.918,
+        "bull": 3.975,
         "vol1dStr": "±1.46%",
         "vol1dSub": "±$0.057",
         "vol1wStr": "±3.27%",
         "vol1wSub": "±$0.128",
-        "volBandStr": "$3.853 – $3.967",
-        "volBand2Str": "$3.795 – $4.025",
-        "bearStr": "$3.853",
-        "baseStr": "$3.910",
-        "bullStr": "$3.967"
+        "volBandStr": "$3.861 – $3.975",
+        "volBand2Str": "$3.803 – $4.033",
+        "bearStr": "$3.861",
+        "baseStr": "$3.918",
+        "bullStr": "$3.975"
       },
       "drivers": [
         {
@@ -18529,16 +18571,16 @@
     "COPPER": {
       "symbol": "HG=F",
       "currency": "USD",
-      "price": 5.43,
-      "prevClose": 5.47,
-      "change": -0.04,
-      "changePct": -0.82,
-      "dayLow": 5.42,
-      "dayHigh": 5.51,
+      "price": 5.42,
+      "prevClose": 5.39,
+      "change": 0.03,
+      "changePct": 0.52,
+      "dayLow": 5.38,
+      "dayHigh": 5.52,
       "w52Low": 5.27,
       "w52High": 6.83,
-      "volume": 860,
-      "marketTime": "2026-12-14T04:52:43.000Z",
+      "volume": 7831,
+      "marketTime": "2026-12-14T07:03:12.000Z",
       "candles": [
         {
           "time": "2026-09-14",
@@ -18987,40 +19029,47 @@
           "high": 5.47,
           "low": 5.39,
           "close": 5.39
+        },
+        {
+          "time": "2026-12-14",
+          "open": 5.49,
+          "high": 5.52,
+          "low": 5.38,
+          "close": 5.42
         }
       ],
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 15,
-        "flat": 27,
-        "bearish": 58
+        "bullish": 26,
+        "flat": 42,
+        "bearish": 32
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 15,
-          "flat": 27,
-          "bearish": 58
+          "bullish": 26,
+          "flat": 42,
+          "bearish": 32
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 15,
-        "flatProb": 27,
-        "bearishProb": 58,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 58,
-        "secondaryText": "Flat: 27% | Bullish: 15%",
-        "driverLine": "Driven by -0.82% move (-0.6σ), lower-range spot, sentiment 41/100."
+        "regimeType": "FLAT",
+        "bullishProb": 26,
+        "flatProb": 42,
+        "bearishProb": 32,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 42,
+        "secondaryText": "Bullish: 26% | Bearish: 32%",
+        "driverLine": "Driven by +0.52% move (0.4σ), lower-range spot, sentiment 41/100."
       },
       "support": [
-        5.42,
         5.39,
-        5.36
+        5.36,
+        5.3
       ],
       "resistance": [
+        5.44,
         5.47,
-        5.55,
-        5.58
+        5.52
       ],
       "vol": {
         "vix": 23.25,
@@ -19029,22 +19078,22 @@
         "vol1wPct": 3.27,
         "move1d": 0.08,
         "move1w": 0.18,
-        "bandLow": 5.35,
-        "bandHigh": 5.51,
-        "band2Low": 5.27,
-        "band2High": 5.59,
-        "bear": 5.35,
-        "base": 5.43,
-        "bull": 5.51,
+        "bandLow": 5.34,
+        "bandHigh": 5.5,
+        "band2Low": 5.26,
+        "band2High": 5.58,
+        "bear": 5.34,
+        "base": 5.42,
+        "bull": 5.5,
         "vol1dStr": "±1.46%",
         "vol1dSub": "±$0.08",
         "vol1wStr": "±3.27%",
         "vol1wSub": "±$0.18",
-        "volBandStr": "$5.35 – $5.51",
-        "volBand2Str": "$5.27 – $5.59",
-        "bearStr": "$5.35",
-        "baseStr": "$5.43",
-        "bullStr": "$5.51"
+        "volBandStr": "$5.34 – $5.50",
+        "volBand2Str": "$5.26 – $5.58",
+        "bearStr": "$5.34",
+        "baseStr": "$5.42",
+        "bullStr": "$5.50"
       },
       "drivers": [
         {
@@ -19067,18 +19116,11 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 47336,
-        "changePct": -2.32,
-        "marketCap": 952833810119.8164,
-        "volume24h": 18618342292.06492,
+        "price": 47529,
+        "changePct": -1.85,
+        "marketCap": 956545810258.36,
+        "volume24h": 18111928688.118343,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 78162.48,
-            "high": 78242.55,
-            "low": 74944.59,
-            "close": 75612.51
-          },
           {
             "time": "2026-09-16",
             "open": 75611.8,
@@ -19696,75 +19738,86 @@
             "close": 47602.06
           },
           {
+            "time": "2026-12-13",
+            "open": 47602.06,
+            "high": 48661.1,
+            "low": 47433.18,
+            "close": 47585.77
+          },
+          {
             "time": "2026-12-14",
             "open": 47582.46,
             "high": 47920.72,
             "low": 47140.35,
-            "close": 47300.03
+            "close": 47501.86
           }
         ],
         "dayLow": 47140.35,
         "dayHigh": 47920.72,
         "w52Low": 40863.93,
         "w52High": 97860.6,
-        "marketTime": "2026-12-14T05:02:54.000Z",
+        "marketTime": "2026-12-14T07:13:10.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
-          "bullish": 17,
-          "flat": 31,
-          "bearish": 52
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 17,
-            "flat": 31,
-            "bearish": 52
+            "bullish": 21,
+            "flat": 36,
+            "bearish": 43
           },
           "regimeType": "BEARISH",
-          "bullishProb": 17,
-          "flatProb": 31,
-          "bearishProb": 52,
+          "bullishProb": 21,
+          "flatProb": 36,
+          "bearishProb": 43,
           "primaryRegime": "BEARISH",
           "primaryLabel": "Bearish",
-          "primaryProb": 52,
-          "secondaryText": "Flat: 31% | Bullish: 17%",
-          "driverLine": "Driven by -2.32% move (-0.8σ), lower-range spot, sentiment 6/100."
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bullish: 21%",
+          "driverLine": "Driven by -1.85% move (-0.6σ), mid-range spot, sentiment 6/100."
         },
         "support": [
+          47433.18,
           47140.35,
-          46915.13,
-          46658.89
+          46915.13
         ],
         "resistance": [
-          47395.79,
           47920.72,
-          48131.64
+          48131.64,
+          48661.1
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1362.72,
-          "move1w": 3605.43,
-          "bandLow": 45973.28,
-          "bandHigh": 48698.72,
-          "band2Low": 44610.55,
-          "band2High": 50061.45,
-          "bear": 45973.28,
-          "base": 47336,
-          "bull": 48698.72,
+          "move1d": 1368.28,
+          "move1w": 3620.13,
+          "bandLow": 46160.72,
+          "bandHigh": 48897.28,
+          "band2Low": 44792.44,
+          "band2High": 50265.56,
+          "bear": 46160.72,
+          "base": 47529,
+          "bull": 48897.28,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,362.72",
+          "vol1dSub": "±$1,368.28",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,605.43",
-          "volBandStr": "$45,973.28 – $48,698.72",
-          "volBand2Str": "$44,610.55 – $50,061.45",
-          "bearStr": "$45,973.28",
-          "baseStr": "$47,336.00",
-          "bullStr": "$48,698.72"
+          "vol1wSub": "±$3,620.13",
+          "volBandStr": "$46,160.72 – $48,897.28",
+          "volBand2Str": "$44,792.44 – $50,265.56",
+          "bearStr": "$46,160.72",
+          "baseStr": "$47,529.00",
+          "bullStr": "$48,897.28"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -19772,28 +19825,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1474.16,
-        "changePct": -0.8,
-        "marketCap": 180324082627.35645,
-        "volume24h": 7884977906.112512,
+        "price": 1486.22,
+        "changePct": -0.14,
+        "marketCap": 181768824311.68695,
+        "volume24h": 7436037287.701708,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 2514.36,
-            "high": 2519.32,
-            "low": 2357.96,
-            "close": 2399.09
-          },
           {
             "time": "2026-09-16",
             "open": 2399.06,
@@ -20411,75 +20453,86 @@
             "close": 1457.71
           },
           {
+            "time": "2026-12-13",
+            "open": 1457.71,
+            "high": 1495.27,
+            "low": 1457.45,
+            "close": 1469.53
+          },
+          {
             "time": "2026-12-14",
             "open": 1469.4,
-            "high": 1483.61,
+            "high": 1487.25,
             "low": 1458.33,
-            "close": 1473.29
+            "close": 1485.74
           }
         ],
         "dayLow": 1458.33,
-        "dayHigh": 1483.61,
+        "dayHigh": 1487.25,
         "w52Low": 1245.52,
         "w52High": 3397.9,
-        "marketTime": "2026-12-14T05:02:53.000Z",
+        "marketTime": "2026-12-14T07:13:09.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 43,
-          "bearish": 31
+          "bullish": 36,
+          "flat": 40,
+          "bearish": 24
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 26,
-            "flat": 43,
-            "bearish": 31
+            "bullish": 36,
+            "flat": 40,
+            "bearish": 24
           },
           "regimeType": "FLAT",
-          "bullishProb": 26,
-          "flatProb": 43,
-          "bearishProb": 31,
+          "bullishProb": 36,
+          "flatProb": 40,
+          "bearishProb": 24,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 26% | Bearish: 31%",
-          "driverLine": "Driven by -0.80% move (-0.3σ), upper-range spot, sentiment 6/100."
+          "primaryProb": 40,
+          "secondaryText": "Bullish: 36% | Bearish: 24%",
+          "driverLine": "Driven by -0.14% move (-0.0σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          1471.74,
+          1480.21,
           1458.33,
           1448.61
         ],
         "resistance": [
-          1477.4,
-          1483.61,
-          1510.21
+          1495.27,
+          1510.21,
+          1516.71
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 42.44,
-          "move1w": 112.28,
-          "bandLow": 1431.72,
-          "bandHigh": 1516.6,
-          "band2Low": 1389.28,
-          "band2High": 1559.04,
-          "bear": 1431.72,
-          "base": 1474.16,
-          "bull": 1516.6,
+          "move1d": 42.79,
+          "move1w": 113.2,
+          "bandLow": 1443.43,
+          "bandHigh": 1529.01,
+          "band2Low": 1400.65,
+          "band2High": 1571.79,
+          "bear": 1443.43,
+          "base": 1486.22,
+          "bull": 1529.01,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$42.44",
+          "vol1dSub": "±$42.79",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$112.28",
-          "volBandStr": "$1,431.72 – $1,516.60",
-          "volBand2Str": "$1,389.28 – $1,559.04",
-          "bearStr": "$1,431.72",
-          "baseStr": "$1,474.16",
-          "bullStr": "$1,516.60"
+          "vol1wSub": "±$113.20",
+          "volBandStr": "$1,443.43 – $1,529.01",
+          "volBand2Str": "$1,400.65 – $1,571.79",
+          "bearStr": "$1,443.43",
+          "baseStr": "$1,486.22",
+          "bullStr": "$1,529.01"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -20487,28 +20540,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 57.96,
-        "changePct": -0.8,
-        "marketCap": 34454636235.23496,
-        "volume24h": 1685484772.2037075,
+        "price": 58.06,
+        "changePct": 0.02,
+        "marketCap": 34507656925.92343,
+        "volume24h": 1667410509.5120006,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 102.5,
-            "high": 102.74,
-            "low": 96.39,
-            "close": 96.89
-          },
           {
             "time": "2026-09-16",
             "open": 96.89,
@@ -21126,48 +21168,55 @@
             "close": 57.09
           },
           {
+            "time": "2026-12-13",
+            "open": 57.09,
+            "high": 58.47,
+            "low": 57.07,
+            "close": 57.47
+          },
+          {
             "time": "2026-12-14",
             "open": 57.47,
-            "high": 57.94,
+            "high": 58.15,
             "low": 56.93,
-            "close": 57.88
+            "close": 58.05
           }
         ],
         "dayLow": 56.93,
-        "dayHigh": 57.96,
+        "dayHigh": 58.15,
         "w52Low": 53.33,
         "w52High": 148.22,
-        "marketTime": "2026-12-14T05:02:55.000Z",
+        "marketTime": "2026-12-14T07:13:09.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 32,
-          "flat": 42,
-          "bearish": 26
+          "bullish": 37,
+          "flat": 39,
+          "bearish": 24
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 32,
-            "flat": 42,
-            "bearish": 26
+            "bullish": 37,
+            "flat": 39,
+            "bearish": 24
           },
           "regimeType": "FLAT",
-          "bullishProb": 32,
-          "flatProb": 42,
-          "bearishProb": 26,
+          "bullishProb": 37,
+          "flatProb": 39,
+          "bearishProb": 24,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 32% | Bearish: 26%",
-          "driverLine": "Driven by -0.80% move (-0.3σ), upper-range spot, sentiment 6/100."
+          "primaryProb": 39,
+          "secondaryText": "Bullish: 37% | Bearish: 24%",
+          "driverLine": "Driven by +0.02% move (0.0σ), upper-range spot, sentiment 6/100."
         },
         "support": [
           57.83,
-          57.58,
-          56.94
+          57.07,
+          56.51
         ],
         "resistance": [
-          58.28,
-          58.67,
+          58.15,
+          58.47,
           61.06
         ],
         "vol": {
@@ -21176,25 +21225,29 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 1.67,
-          "move1w": 4.41,
-          "bandLow": 56.29,
-          "bandHigh": 59.63,
-          "band2Low": 54.62,
-          "band2High": 61.3,
-          "bear": 56.29,
-          "base": 57.96,
-          "bull": 59.63,
+          "move1w": 4.42,
+          "bandLow": 56.39,
+          "bandHigh": 59.73,
+          "band2Low": 54.72,
+          "band2High": 61.4,
+          "bear": 56.39,
+          "base": 58.06,
+          "bull": 59.73,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$1.67",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$4.41",
-          "volBandStr": "$56.29 – $59.63",
-          "volBand2Str": "$54.62 – $61.30",
-          "bearStr": "$56.29",
-          "baseStr": "$57.96",
-          "bullStr": "$59.63"
+          "vol1wSub": "±$4.42",
+          "volBandStr": "$56.39 – $59.73",
+          "volBand2Str": "$54.72 – $61.40",
+          "bearStr": "$56.39",
+          "baseStr": "$58.06",
+          "bullStr": "$59.73"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -21202,28 +21255,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 445.74,
-        "changePct": -2.49,
-        "marketCap": 58628421457.13717,
-        "volume24h": 390900903.7981874,
+        "price": 447.68,
+        "changePct": -1.81,
+        "marketCap": 58870907286.46035,
+        "volume24h": 385317143.4799342,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 720.23,
-            "high": 723.87,
-            "low": 709.25,
-            "close": 712.16
-          },
           {
             "time": "2026-09-16",
             "open": 712.16,
@@ -21841,75 +21883,86 @@
             "close": 449.64
           },
           {
+            "time": "2026-12-13",
+            "open": 449.64,
+            "high": 457.17,
+            "low": 448.08,
+            "close": 449.51
+          },
+          {
             "time": "2026-12-14",
             "open": 449.51,
             "high": 451.71,
             "low": 444.19,
-            "close": 445.5
+            "close": 447.72
           }
         ],
         "dayLow": 444.19,
         "dayHigh": 451.71,
         "w52Low": 407.59,
         "w52High": 954.86,
-        "marketTime": "2026-12-14T05:02:47.000Z",
+        "marketTime": "2026-12-14T07:13:06.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
-          "bullish": 16,
-          "flat": 29,
-          "bearish": 55
+          "bullish": 21,
+          "flat": 36,
+          "bearish": 43
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 16,
-            "flat": 29,
-            "bearish": 55
+            "bullish": 21,
+            "flat": 36,
+            "bearish": 43
           },
           "regimeType": "BEARISH",
-          "bullishProb": 16,
-          "flatProb": 29,
-          "bearishProb": 55,
+          "bullishProb": 21,
+          "flatProb": 36,
+          "bearishProb": 43,
           "primaryRegime": "BEARISH",
           "primaryLabel": "Bearish",
-          "primaryProb": 55,
-          "secondaryText": "Flat: 29% | Bullish: 16%",
-          "driverLine": "Driven by -2.49% move (-0.9σ), lower-range spot, sentiment 6/100."
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bullish: 21%",
+          "driverLine": "Driven by -1.81% move (-0.6σ), mid-range spot, sentiment 6/100."
         },
         "support": [
+          446.06,
           444.19,
-          440.24,
-          436.95
+          440.24
         ],
         "resistance": [
-          447.13,
           451.71,
-          457.98
+          457.17,
+          463.83
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 12.83,
-          "move1w": 33.95,
-          "bandLow": 432.91,
-          "bandHigh": 458.57,
-          "band2Low": 420.08,
-          "band2High": 471.4,
-          "bear": 432.91,
-          "base": 445.74,
-          "bull": 458.57,
+          "move1d": 12.89,
+          "move1w": 34.1,
+          "bandLow": 434.79,
+          "bandHigh": 460.57,
+          "band2Low": 421.9,
+          "band2High": 473.46,
+          "bear": 434.79,
+          "base": 447.68,
+          "bull": 460.57,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$12.83",
+          "vol1dSub": "±$12.89",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$33.95",
-          "volBandStr": "$432.91 – $458.57",
-          "volBand2Str": "$420.08 – $471.40",
-          "bearStr": "$432.91",
-          "baseStr": "$445.74",
-          "bullStr": "$458.57"
+          "vol1wSub": "±$34.10",
+          "volBandStr": "$434.79 – $460.57",
+          "volBand2Str": "$421.90 – $473.46",
+          "bearStr": "$434.79",
+          "baseStr": "$447.68",
+          "bullStr": "$460.57"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -21917,28 +21970,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7854,
-        "changePct": -0.59,
-        "marketCap": 50073042815.327965,
-        "volume24h": 772727878.3272189,
+        "price": 0.7865,
+        "changePct": -0.46,
+        "marketCap": 50136279419.430244,
+        "volume24h": 727347668.3475331,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 1.421,
-            "high": 1.4449,
-            "low": 1.2669,
-            "close": 1.2847
-          },
           {
             "time": "2026-09-16",
             "open": 1.2847,
@@ -22556,44 +22598,51 @@
             "close": 0.7775
           },
           {
+            "time": "2026-12-13",
+            "open": 0.7775,
+            "high": 0.793,
+            "low": 0.7772,
+            "close": 0.7859
+          },
+          {
             "time": "2026-12-14",
             "open": 0.7859,
             "high": 0.7921,
             "low": 0.7802,
-            "close": 0.7842
+            "close": 0.7863
           }
         ],
         "dayLow": 0.7802,
         "dayHigh": 0.7921,
         "w52Low": 0.6843,
         "w52High": 2.4103,
-        "marketTime": "2026-12-14T05:02:57.000Z",
+        "marketTime": "2026-12-14T07:13:07.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 41,
-          "bearish": 33
+          "bullish": 27,
+          "flat": 43,
+          "bearish": 30
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 26,
-            "flat": 41,
-            "bearish": 33
+            "bullish": 27,
+            "flat": 43,
+            "bearish": 30
           },
           "regimeType": "FLAT",
-          "bullishProb": 26,
-          "flatProb": 41,
-          "bearishProb": 33,
+          "bullishProb": 27,
+          "flatProb": 43,
+          "bearishProb": 30,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 26% | Bearish: 33%",
-          "driverLine": "Driven by -0.59% move (-0.2σ), mid-range spot, sentiment 6/100."
+          "primaryProb": 43,
+          "secondaryText": "Bullish: 27% | Bearish: 30%",
+          "driverLine": "Driven by -0.46% move (-0.2σ), mid-range spot, sentiment 6/100."
         },
         "support": [
           0.783,
-          0.7736,
-          0.7645
+          0.7772,
+          0.7736
         ],
         "resistance": [
           0.7873,
@@ -22606,25 +22655,29 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 0.0226,
-          "move1w": 0.0598,
-          "bandLow": 0.7628,
-          "bandHigh": 0.808,
-          "band2Low": 0.7402,
-          "band2High": 0.8306,
-          "bear": 0.7628,
-          "base": 0.7854,
-          "bull": 0.808,
+          "move1w": 0.0599,
+          "bandLow": 0.7639,
+          "bandHigh": 0.8091,
+          "band2Low": 0.7412,
+          "band2High": 0.8318,
+          "bear": 0.7639,
+          "base": 0.7865,
+          "bull": 0.8091,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0226",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0598",
-          "volBandStr": "$0.7628 – $0.8080",
-          "volBand2Str": "$0.7402 – $0.8306",
-          "bearStr": "$0.7628",
-          "baseStr": "$0.7854",
-          "bullStr": "$0.8080"
+          "vol1wSub": "±$0.0599",
+          "volBandStr": "$0.7639 – $0.8091",
+          "volBand2Str": "$0.7412 – $0.8318",
+          "bearStr": "$0.7639",
+          "baseStr": "$0.7865",
+          "bullStr": "$0.8091"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -22632,28 +22685,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0482,
-        "changePct": -1.07,
-        "marketCap": 7575084769.94164,
-        "volume24h": 331522003.83244056,
+        "price": 0.0481,
+        "changePct": -1.31,
+        "marketCap": 7563261405.966116,
+        "volume24h": 312016300.28447056,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 0.0836,
-            "high": 0.0839,
-            "low": 0.079,
-            "close": 0.0801
-          },
           {
             "time": "2026-09-16",
             "open": 0.0801,
@@ -23271,6 +23313,13 @@
             "close": 0.0475
           },
           {
+            "time": "2026-12-13",
+            "open": 0.0475,
+            "high": 0.0491,
+            "low": 0.0475,
+            "close": 0.0479
+          },
+          {
             "time": "2026-12-14",
             "open": 0.0479,
             "high": 0.0484,
@@ -23282,38 +23331,38 @@
         "dayHigh": 0.0484,
         "w52Low": 0.0418,
         "w52High": 0.1561,
-        "marketTime": "2026-12-14T05:02:57.000Z",
+        "marketTime": "2026-12-14T07:13:12.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 42,
-          "bearish": 32
+          "bullish": 24,
+          "flat": 40,
+          "bearish": 36
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 26,
-            "flat": 42,
-            "bearish": 32
+            "bullish": 24,
+            "flat": 40,
+            "bearish": 36
           },
           "regimeType": "FLAT",
-          "bullishProb": 26,
-          "flatProb": 42,
-          "bearishProb": 32,
+          "bullishProb": 24,
+          "flatProb": 40,
+          "bearishProb": 36,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 26% | Bearish: 32%",
-          "driverLine": "Driven by -1.07% move (-0.4σ), upper-range spot, sentiment 6/100."
+          "primaryProb": 40,
+          "secondaryText": "Bullish: 24% | Bearish: 36%",
+          "driverLine": "Driven by -1.31% move (-0.5σ), mid-range spot, sentiment 6/100."
         },
         "support": [
-          0.0481,
           0.0479,
-          0.0477
+          0.0477,
+          0.0475
         ],
         "resistance": [
           0.0484,
-          0.0493,
-          0.0498
+          0.0491,
+          0.0493
         ],
         "vol": {
           "vix": 55,
@@ -23322,24 +23371,28 @@
           "vol1wPct": 7.62,
           "move1d": 0.0014,
           "move1w": 0.0037,
-          "bandLow": 0.0468,
-          "bandHigh": 0.0496,
-          "band2Low": 0.0454,
-          "band2High": 0.051,
-          "bear": 0.0468,
-          "base": 0.0482,
-          "bull": 0.0496,
+          "bandLow": 0.0467,
+          "bandHigh": 0.0495,
+          "band2Low": 0.0453,
+          "band2High": 0.0509,
+          "bear": 0.0467,
+          "base": 0.0481,
+          "bull": 0.0495,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0014",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0037",
-          "volBandStr": "$0.0468 – $0.0496",
-          "volBand2Str": "$0.0454 – $0.0510",
-          "bearStr": "$0.0468",
-          "baseStr": "$0.0482",
-          "bullStr": "$0.0496"
+          "volBandStr": "$0.0467 – $0.0495",
+          "volBand2Str": "$0.0453 – $0.0509",
+          "bearStr": "$0.0467",
+          "baseStr": "$0.0481",
+          "bullStr": "$0.0495"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -23347,28 +23400,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1251,
-        "changePct": 0.03,
-        "marketCap": 4706056876.826822,
-        "volume24h": 123074955.25520307,
+        "price": 0.1253,
+        "changePct": 0.25,
+        "marketCap": 4714607961.435023,
+        "volume24h": 125646609.53283934,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 0.2086,
-            "high": 0.2086,
-            "low": 0.1937,
-            "close": 0.1954
-          },
           {
             "time": "2026-09-16",
             "open": 0.1954,
@@ -23986,49 +24028,56 @@
             "close": 0.1234
           },
           {
+            "time": "2026-12-13",
+            "open": 0.1234,
+            "high": 0.1257,
+            "low": 0.123,
+            "close": 0.1237
+          },
+          {
             "time": "2026-12-14",
             "open": 0.1237,
             "high": 0.1263,
             "low": 0.1237,
-            "close": 0.125
+            "close": 0.1253
           }
         ],
         "dayLow": 0.1237,
         "dayHigh": 0.1263,
         "w52Low": 0.1137,
         "w52High": 0.4357,
-        "marketTime": "2026-12-14T05:02:57.000Z",
+        "marketTime": "2026-12-14T07:13:12.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 43,
-          "bearish": 27
+          "bullish": 33,
+          "flat": 41,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 30,
-            "flat": 43,
-            "bearish": 27
+            "bullish": 33,
+            "flat": 41,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 30,
-          "flatProb": 43,
-          "bearishProb": 27,
+          "bullishProb": 33,
+          "flatProb": 41,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 30% | Bearish: 27%",
-          "driverLine": "Driven by +0.03% move (0.0σ), mid-range spot, sentiment 6/100."
+          "primaryProb": 41,
+          "secondaryText": "Bullish: 33% | Bearish: 26%",
+          "driverLine": "Driven by +0.25% move (0.1σ), mid-range spot, sentiment 6/100."
         },
         "support": [
+          0.1251,
           0.1239,
-          0.1228,
-          0.1213
+          0.123
         ],
         "resistance": [
+          0.1257,
           0.1263,
-          0.1308,
-          0.1321
+          0.1308
         ],
         "vol": {
           "vix": 55,
@@ -24037,24 +24086,28 @@
           "vol1wPct": 7.62,
           "move1d": 0.0036,
           "move1w": 0.0095,
-          "bandLow": 0.1215,
-          "bandHigh": 0.1287,
-          "band2Low": 0.1179,
-          "band2High": 0.1323,
-          "bear": 0.1215,
-          "base": 0.1251,
-          "bull": 0.1287,
+          "bandLow": 0.1217,
+          "bandHigh": 0.1289,
+          "band2Low": 0.1181,
+          "band2High": 0.1325,
+          "bear": 0.1217,
+          "base": 0.1253,
+          "bull": 0.1289,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0036",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0095",
-          "volBandStr": "$0.1215 – $0.1287",
-          "volBand2Str": "$0.1179 – $0.1323",
-          "bearStr": "$0.1215",
-          "baseStr": "$0.1251",
-          "bullStr": "$0.1287"
+          "volBandStr": "$0.1217 – $0.1289",
+          "volBand2Str": "$0.1181 – $0.1325",
+          "bearStr": "$0.1217",
+          "baseStr": "$0.1253",
+          "bullStr": "$0.1289"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -24062,28 +24115,17 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       },
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.28,
-        "changePct": 0.02,
-        "marketCap": 5582746903.252184,
-        "volume24h": 96134971.2249487,
+        "price": 7.32,
+        "changePct": 0.92,
+        "marketCap": 5613847519.751237,
+        "volume24h": 92788741.67315264,
         "candles": [
-          {
-            "time": "2026-09-15",
-            "open": 11.51,
-            "high": 11.62,
-            "low": 10.83,
-            "close": 10.89
-          },
           {
             "time": "2026-09-16",
             "open": 10.89,
@@ -24701,47 +24743,54 @@
             "close": 7.13
           },
           {
+            "time": "2026-12-13",
+            "open": 7.13,
+            "high": 7.28,
+            "low": 7.13,
+            "close": 7.21
+          },
+          {
             "time": "2026-12-14",
             "open": 7.21,
-            "high": 7.31,
+            "high": 7.34,
             "low": 7.17,
-            "close": 7.27
+            "close": 7.32
           }
         ],
         "dayLow": 7.17,
-        "dayHigh": 7.31,
+        "dayHigh": 7.34,
         "w52Low": 6.91,
         "w52High": 15.74,
-        "marketTime": "2026-12-14T05:02:57.000Z",
-        "regimeType": "FLAT",
+        "marketTime": "2026-12-14T07:13:12.000Z",
+        "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 34,
-          "flat": 41,
-          "bearish": 25
+          "bullish": 43,
+          "flat": 36,
+          "bearish": 21
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 34,
-            "flat": 41,
-            "bearish": 25
+            "bullish": 43,
+            "flat": 36,
+            "bearish": 21
           },
-          "regimeType": "FLAT",
-          "bullishProb": 34,
-          "flatProb": 41,
-          "bearishProb": 25,
-          "primaryRegime": "FLAT",
-          "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 34% | Bearish: 25%",
-          "driverLine": "Driven by +0.02% move (0.0σ), upper-range spot, sentiment 6/100."
+          "regimeType": "BULLISH",
+          "bullishProb": 43,
+          "flatProb": 36,
+          "bearishProb": 21,
+          "primaryRegime": "BULLISH",
+          "primaryLabel": "Bullish",
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bearish: 21%",
+          "driverLine": "Driven by +0.92% move (0.3σ), upper-range spot, sentiment 6/100."
         },
         "support": [
-          7.27,
+          7.2767,
           7.17,
-          7.12
+          7.13
         ],
         "resistance": [
-          7.31,
+          7.34,
           7.56,
           7.62
         ],
@@ -24750,26 +24799,30 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2096,
-          "move1w": 0.5545,
-          "bandLow": 7.0704,
-          "bandHigh": 7.4896,
-          "band2Low": 6.8608,
-          "band2High": 7.6992,
-          "bear": 7.0704,
-          "base": 7.28,
-          "bull": 7.4896,
+          "move1d": 0.2107,
+          "move1w": 0.5575,
+          "bandLow": 7.1093,
+          "bandHigh": 7.5307,
+          "band2Low": 6.8985,
+          "band2High": 7.7415,
+          "bear": 7.1093,
+          "base": 7.32,
+          "bull": 7.5307,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2096",
+          "vol1dSub": "±$0.2107",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.5545",
-          "volBandStr": "$7.0704 – $7.4896",
-          "volBand2Str": "$6.8608 – $7.6992",
-          "bearStr": "$7.0704",
-          "baseStr": "$7.2800",
-          "bullStr": "$7.4896"
+          "vol1wSub": "±$0.5575",
+          "volBandStr": "$7.1093 – $7.5307",
+          "volBand2Str": "$6.8985 – $7.7415",
+          "bearStr": "$7.1093",
+          "baseStr": "$7.3200",
+          "bullStr": "$7.5307"
         },
         "drivers": [
+          {
+            "title": "Here’s what happened in crypto today",
+            "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation."
+          },
           {
             "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
             "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis."
@@ -24777,10 +24830,6 @@
           {
             "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
             "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks."
-          },
-          {
-            "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-            "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and..."
           }
         ]
       }
@@ -24795,21 +24844,21 @@
     "us": {
       "tnx10y": 4.88,
       "tnxChangePct": -0.95,
-      "brent": 83.89,
-      "brentChangePct": -6.97,
-      "futuresDelta": 0.81
+      "brent": 83.82,
+      "brentChangePct": -1.12,
+      "futuresDelta": 0.7
     },
     "india": {
-      "giftNifty": 25914.55,
-      "giftNiftyChangePct": -0.03,
-      "usdInr": 92.4,
-      "brent": 83.89,
+      "giftNifty": 25884.8,
+      "giftNiftyChangePct": -0.14,
+      "usdInr": 92.12,
+      "brent": 83.82,
       "usSpyClose": 705.29,
       "usSpyChangePct": 0.25
     },
     "crypto": {
-      "usdInr": 92.4,
-      "btcInr": 4373846,
+      "usdInr": 92.12,
+      "btcInr": 4378371,
       "fearGreed": {
         "value": 6,
         "classification": "Extreme Fear",
@@ -24820,22 +24869,62 @@
   "marketDrivers": {
     "crypto": [
       {
+        "title": "Here’s what happened in crypto today",
+        "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+        "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "time": "1h ago"
+      },
+      {
         "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
         "summary": "Nearly $1 billion of the Bitcoin moved came from addresses that had been dormant for more than a decade, according to Chainalysis.",
         "link": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "3h ago"
+        "time": "5h ago"
       },
       {
         "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
         "summary": "The only other time Bitcoin recorded nine consecutive weeks of losses was in 2022, when it went on to shed another 40% in less than two weeks.",
         "link": "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "5h ago"
+        "time": "7h ago"
+      }
+    ],
+    "india": [
+      {
+        "title": "Quick Heal Tech shares: AI cybersecurity stock rallies 10% despite Sensex, Nifty fall; buy, sell or hold?",
+        "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of...",
+        "link": "https://www.livemint.com/market/stock-market-news/quick-heal-tech-shares-ai-cybersecurity-stock-rallies-10-despite-sensex-nifty-fall-buy-sell-or-hold-11797221126624.html",
+        "time": "2h ago"
       },
       {
-        "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
-        "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and...",
-        "link": "https://cointelegraph.com/magazine/vitalik-not-selling-og-bitcoin-devs-back-urgent-fork-and-p-521-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "6h ago"
+        "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+        "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening.",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
+        "time": "4h ago"
+      },
+      {
+        "title": "A bruising year for the rupee may have a silver lining in competitiveness",
+        "summary": "Oil shocks and a brush near 100 gave the rupee a brutal ride in 2026—yet by year-end, a late rebound and a weaker real exchange rate have offered some silver lining.",
+        "link": "https://www.livemint.com/economy/indian-rupee-vs-dollar-trade-uncertainty-us-tariffs-crude-oil-rbi-rate-hike-11797179274867.html",
+        "time": "1h ago"
+      }
+    ],
+    "commodities": [
+      {
+        "title": "South Korean president tells CNBC he backs nuclear talks with North, reaffirms denuclearization goal",
+        "summary": "In an exclusive interview with CNBC’s Lisa Kim, South Korean President Lee Jae Myung discusses denuclearization, a possible Trump-Kim meeting and Alaska LNG.",
+        "link": "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html",
+        "time": "8h ago"
+      },
+      {
+        "title": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
+        "summary": "Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait.",
+        "link": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+        "time": "10h ago"
+      },
+      {
+        "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
+        "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
+        "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+        "time": "2d ago"
       }
     ],
     "us": [
@@ -24843,7 +24932,7 @@
         "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
         "summary": "The Lisa Cook case tested Jerome Powell. It's about to be Kevin Warsh's turn.",
         "link": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
-        "time": "6h ago"
+        "time": "8h ago"
       },
       {
         "title": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
@@ -24856,46 +24945,6 @@
         "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
         "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
         "time": "2d ago"
-      }
-    ],
-    "commodities": [
-      {
-        "title": "South Korean president tells CNBC he backs nuclear talks with North, reaffirms denuclearization goal",
-        "summary": "In an exclusive interview with CNBC’s Lisa Kim, South Korean President Lee Jae Myung discusses denuclearization, a possible Trump-Kim meeting and Alaska LNG.",
-        "link": "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html",
-        "time": "6h ago"
-      },
-      {
-        "title": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
-        "summary": "Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait.",
-        "link": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
-        "time": "8h ago"
-      },
-      {
-        "title": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
-        "summary": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
-        "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-        "time": "2d ago"
-      }
-    ],
-    "india": [
-      {
-        "title": "Quick Heal Tech shares: AI cybersecurity stock rallies 10% despite Sensex, Nifty fall; buy, sell or hold?",
-        "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of...",
-        "link": "https://www.livemint.com/market/stock-market-news/quick-heal-tech-shares-ai-cybersecurity-stock-rallies-10-despite-sensex-nifty-fall-buy-sell-or-hold-11797221126624.html",
-        "time": "15m ago"
-      },
-      {
-        "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-        "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve",
-        "link": "https://www.livemint.com/market/rbi-forex-reserve-needs-oil-prices-rupee-2027-remarkable-turnaround-11796894776017.html",
-        "time": "2h ago"
-      },
-      {
-        "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
-        "summary": "Gold prices rose Monday, recovering from a one-week low as rate expectations pressured the metal.",
-        "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-rebounds-from-one-week-low-fed-rate-outlook-in-spotlight/articleshow/136713545.cms",
-        "time": "3h ago"
       }
     ]
   },
@@ -24919,7 +24968,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.835Z",
+        "fetchedAt": "2026-12-14T07:13:16.596Z",
         "luckyNumber": 9,
         "luckyColor": "Red",
         "overall": "You will be very logical and rational today, as creativity is put on the back-burner. The situation at your workplace will be full of challenges, but you will take them head-on. Later, all the stress will be mitigated by the soothing touch of your loved ones, says Ganesha.",
@@ -24932,7 +24981,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.857Z",
+        "fetchedAt": "2026-12-14T07:13:16.601Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may have a wide circle of casual friends, but today, these associations will prove to be beneficial. Your friends will help you chase away the blues. That way, you will also understand the deeper role of friendship, says Ganesha.",
@@ -24947,7 +24996,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.880Z",
+        "fetchedAt": "2026-12-14T07:13:16.618Z",
         "luckyNumber": 6,
         "luckyColor": "Pastel Pink",
         "overall": "This day, you can’t afford to take chances with your health, says Ganesha. If there is the least sign or symptom of illness, go consult a doctor straight away. As you are going to be unusually prone to injuries and infections, it is advisable that you stay at home. Over exertion is bound to weaken you and affect your physical condition. If physical work is unavoidable, stick to light and effortless things.",
@@ -24960,7 +25009,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.873Z",
+        "fetchedAt": "2026-12-14T07:13:16.622Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Nostalgia will paint your workplace a bright energetic red today, says Ganesha. All the problems that life throws at you will be deflected by your tough exterior and efficient capabilities. Medals and trophies beckon as you taste success and emerge a winner.",
@@ -24975,7 +25024,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.898Z",
+        "fetchedAt": "2026-12-14T07:13:16.649Z",
         "luckyNumber": 3,
         "luckyColor": "Sky Blue",
         "overall": "Analysing other people’s minds and thoughts will be your favourite pastime today. You will find yourself thinking about your family life, security and financial issues. Your sensitivity and emotional nature will endear you to many, and they will bestow their love and affection upon you, says Ganesha.",
@@ -24988,7 +25037,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.921Z",
+        "fetchedAt": "2026-12-14T07:13:16.647Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will ponder over religious and social issues and discuss and debate the issue with your family members and make your opinions known to them. This apart, you will probably discuss on issues like law, education, social obligations, and culture with those close to you, says Ganesha.",
@@ -25003,7 +25052,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.937Z",
+        "fetchedAt": "2026-12-14T07:13:16.667Z",
         "luckyNumber": 4,
         "luckyColor": "Light Blue",
         "overall": "The mundane will bring contentment to you today, and you will rather spend the day doing routine stuff. It looks set to be an ordinary day, but then you can always find thrill even in routine activities. Work will keep you on your toes through the day, but then as the day drags ahead, you may feel a tab bored. Ganesha hopes that by evening you will get a hint that tomorrow is going to be more interesting.",
@@ -25016,7 +25065,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.958Z",
+        "fetchedAt": "2026-12-14T07:13:16.673Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may have to give more priority to your job. You will swiftly finish the task entrusted to you with concentration. Your zeal for work will be high. You will give so much importance to friends that you will go out of way to meet them.",
@@ -25031,7 +25080,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.970Z",
+        "fetchedAt": "2026-12-14T07:13:16.706Z",
         "luckyNumber": 1,
         "luckyColor": "Light Gold",
         "overall": "You may experience some tension trying to stay ahead of your busy schedule. You will need to maintain your mental and physical health. Important meetings will conclude succesfully, but they may leave you fatigued at the end of the day. Find ways to unwind, says Ganesha.",
@@ -25044,7 +25093,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:00.992Z",
+        "fetchedAt": "2026-12-14T07:13:16.699Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Be it a job or business, you will face severe competition today. You will need to be extra cautious today. You will need to be more serious about whatever it is that you are doing. You will become more influential in your social circle or amongst your colleagues as a results, says Ganesha.",
@@ -25059,7 +25108,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.002Z",
+        "fetchedAt": "2026-12-14T07:13:16.725Z",
         "luckyNumber": 5,
         "luckyColor": "Light Beige",
         "overall": "Today you will find yourself overflowing with ideas. You have a soothing touch, the hands of a healer, and so you will be able to help many people, says Ganesha. You will be very considerate, and your mind-reading abilities will work wonders both for you and your loved ones.",
@@ -25072,7 +25121,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.026Z",
+        "fetchedAt": "2026-12-14T07:13:16.731Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Today may prove to be a turning point for you. You will explore the opportunities to secure the money needed to make your future bright. Matters regarding relationships will be on the top of your priority list today. You may feel inclined towards spirituality, and Ganesha says as such you may try doing meditation or yoga.",
@@ -25087,7 +25136,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.042Z",
+        "fetchedAt": "2026-12-14T07:13:16.749Z",
         "luckyNumber": 6,
         "luckyColor": "Light Light Blue",
         "overall": "Ganesha says that you will behave unlike your nature and take a more serious attitude towards life. This is unlike you but your seriousness will give you the opportunity to take up further responsibilities that will prove to people that you can be responsible too. Ganesha says that towards evening you may visit an art gallery or a heritage or cultural place.",
@@ -25100,7 +25149,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.063Z",
+        "fetchedAt": "2026-12-14T07:13:16.754Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha says your friend who is very influential will be lucky for you. You will be able to start a new joint venture business with out any obstacles. Your efficiency and hard work will be appreciated.",
@@ -25115,7 +25164,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.078Z",
+        "fetchedAt": "2026-12-14T07:13:16.773Z",
         "luckyNumber": 7,
         "luckyColor": "Deep Burgundy",
         "overall": "Suddenly, you become conscious about your looks today, says Ganesha. How you look, how you dress-up and the way you walk, all becomes a matter of concern for you. All prim and proper, you imagine yourself to be the best. Besides makeover, splurging is another activity that you indulge in.",
@@ -25128,7 +25177,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.075Z",
+        "fetchedAt": "2026-12-14T07:13:16.776Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You reveal your true avatar of being adventurous today, feels Ganesha. It’s a favourable day for businessmen as they would make plans that would yield them huge profits. With your great communication and convincing power, you are going to impress your superiors today.",
@@ -25143,7 +25192,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.096Z",
+        "fetchedAt": "2026-12-14T07:13:16.793Z",
         "luckyNumber": 6,
         "luckyColor": "Deep Purple",
         "overall": "Dark and gloomy shall be your temperament for most part of the day today. But the afternoon may just see the skies clearing. The apparent mood change, says Ganesha; will mainly be because of good news from abroad and business profits from your partner.",
@@ -25156,7 +25205,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.091Z",
+        "fetchedAt": "2026-12-14T07:13:16.799Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "According to Ganesha, money is likely to slip-off your hand easily today. Try to wave off unnecessary expenditure. The entire day is spent managing funds, while the evening brings a lot of positive energy with it. You prefer to sit back and relax.",
@@ -25171,7 +25220,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.111Z",
+        "fetchedAt": "2026-12-14T07:13:16.818Z",
         "luckyNumber": 1,
         "luckyColor": "Deep Charcoal",
         "overall": "You have taken your personal relationships for granted but some irregularities in them have caught your attention. Now, you will focus upon them and try to get to the heart of the matter, feels Ganesha. Communication is the key when it comes to solving misunderstandings, and with that you will be able to clear out a number of them. Overall, you will have a smooth sailing today, but keep yourself guarded.",
@@ -25184,7 +25233,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.107Z",
+        "fetchedAt": "2026-12-14T07:13:16.821Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may feel utterly disappointed as all of your hard-work and planning will go in vain. You will have difference of opinion with others and at times these differences may turn into heated arguments, predicts Ganesha. Such disharmonious environment will add to your anxiety, but don’t lose hope. There is light at the end of the tunnel and you’ll surely get through these turbulent times.",
@@ -25199,7 +25248,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.127Z",
+        "fetchedAt": "2026-12-14T07:13:16.837Z",
         "luckyNumber": 1,
         "luckyColor": "Aqua",
         "overall": "You have done backbreaking work to come this far. Today, you will see your efforts come to fruition. But, you need to be aware about the presence of the green-eyed people around you, especially if you are in some kind of a business, warns Ganesha. Take care of your health.",
@@ -25212,7 +25261,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.122Z",
+        "fetchedAt": "2026-12-14T07:13:16.841Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You have been turning a blind eye towards the pending work you are loaded with. But, today you will take up the challenge of getting done with the pile of work. You may clean your desk at work or room, make payments and purchases, and clear the mess. It will bring clarity to your life. Now it’s time to bring clarity to your mind as well, suggests Ganesha.",
@@ -25227,7 +25276,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-14",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.138Z",
+        "fetchedAt": "2026-12-14T07:13:16.861Z",
         "luckyNumber": 2,
         "luckyColor": "Teal",
         "overall": "Today you will be attracted by the heart and not the mind. This is usual for your star sign. Attempt to understand your emotions today. Ganesha says today you might figure out the way to control both your heart and your mind.",
@@ -25240,7 +25289,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-15",
         "stale": false,
-        "fetchedAt": "2026-12-14T05:03:01.163Z",
+        "fetchedAt": "2026-12-14T07:13:16.865Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "It is important to plan your finances in life, and you will devote your energies towards the same today. You might turn stingy with your money all of a sudden. An unexpected illness in the family will leave you worried. But it is likely to be a crisis which will blow over soon. Do not let it stress you out, says Ganesha.",
@@ -25256,8 +25305,8 @@
       "iso": "2026-12-14",
       "dayLabel": "Mon, 14 Dec 2026",
       "transitNakshatra": "Dhanishta",
-      "transitPada": 2,
-      "transitRashi": "Makara (Capricorn)",
+      "transitPada": 3,
+      "transitRashi": "Kumbha (Aquarius)",
       "tithi": "Shukla Panchami",
       "vara": "Chandra (Moon)"
     },
@@ -25265,7 +25314,7 @@
       "iso": "2026-12-15",
       "dayLabel": "Tue, 15 Dec 2026",
       "transitNakshatra": "Shatabhisha",
-      "transitPada": 2,
+      "transitPada": 3,
       "transitRashi": "Kumbha (Aquarius)",
       "tithi": "Shukla Shashthi",
       "vara": "Mangala (Mars)"
@@ -25278,7 +25327,7 @@
         "tag": "BBC WORLD",
         "title": "Burnham will call out Putin if he joins G20 via video",
         "summary": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
-        "time": "4h ago",
+        "time": "6h ago",
         "link": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -25286,24 +25335,24 @@
         "tag": "BBC BUSINESS",
         "title": "BP agrees $3.6bn deal to exit North Sea after 60 years",
         "summary": "The move is likely to trigger fresh debate about Britain's energy strategy and the future of its oil and gas industry.",
-        "time": "1h ago",
+        "time": "4h ago",
         "link": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss"
       },
       {
         "cat": "WORLD",
-        "tag": "AL JAZEERA",
-        "title": "Former Canadian Prime Minister and G20 pioneer Paul Martin dies at 88",
-        "summary": "An architect of the modern G20, the former Canadian leader is remembered for hauling Canada out of a fiscal crisis.",
-        "time": "4h ago",
-        "link": "https://www.aljazeera.com/news/2026/12/14/former-canadian-prime-minister-and-g20-pioneer-paul-martin-dies-at-88?traffic_source=rss"
+        "tag": "NPR WORLD",
+        "title": "Earthquake in China kills at least 61 as rescuers search in freezing temperatures",
+        "summary": "A strong earthquake struck northwestern China early Monday, killing at least 61 people, according to state media.",
+        "time": "27m ago",
+        "link": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china"
       },
       {
         "cat": "WORLD",
         "tag": "AL JAZEERA",
-        "title": "Trump ‘not happy’ with Houthi targeting of Saudi Arabia",
-        "summary": "US President Donald Trump said he was ‘not happy’ with Houthi attacks on Saudi Arabia.",
-        "time": "1h ago",
-        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/14/trump-not-happy-with-houthi-targeting-of-saudi-arabia?traffic_source=rss"
+        "title": "Iran claims drone attack on Kuwaiti airbase",
+        "summary": "Iran's IRGC says Kuwait's Ali ⁠Al Salem airbase is used to guide US drones.",
+        "time": "2h ago",
+        "link": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase?traffic_source=rss"
       }
     ],
     "us": [
@@ -25312,23 +25361,23 @@
         "tag": "CNBC",
         "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
         "summary": "Trump's remarks put the next phase of the war, now in its tenth month, at the center of a fight over the annual U.S. defense bill.",
-        "time": "38m ago",
+        "time": "3h ago",
         "link": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html"
       },
       {
         "cat": "US",
         "tag": "CNBC",
-        "title": "South Korea’s president tells CNBC now may be the ‘cheapest time’ to buy the country’s stocks",
-        "summary": "In an exclusive interview with CNBC’s Lisa Kim, South Korean President Lee Jae Myung discusses the stock market and efforts to address the “Korea discount.”",
-        "time": "6h ago",
-        "link": "https://www.cnbc.com/2026/12/13/south-korea-president-stocks-cheap.html"
+        "title": "Trump says India-U.S. deal is 'very close' after Modi's Canada, EU trade wins",
+        "summary": "The trade wins with Canada and the EU have strengthened Modi's position in the run-up to the finalization of a trade deal with the U.S.",
+        "time": "46m ago",
+        "link": "https://www.cnbc.com/2026/12/14/trump-g20-tariffs-india-canada-trade.html"
       },
       {
         "cat": "US",
         "tag": "CNBC ECONOMY",
         "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
         "summary": "The Lisa Cook case tested Jerome Powell. It's about to be Kevin Warsh's turn.",
-        "time": "6h ago",
+        "time": "8h ago",
         "link": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html"
       },
       {
@@ -25336,7 +25385,7 @@
         "tag": "NPR US",
         "title": "Asian communities grapple with fears of hate following killing of Jacky Liang",
         "summary": "The fatal attack of Chinese immigrant Liang \"Jacky\" Jiecai on a New York subway train has spurred diverse reactions from Asian American communities.",
-        "time": "7h ago",
+        "time": "9h ago",
         "link": "https://www.npr.org/2026/12/13/nx-s1-6072203/asian-communities-grapple-with-fears-of-hate-following-killing-of-jacky-liang"
       }
     ],
@@ -25344,68 +25393,68 @@
       {
         "cat": "INDIA",
         "tag": "LIVEMINT",
-        "title": "Quick Heal Tech shares: AI cybersecurity stock rallies 10% despite Sensex, Nifty fall; buy, sell or hold?",
-        "summary": "Quick Heal Technologies share price opened at ₹236.03 apiece today on NSE, as compared to previous close of ₹232.21 on Friday last week and touched an intraday high of...",
-        "time": "15m ago",
-        "link": "https://www.livemint.com/market/stock-market-news/quick-heal-tech-shares-ai-cybersecurity-stock-rallies-10-despite-sensex-nifty-fall-buy-sell-or-hold-11797221126624.html"
+        "title": "Taiwan Dollar Tests Decade-Long Link to Greenback on Stock Rout",
+        "summary": "A decade-long trading relationship between the Taiwan dollar and the US currency is showing signs of strain, underscoring how artificial intelligence-led foreign equity...",
+        "time": "1h ago",
+        "link": "https://www.livemint.com/market/taiwan-dollar-tests-decade-long-link-to-greenback-on-stock-rout-11797228579787.html"
       },
       {
         "cat": "INDIA",
         "tag": "LIVEMINT",
-        "title": "RBI’s forex reserve needs, oil prices loom over rupee in 2027 after remarkable turnaround",
-        "summary": "The rupee transformed from among Asia’s worst-performing currencies to its best-performing one in November. Is the shift durable or merely a reprieve",
-        "time": "2h ago",
-        "link": "https://www.livemint.com/market/rbi-forex-reserve-needs-oil-prices-rupee-2027-remarkable-turnaround-11796894776017.html"
+        "title": "Turf Wars and Price Cuts Jolt Europe’s Patchy Market Plumbing",
+        "summary": "A tussle in stock and bond settlement is shaking up an industry that banks blame for excessive trading costs.",
+        "time": "1h ago",
+        "link": "https://www.livemint.com/market/turf-wars-and-price-cuts-jolt-europe-s-patchy-market-plumbing-11797228453967.html"
       },
       {
         "cat": "INDIA",
         "tag": "ET MARKETS",
         "title": "Dollar firms as traders await slew of key central bank decisions",
         "summary": "The dollar held close to a 21-month peak as markets braced for key central-bank decisions.",
-        "time": "3h ago",
+        "time": "5h ago",
         "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions/articleshow/136713597.cms"
       },
       {
         "cat": "INDIA",
-        "tag": "THE HINDU",
-        "title": "Modi four-nation tour LIVE: PM begins G20 engagements, holds meetings with global counterparts, tech CEOs",
-        "summary": "PM Modi is likely to meet U.S. President Trump on the margins of the two-day G20 Summit held at the Trump National Doral golf resort",
-        "time": "36m ago",
-        "link": "https://www.thehindu.com/news/national/pm-modi-four-nation-tour-miami-g20-summit-live-updates-december-14-2026/article71812643.ece"
+        "tag": "ET MARKETS",
+        "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+        "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening.",
+        "time": "4h ago",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms"
       }
     ],
     "stem": [
       {
         "cat": "STEM",
-        "tag": "SCIENCEDAILY",
-        "title": "NASA’s Roman Space Telescope captures a dazzling sea of 10 million stars",
-        "summary": "NASA’s Roman Space Telescope has captured an unprecedented view of more than 10 million stars in a neighboring galaxy, revealing a dynamic landscape of stellar activity.",
-        "time": "17h ago",
-        "link": "https://www.sciencedaily.com/releases/2026/12/261212012810.htm"
+        "tag": "NASA",
+        "title": "APOD: 2026 December 14 – Wings of the Seagull Nebula",
+        "summary": "APOD Science APOD APOD: 2026 December 14 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover...",
+        "time": "2h ago",
+        "link": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/"
       },
       {
         "cat": "STEM",
         "tag": "NASA",
-        "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-        "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to...",
-        "time": "12h ago",
-        "link": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+        "title": "Record Heat in California’s Coastal Waters",
+        "summary": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+        "time": "2h ago",
+        "link": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/"
+      },
+      {
+        "cat": "STEM",
+        "tag": "SCIENCEDAILY",
+        "title": "NASA’s Roman Space Telescope captures a dazzling sea of 10 million stars",
+        "summary": "NASA’s Roman Space Telescope has captured an unprecedented view of more than 10 million stars in a neighboring galaxy, revealing a dynamic landscape of stellar activity.",
+        "time": "19h ago",
+        "link": "https://www.sciencedaily.com/releases/2026/12/261212012810.htm"
       },
       {
         "cat": "STEM",
         "tag": "ARS SCIENCE",
         "title": "El Niños can trigger disease outbreaks. Can surveillance get ahead of it?",
         "summary": "As \"Super El Niño” breaks records, an early-warning model can help detect disease.",
-        "time": "17h ago",
+        "time": "19h ago",
         "link": "https://arstechnica.com/science/2026/12/el-ninos-can-trigger-disease-outbreaks-can-surveillance-get-ahead-of-it/"
-      },
-      {
-        "cat": "STEM",
-        "tag": "SCIENCEDAILY",
-        "title": "Time itself may have a tiny flaw that no clock can escape",
-        "summary": "Physicists have uncovered a surprising possibility: time itself may be inherently uncertain.",
-        "time": "16h ago",
-        "link": "https://www.sciencedaily.com/releases/2026/12/261212222916.htm"
       }
     ]
   }
