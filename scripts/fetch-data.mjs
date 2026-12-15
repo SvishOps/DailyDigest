@@ -583,8 +583,8 @@ const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee
 const US_EXCLUDE_RE = /\b(india|indian|rbi|mpc|repo rate|nifty|sensex|sebi|rupee|inr|mumbai|new delhi|bengaluru|lok sabha|adani|reliance|infosys)\b/i;
 const CRYPTO_CATALYST_RE = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|etf|sec|stablecoin|fed|fomc|liquidity|defi|binance|coinbase|xrp|ripple|halving|whale|inflow|outflow|volatility)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
-const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
-const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|commodity|commodities|energy|refinery|pipeline|tariff|fed|dollar)\b/gi;
+const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|nse|bse|india.*gdp|india.*inflation|india.*cpi|indian.*market|indian.*economy)\b/gi;
+const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|commodity|commodities|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
 
 const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|yield|treasury|bond|etf|flow|inflow|outflow|liquidity|dollar|rupee|fii|dii|pmi|deficit|recession)\b/i;
 const DRIVER_POLICY_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|rbi|mpc|central bank|rate cut|rate hike|repo rate|tariff|policy|sec|sebi|regulation|stimulus|opec|congress|senate|white house)\b/i;
@@ -616,7 +616,7 @@ function routeDriversToSlots(candidates) {
   }
   return routed.filter(Boolean);
 }
-const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
+const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy|here['’]s what happened in crypto today|what happened in crypto today|daily market roundup)\b/i;
 
 function scoreNewsText(text, re) {
   const matches = text.match(re);
