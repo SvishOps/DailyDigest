@@ -3,10 +3,10 @@
  * Daily Live Data Engine for Markets Daily Brief
  * Zero paid API keys. Runs on Node.js 20+ (and Bun).
  * Fetches quotes, 90-day OHLC candles, Forex, Crypto F&G, and World News RSS,
- * and writes data/live-brief.json.
+ * and writes data/digest.json and data/live-brief.json.
  */
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import metrics from '../shared/metrics.js';
@@ -265,6 +265,9 @@ async function fetchYahooChart(symbol, decimals = 2) {
 }
 
 async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIso, decimals = 2) {
+  if (!regularMarketTimeIso) return null;
+  const regSec = Math.floor(Date.parse(regularMarketTimeIso) / 1000);
+  if (!Number.isFinite(regSec) || regSec <= 0) return null;
   try {
     const encoded = encodeURIComponent(symbol);
     const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?range=2d&interval=5m&includePrePost=true`;
@@ -272,7 +275,6 @@ async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIs
     const result = data?.chart?.result?.[0];
     const ts = result?.timestamp || [];
     const closes = result?.indicators?.quote?.[0]?.close || [];
-    const regSec = regularMarketTimeIso ? Math.floor(Date.parse(regularMarketTimeIso) / 1000) : 0;
 
     let lastExtPrice = null;
     let lastExtTs = 0;
@@ -393,11 +395,17 @@ async function fetchCrypto() {
     if (r.status === 'fulfilled') {
       const { coin, q } = r.value;
       if (!result.assets[coin.key]) {
+        const clamped = metrics.clampSessionRange(q.price, q.dayLow, q.dayHigh);
         result.assets[coin.key] = {
           id: coin.id,
           symbol: coin.yahoo,
           price: q.price,
           changePct: q.changePct,
+          dayLow: clamped.low,
+          dayHigh: clamped.high,
+          w52Low: q.w52Low ?? null,
+          w52High: q.w52High ?? null,
+          marketTime: q.marketTime ?? null,
           candles: q.candles,
         };
       } else {
@@ -571,9 +579,43 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
 const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|space|orbit|telescope|vaccine|crispr|gene|cancer|battery|semiconductor|chip|robot|physics|climate|solar|launch|moon|mars|neural|superconduct)\b/gi;
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
+const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|s&p 500|wall street|nasdaq|dow jones|nyse|recession|etf|sec|dollar|stimulus|earnings|ai|semiconductor|tech|bank|volatility|vix|bond)\b/gi;
+const US_EXCLUDE_RE = /\b(india|indian|rbi|mpc|repo rate|nifty|sensex|sebi|rupee|inr|mumbai|new delhi|bengaluru|lok sabha|adani|reliance|infosys)\b/i;
+const CRYPTO_CATALYST_RE = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|etf|sec|stablecoin|fed|fomc|liquidity|defi|binance|coinbase|xrp|ripple|halving|whale|inflow|outflow|volatility)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
 const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|india.*gdp|india.*inflation|crude|brent|fed|tariff)\b/gi;
 const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|commodity|commodities|energy|refinery|pipeline|tariff|fed|dollar)\b/gi;
+
+const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|yield|treasury|bond|etf|flow|inflow|outflow|liquidity|dollar|rupee|fii|dii|pmi|deficit|recession)\b/i;
+const DRIVER_POLICY_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|rbi|mpc|central bank|rate cut|rate hike|repo rate|tariff|policy|sec|sebi|regulation|stimulus|opec|congress|senate|white house)\b/i;
+const DRIVER_RISK_RE = /\b(sector|tech|ai|semiconductor|chip|bank|financial|energy|oil|gold|silver|crypto|bitcoin|eth|volatility|vix|risk|selloff|rally|earnings|guidance|stock|equit|nasdaq|s&p|nifty|sensex|default|credit)\b/i;
+
+function routeDriversToSlots(candidates) {
+  if (!Array.isArray(candidates) || !candidates.length) return [];
+  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_RISK_RE];
+  const used = new Set();
+  const routed = [null, null, null];
+
+  // First pass: assign best unused candidate matching each slot's topic
+  for (let slot = 0; slot < 3; slot += 1) {
+    const idx = candidates.findIndex((c, i) => !used.has(i) && slotRegexes[slot].test(`${c.title} ${c.summary}`));
+    if (idx !== -1) {
+      routed[slot] = candidates[idx];
+      used.add(idx);
+    }
+  }
+  // Second pass: fill any remaining empty slot with next highest-ranked candidate
+  for (let slot = 0; slot < 3; slot += 1) {
+    if (!routed[slot]) {
+      const idx = candidates.findIndex((_, i) => !used.has(i));
+      if (idx !== -1) {
+        routed[slot] = candidates[idx];
+        used.add(idx);
+      }
+    }
+  }
+  return routed.filter(Boolean);
+}
 const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy)\b/i;
 
 function scoreNewsText(text, re) {
@@ -723,11 +765,23 @@ async function fetchMarketDrivers() {
         console.warn(`[warn] Market drivers RSS failed (${k}/${cfg.tag}): ${err.message}`);
       }
     }
-    const scoreRe = k === 'india' ? INDIA_CATALYST_RE : k === 'commodities' ? COMMODITY_CATALYST_RE : ECON_CATALYST_RE;
-    const deduped = metrics.deduplicateNews(pool, 0.42);
+    const scoreRe = k === 'us'
+      ? US_CATALYST_RE
+      : k === 'india'
+        ? INDIA_CATALYST_RE
+        : k === 'commodities'
+          ? COMMODITY_CATALYST_RE
+          : k === 'crypto'
+            ? CRYPTO_CATALYST_RE
+            : ECON_CATALYST_RE;
+    const marketFiltered = k === 'us'
+      ? pool.filter((item) => !US_EXCLUDE_RE.test(`${item.title} ${item.summary}`))
+      : pool;
+    const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 3 ? relevant : deduped;
-    const picked = scoreAndPickNews(candidatePool, scoreRe, 3, 96);
+    const ranked = scoreAndPickNews(candidatePool, scoreRe, 9, 96);
+    const picked = routeDriversToSlots(ranked);
     out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
   return out;
@@ -848,7 +902,7 @@ function parseGaneshaSpeaksHtml(html, targetDate) {
     stale: false,
     fetchedAt: new Date().toISOString(),
     luckyNumber: luckyNumMatch ? parseInt(luckyNumMatch[1], 10) : null,
-    luckyColor: luckyColMatch ? luckyColMatch[1].trim() : null,
+    luckyColor: luckyColMatch ? stripHtmlClean(luckyColMatch[1]) || null : null,
     overall: fallbackPara || career || finance,
     career: career || fallbackPara,
     finance: finance || fallbackPara,
@@ -1087,18 +1141,44 @@ async function main() {
     tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000)),
   };
 
+  let prevPayload = null;
+  try {
+    prevPayload = JSON.parse(await readFile(OUT_FILE, 'utf8'));
+  } catch {
+    // No prior digest.json to fall back on
+  }
+
+  const finalIndia = Object.keys(india).length ? india : (prevPayload?.india || india);
+  const finalUs = Object.keys(us).length ? us : (prevPayload?.us || us);
+  const finalCommodities = Object.keys(commodities).length ? commodities : (prevPayload?.commodities || commodities);
+  const finalCryptoAssets = Object.keys(crypto.assets).length ? crypto.assets : (prevPayload?.crypto?.assets || crypto.assets);
+  const finalCrypto = {
+    ...crypto,
+    assets: finalCryptoAssets,
+    fearGreed: crypto.fearGreed || prevPayload?.crypto?.fearGreed || null,
+  };
+  const finalForex = forex || prevPayload?.forex || null;
+  const hasAnyNews = newsBuckets && (newsBuckets.world?.length || newsBuckets.us?.length || newsBuckets.india?.length || newsBuckets.stem?.length);
+  const finalNews = hasAnyNews ? newsBuckets : (prevPayload?.news || { world: [], us: [], india: [], stem: [] });
+  const hasAnyAstro = astro && Object.values(astro).some((s) => s && (s.today || s.tomorrow));
+  const finalAstro = hasAnyAstro ? astro : (prevPayload?.astro || astro);
+
+  if (!Object.keys(finalIndia).length && !Object.keys(finalUs).length && !Object.keys(finalCommodities).length && !Object.keys(finalCryptoAssets).length) {
+    throw new Error('All upstream market fetches failed and no cached digest.json was available');
+  }
+
   const payload = {
     generatedAt: new Date().toISOString(),
-    india,
-    us,
-    commodities,
-    crypto,
+    india: finalIndia,
+    us: finalUs,
+    commodities: finalCommodities,
+    crypto: finalCrypto,
     cues,
     marketDrivers,
-    forex: forex || null,
-    astro,
+    forex: finalForex,
+    astro: finalAstro,
     panchang,
-    news: newsBuckets || { world: [], us: [], india: [], stem: [] },
+    news: finalNews,
   };
 
   const jsonOut = JSON.stringify(payload, null, 2) + '\n';

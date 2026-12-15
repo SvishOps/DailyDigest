@@ -124,4 +124,61 @@ test('getMarketStatus returns accurate OPEN, PRE-MARKET, CLOSED, and 24/7 LIVE b
   // Commodities (CME Globex): Mon 17:30 ET (22:30 UTC) -> CLOSED (daily break); Mon 18:30 ET (23:30 UTC) -> OPEN
   assert.equal(metrics.getMarketStatus('commodities', new Date('2026-12-14T22:30:00Z')).status, 'CLOSED');
   assert.equal(metrics.getMarketStatus('commodities', new Date('2026-12-14T23:30:00Z')).status, 'OPEN');
+  // Invalid Date should not throw
+  assert.equal(metrics.getMarketStatus('us', new Date('invalid')).status, 'CLOSED');
+});
+
+test('escapeHtml and safeHttpUrl sanitize XSS vectors', () => {
+  assert.equal(metrics.escapeHtml('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+  assert.equal(metrics.safeHttpUrl('https://example.com/news?a=1'), 'https://example.com/news?a=1');
+  assert.equal(metrics.safeHttpUrl('javascript:alert(1)'), '#');
+  assert.equal(metrics.safeHttpUrl('  data:text/html,<script>  '), '#');
+});
+
+test('getSentimentLabel, clampSessionRange, and computeRegimeProbabilities handle 0, null, and empty strings', () => {
+  assert.equal(metrics.getSentimentLabel(0), 'Extreme Fear (0/100)');
+  assert.equal(metrics.getSentimentLabel(null), 'Neutral (50/100)');
+  assert.equal(metrics.getSentimentLabel(80), 'Extreme Greed (80/100)');
+
+  const clamped = metrics.clampSessionRange(100, null, '');
+  assert.deepEqual(clamped, { low: 100, high: 100 });
+
+  const regNullLow = metrics.computeRegimeProbabilities({ spotPrice: 100, changePct: 0, sessionLow: null, sessionHigh: 105, fgScore: '' });
+  assert.equal(regNullLow.bullishProb + regNullLow.flatProb + regNullLow.bearishProb, 100);
+  assert.ok(!regNullLow.driverLine.includes('sentiment 0/100'));
+});
+
+test('buildDriverNarratives uses dynamic 1sigma percentages and formatRelativeFreshness handles epoch/0', () => {
+  const drivers = metrics.buildDriverNarratives({
+    market: 'us',
+    symbol: 'SPY',
+    spotPrice: 100,
+    changePct: 0.5,
+    vix: 18,
+    vol1dPct: 1.13,
+    bear: 98.87,
+    bull: 101.13
+  });
+  assert.ok(drivers[2].includes('-1.13% support') && drivers[2].includes('+1.13% resistance'));
+  assert.ok(!drivers[2].includes('-1.50%') && !drivers[2].includes('+2.00%'));
+
+  assert.equal(metrics.formatRelativeFreshness(1000, 1000), 'Updated just now');
+  assert.equal(metrics.formatRelativeFreshness('1970-01-01T00:00:00.000Z', 0), 'Updated just now');
+  assert.equal(metrics.formatRelativeFreshness('bad-date'), 'Cached fallback');
+});
+
+test('classifyNewsTopic, deduplicateNews, and computePanchang work as expected', () => {
+  assert.equal(metrics.classifyNewsTopic('Stocks rally in us, led by banks', ''), 'U.S.');
+  assert.equal(metrics.classifyNewsTopic('Nifty hits record high in Mumbai', ''), 'INDIA');
+  assert.equal(metrics.classifyNewsTopic('NASA launches new Mars telescope', ''), 'STEM');
+
+  const deduped = metrics.deduplicateNews([
+    { title: 'Fed signals rate cut amid cooling inflation', summary: 'Markets rally.' },
+    { title: 'Fed signals rate cut amid cooling inflation today', summary: 'Markets rally.' },
+    { title: 'Oil prices climb on supply concerns', summary: 'Brent rises.' }
+  ]);
+  assert.equal(deduped.length, 2);
+
+  const p = metrics.computePanchang(new Date('2026-12-15T12:00:00Z'));
+  assert.ok(p && p.tithi && p.transitNakshatra);
 });

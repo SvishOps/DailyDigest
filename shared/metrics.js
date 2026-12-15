@@ -12,6 +12,27 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
+  function toFiniteNumber(val) {
+    if (val === null || val === undefined || typeof val === 'boolean') return NaN;
+    if (typeof val === 'string' && val.trim() === '') return NaN;
+    var num = Number(val);
+    return Number.isFinite(num) ? num : NaN;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(url) {
+    var s = String(url == null ? '' : url).trim();
+    return /^https?:\/\//i.test(s) ? s : '#';
+  }
+
   function roundNum(n, decimals) {
     if (decimals === undefined) decimals = 2;
     if (typeof n !== 'number' || !Number.isFinite(n)) return null;
@@ -21,13 +42,13 @@
 
   function formatCurrencyValue(val, currency, decimals) {
     if (currency === undefined) currency = '$';
-    if (decimals === undefined) decimals = 2;
-    var num = Number(val);
-    if (!Number.isFinite(num)) return currency + '0.00';
+    var d = (typeof decimals === 'number' && Number.isInteger(decimals) && decimals >= 0 && decimals <= 20) ? decimals : 2;
+    var num = toFiniteNumber(val);
+    if (!Number.isFinite(num)) return currency + (0).toFixed(d);
     var locale = currency === '₹' ? 'en-IN' : 'en-US';
     return currency + num.toLocaleString(locale, {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
     });
   }
 
@@ -36,12 +57,12 @@
    * never falls outside its 24H/session range.
    */
   function clampSessionRange(spotPrice, sessionLow, sessionHigh) {
-    var spot = Number(spotPrice);
+    var spot = toFiniteNumber(spotPrice);
     if (!Number.isFinite(spot)) {
       return { low: sessionLow ?? null, high: sessionHigh ?? null };
     }
-    var rawLow = Number(sessionLow);
-    var rawHigh = Number(sessionHigh);
+    var rawLow = toFiniteNumber(sessionLow);
+    var rawHigh = toFiniteNumber(sessionHigh);
     var low = Number.isFinite(rawLow) ? Math.min(rawLow, spot) : spot;
     var high = Number.isFinite(rawHigh) ? Math.max(rawHigh, spot) : spot;
     if (low > high) {
@@ -58,14 +79,16 @@
    * for equities/commodities, 365 for crypto.
    */
   function computeImpliedVol(opts) {
-    var spotPrice = Number(opts && opts.spotPrice);
+    var spotPrice = toFiniteNumber(opts && opts.spotPrice);
     var isCrypto = Boolean((opts && opts.isCrypto) || (opts && opts.tradingDays === 365));
-    var tradingDays = Number(opts && opts.tradingDays) || (isCrypto ? 365 : 252);
+    var rawDays = toFiniteNumber(opts && opts.tradingDays);
+    var tradingDays = Number.isFinite(rawDays) && rawDays > 0 ? rawDays : (isCrypto ? 365 : 252);
     var defaultVix = isCrypto ? 55 : 18;
-    var rawVix = Number(opts && opts.vix);
+    var rawVix = toFiniteNumber(opts && opts.vix);
     var vix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : defaultVix;
     var currency = (opts && opts.currency) || '$';
-    var decimals = typeof (opts && opts.decimals) === 'number' ? opts.decimals : 2;
+    var rawDec = opts && opts.decimals;
+    var decimals = (typeof rawDec === 'number' && Number.isInteger(rawDec) && rawDec >= 0 && rawDec <= 20) ? rawDec : 2;
 
     if (!Number.isFinite(spotPrice) || spotPrice <= 0) {
       return null;
@@ -121,31 +144,44 @@
   function buildDriverNarratives(opts) {
     var market = (opts && opts.market) || 'us';
     var symbol = (opts && opts.symbol) || 'ASSET';
-    var spotPrice = Number(opts && opts.spotPrice) || 0;
-    var changePct = Number(opts && opts.changePct) || 0;
-    var vix = Number(opts && opts.vix) || (market === 'crypto' ? 55 : 18);
-    var fearGreed = Number(opts && opts.fearGreed);
+    var rawSpot = toFiniteNumber(opts && opts.spotPrice);
+    var spotPrice = Number.isFinite(rawSpot) ? rawSpot : 0;
+    var rawChg = toFiniteNumber(opts && opts.changePct);
+    var changePct = Number.isFinite(rawChg) ? rawChg : 0;
+    var rawVix = toFiniteNumber(opts && opts.vix);
+    var vix = Number.isFinite(rawVix) && rawVix > 0 ? rawVix : (market === 'crypto' ? 55 : 18);
+    var fearGreed = toFiniteNumber(opts && opts.fearGreed);
     var fgText = Number.isFinite(fearGreed) ? Math.round(fearGreed) + '/100' : 'neutral';
     var currency = (opts && opts.currency) || (market === 'india' ? '₹' : '$');
-    var decimals = typeof (opts && opts.decimals) === 'number' ? opts.decimals : 2;
-    var vol1dPct = Number(opts && opts.vol1dPct) || 1.1;
-    var low = Number(opts && opts.sessionLow) || spotPrice * 0.99;
-    var high = Number(opts && opts.sessionHigh) || spotPrice * 1.01;
-    var bear = Number(opts && opts.bear) || spotPrice * 0.985;
-    var bull = Number(opts && opts.bull) || spotPrice * 1.02;
+    var rawDec = opts && opts.decimals;
+    var decimals = (typeof rawDec === 'number' && Number.isInteger(rawDec) && rawDec >= 0 && rawDec <= 20) ? rawDec : 2;
+    var rawVol1d = toFiniteNumber(opts && opts.vol1dPct);
+    var vol1dPct = Number.isFinite(rawVol1d) && rawVol1d > 0 ? rawVol1d : 1.1;
+    var rawLow = toFiniteNumber(opts && opts.sessionLow);
+    var low = Number.isFinite(rawLow) ? rawLow : spotPrice * 0.99;
+    var rawHigh = toFiniteNumber(opts && opts.sessionHigh);
+    var high = Number.isFinite(rawHigh) ? rawHigh : spotPrice * 1.01;
+    var rawBear = toFiniteNumber(opts && opts.bear);
+    var bear = Number.isFinite(rawBear) ? rawBear : spotPrice * (1 - vol1dPct / 100);
+    var rawBull = toFiniteNumber(opts && opts.bull);
+    var bull = Number.isFinite(rawBull) ? rawBull : spotPrice * (1 + vol1dPct / 100);
 
     var spotFmt = formatCurrencyValue(spotPrice, currency, decimals);
     var lowFmt = formatCurrencyValue(low, currency, decimals);
     var highFmt = formatCurrencyValue(high, currency, decimals);
     var bearFmt = formatCurrencyValue(bear, currency, decimals);
     var bullFmt = formatCurrencyValue(bull, currency, decimals);
+    var bearPct = spotPrice > 0 ? ((bear - spotPrice) / spotPrice) * 100 : -vol1dPct;
+    var bullPct = spotPrice > 0 ? ((bull - spotPrice) / spotPrice) * 100 : vol1dPct;
+    var bearPctStr = (bearPct >= 0 ? '+' : '') + bearPct.toFixed(2) + '%';
+    var bullPctStr = (bullPct >= 0 ? '+' : '') + bullPct.toFixed(2) + '%';
     var chgStr = (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%';
     var volLabel = market === 'india' ? 'India VIX' : market === 'crypto' ? 'DVOL' : market === 'commodities' ? 'Implied Vol' : 'CBOE VIX';
 
     return [
       symbol + ' is trading at ' + spotFmt + ' (' + chgStr + '), with ' + volLabel + ' at ' + vix.toFixed(2) + ' pricing a ±' + vol1dPct.toFixed(2) + '% 1-day implied move.',
       'Sentiment gauge reads ' + fgText + ' as ' + symbol + ' holds inside its ' + lowFmt + ' – ' + highFmt + ' session range.',
-      'Technical pivots sit at ' + bearFmt + ' (LOSS -1.50% support) and ' + bullFmt + ' (BULL +2.00% resistance) around current ' + spotFmt + ' spot.'
+      'Technical pivots sit at ' + bearFmt + ' (1σ ' + bearPctStr + ' support) and ' + bullFmt + ' (1σ ' + bullPctStr + ' resistance) around current ' + spotFmt + ' spot.'
     ];
   }
 
@@ -179,13 +215,15 @@
    * Returns { bullishProb, flatProb, bearishProb, primaryRegime, primaryLabel, primaryProb, secondaryText, driverLine }.
    */
   function computeRegimeProbabilities(opts) {
-    var spotPrice = Number(opts && opts.spotPrice);
-    var changePct = Number(opts && opts.changePct) || 0;
-    var vol1dPct = Math.max(0.5, Number(opts && opts.vol1dPct) || 1.1);
-    var low = Number(opts && opts.sessionLow);
-    var high = Number(opts && opts.sessionHigh);
+    var spotPrice = toFiniteNumber(opts && opts.spotPrice);
+    var rawChg = toFiniteNumber(opts && opts.changePct);
+    var changePct = Number.isFinite(rawChg) ? rawChg : 0;
+    var rawVol1d = toFiniteNumber(opts && opts.vol1dPct);
+    var vol1dPct = Math.max(0.5, Number.isFinite(rawVol1d) && rawVol1d > 0 ? rawVol1d : 1.1);
+    var low = toFiniteNumber(opts && opts.sessionLow);
+    var high = toFiniteNumber(opts && opts.sessionHigh);
     var rawFg = (opts && opts.fgScore !== undefined) ? opts.fgScore : (opts && opts.fearGreed);
-    var fearGreed = rawFg !== undefined && rawFg !== null ? Number(rawFg) : NaN;
+    var fearGreed = toFiniteNumber(rawFg);
 
     var momRaw = changePct / vol1dPct;
     var momSignal = Math.max(-2.5, Math.min(2.5, momRaw));
@@ -437,7 +475,10 @@
     if (market === 'crypto') {
       return { open: true, status: '24/7 LIVE', label: '24/7 LIVE', isPre: false };
     }
-    var ref = now || new Date();
+    var ref = now instanceof Date ? now : (now ? new Date(now) : new Date());
+    if (Number.isNaN(ref.getTime())) {
+      return { open: false, status: 'CLOSED', label: 'CLOSED', isPre: false };
+    }
     function getTzParts(tz) {
       var d = new Intl.DateTimeFormat('en-US', {
         timeZone: tz,
@@ -493,10 +534,11 @@
   }
 
   function formatRelativeFreshness(isoTimestamp, nowMs) {
-    if (!isoTimestamp) return 'Cached fallback';
-    var ts = Date.parse(isoTimestamp);
-    if (Number.isNaN(ts)) return 'Cached fallback';
-    var diffSec = Math.max(0, Math.floor(((nowMs || Date.now()) - ts) / 1000));
+    if (isoTimestamp === null || isoTimestamp === undefined || isoTimestamp === '') return 'Cached fallback';
+    var ts = typeof isoTimestamp === 'number' ? isoTimestamp : Date.parse(isoTimestamp);
+    if (!Number.isFinite(ts)) return 'Cached fallback';
+    var refNow = (typeof nowMs === 'number' && Number.isFinite(nowMs)) ? nowMs : Date.now();
+    var diffSec = Math.max(0, Math.floor((refNow - ts) / 1000));
     if (diffSec < 60) return 'Updated just now';
     var diffMin = Math.floor(diffSec / 60);
     if (diffMin < 60) return 'Updated ' + diffMin + 'm ago';
@@ -768,7 +810,7 @@
    */
   var STEM_TOPIC_RE = /\b(ai|artificial intelligence|llm|quantum|fusion|nasa|space|orbit|telescope|rocket|moon|mars|vaccine|crispr|gene|genome|cancer|biotech|battery|semiconductor|chip|gpu|robot|physics|climate|solar|neural|superconduct|science|scientist|researcher|mit|cern|laboratory)\b/i;
   var INDIA_TOPIC_RE = /\b(india|indian|rbi|reserve bank|nifty|sensex|sebi|rupee|inr|mumbai|delhi|new delhi|bengaluru|modi|lok sabha|bse|nse|isro|tata|reliance|infosys|hdfc|adani|upi)\b/i;
-  var US_TOPIC_RE = /\b(u\.s\.|us |united states|america|american|wall street|fed|federal reserve|fomc|powell|treasury|white house|congress|senate|nasdaq|s&p 500|dow jones|nyse|washington|pentagon|dollar|cpi|pce|sec|nvidia|apple|microsoft|alphabet|amazon|tesla|meta)\b/i;
+  var US_TOPIC_RE = /\b(u\.s\.|us|united states|america|american|wall street|fed|federal reserve|fomc|powell|treasury|white house|congress|senate|nasdaq|s&p 500|dow jones|nyse|washington|pentagon|dollar|cpi|pce|sec|nvidia|apple|microsoft|alphabet|amazon|tesla|meta)\b/i;
 
   function classifyNewsTopic(title, summary) {
     var text = ((title || '') + ' ' + (summary || '')).toLowerCase();
@@ -828,7 +870,8 @@
   }
 
   function getSentimentLabel(score) {
-    var s = Math.max(0, Math.min(100, Math.round(Number(score) || 50)));
+    var parsed = toFiniteNumber(score);
+    var s = Math.max(0, Math.min(100, Math.round(Number.isFinite(parsed) ? parsed : 50)));
     var band = s < 25 ? 'Extreme Fear' : s < 45 ? 'Fear' : s <= 55 ? 'Neutral' : s < 75 ? 'Greed' : 'Extreme Greed';
     return band + ' (' + s + '/100)';
   }
@@ -858,6 +901,8 @@
   }
 
   return {
+    escapeHtml: escapeHtml,
+    safeHttpUrl: safeHttpUrl,
     roundNum: roundNum,
     formatCurrencyValue: formatCurrencyValue,
     clampSessionRange: clampSessionRange,

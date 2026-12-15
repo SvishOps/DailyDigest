@@ -7,12 +7,11 @@
 (function (root) {
   'use strict';
 
-  // Optional: Paste your deployed Cloudflare Worker URL here (e.g. 'https://dailydigest-proxy.<your-subdomain>.workers.dev/?url=')
-  var CUSTOM_PROXY_URL = (typeof root.DD_CORS_PROXY === 'string' && root.DD_CORS_PROXY) || '';
-
-  var PROXIES = CUSTOM_PROXY_URL
-    ? [function (u) { return CUSTOM_PROXY_URL + encodeURIComponent(u); }]
-    : [];
+  // Optional: Set window.DD_CORS_PROXY to your Cloudflare Worker URL (e.g. 'https://dailydigest-proxy.<your-subdomain>.workers.dev/?url=')
+  function getProxies() {
+    var custom = (typeof root.DD_CORS_PROXY === 'string' && root.DD_CORS_PROXY) ? root.DD_CORS_PROXY : '';
+    return custom ? [function (u) { return custom + encodeURIComponent(u); }] : [];
+  }
 
   function roundNum(n, decimals) {
     if (decimals === undefined) decimals = 2;
@@ -22,23 +21,24 @@
   }
 
   async function fetchViaCorsProxy(targetUrl, timeoutMs) {
-    if (!PROXIES.length) {
+    var proxies = getProxies();
+    if (!proxies.length) {
       throw new Error('No CORS proxy configured');
     }
     var ms = timeoutMs || 6500;
     var lastErr = null;
-    for (var i = 0; i < PROXIES.length; i += 1) {
-      var proxyUrl = PROXIES[i](targetUrl);
+    for (var i = 0; i < proxies.length; i += 1) {
+      var proxyUrl = proxies[i](targetUrl);
       var ctrl = new AbortController();
       var timer = setTimeout(function () { ctrl.abort(); }, ms);
       try {
         var res = await fetch(proxyUrl, { signal: ctrl.signal, cache: 'no-store' });
-        clearTimeout(timer);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.text();
       } catch (err) {
-        clearTimeout(timer);
         lastErr = err;
+      } finally {
+        clearTimeout(timer);
       }
     }
     throw lastErr || new Error('All CORS proxies failed');
@@ -103,14 +103,14 @@
       marketTime: meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000).toISOString() : null
     };
 
-    if (includeExtended && out.price !== null) {
+    var regSec = (typeof meta.regularMarketTime === 'number' && meta.regularMarketTime > 0) ? meta.regularMarketTime : null;
+    if (includeExtended && out.price !== null && regSec !== null) {
       try {
         var extUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encoded + '?range=2d&interval=5m&includePrePost=true';
         var extData = await fetchJsonViaProxy(extUrl, 5500);
         var extRes = extData && extData.chart && extData.chart.result && extData.chart.result[0];
         var ts = (extRes && extRes.timestamp) || [];
         var extCloses = (extRes && extRes.indicators && extRes.indicators.quote && extRes.indicators.quote[0] && extRes.indicators.quote[0].close) || [];
-        var regSec = meta.regularMarketTime || 0;
         var lastExt = null;
         var lastTs = 0;
         for (var i = ts.length - 1; i >= 0; i -= 1) {
@@ -202,9 +202,9 @@
   }
 
   function stripTags(raw) {
-    var div = document.createElement('div');
-    div.innerHTML = String(raw || '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
-    return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+    var str = String(raw || '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    var doc = new DOMParser().parseFromString(str, 'text/html');
+    return ((doc.body && doc.body.textContent) || '').replace(/\s+/g, ' ').trim();
   }
 
   function parseRssXmlBrowser(xmlText, cat, defaultTag, limit) {
@@ -277,16 +277,19 @@
         try {
           var apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url);
           var res = await fetch(apiUrl, { signal: ctrl.signal, cache: 'no-store' });
-          clearTimeout(timer);
           if (res.ok) {
             var json = await res.json();
-            pool.push.apply(pool, parseRss2JsonItems(json, f.cat, f.tag, 6));
-            return;
+            if (json && json.status === 'ok') {
+              pool.push.apply(pool, parseRss2JsonItems(json, f.cat, f.tag, 6));
+              return;
+            }
           }
         } catch (e) {
+          // fall through to CORS proxy fallback
+        } finally {
           clearTimeout(timer);
         }
-        if (PROXIES.length) {
+        if (getProxies().length) {
           var xml = await fetchViaCorsProxy(f.url, 6500);
           pool.push.apply(pool, parseRssXmlBrowser(xml, f.cat, f.tag, 6));
         }
@@ -356,7 +359,7 @@
 
   root.DailyDigestLiveRefresh = {
     MARKET_SYMBOLS: MARKET_SYMBOLS,
-    hasProxy: function () { return PROXIES.length > 0; },
+    hasProxy: function () { return getProxies().length > 0; },
     fetchYahooLiveQuote: fetchYahooLiveQuote,
     runBatched: runBatched,
     fetchLiveNewsBuckets: fetchLiveNewsBuckets,

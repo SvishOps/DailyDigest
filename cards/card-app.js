@@ -92,10 +92,12 @@
 
   let activeFx = 'USD';
   let isLight = false;
-  let chartInstance = null;
   let activeTf = '1M';
+  const esc = (s) => window.DailyDigestMetrics.escapeHtml(s);
+  const safeUrl = (u) => window.DailyDigestMetrics.safeHttpUrl(u);
 
   function fmtPrice(val, currency, dec = 2) {
+    if (val === null || val === undefined || val === '' || !Number.isFinite(Number(val))) return '—';
     if (currency === 'INR') {
       return window.DailyDigestMetrics.formatCurrencyValue(val, '₹', dec);
     }
@@ -151,7 +153,7 @@
   function renderTradingViewWidget(container, tvSymbol, tf, cardKey) {
     const mStatus = window.DailyDigestMetrics.getMarketStatus(cardKey);
     const isClosed = !mStatus.open;
-    const intervalMap = { '1D': isClosed ? '60' : '15', '1W': '60', '1M': 'D', '3M': 'D', '1Y': 'W' };
+    const intervalMap = { '1D': isClosed ? '15' : '5', '1W': '30', '1M': '60', '3M': 'D', '1Y': 'W' };
     const rangeVal = isClosed && (!tf || tf === '1D' || tf === '1W') ? '5D' : (tf === '1D' ? '1D' : undefined);
     const theme = isLight ? 'light' : 'dark';
     const bg = isLight ? '#f0e9db' : '#0c121e';
@@ -202,124 +204,13 @@
         return;
       }
       container.dataset.tvKey = nextKey;
-      if (chartInstance) {
-        try { chartInstance.remove(); } catch {}
-        chartInstance = null;
-      }
       container.innerHTML = '';
       renderTradingViewWidget(container, tvSym, activeTf, cardKey);
       return;
     }
     delete container.dataset.tvKey;
-    if (chartInstance) {
-      try { chartInstance.remove(); } catch {}
-      chartInstance = null;
-    }
     container.innerHTML = '';
-
-    const sliceMap = { '1W': 10, '1M': 24, '3M': 60, '1Y': 90 };
-    const candles = Array.isArray(realCandles) && realCandles.length >= 5
-      ? [...realCandles].sort((a, b) => a.time.localeCompare(b.time))
-      : [];
-    if (!candles.length) {
-      if (ohlcEl) ohlcEl.textContent = 'Awaiting live chart data';
-      return;
-    }
-    const visibleCount = sliceMap[activeTf] || 24;
-
-    const bg = isLight ? '#f0e9db' : '#0c121e';
-    const txt = isLight ? '#3d3832' : '#94a3b8';
-    const grid = isLight ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)';
-
-    if (window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
-      const chart = window.LightweightCharts.createChart(container, {
-        width: container.clientWidth || 680,
-        height: container.clientHeight || 380,
-        layout: { background: { type: 'solid', color: bg }, textColor: txt, fontFamily: 'JetBrains Mono, monospace', fontSize: 12 },
-        grid: { vertLines: { color: grid }, horzLines: { color: grid } },
-        rightPriceScale: { borderColor: grid, scaleMargins: { top: 0.08, bottom: 0.22 } },
-        timeScale: { borderColor: grid, timeVisible: false, rightOffset: 2, barSpacing: 12 },
-        crosshair: { mode: 1 }
-      });
-
-      const areaSeries = chart.addAreaSeries({
-        topColor: 'rgba(16, 185, 129, 0.14)',
-        bottomColor: 'rgba(16, 185, 129, 0.0)',
-        lineColor: 'rgba(16, 185, 129, 0.35)',
-        lineWidth: 1,
-        priceLineVisible: false,
-        lastValueVisible: false
-      });
-      areaSeries.setData(candles.map((c) => ({ time: c.time, value: c.close })));
-
-      const series = chart.addCandlestickSeries({
-        upColor: '#10b981', downColor: '#f43f5e', borderVisible: false, wickUpColor: '#10b981', wickDownColor: '#f43f5e'
-      });
-      series.setData(candles);
-
-      const lastCandle = candles[candles.length - 1];
-      if (levels && lastCandle) {
-        const buildProjection = (targetVal) => {
-          if (typeof targetVal !== 'number') return null;
-          const pts = [{ time: lastCandle.time, value: lastCandle.close }];
-          let curDate = new Date(lastCandle.time + 'T00:00:00Z');
-          for (let step = 1; step <= 5; step += 1) {
-            curDate = new Date(curDate.getTime() + 86400000);
-            while (curDate.getUTCDay() === 0 || curDate.getUTCDay() === 6) {
-              curDate = new Date(curDate.getTime() + 86400000);
-            }
-            const t = step / 5;
-            pts.push({ time: curDate.toISOString().slice(0, 10), value: Number((lastCandle.close + (targetVal - lastCandle.close) * t).toFixed(2)) });
-          }
-          return pts;
-        };
-        const addProjLine = (targetVal, color) => {
-          const pts = buildProjection(targetVal);
-          if (!pts) return;
-          chart.addLineSeries({ color, lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: false }).setData(pts);
-        };
-        addProjLine(levels.bull, '#10b981');
-        addProjLine(levels.base, '#f59e0b');
-        addProjLine(levels.bear, '#f43f5e');
-      }
-
-      if (candles.length >= 3) {
-        const k = 2 / (Math.min(10, candles.length) + 1);
-        let ema = candles[0].close;
-        const emaSeries = chart.addLineSeries({
-          color: '#f59e0b', lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false
-        });
-        emaSeries.setData(candles.map((c, idx) => {
-          ema = idx === 0 ? c.close : c.close * k + ema * (1 - k);
-          return { time: c.time, value: Number(ema.toFixed(2)) };
-        }));
-      }
-
-      const volSeries = chart.addHistogramSeries({
-        priceFormat: { type: 'volume' }, priceScaleId: '', scaleMargins: { top: 0.78, bottom: 0 }
-      });
-      volSeries.setData(candles.map((c) => ({
-        time: c.time,
-        value: Math.max(0.01, Number(((c.high - c.low) / Math.max(1, c.open) * 1000).toFixed(2))),
-        color: c.close >= c.open ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 63, 94, 0.28)'
-      })));
-
-      chart.timeScale().setVisibleLogicalRange({
-        from: Math.max(0, candles.length - visibleCount),
-        to: candles.length + 5
-      });
-
-      const last = candles[candles.length - 1];
-      if (ohlcEl && last) ohlcEl.textContent = `O ${last.open}  H ${last.high}  L ${last.low}  C ${last.close}`;
-
-      chart.subscribeCrosshairMove((param) => {
-        if (!ohlcEl || !param?.seriesData) return;
-        const pt = param.seriesData.get(series);
-        if (pt) ohlcEl.textContent = `O ${pt.open}  H ${pt.high}  L ${pt.low}  C ${pt.close}`;
-        else if (last) ohlcEl.textContent = `O ${last.open}  H ${last.high}  L ${last.low}  C ${last.close}`;
-      });
-      chartInstance = chart;
-    }
+    if (ohlcEl) ohlcEl.textContent = 'Awaiting live chart data';
   }
 
   function renderHeader(cardKey) {
@@ -436,10 +327,14 @@
     renderHeader(cardKey);
     const params = new URLSearchParams(window.location.search);
     let brief = null;
-    let generatedAt = null;
+    let lastBriefGenAt = null;
+    let updatedAt = null;
     const updateFreshness = () => {
       const el = document.getElementById('freshness-pill');
-      if (el) el.textContent = window.DailyDigestMetrics.formatRelativeFreshness(generatedAt);
+      if (!el) return;
+      el.textContent = window.DailyDigestMetrics.formatRelativeFreshness(updatedAt);
+      const parsed = updatedAt ? Date.parse(updatedAt) : NaN;
+      el.title = Number.isFinite(parsed) ? `Last updated: ${new Date(parsed).toLocaleString()}` : 'Cached fallback';
     };
     const fxTheme = setupFxAndTheme(() => renderCurrent(), () => {
       if (['us', 'crypto', 'commodities'].includes(cardKey)) renderCurrent();
@@ -450,11 +345,12 @@
       if (!res.ok) res = await fetch('../data/digest.json', { cache: 'no-store' });
       if (res.ok) {
         brief = await res.json();
-        generatedAt = brief.generatedAt || new Date().toISOString();
+        lastBriefGenAt = brief.generatedAt || null;
+        updatedAt = brief.generatedAt || new Date().toISOString();
       }
     } catch {}
     updateFreshness();
-    setInterval(updateFreshness, 30000);
+    setInterval(updateFreshness, 15000);
 
     if (brief?.forex?.rates) {
       Object.keys(FALLBACK_FX).forEach((c) => {
@@ -468,7 +364,8 @@
 
     let currentTicker = (params.get('ticker') || '').toUpperCase();
     const savedRashi = (() => { try { return localStorage.getItem('dd_astro_sign'); } catch { return null; } })();
-    let currentSign = (params.get('sign') || savedRashi || 'TAURUS').toUpperCase();
+    const rawSign = (params.get('sign') || savedRashi || 'TAURUS').toUpperCase();
+    let currentSign = ASTRO_SIGNS.some((s) => s.key === rawSign) ? rawSign : 'TAURUS';
     let currentSys = (params.get('sys') || 'VEDIC').toUpperCase();
     let currentDay = 'TODAY';
     let currentNewsCat = 'ALL';
@@ -533,8 +430,26 @@
           }
         } catch {}
       }
+      try {
+        const fngRes = await fetch('https://api.alternative.me/fng/?limit=1', { cache: 'no-store' });
+        if (fngRes.ok) {
+          const fngData = await fngRes.json();
+          const row = fngData?.data?.[0];
+          const val = row ? parseInt(row.value, 10) : NaN;
+          if (Number.isFinite(val)) {
+            if (!brief) brief = {};
+            if (!brief.crypto) brief.crypto = {};
+            brief.crypto.fearGreed = {
+              value: val,
+              classification: row.value_classification || '',
+              updatedAt: new Date().toISOString()
+            };
+            updated = true;
+          }
+        }
+      } catch {}
       if (updated) {
-        generatedAt = new Date().toISOString();
+        updatedAt = new Date().toISOString();
         updateFreshness();
         renderCurrent();
       }
@@ -821,7 +736,7 @@
                 ${((d.drivers && d.drivers.length) ? d.drivers : (computed?.drivers || [])).map((drv, idx) => {
                   const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
                   const titleTxt = (typeof drv === 'object' && drv.title) ? String(drv.title).replace(/&nbsp;/gi, ' ').trim() : '';
-                  const titleHtml = titleTxt ? `<div class="text-sm font-bold txt-primary leading-snug">${titleTxt}</div>` : '';
+                  const titleHtml = titleTxt ? `<div class="text-sm font-bold txt-primary leading-snug">${esc(titleTxt)}</div>` : '';
                   const rawBody = (typeof drv === 'object' && drv.summary) ? drv.summary : drv;
                   const bodyTxt = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
                   const isDup = Boolean(titleTxt && bodyTxt && bodyTxt.length <= titleTxt.length + 20 && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase()));
@@ -833,7 +748,7 @@
                         <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
                       </div>
                       ${titleHtml}
-                      ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${metaSub}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${bodyTxt}</p>`}
+                      ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${esc(bodyTxt)}</p>`}
                     </li>
                   `;
                 }).join('')}
@@ -963,21 +878,21 @@
             </div>
 
             <div class="p-4 rounded-2xl inner-panel grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[0].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[0].value}</strong></div>
-              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[1].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[1].value}</strong></div>
-              <div><span class="block text-[12px] uppercase txt-muted">${astro.telemetry[2].label}</span><strong class="txt-primary mt-0.5 block">${astro.telemetry[2].value}</strong></div>
-              <div><span class="block text-[12px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${astro.swatch}"></span>#${astro.luckyNum} • ${astro.luckyColor}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${esc(astro.telemetry[0].label)}</span><strong class="txt-primary mt-0.5 block">${esc(astro.telemetry[0].value)}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${esc(astro.telemetry[1].label)}</span><strong class="txt-primary mt-0.5 block">${esc(astro.telemetry[1].value)}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">${esc(astro.telemetry[2].label)}</span><strong class="txt-primary mt-0.5 block">${esc(astro.telemetry[2].value)}</strong></div>
+              <div><span class="block text-[12px] uppercase txt-muted">Lucky # / Color</span><strong class="txt-primary mt-0.5 flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${esc(astro.swatch)}"></span>#${esc(astro.luckyNum)} • ${esc(astro.luckyColor)}</strong></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${astro.blocks.map((b) => `
                 <div class="p-5 rounded-2xl inner-panel space-y-2">
-                  <div class="flex items-center justify-between"><h3 class="font-bold txt-primary">${b.title}</h3><span class="px-2 py-0.5 rounded text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${b.tag}</span></div>
-                  <p class="text-sm txt-secondary leading-relaxed">${b.body}</p>
+                  <div class="flex items-center justify-between"><h3 class="font-bold txt-primary">${esc(b.title)}</h3><span class="px-2 py-0.5 rounded text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${esc(b.tag)}</span></div>
+                  <p class="text-sm txt-secondary leading-relaxed">${esc(b.body)}</p>
                 </div>
               `).join('')}
             </div>
-            <div class="text-xs font-mono txt-muted pt-2 border-t divider-line">${astro.footer}</div>
+            <div class="text-xs font-mono txt-muted pt-2 border-t divider-line">${esc(astro.footer)}</div>
           </div>
         `;
         document.getElementById('standalone-astro-refresh')?.addEventListener('click', async () => {
@@ -985,7 +900,8 @@
             const res = await fetch(`../data/live-brief.json?t=${Date.now()}`, { cache: 'no-store' });
             if (res.ok) {
               brief = await res.json();
-              generatedAt = brief.generatedAt || new Date().toISOString();
+              lastBriefGenAt = brief.generatedAt || null;
+              updatedAt = brief.generatedAt || new Date().toISOString();
               updateFreshness();
               renderCurrent();
             }
@@ -1029,11 +945,11 @@
               ${items.length ? items.map((n) => `
                 <article class="p-5 rounded-2xl inner-panel space-y-2">
                   <div class="flex items-center justify-between text-[12px] font-mono">
-                    <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || catColors.STEM}">${n.cat} &bull; ${n.tag}</span>
-                    <span class="txt-muted">${n.time}</span>
+                    <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || catColors.STEM}">${esc(n.cat)} &bull; ${esc(n.tag)}</span>
+                    <span class="txt-muted">${esc(n.time)}</span>
                   </div>
-                  <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${n.link}" target="_blank" rel="noopener noreferrer" class="hover:underline">${n.title}</a>` : n.title}</h3>
-                  <p class="text-sm txt-secondary leading-relaxed">${n.summary}</p>
+                  <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${esc(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(n.title)}</a>` : esc(n.title)}</h3>
+                  <p class="text-sm txt-secondary leading-relaxed">${esc(n.summary)}</p>
                 </article>
               `).join('') : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>'}
             </div>
@@ -1054,7 +970,7 @@
           const sk = currentSign.toLowerCase();
           if (!brief.astro[sk]) brief.astro[sk] = {};
           brief.astro[sk][currentDay.toLowerCase()] = res;
-          generatedAt = new Date().toISOString();
+          updatedAt = new Date().toISOString();
           updateFreshness();
           renderCurrent();
         }
@@ -1083,7 +999,7 @@
           } catch {}
         });
         if (updated) {
-          generatedAt = new Date().toISOString();
+          updatedAt = new Date().toISOString();
           updateFreshness();
           if (document.activeElement?.id !== 'standalone-search-input') renderCurrent();
         }
@@ -1099,7 +1015,7 @@
               india: buckets.india.length ? buckets.india : (prev.india || []),
               stem: buckets.stem.length ? buckets.stem : (prev.stem || [])
             };
-            generatedAt = new Date().toISOString();
+            updatedAt = new Date().toISOString();
             updateFreshness();
             renderCurrent();
           }
@@ -1109,8 +1025,49 @@
       }
     }
 
+    async function tryFetchLiveFx() {
+      let updated = false;
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.rates) {
+            Object.keys(FALLBACK_FX).forEach((c) => {
+              if (c !== 'USD' && typeof data.rates[c] === 'number') {
+                FALLBACK_FX[c].value = data.rates[c];
+                updated = true;
+              }
+            });
+          }
+        }
+      } catch {}
+      if (!updated) {
+        try {
+          const res2 = await fetch('https://api.frankfurter.app/latest?from=USD', { cache: 'no-store' });
+          if (res2.ok) {
+            const data2 = await res2.json();
+            if (data2?.rates) {
+              Object.keys(FALLBACK_FX).forEach((c) => {
+                if (typeof data2.rates[c] === 'number') {
+                  FALLBACK_FX[c].value = data2.rates[c];
+                  updated = true;
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      if (updated) {
+        fxTheme.renderFx();
+        if (['us', 'crypto', 'commodities'].includes(cardKey)) renderCurrent();
+      }
+    }
+
     renderCurrent();
+    tryFetchLiveFx();
+    setInterval(tryFetchLiveFx, 60000);
     tryLiveRefreshCard();
+    setInterval(tryLiveRefreshCard, 180000);
     document.addEventListener('click', (e) => {
       const sMenu = document.getElementById('standalone-search-dropdown');
       if (sMenu && !e.target.closest('#standalone-search-wrap')) sMenu.classList.add('hidden');
@@ -1136,9 +1093,17 @@
         if (!res.ok) res = await fetch(`../data/digest.json${qs}`, { cache: 'no-store' });
         if (res.ok) {
           const fresh = await res.json();
-          if (fresh.generatedAt && fresh.generatedAt === generatedAt) return;
+          if (fresh.generatedAt && fresh.generatedAt === lastBriefGenAt) return;
+          const freshMs = fresh.generatedAt ? Date.parse(fresh.generatedAt) : NaN;
+          const curMs = updatedAt ? Date.parse(updatedAt) : NaN;
+          const keepLiveData = Number.isFinite(curMs) && Number.isFinite(freshMs) && curMs > freshMs;
+          const prevLiveNews = (keepLiveData && cardKey === 'news') ? brief?.news : null;
           brief = fresh;
-          generatedAt = fresh.generatedAt || new Date().toISOString();
+          if (prevLiveNews) brief.news = prevLiveNews;
+          lastBriefGenAt = fresh.generatedAt || null;
+          if (!keepLiveData) {
+            updatedAt = fresh.generatedAt || new Date().toISOString();
+          }
           updateFreshness();
           renderCurrent();
           if (cardKey === 'crypto') tryFetchLiveCrypto();
@@ -1146,13 +1111,16 @@
       } catch {}
     };
     setInterval(refreshBriefJson, 60000);
+    let lastFocusRefresh = 0;
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshBriefJson();
-    });
-    window.addEventListener('resize', () => {
-      const el = document.getElementById('card-chart-container');
-      if (chartInstance && el && el.clientWidth > 0) {
-        try { chartInstance.applyOptions({ width: el.clientWidth }); } catch {}
+      if (!document.hidden) {
+        refreshBriefJson();
+        tryFetchLiveFx();
+        const now = Date.now();
+        if (now - lastFocusRefresh > 60000) {
+          lastFocusRefresh = now;
+          tryLiveRefreshCard();
+        }
       }
     });
 
