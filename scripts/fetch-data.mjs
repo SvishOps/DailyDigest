@@ -583,8 +583,10 @@ const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee
 const US_EXCLUDE_RE = /\b(india|indian|rbi|mpc|repo rate|nifty|sensex|sebi|rupee|inr|mumbai|new delhi|bengaluru|lok sabha|adani|reliance|infosys)\b/i;
 const CRYPTO_CATALYST_RE = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|etf|sec|stablecoin|fed|fomc|liquidity|defi|binance|coinbase|xrp|ripple|halving|whale|inflow|outflow|volatility)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
+const INDIA_ANCHOR_RE = /\b(india|indian|rbi|mpc|nifty|sensex|gift nifty|rupee|inr|sebi|nse|bse|fii|dii|dalal street|mumbai|new delhi)\b/i;
 const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|nse|bse|india.*gdp|india.*inflation|india.*cpi|indian.*market|indian.*economy)\b/gi;
-const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|commodity|commodities|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
+const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
+const COMMODITY_EXCLUDE_RE = /\b(prediction market|cftc|kalshi|polymarket)\b/i;
 
 const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|yield|treasury|bond|etf|flow|inflow|outflow|liquidity|dollar|rupee|fii|dii|pmi|deficit|recession)\b/i;
 const DRIVER_POLICY_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|rbi|mpc|central bank|rate cut|rate hike|repo rate|tariff|policy|sec|sebi|regulation|stimulus|opec|congress|senate|white house)\b/i;
@@ -774,9 +776,16 @@ async function fetchMarketDrivers() {
           : k === 'crypto'
             ? CRYPTO_CATALYST_RE
             : ECON_CATALYST_RE;
-    const marketFiltered = k === 'us'
-      ? pool.filter((item) => !US_EXCLUDE_RE.test(`${item.title} ${item.summary}`))
-      : pool;
+    let marketFiltered = pool;
+    if (k === 'us') {
+      marketFiltered = pool.filter((item) => !US_EXCLUDE_RE.test(`${item.title} ${item.summary}`));
+    } else if (k === 'india') {
+      const anchored = pool.filter((item) => INDIA_ANCHOR_RE.test(`${item.title} ${item.summary}`));
+      if (anchored.length >= 3) marketFiltered = anchored;
+    } else if (k === 'commodities') {
+      const cleanComm = pool.filter((item) => !COMMODITY_EXCLUDE_RE.test(`${item.title} ${item.summary}`));
+      if (cleanComm.length >= 3) marketFiltered = cleanComm;
+    }
     const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 3 ? relevant : deduped;

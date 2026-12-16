@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
+  <meta name="description" content="Daily Digest: Live U.S. &amp; Indian Markets, Commodities, Crypto, Astro Daily, and World News." />
   <title>U.S. Markets — Daily Digest</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
@@ -1061,8 +1062,6 @@
       commodities: '1M'
     };
 
-    const chartInstances = {};
-
     function getTargetFx() {
       return USD_FX[activeFxTarget] || USD_FX.INR;
     }
@@ -1431,10 +1430,6 @@
       const chartBox = container.closest('.chart-box');
       if (!tvSym) {
         delete container.dataset.tvKey;
-        if (chartInstances[marketKey]) {
-          try { chartInstances[marketKey].remove(); } catch (e) {}
-          delete chartInstances[marketKey];
-        }
         container.innerHTML = '';
         if (chartBox) chartBox.classList.add('hidden');
         return;
@@ -1449,10 +1444,6 @@
       }
       container.dataset.tvKey = nextKey;
 
-      if (chartInstances[marketKey]) {
-        try { chartInstances[marketKey].remove(); } catch (e) {}
-        delete chartInstances[marketKey];
-      }
       container.innerHTML = '';
       renderTradingViewWidget(container, tvSym, tf, marketKey);
     }
@@ -3090,17 +3081,6 @@
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
         const map = { '1': 'us', '2': 'commodities', '3': 'crypto', '4': 'astro', '5': 'intel', '6': 'india' };
         if (map[e.key]) setActiveTab(map[e.key]);
-      });
-
-      // Responsive chart resizing
-      window.addEventListener('resize', () => {
-        Object.keys(chartInstances).forEach((k) => {
-          const idMap = { india: 'india-chart-container', us: 'us-chart-container', crypto: 'crypto-chart-container', commodities: 'comm-chart-container' };
-          const el = document.getElementById(idMap[k]);
-          if (el && el.clientWidth > 0) {
-            try { chartInstances[k].applyOptions({ width: el.clientWidth }); } catch (e) {}
-          }
-        });
       });
 
       // Deep-link query params (?tab=crypto&ticker=BTC&sign=TAURUS&sys=VEDIC)
