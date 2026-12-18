@@ -748,7 +748,7 @@ async function fetchMarketDrivers() {
       { cat: 'INDIA', tag: 'ECONOMIC TIMES', url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
     ],
     crypto: [
-      { cat: 'CRYPTO', tag: 'COINDESK', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+      { cat: 'CRYPTO', tag: 'THE BLOCK', url: 'https://www.theblock.co/rss.xml' },
       { cat: 'CRYPTO', tag: 'COINTELEGRAPH', url: 'https://cointelegraph.com/rss' },
     ],
     commodities: [
