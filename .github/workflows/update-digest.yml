@@ -2,13 +2,6 @@ name: Update Daily Digest Data
 
 on:
   workflow_dispatch:
-  schedule:
-    # Frequent refreshes so GitHub cron queue delays don't leave data stale:
-    # Weekdays: every 30m during India (02:30-10:30 UTC) & U.S./Commodities (11:30-22:30 UTC)
-    - cron: '17,47 2-10 * * 1-5'
-    - cron: '23,53 11-22 * * 1-5'
-    # Weekends (Astro, Panchang, World News, Crypto 24/7): every 2 hours
-    - cron: '19 */2 * * 6,0'
 
 concurrency:
   group: update-digest
