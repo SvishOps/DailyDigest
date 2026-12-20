@@ -646,17 +646,21 @@ function routeDriversToSlots(candidates, count = 5) {
 const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy|here['’]s what happened in crypto today|what happened in crypto today|daily market roundup)\b/i;
 const STEM_NOISE_RE = /\b(apod|astronomy picture of the day|photo of the day|q&a|interview with|meet the|profile:|appointed|named dean|wins award|honored|obituary|remembering|in memoriam|fellowship|podcast|video:|watch:|slideshow|archive submissions|solstice:)\b/i;
 
-const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|raises rates|cuts rates|holds rates)\b/gi;
-const DRIVER_LOW_VALUE_RE = /\b(what could replace|what to know|here['’]s why|how to|opinion|column|analysis:|podcast|watch:|slideshow|newsletter|explainer|dot plot|told cnbc in a live interview)\b/i;
+const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|raises? rates?|cuts? rates?|holds? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|2-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|senate confirms|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|european central bank|bear market|bull market|trade pact|trade deal|sanction|exploit|hack)\b/gi;
+const DRIVER_ACTION_RE = /\b(raises? rates?|cuts? rates?|hikes?|plunges?|surges?|soars?|tumbles?|rallies|slumps?|jumps?|gains? (?:more than )?\d|drops? \d|falls? \d|loses? over \$|confirms|approves|seals \d+ trade|minutes show|record losing streak|record high|record low|most hikes since|31-year high)\b/gi;
+const DRIVER_LOW_VALUE_RE = /\b(what could replace|what to know|here['’]s why|how to|opinion|column|analysis:|podcast|watch:|slideshow|newsletter|explainer|dot plot|told cnbc in a live interview|could .* replace|in 2027\?|should be .* in 2027|can .* outperform|experts weigh in)\b/i;
+const DRIVER_JUNK_RE = /\b(keeps me awake|life savings|empty my bank|rogue ai|serial liar|buy or sell\?|in focus on (?:mon|tue|wed|thu|fri)|helping criminals|fight against financial crime|what['’]s in focus|personal finance|credit card|mortgage tips|retirement|how much money|millionaire|told senators)\b/i;
 const DRIVER_HARD_NUM_RE = /(\d+(?:\.\d+)?\s*%|\b\d{1,3}\s*(?:bps|basis points)\b|\$\d+(?:\.\d+)?\s*(?:billion|trillion|b|t|million|m)?\b)/i;
 
 function scoreHighImpactDriver(text, baseRe) {
   const tier1 = text.match(DRIVER_TIER1_RE);
   const tier1Score = tier1 ? new Set(tier1.map((m) => m.toLowerCase())).size * 5 : 0;
-  const baseScore = scoreNewsText(text, baseRe) * 2;
+  const actions = text.match(DRIVER_ACTION_RE);
+  const actionScore = actions ? new Set(actions.map((m) => m.toLowerCase())).size * 4 : 0;
+  const baseScore = scoreNewsText(text, baseRe) * 1.5;
   const numBonus = DRIVER_HARD_NUM_RE.test(text) ? 3 : 0;
-  const fluffPenalty = DRIVER_LOW_VALUE_RE.test(text) ? -4 : 0;
-  return tier1Score + baseScore + numBonus + fluffPenalty;
+  const fluffPenalty = DRIVER_LOW_VALUE_RE.test(text) ? -6 : 0;
+  return tier1Score + actionScore + baseScore + numBonus + fluffPenalty;
 }
 
 function scoreNewsText(text, re) {
@@ -834,10 +838,11 @@ async function fetchMarketDrivers() {
       if (cleanComm.length >= 3) marketFiltered = cleanComm;
     }
     const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
-    const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
-    const candidatePool = relevant.length >= 3 ? relevant : deduped;
-    const ranked = scoreAndPickNews(candidatePool, scoreRe, 15, 48, scoreHighImpactDriver);
-    const picked = routeDriversToSlots(ranked, 5);
+    const noJunk = deduped.filter((item) => !DRIVER_JUNK_RE.test(`${item.title} ${item.summary}`));
+    const cleanPool = noJunk.length >= 5 ? noJunk : deduped;
+    const relevant = cleanPool.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
+    const candidatePool = relevant.length >= 5 ? relevant : cleanPool;
+    const picked = scoreAndPickNews(candidatePool, scoreRe, 5, 96, scoreHighImpactDriver);
     out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
   return out;
