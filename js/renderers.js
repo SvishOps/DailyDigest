@@ -121,13 +121,13 @@ function renderDriversHtml(catalysts) {
     const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
     const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
     return `
-      <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col">
-        <div class="flex items-center justify-between gap-2">
+      <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col min-w-0 overflow-hidden break-words">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
           <span class="text-[11px] font-mono txt-muted">0${idx + 1}</span>
         </div>
-        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug">${esc(title)}</div>` : ''}
-        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-[12.5px] txt-secondary leading-relaxed line-clamp-4">${esc(body)}</p>`}
+        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug break-words">${esc(title)}</div>` : ''}
+        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted break-words">${esc(metaSub)}</p>` : '') : `<p class="text-[12.5px] txt-secondary leading-relaxed line-clamp-4 break-words">${esc(body)}</p>`}
       </li>
     `;
   }).join('');
@@ -146,9 +146,9 @@ function renderCueStrip(marketKey) {
         ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
         : 'txt-muted bg-slate-500/10 border-slate-500/25';
     const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
-    return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+    return `<span class="inline-flex items-center justify-center min-w-[4.9rem] px-1.5 py-0.5 rounded text-[11px] font-mono font-bold tabular-nums border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
   };
-  const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-1.5"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls}">${val}</span>` : ''}</span></div>`;
+  const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 flex-wrap"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls} w-[4.25rem] text-right tabular-nums">${val}</span>` : ''}</span></div>`;
   if (marketKey === 'us') {
     const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
     const tnxChg = cues?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;

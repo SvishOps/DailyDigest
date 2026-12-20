@@ -103,6 +103,16 @@ body {
 }
 #dd-floating-tip.visible { opacity: 1; }
 
+/* Global anti-spill & wrapping safeguards */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+.terminal-card, .inner-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 html.dark body {
   background-image: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.04), transparent 48%);
 }
