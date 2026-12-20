@@ -480,7 +480,7 @@
       </div>
 
       <!-- Market Drivers -->
-      <div class="w-full terminal-card rounded-2xl p-3.5 space-y-2">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -614,7 +614,7 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3.5 space-y-2">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -760,7 +760,7 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3.5 space-y-2">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -906,7 +906,7 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3.5 space-y-2">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -1793,13 +1793,13 @@
         const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
         const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
         return `
-          <li class="p-3 rounded-xl inner-panel space-y-1.5 flex flex-col">
+          <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col">
             <div class="flex items-center justify-between gap-2">
               <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
               <span class="text-[11px] font-mono txt-muted">0${idx + 1}</span>
             </div>
             ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug">${esc(title)}</div>` : ''}
-            ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-xs txt-secondary leading-snug line-clamp-3">${esc(body)}</p>`}
+            ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-[12.5px] txt-secondary leading-relaxed line-clamp-4">${esc(body)}</p>`}
           </li>
         `;
       }).join('');
