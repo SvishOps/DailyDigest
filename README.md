@@ -56,3 +56,31 @@ U.S. Markets • Indian Markets • Commodities • Crypto • Astro • World N
 </table>
 
 </div>
+
+---
+
+## Project Structure
+
+```text
+DailyDigest/
+├── index.html                    # Main hub shell (6-tab single-card dashboard)
+├── styles/
+│   └── main.css                  # Theme tokens, card/panel styles, responsive helpers
+├── js/
+│   └── app.js                    # Hub state, rendering, live refresh, and chart init
+├── shared/
+│   ├── metrics.js                # Volatility, regime probabilities, Panchang, news helpers
+│   └── live-refresh.js           # Optional browser CORS-proxy live refresh engine
+├── cards/
+│   ├── card-app.js               # Standalone card runtime
+│   └── {us,india,crypto,commodities,astro,news}.html
+├── scripts/
+│   └── fetch-data.mjs            # Data fetcher (Yahoo, CoinGecko, RSS, FX, Astro)
+├── data/
+│   ├── digest.json               # Full generated snapshot
+│   └── live-brief.json           # Snapshot polled by the frontend every 60s
+├── tests/
+│   └── metrics.test.mjs          # Unit tests for shared/metrics.js
+└── .github/workflows/
+    └── update-digest.yml         # Manual GitHub Actions data refresh workflow
+```
