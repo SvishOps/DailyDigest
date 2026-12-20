@@ -87,7 +87,9 @@
   const DRIVER_HEADERS = [
     { label: 'MACRO & FLOWS', cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30' },
     { label: 'CATALYST & POLICY', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
-    { label: 'SECTOR & RISK', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' }
+    { label: 'SECTOR & RISK', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
+    { label: 'RATES & FX', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30' },
+    { label: 'GLOBAL CUES', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
   ];
 
   let activeFx = 'USD';
@@ -725,40 +727,41 @@
               const list = [];
               if (cardKey === 'us' && cues) {
                 if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
-                if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2), cues.brentChangePct));
-                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cues.futuresDelta));
+                if (cues.yield2y != null) list.push(tile('2Y Yield', `${Number(cues.yield2y).toFixed(2)}%`, cues.yield2yChangePct));
+                if (cues.dxy != null) list.push(tile('DXY', Number(cues.dxy).toFixed(2), cues.dxyChangePct));
+                if (cues.brent != null) list.push(tile('Brent', fmtPrice(cues.brent, 'USD', 2), cues.brentChangePct));
+                if (cues.gold != null) list.push(tile('Gold', fmtPrice(cues.gold, 'USD', 0), cues.goldChangePct));
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cues.futuresDelta));
               } else if (cardKey === 'india' && cues) {
-                const inrChg = cues.usdInrChangePct ?? brief?.india?.USDINR?.changePct;
-                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`, inrChg));
-                if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct ?? brief?.cues?.us?.brentChangePct));
+                if (cues.usdInr != null) list.push(tile('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`, cues.usdInrChangePct));
+                if (cues.brent != null) list.push(tile('Brent', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct));
                 if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`, cues.usSpyChangePct));
+                if (cues.tnx10y != null) list.push(tile('U.S. 10Y', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
+                if (cues.dxy != null) list.push(tile('DXY', Number(cues.dxy).toFixed(2), cues.dxyChangePct));
+                if (cues.gold != null) list.push(tile('Gold', `$${Number(cues.gold).toFixed(0)}`, cues.goldChangePct));
               } else if (cardKey === 'crypto' && cues) {
-                const mcap = cues.totalMarketCapUsd;
-                const mcapChg = cues.mcapChangePct;
-                const btcDom = cues.btcDominance;
-                const dxy = cues.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
-                const dxyChg = cues.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
                 const fmtMcap = (v) => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : `$${(v / 1e9).toFixed(0)}B`;
-                if (mcap != null) list.push(tile('Total MCap', fmtMcap(mcap), mcapChg));
-                if (btcDom != null) list.push(tile('BTC Dominance', `${Number(btcDom).toFixed(1)}%`));
-                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
+                if (cues.totalMarketCapUsd != null) list.push(tile('MCap', fmtMcap(cues.totalMarketCapUsd), cues.mcapChangePct));
+                if (cues.btcDominance != null) list.push(tile('BTC Dom', `${Number(cues.btcDominance).toFixed(1)}%`));
+                if (cues.dxy != null) list.push(tile('DXY', Number(cues.dxy).toFixed(2), cues.dxyChangePct));
+                if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
+                if (cues.qqq != null) list.push(tile('QQQ', fmtPrice(cues.qqq, 'USD', 0), cues.qqqChangePct));
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cues.futuresDelta));
               } else if (cardKey === 'commodities') {
                 const cc = cues || {};
-                const dxy = cc.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
-                const dxyChg = cc.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
-                const fut = cc.futuresDelta ?? brief?.cues?.us?.futuresDelta ?? brief?.us?.ES_FUT?.changePct;
-                const vix = cc.vix ?? brief?.us?.VIX?.price;
-                const vixChg = cc.vixChangePct ?? brief?.us?.VIX?.changePct;
-                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
-                if (fut != null) list.push(tile('S&amp;P Futures', '', fut));
-                if (vix != null) list.push(tile('CBOE VIX', Number(vix).toFixed(2), vixChg));
+                if (cc.dxy != null) list.push(tile('DXY', Number(cc.dxy).toFixed(2), cc.dxyChangePct));
+                if (cc.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cc.futuresDelta));
+                if (cc.vix != null) list.push(tile('VIX', Number(cc.vix).toFixed(2), cc.vixChangePct));
+                if (cc.eurUsd != null) list.push(tile('EUR/USD', Number(cc.eurUsd).toFixed(4), cc.eurUsdChangePct));
+                if (cc.hyg != null) list.push(tile('HYG', `$${Number(cc.hyg).toFixed(2)}`, cc.hygChangePct));
+                if (cc.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cc.usSpyClose).toFixed(0)}`, cc.usSpyChangePct));
               }
-              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
+              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">
               <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 live economic &amp; market catalysts ranked from financial RSS feeds." aria-label="Info">i</button></div>
-              <ul class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
                 ${((d.drivers && d.drivers.length) ? d.drivers : (computed?.drivers || [])).map((drv, idx) => {
                   const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
                   const titleTxt = (typeof drv === 'object' && drv.title) ? String(drv.title).replace(/&nbsp;/gi, ' ').trim() : '';

@@ -52,8 +52,11 @@ const US_SYMBOLS = [
   { key: 'SP500', symbol: '^GSPC', isIndex: true },
   { key: 'VIX', symbol: '^VIX', isIndex: true },
   { key: 'TNX10Y', symbol: '^TNX', isIndex: true },
+  { key: 'YIELD2Y', symbol: '2YY=F', isIndex: true },
   { key: 'ES_FUT', symbol: 'ES=F', isIndex: true },
   { key: 'DXY', symbol: 'DX-Y.NYB', isIndex: true },
+  { key: 'HYG', symbol: 'HYG' },
+  { key: 'EURUSD', symbol: 'EURUSD=X', isIndex: true },
 ];
 
 const COMMODITY_SYMBOLS = [
@@ -608,18 +611,20 @@ const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate 
 const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
 const COMMODITY_EXCLUDE_RE = /\b(prediction market|cftc|kalshi|polymarket)\b/i;
 
-const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|yield|treasury|bond|etf|flow|inflow|outflow|liquidity|dollar|rupee|fii|dii|pmi|deficit|recession)\b/i;
+const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|etf|flow|inflow|outflow|liquidity|fii|dii|pmi|deficit|recession)\b/i;
 const DRIVER_POLICY_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|rbi|mpc|central bank|rate cut|rate hike|repo rate|tariff|policy|sec|sebi|regulation|stimulus|opec|congress|senate|white house)\b/i;
 const DRIVER_RISK_RE = /\b(sector|tech|ai|semiconductor|chip|bank|financial|energy|oil|gold|silver|crypto|bitcoin|eth|volatility|vix|risk|selloff|rally|earnings|guidance|stock|equit|nasdaq|s&p|nifty|sensex|default|credit)\b/i;
+const DRIVER_RATES_RE = /\b(yield|treasury|bond|dollar|dxy|rupee|inr|yen|euro|fx|currency|10-year|2-year|curve|spread|bps|basis points)\b/i;
+const DRIVER_GLOBAL_RE = /\b(china|japan|boj|europe|ecb|uk|boe|iran|israel|middle east|hormuz|russia|ukraine|global|trade|tariff|export|import|sanction|geopolitic|world)\b/i;
 
-function routeDriversToSlots(candidates) {
+function routeDriversToSlots(candidates, count = 5) {
   if (!Array.isArray(candidates) || !candidates.length) return [];
-  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_RISK_RE];
+  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_RISK_RE, DRIVER_RATES_RE, DRIVER_GLOBAL_RE].slice(0, count);
   const used = new Set();
-  const routed = [null, null, null];
+  const routed = new Array(count).fill(null);
 
   // First pass: assign best unused candidate matching each slot's topic
-  for (let slot = 0; slot < 3; slot += 1) {
+  for (let slot = 0; slot < count; slot += 1) {
     const idx = candidates.findIndex((c, i) => !used.has(i) && slotRegexes[slot].test(`${c.title} ${c.summary}`));
     if (idx !== -1) {
       routed[slot] = candidates[idx];
@@ -627,7 +632,7 @@ function routeDriversToSlots(candidates) {
     }
   }
   // Second pass: fill any remaining empty slot with next highest-ranked candidate
-  for (let slot = 0; slot < 3; slot += 1) {
+  for (let slot = 0; slot < count; slot += 1) {
     if (!routed[slot]) {
       const idx = candidates.findIndex((_, i) => !used.has(i));
       if (idx !== -1) {
@@ -781,6 +786,8 @@ async function fetchMarketDrivers() {
     us: [
       { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
       { cat: 'US', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
+      { cat: 'US', tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
+      { cat: 'US', tag: 'MARKETWATCH', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories' },
     ],
     india: [
       { cat: 'INDIA', tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
@@ -829,8 +836,8 @@ async function fetchMarketDrivers() {
     const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 3 ? relevant : deduped;
-    const ranked = scoreAndPickNews(candidatePool, scoreRe, 9, 48, scoreHighImpactDriver);
-    const picked = routeDriversToSlots(ranked);
+    const ranked = scoreAndPickNews(candidatePool, scoreRe, 15, 48, scoreHighImpactDriver);
+    const picked = routeDriversToSlots(ranked, 5);
     out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
   return out;
@@ -1084,12 +1091,14 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       title: ['Macro & Flows', 'Catalyst & Policy', 'Risk & Volatility'][idx] || 'Market Driver',
       summary: txt,
     }));
-    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 3).map((d) => ({ title: d.title, summary: d.summary })) : [];
-    const structuredDrivers = [
-      newsDrivers[0] || fallbackDrivers[0],
-      newsDrivers[1] || fallbackDrivers[1],
-      newsDrivers[2] || fallbackDrivers[2],
-    ].filter(Boolean);
+    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 5).map((d) => ({ title: d.title, summary: d.summary })) : [];
+    const structuredDrivers = newsDrivers.length >= 3
+      ? newsDrivers
+      : [
+          newsDrivers[0] || fallbackDrivers[0],
+          newsDrivers[1] || fallbackDrivers[1],
+          newsDrivers[2] || fallbackDrivers[2],
+        ].filter(Boolean);
     out[key] = {
       ...q,
       dayLow: computed.sessionLow,
@@ -1166,11 +1175,15 @@ async function main() {
     us: {
       tnx10y: us?.TNX10Y?.price ?? null,
       tnxChangePct: us?.TNX10Y?.changePct ?? null,
-      brent: commodities?.BRENT?.price ?? null,
-      brentChangePct: commodities?.BRENT?.changePct ?? null,
-      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
+      yield2y: us?.YIELD2Y?.price ?? null,
+      yield2yChangePct: us?.YIELD2Y?.changePct ?? null,
       dxy: us?.DXY?.price ?? null,
       dxyChangePct: us?.DXY?.changePct ?? null,
+      brent: commodities?.BRENT?.price ?? null,
+      brentChangePct: commodities?.BRENT?.changePct ?? null,
+      gold: commodities?.GOLD?.price ?? null,
+      goldChangePct: commodities?.GOLD?.changePct ?? null,
+      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
     },
     india: {
       giftNifty: india?.NIFTY50?.price ?? null,
@@ -1181,8 +1194,12 @@ async function main() {
       brentChangePct: commodities?.BRENT?.changePct ?? null,
       usSpyClose: us?.SPY?.price ?? null,
       usSpyChangePct: us?.SPY?.changePct ?? null,
-      indiaVix: india?.INDIAVIX?.price ?? null,
-      indiaVixChangePct: india?.INDIAVIX?.changePct ?? null,
+      tnx10y: us?.TNX10Y?.price ?? null,
+      tnxChangePct: us?.TNX10Y?.changePct ?? null,
+      dxy: us?.DXY?.price ?? null,
+      dxyChangePct: us?.DXY?.changePct ?? null,
+      gold: commodities?.GOLD?.price ?? null,
+      goldChangePct: commodities?.GOLD?.changePct ?? null,
     },
     crypto: {
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
@@ -1193,6 +1210,11 @@ async function main() {
       btcDominance: crypto?.global?.btcDominance ?? null,
       dxy: us?.DXY?.price ?? null,
       dxyChangePct: us?.DXY?.changePct ?? null,
+      tnx10y: us?.TNX10Y?.price ?? null,
+      tnxChangePct: us?.TNX10Y?.changePct ?? null,
+      qqq: us?.QQQ?.price ?? null,
+      qqqChangePct: us?.QQQ?.changePct ?? null,
+      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
       fearGreed: crypto?.fearGreed ?? null,
     },
     commodities: {
@@ -1201,6 +1223,12 @@ async function main() {
       futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
       vix: us?.VIX?.price ?? null,
       vixChangePct: us?.VIX?.changePct ?? null,
+      eurUsd: us?.EURUSD?.price ?? null,
+      eurUsdChangePct: us?.EURUSD?.changePct ?? null,
+      hyg: us?.HYG?.price ?? null,
+      hygChangePct: us?.HYG?.changePct ?? null,
+      usSpyClose: us?.SPY?.price ?? null,
+      usSpyChangePct: us?.SPY?.changePct ?? null,
     },
   };
 
