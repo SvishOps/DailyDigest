@@ -264,7 +264,7 @@
 
   <!-- TOP HEADER BAR (DYNAMIC ACTIVE SECTION TITLE + USD BASE FOREX + THEME) -->
   <header class="sticky top-0 z-40 terminal-header backdrop-blur-md">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
       <!-- Dynamic Respective Section Title -->
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -314,7 +314,7 @@
 
     <!-- SINGLE-CARD NAVIGATION BAR -->
     <nav class="border-t divider-line" aria-label="Briefing Modules">
-      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-1 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
         <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab active inline-flex items-center gap-2 px-3 py-1 rounded-xl text-sm font-medium whitespace-nowrap cursor-pointer">
           <svg class="w-5 h-3.5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
           <span>U.S. Markets</span>
@@ -354,7 +354,8 @@
     <!-- =================================================================== -->
     <!-- TAB 1: INDIA MARKETS                                                -->
     <!-- =================================================================== -->
-    <section id="panel-india" class="card-panel terminal-card rounded-2xl p-3 space-y-2">
+    <section id="panel-india" class="card-panel space-y-2.5">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3 space-y-2">
       <div class="space-y-1.5 pb-2 border-b divider-line">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -476,9 +477,11 @@
         <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
+      </div>
+
       <!-- Market Drivers -->
-      <div class="pt-2 border-t divider-line space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 Indian market &amp; RBI macro catalysts ranked from Livemint and Economic Times RSS." aria-label="Info">i</button></div>
+      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
     </section>
@@ -486,7 +489,8 @@
     <!-- =================================================================== -->
     <!-- TAB 2: U.S. MARKETS                                                 -->
     <!-- =================================================================== -->
-    <section id="panel-us" class="card-panel active terminal-card rounded-2xl p-3 space-y-2">
+    <section id="panel-us" class="card-panel active space-y-2.5">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3 space-y-2">
       <div class="space-y-1.5 pb-2 border-b divider-line">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -608,13 +612,15 @@
         <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 U.S. economic &amp; market catalysts (Fed, jobs, inflation, yields) from CNBC &amp; BBC Business." aria-label="Info">i</button></div>
+      </div>
+
+      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="us-chart-label" class="font-bold txt-primary">AMEX:SPY</span>
@@ -629,13 +635,14 @@
           </div>
         </div>
         <div id="us-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div>
+      </div></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 3: CRYPTO MARKETS (PURE USD)                                    -->
     <!-- =================================================================== -->
-    <section id="panel-crypto" class="card-panel terminal-card rounded-2xl p-3 space-y-2">
+    <section id="panel-crypto" class="card-panel space-y-2.5">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3 space-y-2">
       <div class="space-y-1.5 pb-2 border-b divider-line">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -751,13 +758,15 @@
         <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 crypto &amp; macro catalysts from CoinDesk and Cointelegraph RSS." aria-label="Info">i</button></div>
+      </div>
+
+      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="crypto-chart-label" class="font-bold txt-primary">BTC / USD</span>
@@ -772,13 +781,14 @@
           </div>
         </div>
         <div id="crypto-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div>
+      </div></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 4: COMMODITIES (GOLD, SILVER, BRENT OIL, WTI, NATGAS, COPPER)   -->
     <!-- =================================================================== -->
-    <section id="panel-commodities" class="card-panel terminal-card rounded-2xl p-3 space-y-2">
+    <section id="panel-commodities" class="card-panel space-y-2.5">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3 space-y-2">
       <div class="space-y-1.5 pb-2 border-b divider-line">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="flex items-center gap-3.5">
@@ -894,13 +904,15 @@
         <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Key supply, geopolitical, and real-yield catalysts for the selected commodity." aria-label="Info">i</button></div>
+      </div>
+
+      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></div>
         <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="comm-chart-label" class="font-bold txt-primary">XAU / USD</span>
@@ -915,13 +927,13 @@
           </div>
         </div>
         <div id="comm-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div>
+      </div></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 5: ASTRO DAILY                                                  -->
     <!-- =================================================================== -->
-    <section id="panel-astro" class="card-panel terminal-card rounded-2xl p-4 sm:p-5 space-y-4 relative overflow-hidden">
+    <section id="panel-astro" class="card-panel max-w-6xl mx-auto terminal-card rounded-2xl p-4 sm:p-5 space-y-4 relative overflow-hidden">
       <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
 
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b divider-line">
@@ -979,7 +991,7 @@
     <!-- =================================================================== -->
     <!-- TAB 6: WORLD NEWS                                                   -->
     <!-- =================================================================== -->
-    <section id="panel-intel" class="card-panel terminal-card rounded-2xl p-4 sm:p-5 space-y-4">
+    <section id="panel-intel" class="card-panel max-w-6xl mx-auto terminal-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b divider-line">
         <div>
           <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">DAILY BRIEFING &bull; LIVE 24/7</span>
@@ -1761,7 +1773,7 @@
       { label: 'CATALYST & POLICY', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
       { label: 'SECTOR & RISK', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
       { label: 'RATES & FX', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30' },
-      { label: 'GLOBAL CUES', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
+      { label: 'MARKET IMPACT', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
     ];
 
     function renderDriversHtml(catalysts) {

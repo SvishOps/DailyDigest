@@ -89,7 +89,7 @@
     { label: 'CATALYST & POLICY', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
     { label: 'SECTOR & RISK', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
     { label: 'RATES & FX', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30' },
-    { label: 'GLOBAL CUES', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
+    { label: 'MARKET IMPACT', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
   ];
 
   let activeFx = 'USD';
