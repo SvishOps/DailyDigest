@@ -756,7 +756,7 @@
                 if (cc.hyg != null) list.push(tile('HYG', `$${Number(cc.hyg).toFixed(2)}`, cc.hygChangePct));
                 if (cc.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cc.usSpyClose).toFixed(0)}`, cc.usSpyChangePct));
               }
-              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
+              return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
 
             <div class="pt-4 border-t divider-line space-y-2.5">

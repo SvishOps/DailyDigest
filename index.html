@@ -264,7 +264,7 @@
 
   <!-- TOP HEADER BAR (DYNAMIC ACTIVE SECTION TITLE + USD BASE FOREX + THEME) -->
   <header class="sticky top-0 z-40 terminal-header backdrop-blur-md">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
       <!-- Dynamic Respective Section Title -->
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -314,7 +314,7 @@
 
     <!-- SINGLE-CARD NAVIGATION BAR -->
     <nav class="border-t divider-line" aria-label="Briefing Modules">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
         <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab active inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-medium whitespace-nowrap cursor-pointer">
           <svg class="w-5 h-3.5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
           <span>U.S. Markets</span>
@@ -349,7 +349,7 @@
   </header>
 
   <!-- FOCUSED SINGLE-CARD VIEWPORT -->
-  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-2.5 sm:pt-3">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-2.5 sm:pt-3">
 
     <!-- =================================================================== -->
     <!-- TAB 1: INDIA MARKETS                                                -->
@@ -473,11 +473,11 @@
       <!-- Cross-Asset Cues -->
       <div class="pt-2 border-t divider-line space-y-1">
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, and U.S. SPY close influencing Indian equities." aria-label="Info">i</button></div>
-        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums"></div>
+        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <!-- Market Drivers -->
-      <div class="pt-2 border-t divider-line space-y-1.5">
+      <div class="pt-2 border-t divider-line space-y-1.5 lg:w-[min(94vw,1400px)] lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:px-4 lg:py-3 lg:rounded-2xl lg:terminal-card">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 Indian market &amp; RBI macro catalysts ranked from Livemint and Economic Times RSS." aria-label="Info">i</button></div>
         <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -605,10 +605,10 @@
       <!-- Cross-Asset Cues -->
       <div class="pt-2 border-t divider-line space-y-1">
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live 10Y Treasury yield, Brent crude, and S&amp;P 500 futures delta." aria-label="Info">i</button></div>
-        <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums"></div>
+        <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
+      <div class="pt-2 border-t divider-line space-y-1.5 lg:w-[min(94vw,1400px)] lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:px-4 lg:py-3 lg:rounded-2xl lg:terminal-card">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 U.S. economic &amp; market catalysts (Fed, jobs, inflation, yields) from CNBC &amp; BBC Business." aria-label="Info">i</button></div>
         <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -748,10 +748,10 @@
       <!-- Cross-Asset Cues -->
       <div class="pt-2 border-t divider-line space-y-1">
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live Total Crypto Market Cap (24h), BTC Dominance, and U.S. Dollar Index (DXY)." aria-label="Info">i</button></div>
-        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums"></div>
+        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
+      <div class="pt-2 border-t divider-line space-y-1.5 lg:w-[min(94vw,1400px)] lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:px-4 lg:py-3 lg:rounded-2xl lg:terminal-card">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 3 crypto &amp; macro catalysts from CoinDesk and Cointelegraph RSS." aria-label="Info">i</button></div>
         <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
@@ -891,10 +891,10 @@
       <!-- Cross-Asset Cues -->
       <div class="pt-2 border-t divider-line space-y-1">
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), S&amp;P 500 futures, and CBOE VIX driving commodity prices." aria-label="Info">i</button></div>
-        <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono tabular-nums"></div>
+        <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
-      <div class="pt-2 border-t divider-line space-y-1.5">
+      <div class="pt-2 border-t divider-line space-y-1.5 lg:w-[min(94vw,1400px)] lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:px-4 lg:py-3 lg:rounded-2xl lg:terminal-card">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Key supply, geopolitical, and real-yield catalysts for the selected commodity." aria-label="Info">i</button></div>
         <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
       </div>
