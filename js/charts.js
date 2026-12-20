@@ -11,7 +11,12 @@ function getTradingViewSymbol(marketKey, tickerKey) {
     ADA: 'BINANCE:ADAUSDT', LINK: 'BINANCE:LINKUSDT'
   };
   const commMap = {
-    GOLD: 'TVC:GOLD', SILVER: 'TVC:SILVER'
+    GOLD: 'TVC:GOLD',
+    SILVER: 'TVC:SILVER',
+    BRENT: 'TVC:UKOIL',
+    WTI: 'TVC:USOIL',
+    NATGAS: 'NYMEX:NG1!',
+    COPPER: 'COMEX:HG1!'
   };
   if (marketKey === 'us') return usMap[tickerKey] || (tickerKey ? tickerKey : null);
   if (marketKey === 'crypto') return cryptoMap[tickerKey] || (tickerKey ? `BINANCE:${tickerKey}USDT` : null);
@@ -21,11 +26,11 @@ function getTradingViewSymbol(marketKey, tickerKey) {
 
 function getTradingViewTimeframe(tf, isClosed) {
   const map = {
-    '1D': { interval: isClosed ? '15' : '5', range: isClosed ? '5D' : '1D', label: isClosed ? 'Last Session (5D • 15m)' : '1D (5m candles)' },
-    '1W': { interval: '30', range: '5D', label: '1W (30m candles)' },
-    '1M': { interval: '60', range: '1M', label: '1M (1h candles)' },
-    '3M': { interval: 'D', range: '3M', label: '3M (Daily candles)' },
-    '1Y': { interval: 'D', range: '12M', label: '1Y (Daily candles)' }
+    '1D': { range: isClosed ? '5D' : '1D', label: isClosed ? 'Last Session (5D)' : '1D Live' },
+    '1W': { range: '5D', label: '1W (5D)' },
+    '1M': { range: '1M', label: '1M' },
+    '3M': { range: '3M', label: '3M' },
+    '1Y': { range: '12M', label: '1Y' }
   };
   return map[tf] || map['1M'];
 }
@@ -51,7 +56,6 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     width: '100%',
     height: '100%',
     symbol: tvSymbol,
-    interval: spec.interval,
     range: spec.range,
     timezone: 'Asia/Kolkata',
     theme,
@@ -59,8 +63,10 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     locale: 'en',
     backgroundColor: bg,
     gridColor: isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
-    hide_top_toolbar: false,
+    hide_top_toolbar: true,
+    hide_side_toolbar: true,
     hide_legend: false,
+    withdateranges: false,
     allow_symbol_change: false,
     save_image: false,
     calendar: false,
