@@ -731,7 +731,7 @@
                 if (cues.dxy != null) list.push(tile('DXY', Number(cues.dxy).toFixed(2), cues.dxyChangePct));
                 if (cues.brent != null) list.push(tile('Brent', fmtPrice(cues.brent, 'USD', 2), cues.brentChangePct));
                 if (cues.gold != null) list.push(tile('Gold', fmtPrice(cues.gold, 'USD', 0), cues.goldChangePct));
-                if (cues.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cues.futuresDelta));
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cues.futuresDelta));
               } else if (cardKey === 'india' && cues) {
                 if (cues.usdInr != null) list.push(tile('USD/INR', `₹${Number(cues.usdInr).toFixed(2)}`, cues.usdInrChangePct));
                 if (cues.brent != null) list.push(tile('Brent', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct));
@@ -746,11 +746,11 @@
                 if (cues.dxy != null) list.push(tile('DXY', Number(cues.dxy).toFixed(2), cues.dxyChangePct));
                 if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
                 if (cues.qqq != null) list.push(tile('QQQ', fmtPrice(cues.qqq, 'USD', 0), cues.qqqChangePct));
-                if (cues.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cues.futuresDelta));
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cues.futuresDelta));
               } else if (cardKey === 'commodities') {
                 const cc = cues || {};
                 if (cc.dxy != null) list.push(tile('DXY', Number(cc.dxy).toFixed(2), cc.dxyChangePct));
-                if (cc.futuresDelta != null) list.push(tile('S&amp;P Fut', '', cc.futuresDelta));
+                if (cc.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cc.futuresDelta));
                 if (cc.vix != null) list.push(tile('VIX', Number(cc.vix).toFixed(2), cc.vixChangePct));
                 if (cc.eurUsd != null) list.push(tile('EUR/USD', Number(cc.eurUsd).toFixed(4), cc.eurUsdChangePct));
                 if (cc.hyg != null) list.push(tile('HYG', `$${Number(cc.hyg).toFixed(2)}`, cc.hygChangePct));

@@ -620,7 +620,7 @@
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto mt-16 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="w-full mt-12 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="us-chart-label" class="font-bold txt-primary">AMEX:SPY</span>
@@ -766,7 +766,7 @@
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto mt-16 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="w-full mt-12 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="crypto-chart-label" class="font-bold txt-primary">BTC / USD</span>
@@ -912,7 +912,7 @@
       </div>
 
       <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto mt-16 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
+      <div class="w-full mt-12 terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
         <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <div class="flex items-center gap-2">
             <span id="comm-chart-label" class="font-bold txt-primary">XAU / USD</span>
@@ -1408,14 +1408,18 @@
       container.innerHTML = '';
       const wrap = document.createElement('div');
       wrap.className = 'tradingview-widget-container w-full h-full';
+      wrap.style.cssText = 'width:100%;height:100%;';
       const widgetDiv = document.createElement('div');
       widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+      widgetDiv.style.cssText = 'width:100%;height:100%;';
       const script = document.createElement('script');
       script.type = 'text/javascript';
       script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
       script.async = true;
       const widgetCfg = {
         autosize: true,
+        width: '100%',
+        height: '100%',
         symbol: tvSymbol,
         interval: intervalMap[tf] || 'D',
         timezone: 'Asia/Kolkata',
@@ -1431,8 +1435,8 @@
         calendar: false,
         support_host: 'https://www.tradingview.com'
       };
-      if (rangeVal) widgetCfg.range = rangeVal;
-      script.text = JSON.stringify(widgetCfg);
+      if (tf === '1D' && rangeVal) widgetCfg.range = rangeVal;
+      script.textContent = JSON.stringify(widgetCfg);
       wrap.appendChild(widgetDiv);
       wrap.appendChild(script);
       container.appendChild(wrap);
@@ -1446,13 +1450,16 @@
 
       const tvSym = getTradingViewSymbol(marketKey, tickerKey || activeTickers[marketKey]);
       const chartBox = container.closest('.chart-box');
+      const chartCard = chartBox && chartBox.parentElement && chartBox.parentElement.classList.contains('terminal-card') ? chartBox.parentElement : chartBox;
       if (!tvSym) {
         delete container.dataset.tvKey;
         container.innerHTML = '';
-        if (chartBox) chartBox.classList.add('hidden');
+        if (chartCard) chartCard.classList.add('hidden');
         return;
       }
+      if (chartCard) chartCard.classList.remove('hidden');
       if (chartBox) chartBox.classList.remove('hidden');
+      if (activeTab !== marketKey) return;
       const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
       if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
 
@@ -1832,7 +1839,7 @@
         if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
         if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
         if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
-        if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+        if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'india') {
         const inr = cues?.usdInr ?? USD_FX.INR?.value;
@@ -1873,7 +1880,7 @@
         if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
         if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
         if (qqq != null) parts.push(tile('QQQ', formatTargetUsd(qqq, 0), qqqChg));
-        if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+        if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'comm') {
         const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
@@ -1889,7 +1896,7 @@
         const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
         const parts = [];
         if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-        if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+        if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
         if (vix != null) parts.push(tile('VIX', Number(vix).toFixed(2), vixChg));
         if (eur != null) parts.push(tile('EUR/USD', Number(eur).toFixed(4), eurChg));
         if (hyg != null) parts.push(tile('HYG', `$${Number(hyg).toFixed(2)}`, hygChg));
