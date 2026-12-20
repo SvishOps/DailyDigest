@@ -784,6 +784,20 @@
               </ul>
             </div>
 
+            ${getTradingViewSymbol(cardKey, currentTicker) ? `
+            <div class="mt-8 rounded-xl inner-panel overflow-hidden">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold txt-primary">${d.symbol}</span>
+                  <span id="card-chart-ohlc" class="txt-muted hidden sm:inline">TradingView Live Terminal</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  ${['1D', '1W', '1M', '3M', '1Y'].map((tf) => `<button type="button" data-tf="${tf}" class="seg-btn ${tf === activeTf ? 'active' : ''} px-2.5 py-1 rounded-md cursor-pointer">${tf}</button>`).join('')}
+                </div>
+              </div>
+              <div id="card-chart-container" class="w-full h-[380px] sm:h-[420px]"></div>
+            </div>
+            ` : ''}
           </div>
         `;
 
