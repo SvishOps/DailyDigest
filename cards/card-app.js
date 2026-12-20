@@ -710,22 +710,44 @@
 
             ${(() => {
               const cues = brief?.cues?.[cardKey];
-              if (!cues) return '';
-              const tile = (lbl, val) => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="text-xs font-bold txt-primary shrink-0">${val}</span></div>`;
+              const fmtChg = (pct) => {
+                if (pct == null || !Number.isFinite(Number(pct))) return '';
+                const n = Number(pct);
+                const cls = n > 0
+                  ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+                  : n < 0
+                    ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
+                    : 'txt-muted bg-slate-500/10 border-slate-500/25';
+                const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
+                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+              };
+              const tile = (lbl, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="flex items-center gap-1.5 shrink-0"><span class="text-xs font-bold ${valCls}">${val}</span>${fmtChg(chgPct)}</span></div>`;
               const list = [];
-              if (cardKey === 'us') {
-                if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`));
-                if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2)));
-                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', `${cues.futuresDelta >= 0 ? '+' : ''}${Number(cues.futuresDelta).toFixed(2)}%`));
-              } else if (cardKey === 'india') {
-                if (cues.giftNifty != null) list.push(tile('Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 })));
+              if (cardKey === 'us' && cues) {
+                if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
+                if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2), cues.brentChangePct));
+                if (cues.futuresDelta != null) {
+                  const fn = Number(cues.futuresDelta);
+                  const fCls = fn > 0 ? 'text-emerald-700 dark:text-emerald-400' : fn < 0 ? 'text-rose-700 dark:text-rose-400' : 'txt-primary';
+                  list.push(tile('S&amp;P Futures', `${fn > 0 ? '▲ +' : fn < 0 ? '▼ ' : ''}${fn.toFixed(2)}%`, null, fCls));
+                }
+              } else if (cardKey === 'india' && cues) {
+                if (cues.giftNifty != null) list.push(tile('Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 }), cues.giftNiftyChangePct));
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
-                if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`));
-                if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`));
-              } else if (cardKey === 'crypto') {
-                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
+                if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct ?? brief?.cues?.us?.brentChangePct));
+                if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`, cues.usSpyChangePct));
+              } else if (cardKey === 'crypto' && cues) {
+                const btcChg = brief?.crypto?.assets?.BTC?.changePct ?? cues.btcChangePct;
+                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`, btcChg));
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
+              } else if (cardKey === 'commodities') {
+                const gold = brief?.commodities?.GOLD;
+                const brent = brief?.commodities?.BRENT;
+                const wti = brief?.commodities?.WTI;
+                if (gold?.price != null) list.push(tile('Gold', fmtPrice(gold.price, 'USD', 2), gold.changePct));
+                if (brent?.price != null) list.push(tile('Brent Crude', fmtPrice(brent.price, 'USD', 2), brent.changePct));
+                if (wti?.price != null) list.push(tile('WTI Crude', fmtPrice(wti.price, 'USD', 2), wti.changePct));
               }
               return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
@@ -741,11 +763,27 @@
                   const bodyTxt = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
                   const isDup = Boolean(titleTxt && bodyTxt && bodyTxt.length <= titleTxt.length + 20 && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase()));
                   const metaSub = (typeof drv === 'object' && drv.time && isDup) ? drv.time : '';
+                  const delta = window.DailyDigestMetrics?.extractDriverDelta
+                    ? window.DailyDigestMetrics.extractDriverDelta(`${titleTxt} ${bodyTxt}`)
+                    : null;
+                  const deltaBadge = delta ? (() => {
+                    const arrow = delta.direction === 'up' ? '▲' : delta.direction === 'down' ? '▼' : '◆';
+                    const cls = delta.direction === 'up'
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
+                      : delta.direction === 'down'
+                        ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35'
+                        : 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/35';
+                    const tip = delta.detail ? ` title="${esc(delta.detail)}"` : '';
+                    return `<span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${cls}"${tip}>${arrow} ${esc(delta.label)}${delta.detail ? ` <span class="font-normal opacity-80">(${esc(delta.detail)})</span>` : ''}</span>`;
+                  })() : '';
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">
-                      <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
-                        <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
+                        <div class="flex items-center gap-1.5">
+                          ${deltaBadge}
+                          <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
+                        </div>
                       </div>
                       ${titleHtml}
                       ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${esc(bodyTxt)}</p>`}

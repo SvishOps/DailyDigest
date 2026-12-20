@@ -182,3 +182,28 @@ test('classifyNewsTopic, deduplicateNews, and computePanchang work as expected',
   const p = metrics.computePanchang(new Date('2026-12-15T12:00:00Z'));
   assert.ok(p && p.tithi && p.transitNakshatra);
 });
+
+test('extractDriverDelta parses from-to, directional %, signed %, and bps moves', () => {
+  const infl = metrics.extractDriverDelta('Headline inflation climbed to 2.5% from 2.3% in November');
+  assert.deepEqual(infl, { value: 0.2, label: '+0.2%', detail: '2.3% → 2.5%', direction: 'up' });
+
+  const drop = metrics.extractDriverDelta('Core PCE eased from 3.1% to 2.8%');
+  assert.deepEqual(drop, { value: -0.3, label: '-0.3%', detail: '3.1% → 2.8%', direction: 'down' });
+
+  const rally = metrics.extractDriverDelta('Sun Pharma rallied up to 16% in a month');
+  assert.deepEqual(rally, { value: 16, label: '+16%', detail: '', direction: 'up' });
+
+  const weekly = metrics.extractDriverDelta('Oil remained on track for weekly gains of more than 5%');
+  assert.deepEqual(weekly, { value: 5, label: '+5%', detail: '', direction: 'up' });
+
+  const down = metrics.extractDriverDelta('Nifty 50 down 0.75% as crude rises');
+  assert.deepEqual(down, { value: -0.75, label: '-0.75%', detail: '', direction: 'down' });
+
+  const bpsCut = metrics.extractDriverDelta('Central bank cut rates by 25 bps');
+  assert.deepEqual(bpsCut, { value: -25, label: '-25 bps', detail: '', direction: 'down' });
+
+  const bpsHike = metrics.extractDriverDelta('Fed hiked 50 basis points');
+  assert.deepEqual(bpsHike, { value: 50, label: '+50 bps', detail: '', direction: 'up' });
+
+  assert.equal(metrics.extractDriverDelta('The central bank dot plot faces an uncertain future.'), null);
+});

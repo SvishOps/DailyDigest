@@ -900,6 +900,127 @@
     return fallbackHex || '#f59e0b';
   }
 
+  function formatDriverDeltaValue(num, maxDec) {
+    var dec = Math.min(2, Math.max(0, maxDec));
+    var fixed = num.toFixed(dec);
+    return fixed.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+  }
+
+  /**
+   * Extract the most relevant numeric change/increase mentioned in a driver headline/summary.
+   * Returns { label, detail, direction, value } or null if no clear change is mentioned.
+   */
+  function extractDriverDelta(text) {
+    if (!text) return null;
+    var s = String(text).replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+
+    var decCount = function (str) {
+      var idx = str.indexOf('.');
+      return idx === -1 ? 0 : str.length - idx - 1;
+    };
+
+    // 1. "to Y% from X%" or "from X% to Y%"
+    var mToFrom = s.match(/\b(?:climbed|rose|risen|increased|jumped|surged|edged up|moved up|fell|dropped|slipped|declined|decreased|edged down|moved down|changed|to)?\s*to\s+(\d+(?:\.\d+)?)\s*%\s+from\s+(\d+(?:\.\d+)?)\s*%/i);
+    if (mToFrom) {
+      var toVal = parseFloat(mToFrom[1]);
+      var fromVal = parseFloat(mToFrom[2]);
+      if (Number.isFinite(toVal) && Number.isFinite(fromVal)) {
+        var diff = toVal - fromVal;
+        var dec = Math.max(decCount(mToFrom[1]), decCount(mToFrom[2]), 1);
+        var sign = diff > 0 ? '+' : diff < 0 ? '-' : '';
+        return {
+          value: roundNum(diff, dec),
+          label: sign + formatDriverDeltaValue(Math.abs(diff), dec) + '%',
+          detail: mToFrom[2] + '% → ' + mToFrom[1] + '%',
+          direction: diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat'
+        };
+      }
+    }
+
+    var mFromTo = s.match(/\bfrom\s+(\d+(?:\.\d+)?)\s*%\s+to\s+(\d+(?:\.\d+)?)\s*%/i);
+    if (mFromTo) {
+      var fVal = parseFloat(mFromTo[1]);
+      var tVal = parseFloat(mFromTo[2]);
+      if (Number.isFinite(fVal) && Number.isFinite(tVal)) {
+        var d2 = tVal - fVal;
+        var dec2 = Math.max(decCount(mFromTo[1]), decCount(mFromTo[2]), 1);
+        var s2 = d2 > 0 ? '+' : d2 < 0 ? '-' : '';
+        return {
+          value: roundNum(d2, dec2),
+          label: s2 + formatDriverDeltaValue(Math.abs(d2), dec2) + '%',
+          detail: mFromTo[1] + '% → ' + mFromTo[2] + '%',
+          direction: d2 > 0 ? 'up' : d2 < 0 ? 'down' : 'flat'
+        };
+      }
+    }
+
+    // 2. Explicit directional % move (increase / decrease)
+    var upRe = /\b(?:up|rose|risen|gained?|gains?\s+of|rallied|climbed|jumped|surged|soared|added|higher\s+by|increased|advanced)\s+(?:by\s+|about\s+|nearly\s+|over\s+|more\s+than\s+|up\s+to\s+)?(\d+(?:\.\d+)?)\s*%/i;
+    var downRe = /\b(?:down|fell|fallen|dropped|slipped|slid|declined|lost|shed|tumbled|plunged|off|lower\s+by|decreased|retreated)\s+(?:by\s+|about\s+|nearly\s+|over\s+|more\s+than\s+|up\s+to\s+)?(\d+(?:\.\d+)?)\s*%/i;
+    var mUp = upRe.exec(s);
+    var mDown = downRe.exec(s);
+    if (mUp && (!mDown || mUp.index <= mDown.index)) {
+      var uv = parseFloat(mUp[1]);
+      if (Number.isFinite(uv)) {
+        var uDec = decCount(mUp[1]);
+        return {
+          value: uv,
+          label: '+' + formatDriverDeltaValue(uv, uDec) + '%',
+          detail: '',
+          direction: 'up'
+        };
+      }
+    }
+    if (mDown) {
+      var dv = parseFloat(mDown[1]);
+      if (Number.isFinite(dv)) {
+        var dDec = decCount(mDown[1]);
+        return {
+          value: -dv,
+          label: '-' + formatDriverDeltaValue(dv, dDec) + '%',
+          detail: '',
+          direction: 'down'
+        };
+      }
+    }
+
+    // 3. Explicit signed % (e.g., +2.4%, -1.5%)
+    var mSigned = s.match(/(^|[\s(])([+-]\d+(?:\.\d+)?)\s*%/);
+    if (mSigned) {
+      var sv = parseFloat(mSigned[2]);
+      if (Number.isFinite(sv)) {
+        var sDec = decCount(mSigned[2].replace(/^[+-]/, ''));
+        return {
+          value: sv,
+          label: (sv > 0 ? '+' : sv < 0 ? '-' : '') + formatDriverDeltaValue(Math.abs(sv), sDec) + '%',
+          detail: '',
+          direction: sv > 0 ? 'up' : sv < 0 ? 'down' : 'flat'
+        };
+      }
+    }
+
+    // 4. Basis points move (e.g., "cut rates by 25 bps", "hiked 50 basis points")
+    var mBps = s.match(/\b(hike[sd]?|raised?|increased?|up|rose|cut|lowered?|decreased?|down|fell)\b(?:\s+[\w'-]+){0,3}\s+(?:by\s+)?(\d{1,3})\s*(?:bps|basis points)\b/i)
+      || s.match(/\b(?:by\s+)?(\d{1,3})\s*(?:bps|basis points)\b/i);
+    if (mBps) {
+      var hasVerb = mBps.length === 3;
+      var bps = parseInt(hasVerb ? mBps[2] : mBps[1], 10);
+      var verb = hasVerb ? (mBps[1] || '').toLowerCase() : '';
+      var isDown = /^(cut|lowered?|decreased?|down|fell)$/.test(verb);
+      if (Number.isFinite(bps) && bps > 0) {
+        return {
+          value: isDown ? -bps : bps,
+          label: (isDown ? '-' : '+') + bps + ' bps',
+          detail: '',
+          direction: isDown ? 'down' : 'up'
+        };
+      }
+    }
+
+    return null;
+  }
+
   return {
     escapeHtml: escapeHtml,
     safeHttpUrl: safeHttpUrl,
@@ -921,6 +1042,7 @@
     getAstroBrief: getAstroBrief,
     resolveAstroSwatch: resolveAstroSwatch,
     classifyNewsTopic: classifyNewsTopic,
-    deduplicateNews: deduplicateNews
+    deduplicateNews: deduplicateNews,
+    extractDriverDelta: extractDriverDelta
   };
 });

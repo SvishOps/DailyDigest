@@ -1135,12 +1135,14 @@ async function main() {
       giftNiftyChangePct: india?.NIFTY50?.changePct ?? null,
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
       brent: commodities?.BRENT?.price ?? null,
+      brentChangePct: commodities?.BRENT?.changePct ?? null,
       usSpyClose: us?.SPY?.price ?? null,
       usSpyChangePct: us?.SPY?.changePct ?? null,
     },
     crypto: {
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
       btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
+      btcChangePct: crypto?.assets?.BTC?.changePct ?? null,
       fearGreed: crypto?.fearGreed ?? null,
     },
   };
