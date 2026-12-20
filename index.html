@@ -260,7 +260,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-16">
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-6">
 
   <!-- TOP HEADER BAR (DYNAMIC ACTIVE SECTION TITLE + USD BASE FOREX + THEME) -->
   <header class="sticky top-0 z-40 terminal-header backdrop-blur-md">
@@ -480,9 +480,9 @@
       </div>
 
       <!-- Market Drivers -->
-      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
+        <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
     </section>
 
@@ -614,28 +614,10 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
+        <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="us-chart-label" class="font-bold txt-primary">AMEX:SPY</span>
-            <span id="us-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="us">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="us-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
@@ -760,28 +742,10 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
+        <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="crypto-chart-label" class="font-bold txt-primary">BTC / USD</span>
-            <span id="crypto-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="crypto">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="crypto-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
@@ -906,28 +870,10 @@
 
       </div>
 
-      <div class="w-full terminal-card rounded-2xl p-3 space-y-1.5">
+      <div class="w-full terminal-card rounded-2xl p-4 space-y-2.5">
         <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-sm txt-secondary leading-relaxed"></ul>
+        <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm txt-secondary leading-relaxed"></ul>
       </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="max-w-6xl mx-auto terminal-card rounded-2xl p-3"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="comm-chart-label" class="font-bold txt-primary">XAU / USD</span>
-            <span id="comm-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="commodities">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="comm-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
@@ -1786,13 +1732,13 @@
         const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
         const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
         return `
-          <li class="p-2.5 rounded-xl inner-panel space-y-1 flex flex-col">
+          <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
               <span class="text-[11px] font-mono txt-muted">0${idx + 1}</span>
             </div>
-            ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug line-clamp-2">${esc(title)}</div>` : ''}
-            ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-xs txt-secondary leading-snug line-clamp-3">${esc(body)}</p>`}
+            ${typeof c === 'object' && c.title ? `<div class="text-sm font-bold txt-primary leading-snug">${esc(title)}</div>` : ''}
+            ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-[13px] txt-secondary leading-relaxed">${esc(body)}</p>`}
           </li>
         `;
       }).join('');
@@ -2051,7 +1997,8 @@
       document.getElementById('us-base').textContent = baseVal !== null ? formatTargetUsd(baseVal, 2) : d.base;
       document.getElementById('us-bull').textContent = bullVal !== null ? formatTargetUsd(bullVal, 2) : d.bull;
       renderExpectedPct('us', d.price, bearVal ?? d.bear, baseVal ?? d.base, bullVal ?? d.bull);
-      document.getElementById('us-chart-label').textContent = d.symbol;
+      const ucl = document.getElementById('us-chart-label');
+      if (ucl) ucl.textContent = d.symbol;
 
       document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('us');
@@ -2098,7 +2045,8 @@
       document.getElementById('crypto-base').textContent = typeof d.base === 'number' ? formatUsd(d.base, d.decimals) : '—';
       document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
       renderExpectedPct('crypto', d.usdPrice, d.bear, d.base, d.bull);
-      document.getElementById('crypto-chart-label').textContent = d.symbol;
+      const crcl = document.getElementById('crypto-chart-label');
+      if (crcl) crcl.textContent = d.symbol;
 
       document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('crypto');
@@ -2156,7 +2104,8 @@
       document.getElementById('comm-base').textContent = cBaseVal !== null ? formatTargetUsd(cBaseVal, d.decimals) : d.base;
       document.getElementById('comm-bull').textContent = cBullVal !== null ? formatTargetUsd(cBullVal, d.decimals) : d.bull;
       renderExpectedPct('comm', d.price, cBearVal ?? d.bear, cBaseVal ?? d.base, cBullVal ?? d.bull);
-      document.getElementById('comm-chart-label').textContent = d.symbol;
+      const cmcl = document.getElementById('comm-chart-label');
+      if (cmcl) cmcl.textContent = d.symbol;
 
       document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
       renderCueStrip('comm');
