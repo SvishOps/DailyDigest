@@ -436,6 +436,25 @@ async function fetchCrypto() {
     console.warn(`[warn] Fear & Greed fetch failed: ${err.message}`);
   }
 
+  // 4. CoinGecko Global Market Cap & BTC Dominance
+  try {
+    const cg = await fetchJson('https://api.coingecko.com/api/v3/global', 9000);
+    const g = cg?.data;
+    if (g && g.total_market_cap?.usd) {
+      result.global = {
+        totalMarketCapUsd: Math.round(g.total_market_cap.usd),
+        mcapChangePct: typeof g.market_cap_change_percentage_24h_usd === 'number'
+          ? metrics.roundNum(g.market_cap_change_percentage_24h_usd, 2)
+          : null,
+        btcDominance: typeof g.market_cap_percentage?.btc === 'number'
+          ? metrics.roundNum(g.market_cap_percentage.btc, 1)
+          : null,
+      };
+    }
+  } catch (err) {
+    console.warn(`[warn] CoinGecko global fetch failed: ${err.message}`);
+  }
+
   return result;
 }
 
@@ -1169,12 +1188,11 @@ async function main() {
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
       btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
       btcChangePct: crypto?.assets?.BTC?.changePct ?? null,
+      totalMarketCapUsd: crypto?.global?.totalMarketCapUsd ?? null,
+      mcapChangePct: crypto?.global?.mcapChangePct ?? null,
+      btcDominance: crypto?.global?.btcDominance ?? null,
       dxy: us?.DXY?.price ?? null,
       dxyChangePct: us?.DXY?.changePct ?? null,
-      tnx10y: us?.TNX10Y?.price ?? null,
-      tnxChangePct: us?.TNX10Y?.changePct ?? null,
-      qqq: us?.QQQ?.price ?? null,
-      qqqChangePct: us?.QQQ?.changePct ?? null,
       fearGreed: crypto?.fearGreed ?? null,
     },
     commodities: {

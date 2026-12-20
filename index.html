@@ -472,8 +472,8 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, U.S. SPY close, and India VIX influencing Indian equities." aria-label="Info">i</button></div>
-        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, and U.S. SPY close influencing Indian equities." aria-label="Info">i</button></div>
+        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <!-- Market Drivers -->
@@ -747,8 +747,8 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live BTC and ETH 24h performance, BTC/INR conversion, and Crypto Fear &amp; Greed." aria-label="Info">i</button></div>
-        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live Total Crypto Market Cap (24h), BTC Dominance, and U.S. Dollar Index (DXY)." aria-label="Info">i</button></div>
+        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
@@ -1818,25 +1818,22 @@
         const brentChg = cues?.brentChangePct ?? COMMODITIES_ASSETS.BRENT?.changePct;
         const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
         const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
-        const ivix = cues?.indiaVix ?? window.__indiaVixLive;
-        const ivixChg = cues?.indiaVixChangePct;
         const parts = [];
         if (inr != null) parts.push(tile('USD / INR', `₹${Number(inr).toFixed(2)}`, inrChg));
         if (brent != null) parts.push(tile('Brent Crude', `$${Number(brent).toFixed(2)}`, brentChg));
         if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
-        if (ivix != null) parts.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'crypto') {
-        const inrRate = cues?.usdInr ?? USD_FX.INR?.value ?? 92.3;
-        const btc = CRYPTO_ASSETS.BTC;
-        const eth = CRYPTO_ASSETS.ETH;
-        const btcInr = btc?.usdPrice ? Math.round(btc.usdPrice * inrRate) : cues?.btcInr;
-        const fg = window.__cryptoFgScore ?? cues?.fearGreed?.value;
+        const mcap = cues?.totalMarketCapUsd;
+        const mcapChg = cues?.mcapChangePct;
+        const btcDom = cues?.btcDominance;
+        const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+        const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+        const fmtMcap = (v) => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : `$${(v / 1e9).toFixed(0)}B`;
         const parts = [];
-        if (btc?.usdPrice != null) parts.push(tile('BTC 24h', formatTargetUsd(btc.usdPrice, 0), btc.changePct ?? cues?.btcChangePct));
-        if (eth?.usdPrice != null) parts.push(tile('ETH 24h', formatTargetUsd(eth.usdPrice, 0), eth.changePct));
-        if (btcInr != null) parts.push(tile('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`));
-        if (fg != null) parts.push(tile('Fear &amp; Greed', `${fg}/100`));
+        if (mcap != null) parts.push(tile('Total MCap', fmtMcap(mcap), mcapChg));
+        if (btcDom != null) parts.push(tile('BTC Dominance', `${Number(btcDom).toFixed(1)}%`));
+        if (dxy != null) parts.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'comm') {
         const dxy = cues?.dxy ?? window.__cues?.us?.dxy;

@@ -729,19 +729,19 @@
                 if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cues.futuresDelta));
               } else if (cardKey === 'india' && cues) {
                 const inrChg = cues.usdInrChangePct ?? brief?.india?.USDINR?.changePct;
-                const ivix = cues.indiaVix ?? brief?.india?.INDIAVIX?.price;
-                const ivixChg = cues.indiaVixChangePct ?? brief?.india?.INDIAVIX?.changePct;
                 if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`, inrChg));
                 if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct ?? brief?.cues?.us?.brentChangePct));
                 if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`, cues.usSpyChangePct));
-                if (ivix != null) list.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
               } else if (cardKey === 'crypto' && cues) {
-                const btc = brief?.crypto?.assets?.BTC;
-                const eth = brief?.crypto?.assets?.ETH;
-                if (btc?.price != null) list.push(tile('BTC 24h', fmtPrice(btc.price, 'USD', 0), btc.changePct ?? cues.btcChangePct));
-                if (eth?.price != null) list.push(tile('ETH 24h', fmtPrice(eth.price, 'USD', 0), eth.changePct));
-                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
-                if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
+                const mcap = cues.totalMarketCapUsd;
+                const mcapChg = cues.mcapChangePct;
+                const btcDom = cues.btcDominance;
+                const dxy = cues.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
+                const dxyChg = cues.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
+                const fmtMcap = (v) => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : `$${(v / 1e9).toFixed(0)}B`;
+                if (mcap != null) list.push(tile('Total MCap', fmtMcap(mcap), mcapChg));
+                if (btcDom != null) list.push(tile('BTC Dominance', `${Number(btcDom).toFixed(1)}%`));
+                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
               } else if (cardKey === 'commodities') {
                 const cc = cues || {};
                 const dxy = cc.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
