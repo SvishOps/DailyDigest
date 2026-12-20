@@ -37,7 +37,7 @@ jobs:
             echo "No changes in data files"
           else
             git add data/digest.json data/live-brief.json
-            git commit -m "chore(data): refresh daily digest [skip ci]"
+            git commit -m "chore(data): refresh daily digest"
             git pull --rebase
             git push
           fi
