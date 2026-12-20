@@ -15,7 +15,7 @@ const TAB_META = {
   },
   crypto: {
     title: 'Crypto Markets',
-    icon: `<span class="font-mono font-bold text-amber-500 text-lg">₿</span>`
+    icon: `<svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" aria-label="Bitcoin"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1l-.2-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.7 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.7c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-4 1.1-.2 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`
   },
   commodities: {
     title: 'Commodities',
@@ -185,7 +185,7 @@ const mkCryptoMeta = (id, symbol, name, iconSvg, decimals) => ({
 });
 
 const CRYPTO_ASSETS = {
-  BTC: mkCryptoMeta('bitcoin', 'BTC / USD', 'Bitcoin (BTC / USD)', `<span class="font-mono font-bold text-amber-500 text-lg">₿</span>`, 0),
+  BTC: mkCryptoMeta('bitcoin', 'BTC / USD', 'Bitcoin (BTC / USD)', `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" aria-label="Bitcoin"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1l-.2-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.7 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.7c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-4 1.1-.2 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`, 0),
   ETH: mkCryptoMeta('ethereum', 'ETH / USD', 'Ethereum (ETH / USD)', `<span class="font-mono font-bold text-indigo-400 text-lg">Ξ</span>`, 0),
   SOL: mkCryptoMeta('solana', 'SOL / USD', 'Solana (SOL / USD)', `<span class="font-mono font-bold text-emerald-400 text-sm">SOL</span>`, 2),
   BNB: mkCryptoMeta('binancecoin', 'BNB / USD', 'BNB (BNB / USD)', `<span class="font-mono font-bold text-amber-400 text-sm">BNB</span>`, 2),
