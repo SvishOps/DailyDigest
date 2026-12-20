@@ -67,7 +67,12 @@ DailyDigest/
 ├── styles/
 │   └── main.css                  # Theme tokens, card/panel styles, responsive helpers
 ├── js/
-│   └── app.js                    # Hub state, rendering, live refresh, and chart init
+│   ├── config.js                 # Header metadata, FX engine, market datasets
+│   ├── charts.js                 # TradingView symbol map, timeframe spec, widget renderer
+│   ├── search.js                 # Ticker search catalog and dropdown lookup
+│   ├── renderers.js              # Dial, chips, cues, drivers, and all 6 card renderers
+│   ├── data-loader.js            # live-brief.json hydration and live refreshers
+│   └── app.js                    # Tab switching, theme toggle, clock, startup wiring
 ├── shared/
 │   ├── metrics.js                # Volatility, regime probabilities, Panchang, news helpers
 │   └── live-refresh.js           # Optional browser CORS-proxy live refresh engine

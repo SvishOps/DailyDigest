@@ -152,26 +152,40 @@
     return null;
   }
 
+  function getTradingViewTimeframe(tf, isClosed) {
+    const map = {
+      '1D': { interval: isClosed ? '15' : '5', range: isClosed ? '5D' : '1D', label: isClosed ? 'Last Session (5D • 15m)' : '1D (5m candles)' },
+      '1W': { interval: '30', range: '5D', label: '1W (30m candles)' },
+      '1M': { interval: '60', range: '1M', label: '1M (1h candles)' },
+      '3M': { interval: 'D', range: '3M', label: '3M (Daily candles)' },
+      '1Y': { interval: 'D', range: '12M', label: '1Y (Daily candles)' }
+    };
+    return map[tf] || map['1M'];
+  }
+
   function renderTradingViewWidget(container, tvSymbol, tf, cardKey) {
     const mStatus = window.DailyDigestMetrics.getMarketStatus(cardKey);
-    const isClosed = !mStatus.open;
-    const intervalMap = { '1D': isClosed ? '15' : '5', '1W': '30', '1M': '60', '3M': 'D', '1Y': 'W' };
-    const rangeVal = isClosed && (!tf || tf === '1D' || tf === '1W') ? '5D' : (tf === '1D' ? '1D' : undefined);
+    const spec = getTradingViewTimeframe(tf, !mStatus.open);
     const theme = isLight ? 'light' : 'dark';
     const bg = isLight ? '#f0e9db' : '#0c121e';
     container.innerHTML = '';
     const wrap = document.createElement('div');
     wrap.className = 'tradingview-widget-container w-full h-full';
+    wrap.style.cssText = 'width:100%;height:100%;';
     const widgetDiv = document.createElement('div');
     widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+    widgetDiv.style.cssText = 'width:100%;height:100%;';
     const script = document.createElement('script');
     script.type = 'text/javascript';
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
     script.async = true;
     const cfg = {
       autosize: true,
+      width: '100%',
+      height: '100%',
       symbol: tvSymbol,
-      interval: intervalMap[tf] || 'D',
+      interval: spec.interval,
+      range: spec.range,
       timezone: 'Asia/Kolkata',
       theme,
       style: '1',
@@ -180,13 +194,12 @@
       gridColor: isLight ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
       hide_top_toolbar: false,
       hide_legend: false,
-      allow_symbol_change: true,
+      allow_symbol_change: false,
       save_image: false,
       calendar: false,
       support_host: 'https://www.tradingview.com'
     };
-    if (rangeVal) cfg.range = rangeVal;
-    script.text = JSON.stringify(cfg);
+    script.textContent = JSON.stringify(cfg);
     wrap.appendChild(widgetDiv);
     wrap.appendChild(script);
     container.appendChild(wrap);
@@ -200,8 +213,9 @@
     const tvSym = useTradingView ? getTradingViewSymbol(cardKey, tickerKey) : null;
     if (tvSym) {
       const mStatus = window.DailyDigestMetrics.getMarketStatus(cardKey);
-      if (ohlcEl) ohlcEl.textContent = `${tvSym} • TradingView ${mStatus.open ? 'Live Terminal' : '5D Session View'}`;
-      const nextKey = `${tvSym}|${activeTf || 'D'}|${isLight ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+      const spec = getTradingViewTimeframe(activeTf, !mStatus.open);
+      if (ohlcEl) ohlcEl.textContent = `${tvSym} • ${spec.label}`;
+      const nextKey = `${tvSym}|${activeTf || '1M'}|${isLight ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
       if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
         return;
       }

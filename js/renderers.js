@@ -1,0 +1,613 @@
+// DailyDigest — Card UI renderers (dial, chips, cues, drivers, cards)
+/**
+ * =========================================================================
+ * 5. REUSABLE UI RENDERERS (DIAL, CHIPS, SEARCH DROPDOWN, LIGHTWEIGHT CHART)
+ * =========================================================================
+ */
+function renderFearGreedDial(containerId, score) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const clamped = Math.max(0, Math.min(100, score));
+  const angle = -90 + (clamped / 100) * 180;
+  let scoreColor = '#f59e0b';
+  if (clamped <= 35) scoreColor = '#f43f5e';
+  else if (clamped >= 60) scoreColor = '#10b981';
+
+  container.innerHTML = `
+    <svg viewBox="0 0 200 118" class="w-full h-auto overflow-visible" aria-label="Sentiment score ${clamped} out of 100">
+      <defs>
+        <linearGradient id="fgGrad-${containerId}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f43f5e" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+      </defs>
+      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" />
+      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
+      <g transform="translate(100,100) rotate(${angle})">
+        <line x1="0" y1="0" x2="0" y2="-66" stroke="${scoreColor}" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="6" fill="${scoreColor}" />
+      </g>
+      <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+      <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">FEAR</text>
+      <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">GREED</text>
+    </svg>
+  `;
+}
+
+function getChipRegime(d) {
+  if (!d) return 'FLAT';
+  const p = d.regimeProbs || d.regimeProbabilities?.regimeProbs;
+  if (p && typeof p.bullish === 'number' && typeof p.flat === 'number' && typeof p.bearish === 'number') {
+    if (p.bullish >= p.flat && p.bullish >= p.bearish) return 'BULLISH';
+    if (p.bearish >= p.flat && p.bearish >= p.bullish) return 'BEARISH';
+    return 'FLAT';
+  }
+  if (window.DailyDigestMetrics && typeof window.DailyDigestMetrics.computeRegimeProbabilities === 'function') {
+    const volNum = parseFloat(String(d.vol1d || '').replace(/[^0-9.]/g, '')) || 1.1;
+    const chg = typeof d.rawChangePct === 'number' ? d.rawChangePct : (typeof d.changePct === 'number' ? d.changePct : (d.isPositive ? 0.8 : -0.8));
+    const res = window.DailyDigestMetrics.computeRegimeProbabilities({
+      spotPrice: d.price ?? d.usdPrice,
+      changePct: chg,
+      sessionLow: d.rawLow,
+      sessionHigh: d.rawHigh,
+      fgScore: d.fgScore,
+      vol1dPct: volNum
+    });
+    if (res?.regimeType) return res.regimeType;
+  }
+  if (d.regimeType === 'BULLISH' || d.regimeType === 'FLAT' || d.regimeType === 'BEARISH') return d.regimeType;
+  return 'FLAT';
+}
+
+function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  const toneMap = {
+    BULLISH: {
+      active: 'bg-emerald-500/25 border border-emerald-500/70 text-emerald-800 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/50',
+      idle: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50',
+      dot: 'bg-emerald-500',
+    },
+    FLAT: {
+      active: 'bg-amber-500/25 border border-amber-500/70 text-amber-800 dark:text-amber-200 font-bold ring-1 ring-amber-500/50',
+      idle: 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/50',
+      dot: 'bg-amber-500',
+    },
+    BEARISH: {
+      active: 'bg-rose-500/25 border border-rose-500/70 text-rose-800 dark:text-rose-200 font-bold ring-1 ring-rose-500/50',
+      idle: 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/50',
+      dot: 'bg-rose-500',
+    },
+  };
+  wrap.innerHTML = keys.map((k) => {
+    const reg = getChipRegime(assetsObj?.[k]);
+    const t = toneMap[reg] || toneMap.FLAT;
+    const isActive = k === activeKey;
+    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 ${isActive ? t.active : t.idle} px-3 py-1.5 rounded-xl text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+  }).join('');
+  wrap.querySelectorAll('[data-chip]').forEach((btn) => {
+    btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
+  });
+}
+
+function parseNumericLevel(val) {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val !== 'string') return null;
+  const num = parseFloat(val.replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * =========================================================================
+ * 6. CARD RENDER FUNCTIONS
+ * =========================================================================
+ */
+const DRIVER_HEADERS = [
+  { label: 'MACRO & FLOWS', cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30' },
+  { label: 'CATALYST & POLICY', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
+  { label: 'SECTOR & RISK', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
+  { label: 'RATES & FX', cls: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30' },
+  { label: 'MARKET IMPACT', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' }
+];
+
+function renderDriversHtml(catalysts) {
+  const esc = DailyDigestMetrics.escapeHtml;
+  return (catalysts || []).map((c, idx) => {
+    const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
+    const title = (typeof c === 'object' && (c.title || c.header)) ? String(c.title || c.header).replace(/&nbsp;/gi, ' ').trim() : hdr.label;
+    const rawBody = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
+    const body = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+    const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
+    const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
+    return `
+      <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
+          <span class="text-[11px] font-mono txt-muted">0${idx + 1}</span>
+        </div>
+        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug">${esc(title)}</div>` : ''}
+        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-[12.5px] txt-secondary leading-relaxed line-clamp-4">${esc(body)}</p>`}
+      </li>
+    `;
+  }).join('');
+}
+
+function renderCueStrip(marketKey) {
+  const cues = window.__cues?.[marketKey];
+  const el = document.getElementById(`${marketKey}-cues`);
+  if (!el) return;
+  const fmtChg = (pct) => {
+    if (pct == null || !Number.isFinite(Number(pct))) return '';
+    const n = Number(pct);
+    const cls = n > 0
+      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+      : n < 0
+        ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
+        : 'txt-muted bg-slate-500/10 border-slate-500/25';
+    const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
+    return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+  };
+  const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-1.5"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls}">${val}</span>` : ''}</span></div>`;
+  if (marketKey === 'us') {
+    const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
+    const tnxChg = cues?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const y2 = cues?.yield2y ?? US_ASSETS.YIELD2Y?.price;
+    const y2Chg = cues?.yield2yChangePct ?? US_ASSETS.YIELD2Y?.changePct;
+    const dxy = cues?.dxy ?? US_ASSETS.DXY?.price;
+    const dxyChg = cues?.dxyChangePct ?? US_ASSETS.DXY?.changePct;
+    const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
+    const brentChg = cues?.brentChangePct ?? COMMODITIES_ASSETS.BRENT?.rawChangePct;
+    const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
+    const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
+    const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+    const parts = [];
+    if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
+    if (y2 != null) parts.push(tile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Chg));
+    if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
+    if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
+    if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    el.innerHTML = parts.join('');
+  } else if (marketKey === 'india') {
+    const inr = cues?.usdInr ?? USD_FX.INR?.value;
+    const inrChg = cues?.usdInrChangePct ?? INDIA_ASSETS.USDINR?.changePct;
+    const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
+    const brentChg = cues?.brentChangePct ?? COMMODITIES_ASSETS.BRENT?.rawChangePct;
+    const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
+    const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
+    const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
+    const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+    const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+    const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
+    const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
+    const parts = [];
+    if (inr != null) parts.push(tile('USD/INR', `₹${Number(inr).toFixed(2)}`, inrChg));
+    if (brent != null) parts.push(tile('Brent', `$${Number(brent).toFixed(2)}`, brentChg));
+    if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
+    if (tnx != null) parts.push(tile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxChg));
+    if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
+    if (gold != null) parts.push(tile('Gold', `$${Number(gold).toFixed(0)}`, goldChg));
+    el.innerHTML = parts.join('');
+  } else if (marketKey === 'crypto') {
+    const mcap = cues?.totalMarketCapUsd;
+    const mcapChg = cues?.mcapChangePct;
+    const btcDom = cues?.btcDominance;
+    const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+    const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+    const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
+    const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const qqq = cues?.qqq ?? US_ASSETS.QQQ?.price;
+    const qqqChg = cues?.qqqChangePct ?? US_ASSETS.QQQ?.rawChangePct ?? US_ASSETS.QQQ?.changePct;
+    const fut = cues?.futuresDelta ?? window.__cues?.us?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+    const fmtMcap = (v) => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : `$${(v / 1e9).toFixed(0)}B`;
+    const parts = [];
+    if (mcap != null) parts.push(tile('MCap', fmtMcap(mcap), mcapChg));
+    if (btcDom != null) parts.push(tile('BTC Dom', `${Number(btcDom).toFixed(1)}%`));
+    if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
+    if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
+    if (qqq != null) parts.push(tile('QQQ', formatTargetUsd(qqq, 0), qqqChg));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    el.innerHTML = parts.join('');
+  } else if (marketKey === 'comm') {
+    const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+    const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+    const fut = cues?.futuresDelta ?? window.__cues?.us?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+    const vix = cues?.vix ?? window.__usVixLive;
+    const vixChg = cues?.vixChangePct;
+    const eur = cues?.eurUsd;
+    const eurChg = cues?.eurUsdChangePct;
+    const hyg = cues?.hyg;
+    const hygChg = cues?.hygChangePct;
+    const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
+    const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
+    const parts = [];
+    if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (vix != null) parts.push(tile('VIX', Number(vix).toFixed(2), vixChg));
+    if (eur != null) parts.push(tile('EUR/USD', Number(eur).toFixed(4), eurChg));
+    if (hyg != null) parts.push(tile('HYG', `$${Number(hyg).toFixed(2)}`, hygChg));
+    if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(0)}`, spyChg));
+    el.innerHTML = parts.join('');
+  }
+}
+
+function renderVolStatePill(pillId, vol1dStr) {
+  const el = document.getElementById(pillId);
+  if (!el) return;
+  const pct = parseFloat(String(vol1dStr || '').replace(/[^0-9.]/g, '')) || 1.1;
+  if (pct >= 1.8) {
+    el.textContent = 'HIGH';
+    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+  } else if (pct <= 0.95) {
+    el.textContent = 'LOW';
+    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+  } else {
+    el.textContent = 'FLAT';
+    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+  }
+}
+
+function renderExpectedPct(prefix, currentPrice, bearVal, baseVal, bullVal) {
+  const cur = parseNumericLevel(currentPrice);
+  if (!cur) return;
+  const set = (id, target) => {
+    const el = document.getElementById(id);
+    const t = parseNumericLevel(target);
+    if (!el || t === null) return;
+    const pct = ((t - cur) / cur) * 100;
+    el.textContent = `Exp ${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+  };
+  set(`${prefix}-bear-pct`, bearVal);
+  set(`${prefix}-base-pct`, baseVal);
+  set(`${prefix}-bull-pct`, bullVal);
+}
+
+function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
+  const probs = DailyDigestMetrics.resolveRegimeProbs(d, fallbackPct, fearGreed);
+  const pill = document.getElementById(pillId);
+  if (pill) {
+    if (probs.primaryRegime === 'BULLISH') {
+      pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+      pill.textContent = `▲ BULLISH ${probs.primaryProb}%`;
+    } else if (probs.primaryRegime === 'BEARISH') {
+      pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+      pill.textContent = `▼ BEARISH ${probs.primaryProb}%`;
+    } else {
+      pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+      pill.textContent = `◆ FLAT ${probs.primaryProb}%`;
+    }
+    if (probs.driverLine) pill.title = probs.driverLine;
+  }
+  if (prefix) {
+    const bearLbl = document.getElementById(`${prefix}-bear-label`);
+    const baseLbl = document.getElementById(`${prefix}-base-label`);
+    const bullLbl = document.getElementById(`${prefix}-bull-label`);
+    if (bearLbl) bearLbl.textContent = `▼ Bear (${probs.bearish}%)`;
+    if (baseLbl) baseLbl.textContent = `◆ Base (${probs.flat}%)`;
+    if (bullLbl) bullLbl.textContent = `▲ Bull (${probs.bullish}%)`;
+  }
+  const metaEl = document.getElementById(metaId);
+  if (metaEl) metaEl.innerHTML = '';
+}
+
+function renderIndiaCard(key) {
+  const d = INDIA_ASSETS[key] || INDIA_ASSETS.NIFTYBEES;
+  activeTickers.india = key;
+  renderChips('india-chip-list', Object.keys(INDIA_ASSETS), key, (k) => renderIndiaCard(k), INDIA_ASSETS);
+
+  document.getElementById('india-etf-name').textContent = d.name;
+  document.getElementById('india-index-readout').innerHTML = d.indexReadout;
+  document.getElementById('india-price').textContent = (typeof d.price === 'number' && d.price > 0)
+    ? `₹${d.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    : '—';
+
+  const chEl = document.getElementById('india-change');
+  chEl.textContent = d.changeStr;
+  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+
+  renderRegimeBadge('india-regime-pill', 'india-regime-meta', d, d.isPositive ? 0.8 : -0.8, window.__indiaFgScore || 56, 'india');
+
+  document.getElementById('india-subprice').textContent = d.subprice;
+  document.getElementById('india-day-range').textContent = d.dayRange;
+  document.getElementById('india-52w-range').textContent = d.w52Range;
+  document.getElementById('india-vix-badge').textContent = d.vixBadge;
+  renderVolStatePill('india-vol-state', d.vol1d);
+  document.getElementById('india-vol-1d').textContent = d.vol1d;
+  document.getElementById('india-vol-1d-etf').textContent = d.vol1dSub;
+  document.getElementById('india-vol-1w').textContent = d.vol1w;
+  document.getElementById('india-vol-1w-pts').textContent = d.vol1wSub;
+  document.getElementById('india-vol-band').textContent = d.volBand;
+  document.getElementById('india-bear').textContent = d.bear;
+  document.getElementById('india-base').textContent = d.base;
+  document.getElementById('india-bull').textContent = d.bull;
+  renderExpectedPct('india', d.price, d.bear, d.base, d.bull);
+
+  document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  renderCueStrip('india');
+
+  const indiaFg = window.__indiaFgScore ?? 56;
+  const indiaFgLbl = document.getElementById('india-fg-label');
+  if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
+  renderFearGreedDial('india-fg-dial', indiaFg);
+}
+
+function renderUSCard(key) {
+  const d = US_ASSETS[key] || US_ASSETS.SPY;
+  activeTickers.us = key;
+  renderChips('us-chip-list', Object.keys(US_ASSETS), key, (k) => renderUSCard(k), US_ASSETS);
+
+  const usSt = getMarketStatus('us');
+  const hasExt = !usSt.open && typeof d.extPrice === 'number';
+  const uqLbl = document.getElementById('us-quote-label');
+  if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : (hasExt ? `${d.extLabel || 'After-Hrs'} Quote` : (usSt.isPre ? 'Prev Regular Close' : 'Last Regular Close'));
+  const urLbl = document.getElementById('us-range-label');
+  if (urLbl) urLbl.textContent = usSt.open ? 'Day Range' : 'Session Range';
+  const u52 = document.getElementById('us-52w-range');
+  if (u52) {
+    u52.textContent = (typeof d.raw52Low === 'number' && typeof d.raw52High === 'number')
+      ? `${formatTargetUsd(d.raw52Low, 2)} – ${formatTargetUsd(d.raw52High, 2)}`
+      : (d.w52Range || '—');
+  }
+  document.getElementById('us-etf-name').textContent = d.name;
+  document.getElementById('us-index-readout').innerHTML = d.indexReadout;
+  document.getElementById('us-price').textContent = (typeof d.price === 'number' && d.price > 0) ? formatTargetUsd(d.price, 2) : '—';
+
+  const chEl = document.getElementById('us-change');
+  if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
+    const sign = d.rawChange >= 0 ? '+' : '-';
+    chEl.textContent = `${sign}${formatTargetUsd(Math.abs(d.rawChange), 2)} (${d.rawChange >= 0 ? '+' : ''}${d.rawChangePct.toFixed(2)}%)`;
+  } else {
+    chEl.textContent = d.changeStr;
+  }
+  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+
+  renderRegimeBadge('us-regime-pill', 'us-regime-meta', d, d.isPositive ? 0.9 : -0.9, window.__usFgScore || 34, 'us');
+
+  document.getElementById('us-subprice').textContent = d.subprice;
+  document.getElementById('us-range').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+    ? `${formatTargetUsd(d.rawLow, 2)} – ${formatTargetUsd(d.rawHigh, 2)}`
+    : d.range;
+  document.getElementById('us-vix-badge').textContent = d.vixBadge;
+  renderVolStatePill('us-vol-state', d.vol1d);
+  document.getElementById('us-vol-1d').textContent = d.vol1d;
+  document.getElementById('us-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, 2)}` : d.vol1dSub;
+  document.getElementById('us-vol-1w').textContent = d.vol1w;
+  document.getElementById('us-vol-1w-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, 2)}` : d.vol1wSub;
+  document.getElementById('us-vol-band').textContent = (typeof d.rawBandLow === 'number' && typeof d.rawBandHigh === 'number')
+    ? `${formatTargetUsd(d.rawBandLow, 2)} – ${formatTargetUsd(d.rawBandHigh, 2)}`
+    : d.volBand;
+
+  const bearVal = typeof d.rawBear === 'number' ? d.rawBear : parseNumericLevel(d.bear);
+  const baseVal = typeof d.rawBase === 'number' ? d.rawBase : parseNumericLevel(d.base);
+  const bullVal = typeof d.rawBull === 'number' ? d.rawBull : parseNumericLevel(d.bull);
+  document.getElementById('us-bear').textContent = bearVal !== null ? formatTargetUsd(bearVal, 2) : d.bear;
+  document.getElementById('us-base').textContent = baseVal !== null ? formatTargetUsd(baseVal, 2) : d.base;
+  document.getElementById('us-bull').textContent = bullVal !== null ? formatTargetUsd(bullVal, 2) : d.bull;
+  renderExpectedPct('us', d.price, bearVal ?? d.bear, baseVal ?? d.base, bullVal ?? d.bull);
+  const ucl = document.getElementById('us-chart-label');
+  if (ucl) ucl.textContent = d.symbol;
+
+  document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  renderCueStrip('us');
+
+  const usFg = window.__usFgScore ?? 34;
+  const usFgLbl = document.getElementById('us-fg-label');
+  if (usFgLbl) usFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(usFg);
+  renderFearGreedDial('us-fg-dial', usFg);
+  renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+}
+
+function formatUsd(val, decimals) {
+  return formatTargetUsd(val, decimals);
+}
+
+function renderCryptoCard(key) {
+  const d = CRYPTO_ASSETS[key] || CRYPTO_ASSETS.BTC;
+  activeTickers.crypto = key;
+  renderChips('crypto-chip-list', Object.keys(CRYPTO_ASSETS), key, (k) => renderCryptoCard(k), CRYPTO_ASSETS);
+
+  const isPos = d.changePct >= 0;
+  document.getElementById('crypto-coin-icon').innerHTML = d.iconSvg;
+  document.getElementById('crypto-name').textContent = d.name;
+  document.getElementById('crypto-price').textContent = typeof d.usdPrice === 'number' ? formatUsd(d.usdPrice, d.decimals) : '—';
+
+  const chEl = document.getElementById('crypto-change');
+  chEl.textContent = `${isPos ? '+' : ''}${d.changePct.toFixed(2)}%`;
+  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+
+  renderRegimeBadge('crypto-regime-pill', 'crypto-regime-meta', d, d.changePct, window.__cryptoFgScore || 12, 'crypto');
+
+  document.getElementById('crypto-subprice').textContent = d.novPerf;
+  document.getElementById('crypto-band').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+    ? `${formatTargetUsd(d.rawLow, d.decimals)} – ${formatTargetUsd(d.rawHigh, d.decimals)}`
+    : d.band;
+  document.getElementById('crypto-dominance').textContent = d.dominance;
+  document.getElementById('crypto-dvol-badge').textContent = d.dvol;
+  renderVolStatePill('crypto-vol-state', d.vol1d);
+  document.getElementById('crypto-vol-1d').textContent = d.vol1d;
+  document.getElementById('crypto-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
+  document.getElementById('crypto-vol-7d').textContent = d.vol7d;
+  document.getElementById('crypto-vol-7d-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol7dSub;
+  document.getElementById('crypto-bear').textContent = typeof d.bear === 'number' ? formatUsd(d.bear, d.decimals) : '—';
+  document.getElementById('crypto-base').textContent = typeof d.base === 'number' ? formatUsd(d.base, d.decimals) : '—';
+  document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
+  renderExpectedPct('crypto', d.usdPrice, d.bear, d.base, d.bull);
+  const crcl = document.getElementById('crypto-chart-label');
+  if (crcl) crcl.textContent = d.symbol;
+
+  document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  renderCueStrip('crypto');
+
+  const cryptoFg = window.__cryptoFgScore ?? 50;
+  const cryptoFgLbl = document.getElementById('crypto-fg-label');
+  if (cryptoFgLbl) cryptoFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(cryptoFg);
+  renderFearGreedDial('crypto-fg-dial', cryptoFg);
+  renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+}
+
+function renderCommoditiesCard(key) {
+  const d = COMMODITIES_ASSETS[key] || COMMODITIES_ASSETS.GOLD;
+  activeTickers.commodities = key;
+  renderChips('comm-chip-list', Object.keys(COMMODITIES_ASSETS), key, (k) => renderCommoditiesCard(k), COMMODITIES_ASSETS);
+
+  document.getElementById('comm-icon').textContent = d.icon;
+  document.getElementById('comm-name').textContent = d.name;
+  document.getElementById('comm-unit-readout').innerHTML = d.unitReadout;
+  document.getElementById('comm-price').textContent = typeof d.price === 'number' ? formatUsd(d.price, d.decimals) : '—';
+
+  const chEl = document.getElementById('comm-change');
+  if (typeof d.rawChange === 'number' && typeof d.rawChangePct === 'number') {
+    const sign = d.rawChange >= 0 ? '+' : '-';
+    chEl.textContent = `${sign}${formatTargetUsd(Math.abs(d.rawChange), d.decimals)} (${d.rawChange >= 0 ? '+' : ''}${d.rawChangePct.toFixed(2)}%)`;
+  } else {
+    chEl.textContent = d.changeStr;
+  }
+  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+
+  renderRegimeBadge('comm-regime-pill', 'comm-regime-meta', d, d.isPositive ? 0.9 : -0.9, d.fgScore || 55, 'comm');
+
+  document.getElementById('comm-subprice').textContent = d.subprice;
+  document.getElementById('comm-day-range').textContent = (typeof d.rawLow === 'number' && typeof d.rawHigh === 'number')
+    ? `${formatTargetUsd(d.rawLow, d.decimals)} – ${formatTargetUsd(d.rawHigh, d.decimals)}`
+    : d.dayRange;
+  document.getElementById('comm-52w-range').textContent = (typeof d.raw52Low === 'number' && typeof d.raw52High === 'number')
+    ? `${formatTargetUsd(d.raw52Low, d.decimals)} – ${formatTargetUsd(d.raw52High, d.decimals)}`
+    : d.w52Range;
+  document.getElementById('comm-fg-label').textContent = d.fgLabel;
+  document.getElementById('comm-iv-badge').textContent = d.ivBadge;
+  renderVolStatePill('comm-vol-state', d.vol1d);
+  document.getElementById('comm-vol-1d').textContent = d.vol1d;
+  document.getElementById('comm-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
+  document.getElementById('comm-vol-1w').textContent = d.vol1w;
+  document.getElementById('comm-vol-1w-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol1wSub;
+  document.getElementById('comm-vol-band').textContent = (typeof d.rawBandLow === 'number' && typeof d.rawBandHigh === 'number')
+    ? `${formatTargetUsd(d.rawBandLow, d.decimals)} – ${formatTargetUsd(d.rawBandHigh, d.decimals)}`
+    : d.volBand;
+
+  const cBearVal = typeof d.rawBear === 'number' ? d.rawBear : parseNumericLevel(d.bear);
+  const cBaseVal = typeof d.rawBase === 'number' ? d.rawBase : parseNumericLevel(d.base);
+  const cBullVal = typeof d.rawBull === 'number' ? d.rawBull : parseNumericLevel(d.bull);
+  document.getElementById('comm-bear').textContent = cBearVal !== null ? formatTargetUsd(cBearVal, d.decimals) : d.bear;
+  document.getElementById('comm-base').textContent = cBaseVal !== null ? formatTargetUsd(cBaseVal, d.decimals) : d.base;
+  document.getElementById('comm-bull').textContent = cBullVal !== null ? formatTargetUsd(cBullVal, d.decimals) : d.bull;
+  renderExpectedPct('comm', d.price, cBearVal ?? d.bear, cBaseVal ?? d.base, cBullVal ?? d.bull);
+  const cmcl = document.getElementById('comm-chart-label');
+  if (cmcl) cmcl.textContent = d.symbol;
+
+  document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  renderCueStrip('comm');
+
+  renderFearGreedDial('comm-fg-dial', d.fgScore);
+  renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+}
+
+function renderAstroCard() {
+  const signObj = ASTRO_SIGNS.find((s) => s.key === activeAstroSign) || ASTRO_SIGNS[1];
+  const data = getAstroContent(activeAstroSign, activeAstroSys, activeAstroDay);
+
+  document.getElementById('astro-glyph').textContent = signObj.glyph;
+  document.getElementById('astro-system-kicker').textContent = data.kicker;
+  document.getElementById('astro-title').textContent = data.title;
+  document.getElementById('astro-lucky-num').textContent = data.luckyNum;
+  document.getElementById('astro-lucky-color').textContent = data.luckyColor;
+  document.getElementById('astro-color-swatch').style.backgroundColor = data.swatch;
+  const srcBadge = document.getElementById('astro-source-badge');
+  if (srcBadge) srcBadge.textContent = data.sourceLabel || 'Source: GaneshaSpeaks';
+
+  const esc = DailyDigestMetrics.escapeHtml;
+  document.getElementById('astro-telemetry').innerHTML = data.telemetry.map((t) => `
+    <div>
+      <span class="block text-[12px] uppercase txt-muted">${esc(t.label)}</span>
+      <strong class="txt-primary mt-0.5 block">${esc(t.value)}</strong>
+    </div>
+  `).join('');
+
+  const badgeMap = {
+    emerald: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+    amber: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+    rose: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+  };
+
+  document.getElementById('astro-blocks').innerHTML = data.blocks.map((b) => `
+    <div class="p-5 rounded-2xl inner-panel space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-bold txt-primary">${esc(b.title)}</h3>
+        <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${esc(b.tag)}</span>
+      </div>
+      <p class="text-sm txt-secondary leading-relaxed">${esc(b.body)}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('astro-footer').textContent = data.footer;
+}
+
+function renderNewsCard() {
+  const catColors = {
+    WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
+    US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+    INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+    STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+  };
+  const esc = DailyDigestMetrics.escapeHtml;
+  const safeUrl = DailyDigestMetrics.safeHttpUrl;
+  const renderItem = (n) => `
+    <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2 text-[12px] font-mono">
+          <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || ''}">${esc(n.cat)} &bull; ${esc(n.tag)}</span>
+          <span class="txt-muted">${esc(n.time)}</span>
+        </div>
+        <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${esc(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(n.title)}</a>` : esc(n.title)}</h3>
+        <p class="text-sm txt-secondary leading-relaxed">${esc(n.summary)}</p>
+      </div>
+    </article>
+  `;
+
+  const buckets = window.__newsBuckets;
+  if (buckets && !Array.isArray(buckets)) {
+    const allCount = (buckets.world?.length || 0) + (buckets.us?.length || 0) + (buckets.india?.length || 0) + (buckets.stem?.length || 0);
+    const bucketCounts = { ALL: allCount, WORLD: buckets.world?.length || 0, US: buckets.us?.length || 0, INDIA: buckets.india?.length || 0, STEM: buckets.stem?.length || 0 };
+    document.querySelectorAll('.news-tab').forEach((btn) => {
+      const k = btn.getAttribute('data-news-cat');
+      if (bucketCounts[k] !== undefined) {
+        const label = k === 'US' ? 'U.S.' : k;
+        btn.textContent = `${label} (${bucketCounts[k]})`;
+      }
+    });
+
+    const grid = document.getElementById('news-grid');
+    if (activeNewsCat === 'ALL') {
+      const sections = [
+        { title: 'World', list: buckets.world || [] },
+        { title: 'U.S.', list: buckets.us || [] },
+        { title: 'India', list: buckets.india || [] },
+        { title: 'STEM Highlights', list: buckets.stem || [] }
+      ].filter((s) => s.list.length > 0);
+      grid.className = 'space-y-5';
+      grid.innerHTML = sections.length
+        ? sections.map((sec) => `
+          <div class="space-y-2.5">
+            <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">${sec.title} (${sec.list.length})</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sec.list.map(renderItem).join('')}</div>
+          </div>
+        `).join('')
+        : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
+      document.getElementById('news-count-label').textContent = `Showing ${allCount} briefs across 4 buckets`;
+      return;
+    }
+    const keyMap = { WORLD: 'world', US: 'us', INDIA: 'india', STEM: 'stem' };
+    const filtered = buckets[keyMap[activeNewsCat]] || [];
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+    grid.innerHTML = filtered.map(renderItem).join('');
+    document.getElementById('news-count-label').textContent = `Showing ${filtered.length} brief${filtered.length === 1 ? '' : 's'}`;
+    return;
+  }
+
+  const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
+  const grid = document.getElementById('news-grid');
+  grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+  grid.innerHTML = items.length ? items.map(renderItem).join('') : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
+  document.getElementById('news-count-label').textContent = items.length ? `Showing ${items.length} brief${items.length === 1 ? '' : 's'}` : 'Loading live briefs...';
+}

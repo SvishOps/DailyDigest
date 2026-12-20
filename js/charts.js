@@ -1,0 +1,105 @@
+// DailyDigest — TradingView chart configuration and rendering
+function getTradingViewSymbol(marketKey, tickerKey) {
+  const usMap = {
+    SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ', DIA: 'AMEX:DIA', IWM: 'AMEX:IWM',
+    NVDA: 'NASDAQ:NVDA', AAPL: 'NASDAQ:AAPL', MSFT: 'NASDAQ:MSFT',
+    GOOGL: 'NASDAQ:GOOGL', AMZN: 'NASDAQ:AMZN', META: 'NASDAQ:META', TSLA: 'NASDAQ:TSLA'
+  };
+  const cryptoMap = {
+    BTC: 'BINANCE:BTCUSDT', ETH: 'BINANCE:ETHUSDT', SOL: 'BINANCE:SOLUSDT',
+    BNB: 'BINANCE:BNBUSDT', XRP: 'BINANCE:XRPUSDT', DOGE: 'BINANCE:DOGEUSDT',
+    ADA: 'BINANCE:ADAUSDT', LINK: 'BINANCE:LINKUSDT'
+  };
+  const commMap = {
+    GOLD: 'TVC:GOLD', SILVER: 'TVC:SILVER'
+  };
+  if (marketKey === 'us') return usMap[tickerKey] || (tickerKey ? tickerKey : null);
+  if (marketKey === 'crypto') return cryptoMap[tickerKey] || (tickerKey ? `BINANCE:${tickerKey}USDT` : null);
+  if (marketKey === 'commodities') return commMap[tickerKey] || null;
+  return null;
+}
+
+function getTradingViewTimeframe(tf, isClosed) {
+  const map = {
+    '1D': { interval: isClosed ? '15' : '5', range: isClosed ? '5D' : '1D', label: isClosed ? 'Last Session (5D • 15m)' : '1D (5m candles)' },
+    '1W': { interval: '30', range: '5D', label: '1W (30m candles)' },
+    '1M': { interval: '60', range: '1M', label: '1M (1h candles)' },
+    '3M': { interval: 'D', range: '3M', label: '3M (Daily candles)' },
+    '1Y': { interval: 'D', range: '12M', label: '1Y (Daily candles)' }
+  };
+  return map[tf] || map['1M'];
+}
+
+function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
+  const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
+  const spec = getTradingViewTimeframe(tf, !mStatus.open);
+  const theme = isLightMode ? 'light' : 'dark';
+  const bg = isLightMode ? '#f0e9db' : '#0c121e';
+  container.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'tradingview-widget-container w-full h-full';
+  wrap.style.cssText = 'width:100%;height:100%;';
+  const widgetDiv = document.createElement('div');
+  widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+  widgetDiv.style.cssText = 'width:100%;height:100%;';
+  const script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  script.async = true;
+  const widgetCfg = {
+    autosize: true,
+    width: '100%',
+    height: '100%',
+    symbol: tvSymbol,
+    interval: spec.interval,
+    range: spec.range,
+    timezone: 'Asia/Kolkata',
+    theme,
+    style: '1',
+    locale: 'en',
+    backgroundColor: bg,
+    gridColor: isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
+    hide_top_toolbar: false,
+    hide_legend: false,
+    allow_symbol_change: false,
+    save_image: false,
+    calendar: false,
+    support_host: 'https://www.tradingview.com'
+  };
+  script.textContent = JSON.stringify(widgetCfg);
+  wrap.appendChild(widgetDiv);
+  wrap.appendChild(script);
+  container.appendChild(wrap);
+}
+
+
+function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, basePrice, tf, realCandles, levels, tickerKey) {
+  const container = document.getElementById(containerId);
+  const ohlcEl = document.getElementById(ohlcId);
+  if (!container) return;
+
+  const tvSym = getTradingViewSymbol(marketKey, tickerKey || activeTickers[marketKey]);
+  const chartBox = container.closest('.chart-box');
+  const chartCard = chartBox && chartBox.parentElement && chartBox.parentElement.classList.contains('terminal-card') ? chartBox.parentElement : chartBox;
+  if (!tvSym) {
+    delete container.dataset.tvKey;
+    container.innerHTML = '';
+    if (chartCard) chartCard.classList.add('hidden');
+    return;
+  }
+  if (chartCard) chartCard.classList.remove('hidden');
+  if (chartBox) chartBox.classList.remove('hidden');
+  if (activeTab !== marketKey) return;
+  const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
+  const spec = getTradingViewTimeframe(tf, !mStatus.open);
+  if (ohlcEl) ohlcEl.textContent = `${tvSym} • ${spec.label}`;
+
+  const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+  if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
+    return;
+  }
+  container.dataset.tvKey = nextKey;
+
+  container.innerHTML = '';
+  renderTradingViewWidget(container, tvSym, tf, marketKey);
+}
