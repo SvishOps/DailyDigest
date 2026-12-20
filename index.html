@@ -747,7 +747,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), 10Y Treasury yield, Nasdaq (QQQ), and Crypto Fear &amp; Greed." aria-label="Info">i</button></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live BTC and ETH 24h performance, BTC/INR conversion, and Crypto Fear &amp; Greed." aria-label="Info">i</button></div>
         <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -1827,17 +1827,15 @@
         if (ivix != null) parts.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'crypto') {
-        const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
-        const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
-        const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
-        const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
-        const qqq = cues?.qqq ?? US_ASSETS.QQQ?.price;
-        const qqqChg = cues?.qqqChangePct ?? US_ASSETS.QQQ?.rawChangePct ?? US_ASSETS.QQQ?.changePct;
+        const inrRate = cues?.usdInr ?? USD_FX.INR?.value ?? 92.3;
+        const btc = CRYPTO_ASSETS.BTC;
+        const eth = CRYPTO_ASSETS.ETH;
+        const btcInr = btc?.usdPrice ? Math.round(btc.usdPrice * inrRate) : cues?.btcInr;
         const fg = window.__cryptoFgScore ?? cues?.fearGreed?.value;
         const parts = [];
-        if (dxy != null) parts.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
-        if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
-        if (qqq != null) parts.push(tile('Nasdaq (QQQ)', formatTargetUsd(qqq, 2), qqqChg));
+        if (btc?.usdPrice != null) parts.push(tile('BTC 24h', formatTargetUsd(btc.usdPrice, 0), btc.changePct ?? cues?.btcChangePct));
+        if (eth?.usdPrice != null) parts.push(tile('ETH 24h', formatTargetUsd(eth.usdPrice, 0), eth.changePct));
+        if (btcInr != null) parts.push(tile('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`));
         if (fg != null) parts.push(tile('Fear &amp; Greed', `${fg}/100`));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'comm') {

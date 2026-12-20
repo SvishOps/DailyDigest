@@ -736,15 +736,11 @@
                 if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`, cues.usSpyChangePct));
                 if (ivix != null) list.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
               } else if (cardKey === 'crypto' && cues) {
-                const dxy = cues.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
-                const dxyChg = cues.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
-                const tnx = cues.tnx10y ?? brief?.cues?.us?.tnx10y ?? brief?.us?.TNX10Y?.price;
-                const tnxChg = cues.tnxChangePct ?? brief?.cues?.us?.tnxChangePct ?? brief?.us?.TNX10Y?.changePct;
-                const qqq = cues.qqq ?? brief?.us?.QQQ?.price;
-                const qqqChg = cues.qqqChangePct ?? brief?.us?.QQQ?.changePct;
-                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
-                if (tnx != null) list.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
-                if (qqq != null) list.push(tile('Nasdaq (QQQ)', fmtPrice(qqq, 'USD', 2), qqqChg));
+                const btc = brief?.crypto?.assets?.BTC;
+                const eth = brief?.crypto?.assets?.ETH;
+                if (btc?.price != null) list.push(tile('BTC 24h', fmtPrice(btc.price, 'USD', 0), btc.changePct ?? cues.btcChangePct));
+                if (eth?.price != null) list.push(tile('ETH 24h', fmtPrice(eth.price, 'USD', 0), eth.changePct));
+                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               } else if (cardKey === 'commodities') {
                 const cc = cues || {};

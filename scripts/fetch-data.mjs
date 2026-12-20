@@ -620,13 +620,27 @@ function routeDriversToSlots(candidates) {
   return routed.filter(Boolean);
 }
 const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy|here['’]s what happened in crypto today|what happened in crypto today|daily market roundup)\b/i;
+const STEM_NOISE_RE = /\b(apod|astronomy picture of the day|photo of the day|q&a|interview with|meet the|profile:|appointed|named dean|wins award|honored|obituary|remembering|in memoriam|fellowship|podcast|video:|watch:|slideshow|archive submissions|solstice:)\b/i;
+
+const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|raises rates|cuts rates|holds rates)\b/gi;
+const DRIVER_LOW_VALUE_RE = /\b(what could replace|what to know|here['’]s why|how to|opinion|column|analysis:|podcast|watch:|slideshow|newsletter|explainer|dot plot|told cnbc in a live interview)\b/i;
+const DRIVER_HARD_NUM_RE = /(\d+(?:\.\d+)?\s*%|\b\d{1,3}\s*(?:bps|basis points)\b|\$\d+(?:\.\d+)?\s*(?:billion|trillion|b|t|million|m)?\b)/i;
+
+function scoreHighImpactDriver(text, baseRe) {
+  const tier1 = text.match(DRIVER_TIER1_RE);
+  const tier1Score = tier1 ? new Set(tier1.map((m) => m.toLowerCase())).size * 5 : 0;
+  const baseScore = scoreNewsText(text, baseRe) * 2;
+  const numBonus = DRIVER_HARD_NUM_RE.test(text) ? 3 : 0;
+  const fluffPenalty = DRIVER_LOW_VALUE_RE.test(text) ? -4 : 0;
+  return tier1Score + baseScore + numBonus + fluffPenalty;
+}
 
 function scoreNewsText(text, re) {
   const matches = text.match(re);
   return matches ? new Set(matches.map((m) => m.toLowerCase())).size : 0;
 }
 
-function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36) {
+function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36, scorer = null) {
   const clean = pool.filter((item) => !NOISE_NEWS_RE.test(`${item.title} ${item.summary}`));
   const base = clean.length >= limit ? clean : pool;
   const now = Date.now();
@@ -636,8 +650,12 @@ function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36) {
   source.sort((a, b) => {
     const ageHrsA = a.pubTs ? Math.max(0, (now - a.pubTs) / 3600000) : 72;
     const ageHrsB = b.pubTs ? Math.max(0, (now - b.pubTs) / 3600000) : 72;
-    const rankA = (a.hasRealSummary === false ? -10 : 0) + scoreNewsText(`${a.title} ${a.summary}`, scoreRe) * 2 - ageHrsA * 0.5;
-    const rankB = (b.hasRealSummary === false ? -10 : 0) + scoreNewsText(`${b.title} ${b.summary}`, scoreRe) * 2 - ageHrsB * 0.5;
+    const txtA = `${a.title} ${a.summary}`;
+    const txtB = `${b.title} ${b.summary}`;
+    const contentA = scorer ? scorer(txtA, scoreRe) : scoreNewsText(txtA, scoreRe) * 2;
+    const contentB = scorer ? scorer(txtB, scoreRe) : scoreNewsText(txtB, scoreRe) * 2;
+    const rankA = (a.hasRealSummary === false ? -10 : 0) + contentA - ageHrsA * 0.35;
+    const rankB = (b.hasRealSummary === false ? -10 : 0) + contentB - ageHrsB * 0.35;
     if (rankB !== rankA) return rankB - rankA;
     return (b.pubTs || 0) - (a.pubTs || 0);
   });
@@ -731,8 +749,10 @@ async function fetchNews() {
       console.warn(`[warn] STEM RSS fetch failed (${sf.url}): ${err.message}`);
     }
   }
-  const stemDedup = metrics.deduplicateNews(stemPool, 0.30);
-  const stemCandidates = stemDedup.length >= 4 ? stemDedup : metrics.deduplicateNews(stemPool, 0.42);
+  const stemClean = stemPool.filter((item) => !STEM_NOISE_RE.test(`${item.title} ${item.summary}`));
+  const stemBase = stemClean.length >= 4 ? stemClean : stemPool;
+  const stemDedup = metrics.deduplicateNews(stemBase, 0.30);
+  const stemCandidates = stemDedup.length >= 4 ? stemDedup : metrics.deduplicateNews(stemBase, 0.42);
   buckets.stem = scoreAndPickNews(stemCandidates, BREAKTHROUGH_RE, 4);
   return buckets;
 }
@@ -790,7 +810,7 @@ async function fetchMarketDrivers() {
     const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
     const relevant = deduped.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 3 ? relevant : deduped;
-    const ranked = scoreAndPickNews(candidatePool, scoreRe, 9, 96);
+    const ranked = scoreAndPickNews(candidatePool, scoreRe, 9, 48, scoreHighImpactDriver);
     const picked = routeDriversToSlots(ranked);
     out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
