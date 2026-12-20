@@ -721,7 +721,7 @@
                 const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
                 return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
               };
-              const tile = (lbl, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="flex items-center gap-1.5 shrink-0"><span class="text-xs font-bold ${valCls}">${val}</span>${fmtChg(chgPct)}</span></div>`;
+              const tile = (lbl, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}<span class="text-xs font-bold ${valCls}">${val}</span></span></div>`;
               const list = [];
               if (cardKey === 'us' && cues) {
                 if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
@@ -763,27 +763,11 @@
                   const bodyTxt = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
                   const isDup = Boolean(titleTxt && bodyTxt && bodyTxt.length <= titleTxt.length + 20 && bodyTxt.toLowerCase().startsWith(titleTxt.slice(0, 35).toLowerCase()));
                   const metaSub = (typeof drv === 'object' && drv.time && isDup) ? drv.time : '';
-                  const delta = window.DailyDigestMetrics?.extractDriverDelta
-                    ? window.DailyDigestMetrics.extractDriverDelta(`${titleTxt} ${bodyTxt}`)
-                    : null;
-                  const deltaBadge = delta ? (() => {
-                    const arrow = delta.direction === 'up' ? '▲' : delta.direction === 'down' ? '▼' : '◆';
-                    const cls = delta.direction === 'up'
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
-                      : delta.direction === 'down'
-                        ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35'
-                        : 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/35';
-                    const tip = delta.detail ? ` title="${esc(delta.detail)}"` : '';
-                    return `<span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${cls}"${tip}>${arrow} ${esc(delta.label)}${delta.detail ? ` <span class="font-normal opacity-80">(${esc(delta.detail)})</span>` : ''}</span>`;
-                  })() : '';
                   return `
                     <li class="p-4 rounded-xl inner-panel space-y-2">
-                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <div class="flex items-center justify-between gap-2">
                         <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
-                        <div class="flex items-center gap-1.5">
-                          ${deltaBadge}
-                          <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
-                        </div>
+                        <span class="text-[12px] font-mono txt-muted">0${idx + 1}</span>
                       </div>
                       ${titleHtml}
                       ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted">${esc(metaSub)}</p>` : '') : `<p class="text-sm txt-secondary leading-relaxed">${esc(bodyTxt)}</p>`}
