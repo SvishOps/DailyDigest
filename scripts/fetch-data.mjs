@@ -53,6 +53,7 @@ const US_SYMBOLS = [
   { key: 'VIX', symbol: '^VIX', isIndex: true },
   { key: 'TNX10Y', symbol: '^TNX', isIndex: true },
   { key: 'ES_FUT', symbol: 'ES=F', isIndex: true },
+  { key: 'DXY', symbol: 'DX-Y.NYB', isIndex: true },
 ];
 
 const COMMODITY_SYMBOLS = [
@@ -1129,21 +1130,39 @@ async function main() {
       brent: commodities?.BRENT?.price ?? null,
       brentChangePct: commodities?.BRENT?.changePct ?? null,
       futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
+      dxy: us?.DXY?.price ?? null,
+      dxyChangePct: us?.DXY?.changePct ?? null,
     },
     india: {
       giftNifty: india?.NIFTY50?.price ?? null,
       giftNiftyChangePct: india?.NIFTY50?.changePct ?? null,
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
+      usdInrChangePct: india?.USDINR?.changePct ?? null,
       brent: commodities?.BRENT?.price ?? null,
       brentChangePct: commodities?.BRENT?.changePct ?? null,
       usSpyClose: us?.SPY?.price ?? null,
       usSpyChangePct: us?.SPY?.changePct ?? null,
+      indiaVix: india?.INDIAVIX?.price ?? null,
+      indiaVixChangePct: india?.INDIAVIX?.changePct ?? null,
     },
     crypto: {
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
       btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
       btcChangePct: crypto?.assets?.BTC?.changePct ?? null,
+      dxy: us?.DXY?.price ?? null,
+      dxyChangePct: us?.DXY?.changePct ?? null,
+      tnx10y: us?.TNX10Y?.price ?? null,
+      tnxChangePct: us?.TNX10Y?.changePct ?? null,
+      qqq: us?.QQQ?.price ?? null,
+      qqqChangePct: us?.QQQ?.changePct ?? null,
       fearGreed: crypto?.fearGreed ?? null,
+    },
+    commodities: {
+      dxy: us?.DXY?.price ?? null,
+      dxyChangePct: us?.DXY?.changePct ?? null,
+      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
+      vix: us?.VIX?.price ?? null,
+      vixChangePct: us?.VIX?.changePct ?? null,
     },
   };
 

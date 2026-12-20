@@ -472,7 +472,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks (GIFT/Nifty, USD/INR, Brent crude, and U.S. SPY close) influencing Indian equities." aria-label="Info">i</button></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, U.S. SPY close, and India VIX influencing Indian equities." aria-label="Info">i</button></div>
         <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -747,8 +747,8 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live BTC/INR conversion, USD/INR rate, and Crypto Fear &amp; Greed score." aria-label="Info">i</button></div>
-        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), 10Y Treasury yield, Nasdaq (QQQ), and Crypto Fear &amp; Greed." aria-label="Info">i</button></div>
+        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums"></div>
       </div>
 
       <div class="pt-4 border-t divider-line space-y-2.5">
@@ -890,7 +890,7 @@
 
       <!-- Cross-Asset Cues -->
       <div class="pt-2.5 border-t divider-line space-y-1.5">
-        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live Gold, Brent, and WTI benchmarks with daily change." aria-label="Info">i</button></div>
+        <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), S&amp;P 500 futures, and CBOE VIX driving commodity prices." aria-label="Info">i</button></div>
         <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
 
@@ -1799,7 +1799,7 @@
         const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
         return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
       };
-      const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}<span class="text-xs font-bold ${valCls}">${val}</span></span></div>`;
+      const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls}">${val}</span>` : ''}</span></div>`;
       if (marketKey === 'us') {
         const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
         const tnxChg = cues?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
@@ -1809,45 +1809,47 @@
         const parts = [];
         if (tnx != null) parts.push(tile('10Y Treasury Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
         if (brent != null) parts.push(tile('Brent Crude', formatTargetUsd(brent, 2), brentChg));
-        if (fut != null) {
-          const fn = Number(fut);
-          const fCls = fn > 0 ? 'text-emerald-700 dark:text-emerald-400' : fn < 0 ? 'text-rose-700 dark:text-rose-400' : 'txt-primary';
-          parts.push(tile('S&amp;P Futures', `${fn > 0 ? '▲ +' : fn < 0 ? '▼ ' : ''}${fn.toFixed(2)}%`, null, fCls));
-        }
+        if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'india') {
-        const gift = cues?.giftNifty ?? INDIA_ASSETS.NIFTY50?.price;
-        const giftChg = cues?.giftNiftyChangePct ?? INDIA_ASSETS.NIFTY50?.changePct;
         const inr = cues?.usdInr ?? USD_FX.INR?.value;
+        const inrChg = cues?.usdInrChangePct ?? INDIA_ASSETS.USDINR?.changePct;
         const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
         const brentChg = cues?.brentChangePct ?? COMMODITIES_ASSETS.BRENT?.changePct;
         const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
         const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
+        const ivix = cues?.indiaVix ?? window.__indiaVixLive;
+        const ivixChg = cues?.indiaVixChangePct;
         const parts = [];
-        if (gift != null) parts.push(tile('Nifty 50', Number(gift).toLocaleString('en-IN', { maximumFractionDigits: 2 }), giftChg));
-        if (inr != null) parts.push(tile('USD / INR', `₹${Number(inr).toFixed(2)}`));
+        if (inr != null) parts.push(tile('USD / INR', `₹${Number(inr).toFixed(2)}`, inrChg));
         if (brent != null) parts.push(tile('Brent Crude', `$${Number(brent).toFixed(2)}`, brentChg));
-        if (spy != null) parts.push(tile('U.S. SPY Close', `$${Number(spy).toFixed(2)}`, spyChg));
+        if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
+        if (ivix != null) parts.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'crypto') {
-        const inrRate = cues?.usdInr ?? USD_FX.INR?.value ?? 92.96;
-        const btcUsd = CRYPTO_ASSETS.BTC?.usdPrice;
-        const btcInr = btcUsd ? Math.round(btcUsd * inrRate) : cues?.btcInr;
-        const btcChg = CRYPTO_ASSETS.BTC?.changePct ?? cues?.btcChangePct;
+        const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+        const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+        const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
+        const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+        const qqq = cues?.qqq ?? US_ASSETS.QQQ?.price;
+        const qqqChg = cues?.qqqChangePct ?? US_ASSETS.QQQ?.rawChangePct ?? US_ASSETS.QQQ?.changePct;
         const fg = window.__cryptoFgScore ?? cues?.fearGreed?.value;
         const parts = [];
-        if (btcInr != null) parts.push(tile('BTC / INR', `₹${Number(btcInr).toLocaleString('en-IN')}`, btcChg));
-        if (inrRate != null) parts.push(tile('USD / INR', `₹${Number(inrRate).toFixed(2)}`));
+        if (dxy != null) parts.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
+        if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
+        if (qqq != null) parts.push(tile('Nasdaq (QQQ)', formatTargetUsd(qqq, 2), qqqChg));
         if (fg != null) parts.push(tile('Fear &amp; Greed', `${fg}/100`));
         el.innerHTML = parts.join('');
       } else if (marketKey === 'comm') {
-        const gold = COMMODITIES_ASSETS.GOLD;
-        const brent = COMMODITIES_ASSETS.BRENT;
-        const wti = COMMODITIES_ASSETS.WTI;
+        const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
+        const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
+        const fut = cues?.futuresDelta ?? window.__cues?.us?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+        const vix = cues?.vix ?? window.__usVixLive;
+        const vixChg = cues?.vixChangePct;
         const parts = [];
-        if (gold?.price != null) parts.push(tile('Gold', formatTargetUsd(gold.price, 2), gold.rawChangePct));
-        if (brent?.price != null) parts.push(tile('Brent Crude', formatTargetUsd(brent.price, 2), brent.rawChangePct));
-        if (wti?.price != null) parts.push(tile('WTI Crude', formatTargetUsd(wti.price, 2), wti.rawChangePct));
+        if (dxy != null) parts.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
+        if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+        if (vix != null) parts.push(tile('CBOE VIX', Number(vix).toFixed(2), vixChg));
         el.innerHTML = parts.join('');
       }
     }
@@ -2679,7 +2681,15 @@
           if (INDIA_ASSETS.SENSEXIETF) INDIA_ASSETS.SENSEXIETF.indexReadout = `Sensex: <strong class="txt-primary">${q.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
           return;
         }
-        if (key === 'INDIAVIX' && q.price) { window.__indiaVixLive = q.price; return; }
+        if (key === 'INDIAVIX' && q.price) {
+          window.__indiaVixLive = q.price;
+          if (window.__cues?.india) { window.__cues.india.indiaVix = q.price; if (q.changePct != null) window.__cues.india.indiaVixChangePct = q.changePct; }
+          return;
+        }
+        if (key === 'USDINR' && q.price) {
+          if (window.__cues?.india) { window.__cues.india.usdInr = q.price; if (q.changePct != null) window.__cues.india.usdInrChangePct = q.changePct; }
+          return;
+        }
         const d = INDIA_ASSETS[key];
         if (!d || typeof q.price !== 'number') return;
         const vixVal = window.__indiaVixLive || 16.5;
@@ -2707,9 +2717,27 @@
           if (US_ASSETS.SPY) US_ASSETS.SPY.indexReadout = `S&amp;P 500: <strong class="txt-primary">${q.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
           return;
         }
-        if (key === 'VIX' && q.price) { window.__usVixLive = q.price; return; }
-        if (key === 'TNX10Y' && q.price) { if (window.__cues?.us) { window.__cues.us.tnx10y = q.price; if (q.changePct != null) window.__cues.us.tnxChangePct = q.changePct; } return; }
-        if (key === 'ES_FUT' && q.changePct != null) { if (window.__cues?.us) window.__cues.us.futuresDelta = q.changePct; return; }
+        if (key === 'VIX' && q.price) {
+          window.__usVixLive = q.price;
+          if (window.__cues?.commodities) { window.__cues.commodities.vix = q.price; if (q.changePct != null) window.__cues.commodities.vixChangePct = q.changePct; }
+          return;
+        }
+        if (key === 'TNX10Y' && q.price) {
+          if (window.__cues?.us) { window.__cues.us.tnx10y = q.price; if (q.changePct != null) window.__cues.us.tnxChangePct = q.changePct; }
+          if (window.__cues?.crypto) { window.__cues.crypto.tnx10y = q.price; if (q.changePct != null) window.__cues.crypto.tnxChangePct = q.changePct; }
+          return;
+        }
+        if (key === 'ES_FUT' && q.changePct != null) {
+          if (window.__cues?.us) window.__cues.us.futuresDelta = q.changePct;
+          if (window.__cues?.commodities) window.__cues.commodities.futuresDelta = q.changePct;
+          return;
+        }
+        if (key === 'DXY' && q.price) {
+          ['us', 'crypto', 'commodities'].forEach((mk) => {
+            if (window.__cues?.[mk]) { window.__cues[mk].dxy = q.price; if (q.changePct != null) window.__cues[mk].dxyChangePct = q.changePct; }
+          });
+          return;
+        }
         const d = US_ASSETS[key];
         if (!d || typeof q.price !== 'number') return;
         const vixVal = window.__usVixLive || 18.0;
@@ -2745,6 +2773,7 @@
           d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (key === 'SPY' && window.__cues?.india) { window.__cues.india.usSpyClose = q.price; window.__cues.india.usSpyChangePct = q.changePct; }
+        if (key === 'QQQ' && window.__cues?.crypto) { window.__cues.crypto.qqq = q.price; if (q.changePct != null) window.__cues.crypto.qqqChangePct = q.changePct; }
       } else if (market === 'commodities') {
         const d = COMMODITIES_ASSETS[key];
         if (!d || typeof q.price !== 'number') return;

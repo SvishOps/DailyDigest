@@ -721,33 +721,41 @@
                 const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
                 return `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
               };
-              const tile = (lbl, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}<span class="text-xs font-bold ${valCls}">${val}</span></span></div>`;
+              const tile = (lbl, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1.5 rounded-lg inner-panel min-w-0 flex items-center justify-between gap-2"><span class="text-[12px] uppercase tracking-wider txt-muted truncate">${lbl}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls}">${val}</span>` : ''}</span></div>`;
               const list = [];
               if (cardKey === 'us' && cues) {
                 if (cues.tnx10y != null) list.push(tile('10Y Yield', `${Number(cues.tnx10y).toFixed(2)}%`, cues.tnxChangePct));
                 if (cues.brent != null) list.push(tile('Brent Crude', fmtPrice(cues.brent, 'USD', 2), cues.brentChangePct));
-                if (cues.futuresDelta != null) {
-                  const fn = Number(cues.futuresDelta);
-                  const fCls = fn > 0 ? 'text-emerald-700 dark:text-emerald-400' : fn < 0 ? 'text-rose-700 dark:text-rose-400' : 'txt-primary';
-                  list.push(tile('S&amp;P Futures', `${fn > 0 ? '▲ +' : fn < 0 ? '▼ ' : ''}${fn.toFixed(2)}%`, null, fCls));
-                }
+                if (cues.futuresDelta != null) list.push(tile('S&amp;P Futures', '', cues.futuresDelta));
               } else if (cardKey === 'india' && cues) {
-                if (cues.giftNifty != null) list.push(tile('Nifty 50', Number(cues.giftNifty).toLocaleString('en-IN', { maximumFractionDigits: 2 }), cues.giftNiftyChangePct));
-                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                const inrChg = cues.usdInrChangePct ?? brief?.india?.USDINR?.changePct;
+                const ivix = cues.indiaVix ?? brief?.india?.INDIAVIX?.price;
+                const ivixChg = cues.indiaVixChangePct ?? brief?.india?.INDIAVIX?.changePct;
+                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`, inrChg));
                 if (cues.brent != null) list.push(tile('Brent Crude', `$${Number(cues.brent).toFixed(2)}`, cues.brentChangePct ?? brief?.cues?.us?.brentChangePct));
                 if (cues.usSpyClose != null) list.push(tile('U.S. SPY', `$${Number(cues.usSpyClose).toFixed(2)}`, cues.usSpyChangePct));
+                if (ivix != null) list.push(tile('India VIX', Number(ivix).toFixed(2), ivixChg));
               } else if (cardKey === 'crypto' && cues) {
-                const btcChg = brief?.crypto?.assets?.BTC?.changePct ?? cues.btcChangePct;
-                if (cues.btcInr != null) list.push(tile('BTC / INR', `₹${Number(cues.btcInr).toLocaleString('en-IN')}`, btcChg));
-                if (cues.usdInr != null) list.push(tile('USD / INR', `₹${Number(cues.usdInr).toFixed(2)}`));
+                const dxy = cues.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
+                const dxyChg = cues.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
+                const tnx = cues.tnx10y ?? brief?.cues?.us?.tnx10y ?? brief?.us?.TNX10Y?.price;
+                const tnxChg = cues.tnxChangePct ?? brief?.cues?.us?.tnxChangePct ?? brief?.us?.TNX10Y?.changePct;
+                const qqq = cues.qqq ?? brief?.us?.QQQ?.price;
+                const qqqChg = cues.qqqChangePct ?? brief?.us?.QQQ?.changePct;
+                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
+                if (tnx != null) list.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
+                if (qqq != null) list.push(tile('Nasdaq (QQQ)', fmtPrice(qqq, 'USD', 2), qqqChg));
                 if (cues.fearGreed?.value != null) list.push(tile('Fear &amp; Greed', `${cues.fearGreed.value}/100`));
               } else if (cardKey === 'commodities') {
-                const gold = brief?.commodities?.GOLD;
-                const brent = brief?.commodities?.BRENT;
-                const wti = brief?.commodities?.WTI;
-                if (gold?.price != null) list.push(tile('Gold', fmtPrice(gold.price, 'USD', 2), gold.changePct));
-                if (brent?.price != null) list.push(tile('Brent Crude', fmtPrice(brent.price, 'USD', 2), brent.changePct));
-                if (wti?.price != null) list.push(tile('WTI Crude', fmtPrice(wti.price, 'USD', 2), wti.changePct));
+                const cc = cues || {};
+                const dxy = cc.dxy ?? brief?.cues?.us?.dxy ?? brief?.us?.DXY?.price;
+                const dxyChg = cc.dxyChangePct ?? brief?.cues?.us?.dxyChangePct ?? brief?.us?.DXY?.changePct;
+                const fut = cc.futuresDelta ?? brief?.cues?.us?.futuresDelta ?? brief?.us?.ES_FUT?.changePct;
+                const vix = cc.vix ?? brief?.us?.VIX?.price;
+                const vixChg = cc.vixChangePct ?? brief?.us?.VIX?.changePct;
+                if (dxy != null) list.push(tile('USD Index (DXY)', Number(dxy).toFixed(2), dxyChg));
+                if (fut != null) list.push(tile('S&amp;P Futures', '', fut));
+                if (vix != null) list.push(tile('CBOE VIX', Number(vix).toFixed(2), vixChg));
               }
               return list.length ? `<div class="pt-2.5 border-t divider-line space-y-1.5"><div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live cross-market benchmarks influencing this market." aria-label="Info">i</button></div><div class="grid grid-cols-2 sm:grid-cols-${list.length >= 4 ? '4' : '3'} gap-2 font-mono tabular-nums">${list.join('')}</div></div>` : '';
             })()}
