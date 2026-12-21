@@ -882,14 +882,14 @@
           luckyNum: gs.luckyNumber ?? baseAstro.luckyNum,
           luckyColor: gs.luckyColor || baseAstro.luckyColor,
           swatch: window.DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, baseAstro.swatch),
-          sourceLabel: gs.stale ? 'Source: GaneshaSpeaks (Cached)' : 'Source: GaneshaSpeaks',
+          sourceLabel: '',
           blocks: [
             { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
             { title: 'Career & Work', tag: 'CAREER', color: 'emerald', body: gs.career || gs.overall },
             { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: gs.finance || gs.overall },
             { title: 'Relationships & Health', tag: 'WELLNESS', color: 'emerald', body: [gs.relationships, gs.health].filter(Boolean).join(' ') || gs.overall }
           ],
-          footer: `GaneshaSpeaks (${gs.date || currentDay}) • Panchang: ${baseAstro.panchang.tithi} • ${baseAstro.panchang.transitNakshatra} (P${baseAstro.panchang.transitPada})`
+          footer: `Panchang: ${baseAstro.panchang.tithi} • ${baseAstro.panchang.transitNakshatra} (P${baseAstro.panchang.transitPada})`
         } : { ...baseAstro, sourceLabel: 'Source: Panchang Cache' };
         const signObj = astro.sign;
         const isVedic = currentSys === 'VEDIC';

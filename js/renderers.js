@@ -514,7 +514,10 @@ function renderAstroCard() {
   document.getElementById('astro-lucky-color').textContent = data.luckyColor;
   document.getElementById('astro-color-swatch').style.backgroundColor = data.swatch;
   const srcBadge = document.getElementById('astro-source-badge');
-  if (srcBadge) srcBadge.textContent = data.sourceLabel || 'Source: GaneshaSpeaks';
+  if (srcBadge) {
+    srcBadge.textContent = data.sourceLabel || '';
+    srcBadge.classList.toggle('hidden', !data.sourceLabel);
+  }
 
   const esc = DailyDigestMetrics.escapeHtml;
   document.getElementById('astro-telemetry').innerHTML = data.telemetry.map((t) => `

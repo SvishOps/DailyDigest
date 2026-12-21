@@ -239,7 +239,7 @@ function getAstroContent(signKey, sys, day) {
     luckyNum: gs.luckyNumber ?? base.luckyNum,
     luckyColor: gs.luckyColor || base.luckyColor,
     swatch,
-    sourceLabel: gs.stale ? 'Source: GaneshaSpeaks (Cached)' : 'Source: GaneshaSpeaks',
+    sourceLabel: '',
     stale: Boolean(gs.stale),
     blocks: [
       { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
@@ -247,7 +247,7 @@ function getAstroContent(signKey, sys, day) {
       { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: gs.finance || gs.overall },
       { title: 'Relationships & Health', tag: 'WELLNESS', color: 'emerald', body: [gs.relationships, gs.health].filter(Boolean).join(' ') || gs.overall }
     ],
-    footer: `GaneshaSpeaks (${gs.date || day}) • Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
+    footer: `Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
   };
 }
 

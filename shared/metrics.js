@@ -269,14 +269,99 @@
   }
 
   /**
+   * Compute position inside the trailing 1-week range (5 trading days, 7 for crypto).
+   * Returns { signal: [-1, +1], weekLow, weekHigh } or null when candles are insufficient.
+   */
+  function computeWeeklyRangeSignal(spotPrice, candles, isCrypto) {
+    if (!Array.isArray(candles) || candles.length < 3) return null;
+    var lookback = isCrypto ? 7 : 5;
+    var slice = candles.slice(-lookback);
+    var wLow = Infinity;
+    var wHigh = -Infinity;
+    for (var i = 0; i < slice.length; i += 1) {
+      var c = slice[i];
+      if (!c) continue;
+      var lo = toFiniteNumber(c.low);
+      var hi = toFiniteNumber(c.high);
+      if (Number.isFinite(lo) && lo < wLow) wLow = lo;
+      if (Number.isFinite(hi) && hi > wHigh) wHigh = hi;
+    }
+    var sp = toFiniteNumber(spotPrice);
+    if (!Number.isFinite(sp) || !Number.isFinite(wLow) || !Number.isFinite(wHigh) || wHigh <= wLow) return null;
+    var sig = Math.max(-1, Math.min(1, ((sp - wLow) / (wHigh - wLow) - 0.5) * 2));
+    return { signal: roundNum(sig, 2), weekLow: wLow, weekHigh: wHigh };
+  }
+
+  /**
+   * Lightweight OHLC candlestick & trend pattern detector.
+   * Returns { signal: [-1, +1], label: string }.
+   */
+  function computePatternSignal(candles) {
+    if (!Array.isArray(candles) || candles.length < 2) return { signal: 0, label: '' };
+    var c0 = candles[candles.length - 1];
+    var c1 = candles[candles.length - 2];
+    if (!c0 || !c1) return { signal: 0, label: '' };
+
+    var o0 = toFiniteNumber(c0.open), h0 = toFiniteNumber(c0.high), l0 = toFiniteNumber(c0.low), cl0 = toFiniteNumber(c0.close);
+    var o1 = toFiniteNumber(c1.open), h1 = toFiniteNumber(c1.high), l1 = toFiniteNumber(c1.low), cl1 = toFiniteNumber(c1.close);
+    if (![o0, h0, l0, cl0, o1, h1, l1, cl1].every(Number.isFinite)) return { signal: 0, label: '' };
+
+    var body0 = Math.abs(cl0 - o0);
+    var range0 = Math.max(1e-9, h0 - l0);
+    var upperWick0 = h0 - Math.max(o0, cl0);
+    var lowerWick0 = Math.min(o0, cl0) - l0;
+    var isBull0 = cl0 > o0;
+    var isBear0 = cl0 < o0;
+    var isBull1 = cl1 > o1;
+    var isBear1 = cl1 < o1;
+
+    // 1. Engulfing patterns
+    if (isBull0 && isBear1 && cl0 >= o1 && o0 <= cl1 && body0 > Math.abs(cl1 - o1)) {
+      return { signal: 0.8, label: 'Bullish Engulfing' };
+    }
+    if (isBear0 && isBull1 && cl0 <= o1 && o0 >= cl1 && body0 > Math.abs(cl1 - o1)) {
+      return { signal: -0.8, label: 'Bearish Engulfing' };
+    }
+
+    // 2. Hammer / Shooting Star
+    if (lowerWick0 >= body0 * 2 && upperWick0 <= body0 * 0.6 && body0 > range0 * 0.08) {
+      return { signal: 0.55, label: 'Hammer' };
+    }
+    if (upperWick0 >= body0 * 2 && lowerWick0 <= body0 * 0.6 && body0 > range0 * 0.08) {
+      return { signal: -0.55, label: 'Shooting Star' };
+    }
+
+    // 3. 3-candle structure: Higher Highs/Lows vs Lower Highs/Lows
+    if (candles.length >= 3) {
+      var c2 = candles[candles.length - 3];
+      var h2 = c2 && toFiniteNumber(c2.high);
+      var l2 = c2 && toFiniteNumber(c2.low);
+      var o2 = c2 && toFiniteNumber(c2.open);
+      var cl2 = c2 && toFiniteNumber(c2.close);
+      if (Number.isFinite(h2) && Number.isFinite(l2)) {
+        if (h0 > h1 && h1 > h2 && l0 > l1 && l1 > l2) return { signal: 0.6, label: 'Higher Highs' };
+        if (h0 < h1 && h1 < h2 && l0 < l1 && l1 < l2) return { signal: -0.6, label: 'Lower Lows' };
+      }
+      if (Number.isFinite(o2) && Number.isFinite(cl2)) {
+        if (cl0 > o0 && cl1 > o1 && cl2 > o2) return { signal: 0.45, label: '3-Day Uptrend' };
+        if (cl0 < o0 && cl1 < o1 && cl2 < o2) return { signal: -0.45, label: '3-Day Downtrend' };
+      }
+    }
+
+    // 4. Doji / tight consolidation
+    if (body0 <= range0 * 0.12) return { signal: 0, label: 'Doji' };
+    return { signal: 0, label: '' };
+  }
+
+  /**
    * Calibrated softmax probability scoring across Bullish / Flat / Bearish.
-   * Integrates momentum, intraday range, Fear & Greed, Session/Macro drivers,
-   * Macro & Cross-Asset indicators (cues), and VIX uncertainty adjustment.
+   * Integrates momentum, intraday range, 1W range, candle pattern, Fear & Greed,
+   * Session/Macro drivers, Macro & Cross-Asset indicators (cues), and VIX damping.
    * Clamps each state to [15, 80] and guarantees integer sum === 100.
-   * Returns { bullishProb, flatProb, bearishProb, primaryRegime, primaryLabel, primaryProb, secondaryText, driverLine, macroSignal, newsSignal }.
    */
   function computeRegimeProbabilities(opts) {
     var market = (opts && opts.market) || 'us';
+    var isCrypto = Boolean((opts && opts.isCrypto) || market === 'crypto');
     var spotPrice = toFiniteNumber(opts && opts.spotPrice);
     var rawChg = toFiniteNumber(opts && opts.changePct);
     var changePct = Number.isFinite(rawChg) ? rawChg : 0;
@@ -287,12 +372,16 @@
     var rawFg = (opts && opts.fgScore !== undefined) ? opts.fgScore : (opts && opts.fearGreed);
     var fearGreed = toFiniteNumber(rawFg);
     var rawVix = toFiniteNumber(opts && opts.vix);
+    var candles = opts && Array.isArray(opts.candles) ? opts.candles : null;
 
     var momRaw = changePct / vol1dPct;
     var momSignal = Math.max(-2.5, Math.min(2.5, momRaw));
     var rangeSignal = (Number.isFinite(spotPrice) && Number.isFinite(low) && Number.isFinite(high) && high > low)
       ? ((spotPrice - low) / (high - low) - 0.5) * 2
       : 0;
+    var weekInfo = candles ? computeWeeklyRangeSignal(spotPrice, candles, isCrypto) : null;
+    var weekSignal = weekInfo ? weekInfo.signal : null;
+    var patternInfo = candles ? computePatternSignal(candles) : { signal: 0, label: '' };
     var fgSignal = Number.isFinite(fearGreed)
       ? Math.max(-1, Math.min(1, (fearGreed - 50) / 50))
       : 0;
@@ -307,16 +396,24 @@
       ? Math.max(-1, Math.min(1, opts.macroSignal))
       : (hasMacro ? computeMacroSignal(market, opts.cues) : 0);
 
-    var dirScore;
-    if (hasMacro && rawNewsSig !== 0) {
-      dirScore = 0.35 * momSignal + 0.20 * macroSignal + 0.15 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig;
-    } else if (hasMacro) {
-      dirScore = 0.40 * momSignal + 0.25 * macroSignal + 0.20 * rangeSignal + 0.15 * fgSignal;
-    } else if (rawNewsSig !== 0) {
-      dirScore = 0.50 * momSignal + 0.20 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig;
-    } else {
-      dirScore = 0.60 * momSignal + 0.25 * rangeSignal + 0.15 * fgSignal;
+    // Weighted sum normalized over active signals so missing inputs never dilute others
+    var active = [
+      [momSignal, 0.25],
+      [rangeSignal, 0.12],
+      [fgSignal, 0.12]
+    ];
+    if (hasMacro) active.push([macroSignal, 0.18]);
+    if (weekSignal !== null) active.push([weekSignal, 0.12]);
+    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.10]);
+    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.11]);
+
+    var wSum = 0;
+    var totalW = 0;
+    for (var wi = 0; wi < active.length; wi += 1) {
+      wSum += active[wi][0] * active[wi][1];
+      totalW += active[wi][1];
     }
+    var dirScore = totalW > 0 ? (wSum / totalW) : 0;
 
     // VIX uncertainty adjustment: elevated VIX increases Flat/neutral mass and dampens directional conviction
     var baseVix = market === 'india' ? 16.5 : (market === 'crypto' ? 55 : 18);
@@ -406,12 +503,14 @@
     }
 
     var chgLabel = (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%';
+    var patNote = patternInfo.label ? ', ' + patternInfo.label : '';
+    var wkNote = weekSignal !== null ? ', 1W pos ' + Math.round((weekSignal + 1) * 50) + '%' : '';
     var macroNote = hasMacro ? ', macro ' + (macroSignal >= 0 ? '+' : '') + macroSignal.toFixed(2) : '';
     var newsNote = rawNewsSig !== 0 ? ', drivers ' + (rawNewsSig >= 0 ? '+' : '') + rawNewsSig.toFixed(2) : '';
     var vixNote = (Number.isFinite(rawVix) && rawVix > 0) ? ', VIX ' + rawVix.toFixed(1) : '';
     var fgNote = Number.isFinite(fearGreed) ? ', F&G ' + Math.round(fearGreed) + '/100' : '';
     var rangeNote = rangeSignal > 0.25 ? 'upper-range' : rangeSignal < -0.25 ? 'lower-range' : 'mid-range';
-    var driverLine = 'Move ' + chgLabel + ' (' + momRaw.toFixed(1) + 'σ), ' + rangeNote + macroNote + newsNote + vixNote + fgNote + '.';
+    var driverLine = 'Move ' + chgLabel + ' (' + momRaw.toFixed(1) + 'σ), ' + rangeNote + wkNote + patNote + macroNote + newsNote + vixNote + fgNote + '.';
 
     return {
       regimeProbs: {
@@ -429,7 +528,9 @@
       secondaryText: secondaryText,
       driverLine: driverLine,
       macroSignal: roundNum(macroSignal, 2),
-      newsSignal: roundNum(rawNewsSig, 2)
+      newsSignal: roundNum(rawNewsSig, 2),
+      patternLabel: patternInfo.label,
+      weekSignal: weekSignal
     };
   }
 
@@ -513,12 +614,14 @@
     var changePct = Number(opts && opts.changePct) || 0;
     var probs = computeRegimeProbabilities({
       market: opts && opts.market,
+      isCrypto: isCrypto,
       spotPrice: spotPrice,
       changePct: changePct,
       vol1dPct: vol ? vol.vol1dPct : 1.1,
       vix: vol ? vol.vix : (opts && opts.vix),
       sessionLow: clamped.low,
       sessionHigh: clamped.high,
+      candles: opts && opts.candles,
       fearGreed: opts && opts.fearGreed,
       cues: opts && opts.cues,
       newsSignal: opts && opts.newsSignal,
@@ -1125,6 +1228,8 @@
     computeMarketSentiment: computeMarketSentiment,
     computeNewsSentiment: computeNewsSentiment,
     computeMacroSignal: computeMacroSignal,
+    computeWeeklyRangeSignal: computeWeeklyRangeSignal,
+    computePatternSignal: computePatternSignal,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

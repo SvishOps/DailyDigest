@@ -238,3 +238,29 @@ test('computeMacroSignal and VIX/cues-aware computeRegimeProbabilities work accu
   assert.ok(pBull.bullishProb > pBear.bullishProb);
   assert.ok(pBull.driverLine.includes('macro +') && pBull.driverLine.includes('VIX 15.0'));
 });
+
+test('computeWeeklyRangeSignal and computePatternSignal detect range position and candle patterns', () => {
+  const wk = metrics.computeWeeklyRangeSignal(109, [
+    { open: 100, high: 102, low: 98, close: 101 },
+    { open: 101, high: 105, low: 100, close: 104 },
+    { open: 104, high: 107, low: 103, close: 106 },
+    { open: 106, high: 108, low: 104, close: 107 },
+    { open: 107, high: 110, low: 105, close: 109 }
+  ], false);
+  assert.ok(wk && wk.signal > 0.7 && wk.weekLow === 98 && wk.weekHigh === 110);
+
+  const engulf = metrics.computePatternSignal([
+    { open: 105, high: 106, low: 101, close: 102 },
+    { open: 101, high: 108, low: 100, close: 107 }
+  ]);
+  assert.equal(engulf.label, 'Bullish Engulfing');
+  assert.ok(engulf.signal > 0.5);
+
+  const hh = metrics.computePatternSignal([
+    { open: 100, high: 102, low: 99, close: 101 },
+    { open: 101, high: 105, low: 100, close: 104 },
+    { open: 104, high: 108, low: 103, close: 107 }
+  ]);
+  assert.equal(hh.label, 'Higher Highs');
+  assert.ok(hh.signal > 0.4);
+});
