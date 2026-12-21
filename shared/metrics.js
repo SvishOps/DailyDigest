@@ -210,11 +210,73 @@
   }
 
   /**
+   * Compute a normalized [-1, +1] macro & cross-asset directional signal
+   * from each market's 6 live indicators (yields, DXY, crude, futures, etc.).
+   * Positive = tailwind for the market, Negative = headwind.
+   */
+  function computeMacroSignal(market, cues) {
+    if (!cues || typeof cues !== 'object') return 0;
+    var weightsByMarket = {
+      us: [
+        ['futuresDelta', 0.30, 1.0, 1.5],
+        ['tnxChangePct', 0.22, -1.0, 2.0],
+        ['yield2yChangePct', 0.16, -1.0, 2.0],
+        ['dxyChangePct', 0.14, -1.0, 0.8],
+        ['brentChangePct', 0.12, -1.0, 2.5],
+        ['goldChangePct', 0.06, -1.0, 1.8]
+      ],
+      india: [
+        ['usSpyChangePct', 0.30, 1.0, 1.5],
+        ['usdInrChangePct', 0.22, -1.0, 0.6],
+        ['brentChangePct', 0.20, -1.0, 2.5],
+        ['tnxChangePct', 0.12, -1.0, 2.0],
+        ['dxyChangePct', 0.10, -1.0, 0.8],
+        ['goldChangePct', 0.06, -1.0, 1.8]
+      ],
+      crypto: [
+        ['mcapChangePct', 0.32, 1.0, 4.0],
+        ['qqqChangePct', 0.20, 1.0, 1.8],
+        ['futuresDelta', 0.18, 1.0, 1.5],
+        ['dxyChangePct', 0.16, -1.0, 0.8],
+        ['tnxChangePct', 0.14, -1.0, 2.0]
+      ],
+      commodities: [
+        ['dxyChangePct', 0.28, -1.0, 0.8],
+        ['eurUsdChangePct', 0.16, 1.0, 0.8],
+        ['futuresDelta', 0.20, 1.0, 1.5],
+        ['hygChangePct', 0.14, 1.0, 1.0],
+        ['usSpyChangePct', 0.12, 1.0, 1.5],
+        ['vixChangePct', 0.10, -1.0, 8.0]
+      ]
+    };
+    var defs = weightsByMarket[market];
+    if (!defs) return 0;
+    var weightedSum = 0;
+    var totalW = 0;
+    for (var i = 0; i < defs.length; i += 1) {
+      var key = defs[i][0];
+      var w = defs[i][1];
+      var dir = defs[i][2];
+      var scale = defs[i][3];
+      var val = toFiniteNumber(cues[key]);
+      if (!Number.isFinite(val)) continue;
+      var norm = Math.max(-1, Math.min(1, (val / scale) * dir));
+      weightedSum += norm * w;
+      totalW += w;
+    }
+    if (totalW <= 0) return 0;
+    return Math.max(-1, Math.min(1, weightedSum / totalW));
+  }
+
+  /**
    * Calibrated softmax probability scoring across Bullish / Flat / Bearish.
+   * Integrates momentum, intraday range, Fear & Greed, Session/Macro drivers,
+   * Macro & Cross-Asset indicators (cues), and VIX uncertainty adjustment.
    * Clamps each state to [15, 80] and guarantees integer sum === 100.
-   * Returns { bullishProb, flatProb, bearishProb, primaryRegime, primaryLabel, primaryProb, secondaryText, driverLine }.
+   * Returns { bullishProb, flatProb, bearishProb, primaryRegime, primaryLabel, primaryProb, secondaryText, driverLine, macroSignal, newsSignal }.
    */
   function computeRegimeProbabilities(opts) {
+    var market = (opts && opts.market) || 'us';
     var spotPrice = toFiniteNumber(opts && opts.spotPrice);
     var rawChg = toFiniteNumber(opts && opts.changePct);
     var changePct = Number.isFinite(rawChg) ? rawChg : 0;
@@ -224,6 +286,7 @@
     var high = toFiniteNumber(opts && opts.sessionHigh);
     var rawFg = (opts && opts.fgScore !== undefined) ? opts.fgScore : (opts && opts.fearGreed);
     var fearGreed = toFiniteNumber(rawFg);
+    var rawVix = toFiniteNumber(opts && opts.vix);
 
     var momRaw = changePct / vol1dPct;
     var momSignal = Math.max(-2.5, Math.min(2.5, momRaw));
@@ -239,14 +302,30 @@
     var rawNewsSig = (opts && typeof opts.newsSignal === 'number' && Number.isFinite(opts.newsSignal))
       ? Math.max(-1, Math.min(1, opts.newsSignal))
       : computeNewsSentiment(combinedNews);
+    var hasMacro = Boolean(opts && opts.cues && typeof opts.cues === 'object');
+    var macroSignal = (opts && typeof opts.macroSignal === 'number' && Number.isFinite(opts.macroSignal))
+      ? Math.max(-1, Math.min(1, opts.macroSignal))
+      : (hasMacro ? computeMacroSignal(market, opts.cues) : 0);
 
-    var dirScore = rawNewsSig !== 0
-      ? (0.50 * momSignal + 0.20 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig)
-      : (0.60 * momSignal + 0.25 * rangeSignal + 0.15 * fgSignal);
+    var dirScore;
+    if (hasMacro && rawNewsSig !== 0) {
+      dirScore = 0.35 * momSignal + 0.20 * macroSignal + 0.15 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig;
+    } else if (hasMacro) {
+      dirScore = 0.40 * momSignal + 0.25 * macroSignal + 0.20 * rangeSignal + 0.15 * fgSignal;
+    } else if (rawNewsSig !== 0) {
+      dirScore = 0.50 * momSignal + 0.20 * rangeSignal + 0.15 * fgSignal + 0.15 * rawNewsSig;
+    } else {
+      dirScore = 0.60 * momSignal + 0.25 * rangeSignal + 0.15 * fgSignal;
+    }
+
+    // VIX uncertainty adjustment: elevated VIX increases Flat/neutral mass and dampens directional conviction
+    var baseVix = market === 'india' ? 16.5 : (market === 'crypto' ? 55 : 18);
+    var vixRatio = (Number.isFinite(rawVix) && rawVix > 0) ? (rawVix - baseVix) / baseVix : 0;
+    var vixDamp = Math.max(-0.25, Math.min(0.45, vixRatio * 0.45));
 
     var bullLogit = 1.15 * dirScore;
     var bearLogit = -1.15 * dirScore;
-    var flatLogit = 0.45 - 0.85 * Math.abs(dirScore);
+    var flatLogit = 0.45 + vixDamp - 0.85 * Math.abs(dirScore);
 
     var maxL = Math.max(bullLogit, flatLogit, bearLogit);
     var eBull = Math.exp(bullLogit - maxL);
@@ -327,9 +406,12 @@
     }
 
     var chgLabel = (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%';
-    var fgNote = Number.isFinite(fearGreed) ? ', sentiment ' + Math.round(fearGreed) + '/100' : '';
-    var rangeNote = rangeSignal > 0.25 ? 'upper-range spot' : rangeSignal < -0.25 ? 'lower-range spot' : 'mid-range spot';
-    var driverLine = 'Driven by ' + chgLabel + ' move (' + momRaw.toFixed(1) + 'σ), ' + rangeNote + fgNote + '.';
+    var macroNote = hasMacro ? ', macro ' + (macroSignal >= 0 ? '+' : '') + macroSignal.toFixed(2) : '';
+    var newsNote = rawNewsSig !== 0 ? ', drivers ' + (rawNewsSig >= 0 ? '+' : '') + rawNewsSig.toFixed(2) : '';
+    var vixNote = (Number.isFinite(rawVix) && rawVix > 0) ? ', VIX ' + rawVix.toFixed(1) : '';
+    var fgNote = Number.isFinite(fearGreed) ? ', F&G ' + Math.round(fearGreed) + '/100' : '';
+    var rangeNote = rangeSignal > 0.25 ? 'upper-range' : rangeSignal < -0.25 ? 'lower-range' : 'mid-range';
+    var driverLine = 'Move ' + chgLabel + ' (' + momRaw.toFixed(1) + 'σ), ' + rangeNote + macroNote + newsNote + vixNote + fgNote + '.';
 
     return {
       regimeProbs: {
@@ -345,7 +427,9 @@
       primaryLabel: primaryLabel,
       primaryProb: primaryProb,
       secondaryText: secondaryText,
-      driverLine: driverLine
+      driverLine: driverLine,
+      macroSignal: roundNum(macroSignal, 2),
+      newsSignal: roundNum(rawNewsSig, 2)
     };
   }
 
@@ -428,12 +512,15 @@
 
     var changePct = Number(opts && opts.changePct) || 0;
     var probs = computeRegimeProbabilities({
+      market: opts && opts.market,
       spotPrice: spotPrice,
       changePct: changePct,
       vol1dPct: vol ? vol.vol1dPct : 1.1,
+      vix: vol ? vol.vix : (opts && opts.vix),
       sessionLow: clamped.low,
       sessionHigh: clamped.high,
       fearGreed: opts && opts.fearGreed,
+      cues: opts && opts.cues,
       newsSignal: opts && opts.newsSignal,
       news: opts && opts.news,
       drivers: opts && opts.drivers
@@ -1037,6 +1124,7 @@
     getSentimentLabel: getSentimentLabel,
     computeMarketSentiment: computeMarketSentiment,
     computeNewsSentiment: computeNewsSentiment,
+    computeMacroSignal: computeMacroSignal,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

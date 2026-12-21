@@ -53,7 +53,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         const computed = DailyDigestMetrics.computeAssetMetrics({
               market: 'india', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
               sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__indiaFgScore || 56,
-              drivers: q.drivers, news: brief.news?.india,
+              cues: brief.cues?.india, drivers: q.drivers, news: brief.news?.india,
               tradingDays: 252, currency: '₹', decimals: 2
             });
         d.price = q.price;
@@ -112,7 +112,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         const computed = DailyDigestMetrics.computeAssetMetrics({
               market: 'us', symbol: q.symbol || k, spotPrice: displayPrice, changePct: displayChgPct,
               sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
-              drivers: q.drivers, news: brief.news?.us,
+              cues: brief.cues?.us, drivers: q.drivers, news: brief.news?.us,
               tradingDays: 252, currency: '$', decimals: 2
             });
         d.price = displayPrice;
@@ -189,7 +189,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           const computed = DailyDigestMetrics.computeAssetMetrics({
                 market: 'crypto', symbol: k, spotPrice: q.price, changePct: q.changePct || 0,
                 sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: 55, fearGreed: fgVal,
-                drivers: q.drivers, news: brief.news?.world,
+                cues: brief.cues?.crypto, drivers: q.drivers, news: brief.news?.world,
                 tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
               });
           d.usdPrice = q.price;
@@ -239,7 +239,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         const computed = DailyDigestMetrics.computeAssetMetrics({
               market: 'commodities', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
               sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: d.fgScore || 55,
-              drivers: q.drivers, news: brief.news?.world,
+              cues: brief.cues?.commodities, drivers: q.drivers, news: brief.news?.world,
               tradingDays: 252, currency: '$', decimals: dec
             });
         d.price = q.price;
@@ -389,7 +389,7 @@ async function tryFetchLiveCrypto() {
       const computed = DailyDigestMetrics.computeAssetMetrics({
         market: 'crypto', symbol: k, spotPrice: d.usdPrice, changePct: d.changePct || 0,
         sessionLow: d.rawLow, sessionHigh: d.rawHigh, candles: d.candles, vix: 55, fearGreed: fgVal,
-        drivers: d.catalysts, news: window.__newsBuckets?.world,
+        cues: window.__cues?.crypto, drivers: d.catalysts, news: window.__newsBuckets?.world,
         tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
       });
       d.rawLow = computed.sessionLow;
@@ -465,7 +465,7 @@ function applyLiveQuoteToMarket(market, key, q) {
     const computed = DailyDigestMetrics.computeAssetMetrics({
       market: 'india', symbol: d.symbol || key, spotPrice: q.price, changePct: q.changePct || 0,
       sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__indiaFgScore || 56,
-      drivers: d.catalysts, news: window.__newsBuckets?.india, tradingDays: 252, currency: '₹', decimals: 2
+      cues: window.__cues?.india, drivers: d.catalysts, news: window.__newsBuckets?.india, tradingDays: 252, currency: '₹', decimals: 2
     });
     d.price = q.price;
     d.rawChangePct = q.changePct;
@@ -518,7 +518,7 @@ function applyLiveQuoteToMarket(market, key, q) {
     const computed = DailyDigestMetrics.computeAssetMetrics({
       market: 'us', symbol: d.symbol || key, spotPrice: displayPrice, changePct: displayChgPct,
       sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
-      drivers: d.catalysts, news: window.__newsBuckets?.us, tradingDays: 252, currency: '$', decimals: 2
+      cues: window.__cues?.us, drivers: d.catalysts, news: window.__newsBuckets?.us, tradingDays: 252, currency: '$', decimals: 2
     });
     d.price = displayPrice; d.extPrice = useExt ? q.extPrice : null; d.extLabel = q.extLabel;
     d.rawChange = displayChg; d.rawChangePct = displayChgPct; d.isPositive = displayChg >= 0;
@@ -551,7 +551,7 @@ function applyLiveQuoteToMarket(market, key, q) {
     const computed = DailyDigestMetrics.computeAssetMetrics({
       market: 'commodities', symbol: d.symbol || key, spotPrice: q.price, changePct: q.changePct || 0,
       sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: d.fgScore || 55,
-      drivers: d.catalysts, news: window.__newsBuckets?.world, tradingDays: 252, currency: '$', decimals: dec
+      cues: window.__cues?.commodities, drivers: d.catalysts, news: window.__newsBuckets?.world, tradingDays: 252, currency: '$', decimals: dec
     });
     d.price = q.price; d.rawChange = q.change; d.rawChangePct = q.changePct; d.isPositive = q.change >= 0;
     d.regimeType = computed.regimeType; d.regimeProbs = computed.regimeProbabilities?.regimeProbs; d.regimeProbabilities = computed.regimeProbabilities;

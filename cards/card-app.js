@@ -548,6 +548,7 @@
           candles: d.candles,
           vix: vixVal,
           fearGreed: fgScore,
+          cues: brief?.cues?.[cardKey],
           drivers: d.drivers,
           news: marketNews,
           tradingDays: cardKey === 'crypto' ? 365 : 252,

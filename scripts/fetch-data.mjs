@@ -1059,7 +1059,7 @@ function computeRegimeProbabilities({ changePct, fgScore, vol1dPct }) {
   };
 }
 
-function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2, marketDriversList = null) {
+function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2, marketDriversList = null, cuesObj = null) {
   if (!assetMap || typeof assetMap !== 'object') return {};
   const currency = market === 'india' ? '₹' : '$';
   const isCrypto = market === 'crypto';
@@ -1081,6 +1081,7 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
       candles: q.candles,
       vix: vixVal,
       fearGreed: fearGreedVal,
+      cues: cuesObj,
       drivers: marketDriversList,
       tradingDays: isCrypto ? 365 : 252,
       currency,
@@ -1137,6 +1138,69 @@ async function main() {
   const indiaVix = indiaSource?.INDIAVIX?.price ?? null;
   const usVix = usSource?.VIX?.price ?? null;
   const cryptoFg = cryptoSource?.fearGreed?.value ?? null;
+  const usdInr = indiaSource?.USDINR?.price ?? forex?.rates?.INR ?? null;
+  const btcUsd = cryptoSource?.assets?.BTC?.price ?? null;
+
+  const cues = {
+    us: {
+      tnx10y: usSource?.TNX10Y?.price ?? null,
+      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
+      yield2y: usSource?.YIELD2Y?.price ?? null,
+      yield2yChangePct: usSource?.YIELD2Y?.changePct ?? null,
+      dxy: usSource?.DXY?.price ?? null,
+      dxyChangePct: usSource?.DXY?.changePct ?? null,
+      brent: commSource?.BRENT?.price ?? null,
+      brentChangePct: commSource?.BRENT?.changePct ?? null,
+      gold: commSource?.GOLD?.price ?? null,
+      goldChangePct: commSource?.GOLD?.changePct ?? null,
+      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
+    },
+    india: {
+      giftNifty: indiaSource?.NIFTY50?.price ?? null,
+      giftNiftyChangePct: indiaSource?.NIFTY50?.changePct ?? null,
+      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
+      usdInrChangePct: indiaSource?.USDINR?.changePct ?? null,
+      brent: commSource?.BRENT?.price ?? null,
+      brentChangePct: commSource?.BRENT?.changePct ?? null,
+      usSpyClose: usSource?.SPY?.price ?? null,
+      usSpyChangePct: usSource?.SPY?.changePct ?? null,
+      tnx10y: usSource?.TNX10Y?.price ?? null,
+      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
+      dxy: usSource?.DXY?.price ?? null,
+      dxyChangePct: usSource?.DXY?.changePct ?? null,
+      gold: commSource?.GOLD?.price ?? null,
+      goldChangePct: commSource?.GOLD?.changePct ?? null,
+    },
+    crypto: {
+      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
+      btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
+      btcChangePct: cryptoSource?.assets?.BTC?.changePct ?? null,
+      totalMarketCapUsd: cryptoSource?.global?.totalMarketCapUsd ?? null,
+      mcapChangePct: cryptoSource?.global?.mcapChangePct ?? null,
+      btcDominance: cryptoSource?.global?.btcDominance ?? null,
+      dxy: usSource?.DXY?.price ?? null,
+      dxyChangePct: usSource?.DXY?.changePct ?? null,
+      tnx10y: usSource?.TNX10Y?.price ?? null,
+      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
+      qqq: usSource?.QQQ?.price ?? null,
+      qqqChangePct: usSource?.QQQ?.changePct ?? null,
+      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
+      fearGreed: cryptoSource?.fearGreed ?? null,
+    },
+    commodities: {
+      dxy: usSource?.DXY?.price ?? null,
+      dxyChangePct: usSource?.DXY?.changePct ?? null,
+      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
+      vix: usSource?.VIX?.price ?? null,
+      vixChangePct: usSource?.VIX?.changePct ?? null,
+      eurUsd: usSource?.EURUSD?.price ?? null,
+      eurUsdChangePct: usSource?.EURUSD?.changePct ?? null,
+      hyg: usSource?.HYG?.price ?? null,
+      hygChangePct: usSource?.HYG?.changePct ?? null,
+      usSpyClose: usSource?.SPY?.price ?? null,
+      usSpyChangePct: usSource?.SPY?.changePct ?? null,
+    },
+  };
 
   const india = enrichAssetMap(
     indiaSource,
@@ -1144,7 +1208,8 @@ async function main() {
     indiaVix,
     indiaVix != null ? metrics.computeMarketSentiment(indiaVix, indiaSource?.NIFTY50?.changePct ?? 0, 16.5) : null,
     () => 2,
-    marketDrivers.india
+    marketDrivers.india,
+    cues.india
   );
   const us = enrichAssetMap(
     usSource,
@@ -1152,7 +1217,8 @@ async function main() {
     usVix,
     usVix != null ? metrics.computeMarketSentiment(usVix, usSource?.SP500?.changePct ?? 0, 18.0) : null,
     () => 2,
-    marketDrivers.us
+    marketDrivers.us,
+    cues.us
   );
   const commodities = enrichAssetMap(
     commSource,
@@ -1160,7 +1226,8 @@ async function main() {
     usVix,
     usVix != null ? metrics.computeMarketSentiment(usVix, 0, 18.0) : null,
     (k) => (k === 'NATGAS' ? 3 : 2),
-    marketDrivers.commodities
+    marketDrivers.commodities,
+    cues.commodities
   );
   const crypto = {
     ...cryptoSource,
@@ -1170,71 +1237,9 @@ async function main() {
       55,
       cryptoFg,
       (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || (q.price && q.price < 10) ? 4 : 2),
-      marketDrivers.crypto
+      marketDrivers.crypto,
+      cues.crypto
     ),
-  };
-
-  const usdInr = india?.USDINR?.price ?? forex?.rates?.INR ?? null;
-  const btcUsd = crypto?.assets?.BTC?.price ?? null;
-  const cues = {
-    us: {
-      tnx10y: us?.TNX10Y?.price ?? null,
-      tnxChangePct: us?.TNX10Y?.changePct ?? null,
-      yield2y: us?.YIELD2Y?.price ?? null,
-      yield2yChangePct: us?.YIELD2Y?.changePct ?? null,
-      dxy: us?.DXY?.price ?? null,
-      dxyChangePct: us?.DXY?.changePct ?? null,
-      brent: commodities?.BRENT?.price ?? null,
-      brentChangePct: commodities?.BRENT?.changePct ?? null,
-      gold: commodities?.GOLD?.price ?? null,
-      goldChangePct: commodities?.GOLD?.changePct ?? null,
-      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
-    },
-    india: {
-      giftNifty: india?.NIFTY50?.price ?? null,
-      giftNiftyChangePct: india?.NIFTY50?.changePct ?? null,
-      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
-      usdInrChangePct: india?.USDINR?.changePct ?? null,
-      brent: commodities?.BRENT?.price ?? null,
-      brentChangePct: commodities?.BRENT?.changePct ?? null,
-      usSpyClose: us?.SPY?.price ?? null,
-      usSpyChangePct: us?.SPY?.changePct ?? null,
-      tnx10y: us?.TNX10Y?.price ?? null,
-      tnxChangePct: us?.TNX10Y?.changePct ?? null,
-      dxy: us?.DXY?.price ?? null,
-      dxyChangePct: us?.DXY?.changePct ?? null,
-      gold: commodities?.GOLD?.price ?? null,
-      goldChangePct: commodities?.GOLD?.changePct ?? null,
-    },
-    crypto: {
-      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
-      btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
-      btcChangePct: crypto?.assets?.BTC?.changePct ?? null,
-      totalMarketCapUsd: crypto?.global?.totalMarketCapUsd ?? null,
-      mcapChangePct: crypto?.global?.mcapChangePct ?? null,
-      btcDominance: crypto?.global?.btcDominance ?? null,
-      dxy: us?.DXY?.price ?? null,
-      dxyChangePct: us?.DXY?.changePct ?? null,
-      tnx10y: us?.TNX10Y?.price ?? null,
-      tnxChangePct: us?.TNX10Y?.changePct ?? null,
-      qqq: us?.QQQ?.price ?? null,
-      qqqChangePct: us?.QQQ?.changePct ?? null,
-      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
-      fearGreed: crypto?.fearGreed ?? null,
-    },
-    commodities: {
-      dxy: us?.DXY?.price ?? null,
-      dxyChangePct: us?.DXY?.changePct ?? null,
-      futuresDelta: us?.ES_FUT?.changePct ?? us?.SPY?.changePct ?? null,
-      vix: us?.VIX?.price ?? null,
-      vixChangePct: us?.VIX?.changePct ?? null,
-      eurUsd: us?.EURUSD?.price ?? null,
-      eurUsdChangePct: us?.EURUSD?.changePct ?? null,
-      hyg: us?.HYG?.price ?? null,
-      hygChangePct: us?.HYG?.changePct ?? null,
-      usSpyClose: us?.SPY?.price ?? null,
-      usSpyChangePct: us?.SPY?.changePct ?? null,
-    },
   };
 
   const panchang = {

@@ -207,3 +207,34 @@ test('extractDriverDelta parses from-to, directional %, signed %, and bps moves'
 
   assert.equal(metrics.extractDriverDelta('The central bank dot plot faces an uncertain future.'), null);
 });
+
+test('computeMacroSignal and VIX/cues-aware computeRegimeProbabilities work accurately', () => {
+  const bullUs = metrics.computeMacroSignal('us', {
+    futuresDelta: 1.5, tnxChangePct: -1.5, yield2yChangePct: -1.2, dxyChangePct: -0.6, brentChangePct: -2.0, goldChangePct: -0.5
+  });
+  const bearUs = metrics.computeMacroSignal('us', {
+    futuresDelta: -1.5, tnxChangePct: 2.0, yield2yChangePct: 2.0, dxyChangePct: 0.8, brentChangePct: 2.5, goldChangePct: 1.5
+  });
+  assert.ok(bullUs > 0.5, `expected bullish US macro signal, got ${bullUs}`);
+  assert.ok(bearUs < -0.5, `expected bearish US macro signal, got ${bearUs}`);
+
+  const bullCrypto = metrics.computeMacroSignal('crypto', {
+    mcapChangePct: 4.5, qqqChangePct: 1.8, futuresDelta: 1.2, dxyChangePct: -0.5, tnxChangePct: -1.0
+  });
+  assert.ok(bullCrypto > 0.5);
+
+  const pBull = metrics.computeRegimeProbabilities({
+    market: 'us', spotPrice: 100, changePct: 0.1, vol1dPct: 1.1, vix: 15, fearGreed: 55,
+    cues: { futuresDelta: 2.0, tnxChangePct: -2.0, dxyChangePct: -0.8, brentChangePct: -2.0 },
+    drivers: ['Stocks rally sharply on dovish Fed rate cut optimism']
+  });
+  const pBear = metrics.computeRegimeProbabilities({
+    market: 'us', spotPrice: 100, changePct: 0.1, vol1dPct: 1.1, vix: 30, fearGreed: 35,
+    cues: { futuresDelta: -2.0, tnxChangePct: 2.5, dxyChangePct: 0.9, brentChangePct: 3.0 },
+    drivers: ['Stocks plunge on hawkish inflation warning and tariff fears']
+  });
+  assert.equal(pBull.bullishProb + pBull.flatProb + pBull.bearishProb, 100);
+  assert.equal(pBear.bullishProb + pBear.flatProb + pBear.bearishProb, 100);
+  assert.ok(pBull.bullishProb > pBear.bullishProb);
+  assert.ok(pBull.driverLine.includes('macro +') && pBull.driverLine.includes('VIX 15.0'));
+});
