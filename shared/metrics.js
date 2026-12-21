@@ -398,14 +398,14 @@
 
     // Weighted sum normalized over active signals so missing inputs never dilute others
     var active = [
-      [momSignal, 0.25],
-      [rangeSignal, 0.12],
-      [fgSignal, 0.12]
+      [momSignal, 0.22],
+      [rangeSignal, 0.10],
+      [fgSignal, 0.08]
     ];
-    if (hasMacro) active.push([macroSignal, 0.18]);
+    if (hasMacro) active.push([macroSignal, 0.22]);
     if (weekSignal !== null) active.push([weekSignal, 0.12]);
-    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.10]);
-    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.11]);
+    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.11]);
+    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.15]);
 
     var wSum = 0;
     var totalW = 0;
