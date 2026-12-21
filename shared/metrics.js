@@ -530,7 +530,8 @@
       macroSignal: roundNum(macroSignal, 2),
       newsSignal: roundNum(rawNewsSig, 2),
       patternLabel: patternInfo.label,
-      weekSignal: weekSignal
+      weekSignal: weekSignal,
+      dirScore: roundNum(dirScore, 3)
     };
   }
 
@@ -629,6 +630,23 @@
       drivers: opts && opts.drivers
     });
     var regimeType = probs.primaryRegime;
+
+    // Tilt Bear / Base / Bull price targets using the combined directional score
+    // so expected % moves reflect momentum, macro, 1W/intraday range, patterns, F&G, VIX, and drivers.
+    if (vol && Number.isFinite(probs.dirScore)) {
+      var driftRatio = Math.max(-0.55, Math.min(0.55, probs.dirScore * 0.45));
+      var driftPct = driftRatio * vol.vol1dPct;
+      var tiltedBase = Math.max(0, spotPrice * (1 + driftPct / 100));
+      var tiltedBear = Math.max(0, tiltedBase * (1 - vol.vol1dPct / 100));
+      var tiltedBull = tiltedBase * (1 + vol.vol1dPct / 100);
+      vol.driftPct = roundNum(driftPct, 2);
+      vol.bear = roundNum(tiltedBear, decimals);
+      vol.base = roundNum(tiltedBase, decimals);
+      vol.bull = roundNum(tiltedBull, decimals);
+      vol.bearStr = formatCurrencyValue(vol.bear, currency, decimals);
+      vol.baseStr = formatCurrencyValue(vol.base, currency, decimals);
+      vol.bullStr = formatCurrencyValue(vol.bull, currency, decimals);
+    }
 
     var drivers = buildDriverNarratives({
       market: opts && opts.market,

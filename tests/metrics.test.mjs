@@ -263,4 +263,31 @@ test('computeWeeklyRangeSignal and computePatternSignal detect range position an
   ]);
   assert.equal(hh.label, 'Higher Highs');
   assert.ok(hh.signal > 0.4);
+
+  const bullAsset = metrics.computeAssetMetrics({
+    market: 'us', symbol: 'SPY', spotPrice: 100, changePct: 1.2, sessionLow: 98.5, sessionHigh: 100.1,
+    vix: 18, fearGreed: 65,
+    cues: { futuresDelta: 1.5, tnxChangePct: -1.5, dxyChangePct: -0.6 },
+    candles: [
+      { open: 97, high: 98, low: 96, close: 98 },
+      { open: 98, high: 99, low: 97.5, close: 99 },
+      { open: 99, high: 100.1, low: 98.5, close: 100 }
+    ],
+    drivers: ['Stocks rally sharply on dovish Fed rate cut']
+  });
+  const bearAsset = metrics.computeAssetMetrics({
+    market: 'us', symbol: 'SPY', spotPrice: 100, changePct: -1.2, sessionLow: 99.9, sessionHigh: 102,
+    vix: 24, fearGreed: 30,
+    cues: { futuresDelta: -1.5, tnxChangePct: 2.0, dxyChangePct: 0.8 },
+    candles: [
+      { open: 103, high: 103.5, low: 101.5, close: 102 },
+      { open: 102, high: 102.5, low: 100.5, close: 101 },
+      { open: 101, high: 101.5, low: 99.9, close: 100 }
+    ],
+    drivers: ['Stocks plunge on hawkish inflation warning']
+  });
+  assert.ok(bullAsset.vol.base > 100, `expected bullish base > 100, got ${bullAsset.vol.base}`);
+  assert.ok(bearAsset.vol.base < 100, `expected bearish base < 100, got ${bearAsset.vol.base}`);
+  assert.ok(bullAsset.vol.bull > bearAsset.vol.bull);
+  assert.ok(bullAsset.vol.bear > bearAsset.vol.bear);
 });
