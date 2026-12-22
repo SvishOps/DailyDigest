@@ -462,43 +462,82 @@ async function fetchCrypto() {
 }
 
 async function fetchForex() {
+  const rates = {};
+  let latestMs = 0;
   try {
-    const data = await fetchJson('https://open.er-api.com/v6/latest/USD');
-    if (data?.rates) {
-      const rates = {};
-      for (const code of FX_CODES) {
-        if (typeof data.rates[code] === 'number') {
-          rates[code] = data.rates[code];
+    const settled = await Promise.allSettled(
+      FX_CODES.map(async (code) => {
+        const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(code + '=X')}?range=1d&interval=5m`;
+        const data = await fetchJson(url, 8000);
+        const meta = data?.chart?.result?.[0]?.meta;
+        const price = meta?.regularMarketPrice;
+        if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) {
+          throw new Error(`Invalid FX price for ${code}`);
         }
+        const tsMs = typeof meta?.regularMarketTime === 'number' ? meta.regularMarketTime * 1000 : 0;
+        return { code, price, tsMs };
+      })
+    );
+    for (const r of settled) {
+      if (r.status === 'fulfilled') {
+        rates[r.value.code] = metrics.roundNum(r.value.price, r.value.code === 'JPY' ? 3 : 4);
+        if (r.value.tsMs > latestMs) latestMs = r.value.tsMs;
       }
+    }
+    if (Object.keys(rates).length === FX_CODES.length) {
       return {
         base: 'USD',
-        updatedUtc: data.time_last_update_utc || new Date().toUTCString(),
+        source: 'Yahoo Finance (live)',
+        updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : new Date().toUTCString(),
         rates,
       };
     }
   } catch (err) {
-    console.warn(`[warn] Forex primary fetch failed: ${err.message}`);
+    console.warn(`[warn] Forex live Yahoo fetch failed: ${err.message}`);
+  }
+  try {
+    const data = await fetchJson('https://open.er-api.com/v6/latest/USD');
+    if (data?.rates) {
+      for (const code of FX_CODES) {
+        if (rates[code] === undefined && typeof data.rates[code] === 'number') {
+          rates[code] = data.rates[code];
+        }
+      }
+      if (Object.keys(rates).length > 0) {
+        return {
+          base: 'USD',
+          source: latestMs > 0 ? 'Yahoo Finance + open.er-api.com' : 'open.er-api.com',
+          updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : (data.time_last_update_utc || new Date().toUTCString()),
+          rates,
+        };
+      }
+    }
+  } catch (err) {
+    console.warn(`[warn] Forex primary fallback failed: ${err.message}`);
   }
   try {
     const data2 = await fetchJson('https://api.frankfurter.app/latest?from=USD');
     if (data2?.rates) {
-      const rates = {};
       for (const code of FX_CODES) {
-        if (typeof data2.rates[code] === 'number') {
+        if (rates[code] === undefined && typeof data2.rates[code] === 'number') {
           rates[code] = data2.rates[code];
         }
       }
-      return {
-        base: 'USD',
-        updatedUtc: data2.date || new Date().toUTCString(),
-        rates,
-      };
+      if (Object.keys(rates).length > 0) {
+        return {
+          base: 'USD',
+          source: latestMs > 0 ? 'Yahoo Finance + Frankfurter' : 'Frankfurter',
+          updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : (data2.date || new Date().toUTCString()),
+          rates,
+        };
+      }
     }
   } catch (err) {
     console.warn(`[warn] Forex Frankfurter fallback failed: ${err.message}`);
   }
-  return null;
+  return Object.keys(rates).length > 0
+    ? { base: 'USD', source: 'Yahoo Finance (partial)', updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : new Date().toUTCString(), rates }
+    : null;
 }
 
 function decodeXmlEntities(str = '') {
