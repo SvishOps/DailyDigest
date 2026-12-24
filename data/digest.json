@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-24T03:47:08.193Z",
+  "generatedAt": "2026-12-24T04:17:08.625Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
       "currency": "INR",
-      "price": 290.22,
+      "price": 289.94,
       "prevClose": 290.45,
-      "change": -0.23,
-      "changePct": -0.08,
-      "dayLow": 289.91,
+      "change": -0.51,
+      "changePct": -0.18,
+      "dayLow": 289.81,
       "dayHigh": 291.98,
       "w52Low": 251.7,
       "w52High": 298.99,
-      "volume": 132195,
-      "marketTime": "2026-12-24T03:46:59.000Z",
+      "volume": 726103,
+      "marketTime": "2026-12-24T04:17:00.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -425,72 +425,72 @@
           "time": "2026-12-24",
           "open": 290.12,
           "high": 291.98,
-          "low": 289.91,
-          "close": 290.22
+          "low": 289.81,
+          "close": 289.94
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 28,
-        "flat": 41,
-        "bearish": 31
+        "bullish": 26,
+        "flat": 38,
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 41,
-          "bearish": 31
+          "bullish": 26,
+          "flat": 38,
+          "bearish": 36
         },
         "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 41,
-        "bearishProb": 31,
+        "bullishProb": 26,
+        "flatProb": 38,
+        "bearishProb": 36,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 28% | Bearish: 31%",
-        "driverLine": "Move -0.08% (-0.1σ), lower-range, 1W pos 21%, Doji, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "primaryProb": 38,
+        "secondaryText": "Bullish: 26% | Bearish: 36%",
+        "driverLine": "Move -0.18% (-0.2σ), lower-range, 1W pos 17%, 3-Day Downtrend, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "Doji",
-        "weekSignal": -0.59,
-        "dirScore": -0.035
+        "patternLabel": "3-Day Downtrend",
+        "weekSignal": -0.66,
+        "dirScore": -0.141
       },
       "support": [
-        289.91,
-        288.4,
-        285.87
+        289.01,
+        285.59,
+        281.24
       ],
       "resistance": [
-        290.7,
+        290.58,
         291.98,
         293.15
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 2.38,
-        "move1w": 5.33,
-        "bandLow": 287.84,
-        "bandHigh": 292.6,
-        "band2Low": 285.46,
-        "band2High": 294.98,
-        "bear": 287.8,
-        "base": 290.18,
-        "bull": 292.56,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹2.38",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹5.33",
-        "volBandStr": "₹287.84 – ₹292.60",
-        "volBand2Str": "₹285.46 – ₹294.98",
-        "bearStr": "₹287.80",
-        "baseStr": "₹290.18",
-        "bullStr": "₹292.56",
-        "driftPct": -0.01
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 2.4,
+        "move1w": 5.36,
+        "bandLow": 287.54,
+        "bandHigh": 292.34,
+        "band2Low": 285.14,
+        "band2High": 294.74,
+        "bear": 287.38,
+        "base": 289.79,
+        "bull": 292.19,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹2.40",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹5.36",
+        "volBandStr": "₹287.54 – ₹292.34",
+        "volBand2Str": "₹285.14 – ₹294.74",
+        "bearStr": "₹287.38",
+        "baseStr": "₹289.79",
+        "bullStr": "₹292.19",
+        "driftPct": -0.05
       },
       "drivers": [
         {
@@ -518,507 +518,514 @@
     "SENSEXIETF": {
       "symbol": "SENSEXIETF.BO",
       "currency": "INR",
-      "price": 954.11,
-      "prevClose": 953.06,
-      "change": 1.05,
-      "changePct": 0.11,
-      "dayLow": 942.3,
-      "dayHigh": 958.47,
-      "w52Low": 942.3,
-      "w52High": 958.47,
-      "volume": 1092,
-      "marketTime": "2026-12-23T10:28:06.000Z",
+      "price": 948.45,
+      "prevClose": 954.11,
+      "change": -5.66,
+      "changePct": -0.59,
+      "dayLow": 948.45,
+      "dayHigh": 948.45,
+      "w52Low": 948.45,
+      "w52High": 948.45,
+      "volume": 10,
+      "marketTime": "2026-12-24T03:45:03.000Z",
       "candles": [
         {
           "time": "2026-09-24",
-          "open": 855.69,
-          "high": 856.73,
-          "low": 847.53,
-          "close": 847.72
+          "open": 850.61,
+          "high": 851.64,
+          "low": 842.49,
+          "close": 842.68
         },
         {
           "time": "2026-09-25",
-          "open": 847.09,
-          "high": 852.18,
-          "low": 846.54,
-          "close": 851.35
+          "open": 842.06,
+          "high": 847.12,
+          "low": 841.51,
+          "close": 846.29
         },
         {
           "time": "2026-09-28",
-          "open": 849.5,
-          "high": 849.57,
-          "low": 837.76,
-          "close": 838.4
+          "open": 844.45,
+          "high": 844.52,
+          "low": 832.78,
+          "close": 833.42
         },
         {
           "time": "2026-09-29",
-          "open": 836.81,
-          "high": 837.4,
-          "low": 830.25,
-          "close": 835.61
+          "open": 831.84,
+          "high": 832.42,
+          "low": 825.31,
+          "close": 830.64
         },
         {
           "time": "2026-09-30",
-          "open": 834.59,
-          "high": 841.75,
-          "low": 833.73,
-          "close": 835.04
+          "open": 829.63,
+          "high": 836.75,
+          "low": 828.78,
+          "close": 830.08
         },
         {
           "time": "2026-10-01",
-          "open": 831.73,
-          "high": 836.11,
-          "low": 821.36,
-          "close": 828.47
+          "open": 826.79,
+          "high": 831.14,
+          "low": 816.48,
+          "close": 823.55
         },
         {
           "time": "2026-10-05",
-          "open": 833.44,
-          "high": 836.79,
-          "low": 827.67,
-          "close": 833.92
+          "open": 828.49,
+          "high": 831.82,
+          "low": 822.75,
+          "close": 828.96
         },
         {
           "time": "2026-10-06",
-          "open": 835.36,
-          "high": 841.81,
-          "low": 833.94,
-          "close": 841.81
+          "open": 830.4,
+          "high": 836.81,
+          "low": 828.99,
+          "close": 836.81
         },
         {
           "time": "2026-10-07",
-          "open": 840.63,
-          "high": 841.25,
-          "low": 834.91,
-          "close": 836.87
+          "open": 835.64,
+          "high": 836.25,
+          "low": 829.95,
+          "close": 831.9
         },
         {
           "time": "2026-10-08",
-          "open": 837.21,
-          "high": 837.51,
-          "low": 821.77,
-          "close": 824.82
+          "open": 832.23,
+          "high": 832.53,
+          "low": 816.88,
+          "close": 819.92
         },
         {
           "time": "2026-10-09",
-          "open": 826.94,
-          "high": 837.22,
-          "low": 826.51,
-          "close": 834.95
+          "open": 822.02,
+          "high": 832.24,
+          "low": 821.6,
+          "close": 829.99
         },
         {
           "time": "2026-10-12",
-          "open": 838.4,
-          "high": 839.7,
-          "low": 825.78,
-          "close": 828.64
+          "open": 833.41,
+          "high": 834.71,
+          "low": 820.87,
+          "close": 823.72
         },
         {
           "time": "2026-10-13",
-          "open": 828.95,
-          "high": 841.56,
-          "low": 826.09,
-          "close": 841.42
+          "open": 824.03,
+          "high": 836.56,
+          "low": 821.19,
+          "close": 836.42
         },
         {
           "time": "2026-10-14",
-          "open": 841.6,
-          "high": 843.28,
-          "low": 836.18,
-          "close": 838.52
+          "open": 836.6,
+          "high": 838.27,
+          "low": 831.21,
+          "close": 833.54
         },
         {
           "time": "2026-10-15",
-          "open": 840.64,
-          "high": 856.36,
-          "low": 839.84,
-          "close": 856.19
+          "open": 835.64,
+          "high": 851.27,
+          "low": 834.85,
+          "close": 851.1
         },
         {
           "time": "2026-10-16",
-          "open": 856.48,
-          "high": 861.52,
-          "low": 852.7,
-          "close": 860.95
+          "open": 851.39,
+          "high": 856.4,
+          "low": 847.63,
+          "close": 855.84
         },
         {
           "time": "2026-10-19",
-          "open": 862.34,
-          "high": 862.34,
-          "low": 849.19,
-          "close": 850.86
+          "open": 857.21,
+          "high": 857.22,
+          "low": 844.15,
+          "close": 845.8
         },
         {
           "time": "2026-10-21",
-          "open": 856.45,
-          "high": 860.41,
-          "low": 843.67,
-          "close": 849.21
+          "open": 851.36,
+          "high": 855.3,
+          "low": 838.66,
+          "close": 844.16
         },
         {
           "time": "2026-10-22",
-          "open": 844.99,
-          "high": 849.34,
-          "low": 841.09,
-          "close": 843.9
+          "open": 839.97,
+          "high": 844.29,
+          "low": 836.09,
+          "close": 838.89
         },
         {
           "time": "2026-10-23",
-          "open": 848.7,
-          "high": 849.86,
-          "low": 834.72,
-          "close": 842.46
+          "open": 843.66,
+          "high": 844.81,
+          "low": 829.76,
+          "close": 837.45
         },
         {
           "time": "2026-10-26",
-          "open": 840.92,
-          "high": 848.02,
-          "low": 835.44,
-          "close": 848.02
+          "open": 835.92,
+          "high": 842.98,
+          "low": 830.47,
+          "close": 842.98
         },
         {
           "time": "2026-10-27",
-          "open": 846.61,
-          "high": 849.82,
-          "low": 843.1,
-          "close": 847.93
+          "open": 841.58,
+          "high": 844.77,
+          "low": 838.09,
+          "close": 842.89
         },
         {
           "time": "2026-10-28",
-          "open": 843.95,
-          "high": 847.08,
-          "low": 836.46,
-          "close": 843.87
+          "open": 838.94,
+          "high": 842.05,
+          "low": 831.49,
+          "close": 838.85
         },
         {
           "time": "2026-10-29",
-          "open": 844.12,
-          "high": 854.47,
-          "low": 843.13,
-          "close": 854.29
+          "open": 839.11,
+          "high": 849.39,
+          "low": 838.12,
+          "close": 849.22
         },
         {
           "time": "2026-10-30",
-          "open": 854.85,
-          "high": 861.11,
-          "low": 853.5,
-          "close": 857.85
+          "open": 849.77,
+          "high": 855.99,
+          "low": 848.43,
+          "close": 852.75
         },
         {
           "time": "2026-11-02",
-          "open": 866.13,
-          "high": 872.05,
-          "low": 863.82,
-          "close": 872.05
+          "open": 860.98,
+          "high": 866.87,
+          "low": 858.69,
+          "close": 866.87
         },
         {
           "time": "2026-11-03",
-          "open": 878.92,
-          "high": 886.17,
-          "low": 875.98,
-          "close": 886.17
+          "open": 873.7,
+          "high": 880.9,
+          "low": 870.78,
+          "close": 880.9
         },
         {
           "time": "2026-11-04",
-          "open": 885.42,
-          "high": 891.68,
-          "low": 882.56,
-          "close": 890.59
+          "open": 880.16,
+          "high": 886.38,
+          "low": 877.32,
+          "close": 885.3
         },
         {
           "time": "2026-11-05",
-          "open": 909.13,
-          "high": 915.57,
-          "low": 904.63,
-          "close": 913.73
+          "open": 903.73,
+          "high": 910.13,
+          "low": 899.26,
+          "close": 908.3
         },
         {
           "time": "2026-11-06",
-          "open": 914.92,
-          "high": 933.52,
-          "low": 910.34,
-          "close": 933.52
+          "open": 909.49,
+          "high": 927.97,
+          "low": 904.93,
+          "close": 927.97
         },
         {
           "time": "2026-11-09",
-          "open": 936.97,
-          "high": 937.11,
-          "low": 927.66,
-          "close": 934.43
+          "open": 931.4,
+          "high": 931.54,
+          "low": 922.15,
+          "close": 928.87
         },
         {
           "time": "2026-11-11",
-          "open": 947.58,
-          "high": 950.72,
-          "low": 938.01,
-          "close": 943.33
+          "open": 941.95,
+          "high": 945.07,
+          "low": 932.43,
+          "close": 937.72
         },
         {
           "time": "2026-11-12",
-          "open": 941.98,
-          "high": 948.47,
-          "low": 939.84,
-          "close": 943.69
+          "open": 936.38,
+          "high": 942.84,
+          "low": 934.25,
+          "close": 938.09
         },
         {
           "time": "2026-11-13",
-          "open": 942.8,
-          "high": 943.33,
-          "low": 936.53,
-          "close": 940.02
+          "open": 937.2,
+          "high": 937.73,
+          "low": 930.96,
+          "close": 934.44
         },
         {
           "time": "2026-11-16",
-          "open": 942.54,
-          "high": 948.31,
-          "low": 941.99,
-          "close": 945.93
+          "open": 936.94,
+          "high": 942.68,
+          "low": 936.39,
+          "close": 940.31
         },
         {
           "time": "2026-11-17",
-          "open": 946.46,
-          "high": 955.06,
-          "low": 945.78,
-          "close": 950.85
+          "open": 940.83,
+          "high": 949.38,
+          "low": 940.16,
+          "close": 945.2
         },
         {
           "time": "2026-11-18",
-          "open": 949.06,
-          "high": 951.39,
-          "low": 942.19,
-          "close": 945.09
+          "open": 943.42,
+          "high": 945.74,
+          "low": 936.59,
+          "close": 939.47
         },
         {
           "time": "2026-11-19",
-          "open": 945.57,
-          "high": 956.75,
-          "low": 941.25,
-          "close": 956.49
+          "open": 939.96,
+          "high": 951.06,
+          "low": 935.65,
+          "close": 950.81
         },
         {
           "time": "2026-11-20",
-          "open": 951.15,
-          "high": 968.2,
-          "low": 949.37,
-          "close": 966.84
+          "open": 945.5,
+          "high": 962.45,
+          "low": 943.72,
+          "close": 961.09
         },
         {
           "time": "2026-11-23",
-          "open": 972.62,
-          "high": 975.4,
-          "low": 949.28,
-          "close": 949.74
+          "open": 966.84,
+          "high": 969.6,
+          "low": 943.64,
+          "close": 944.1
         },
         {
           "time": "2026-11-25",
-          "open": 961.27,
-          "high": 973.5,
-          "low": 960.63,
-          "close": 967.05
+          "open": 955.56,
+          "high": 967.72,
+          "low": 954.92,
+          "close": 961.3
         },
         {
           "time": "2026-11-26",
-          "open": 971.23,
-          "high": 974.12,
-          "low": 964.94,
-          "close": 971.55
+          "open": 965.46,
+          "high": 968.33,
+          "low": 959.2,
+          "close": 965.77
         },
         {
           "time": "2026-11-27",
-          "open": 968.84,
-          "high": 971.06,
-          "low": 958.64,
-          "close": 960.15
+          "open": 963.08,
+          "high": 965.29,
+          "low": 952.94,
+          "close": 954.44
         },
         {
           "time": "2026-11-30",
-          "open": 967.52,
-          "high": 979.52,
-          "low": 965.08,
-          "close": 979.52
+          "open": 961.77,
+          "high": 973.7,
+          "low": 959.34,
+          "close": 973.7
         },
         {
           "time": "2026-12-01",
-          "open": 978.1,
-          "high": 979.08,
-          "low": 970.43,
-          "close": 973.33
+          "open": 972.29,
+          "high": 973.26,
+          "low": 964.67,
+          "close": 967.54
         },
         {
           "time": "2026-12-02",
-          "open": 968.64,
-          "high": 969.17,
-          "low": 958.72,
-          "close": 963.51
+          "open": 962.88,
+          "high": 963.41,
+          "low": 953.02,
+          "close": 957.78
         },
         {
           "time": "2026-12-03",
-          "open": 969.3,
-          "high": 969.8,
-          "low": 956.25,
-          "close": 960.47
+          "open": 963.54,
+          "high": 964.04,
+          "low": 950.57,
+          "close": 954.77
         },
         {
           "time": "2026-12-04",
-          "open": 964.11,
-          "high": 969.82,
-          "low": 955.81,
-          "close": 965.42
+          "open": 958.38,
+          "high": 964.05,
+          "low": 950.13,
+          "close": 959.69
         },
         {
           "time": "2026-12-07",
-          "open": 967.09,
-          "high": 973.58,
-          "low": 964.24,
-          "close": 973.27
+          "open": 961.34,
+          "high": 967.8,
+          "low": 958.51,
+          "close": 967.49
         },
         {
           "time": "2026-12-08",
-          "open": 972.81,
-          "high": 981.94,
-          "low": 971.52,
-          "close": 972.45
+          "open": 967.03,
+          "high": 976.11,
+          "low": 965.74,
+          "close": 966.67
         },
         {
           "time": "2026-12-09",
-          "open": 975.74,
-          "high": 978.43,
-          "low": 970.32,
-          "close": 973.67
+          "open": 969.94,
+          "high": 972.61,
+          "low": 964.56,
+          "close": 967.88
         },
         {
           "time": "2026-12-10",
-          "open": 974.68,
-          "high": 977.03,
-          "low": 965.37,
-          "close": 965.92
+          "open": 968.89,
+          "high": 971.23,
+          "low": 959.64,
+          "close": 960.18
         },
         {
           "time": "2026-12-11",
-          "open": 962.55,
-          "high": 975.92,
-          "low": 959.9,
-          "close": 974.73
+          "open": 956.83,
+          "high": 970.12,
+          "low": 954.19,
+          "close": 968.94
         },
         {
           "time": "2026-12-14",
-          "open": 978.32,
-          "high": 979.06,
-          "low": 968.89,
-          "close": 974.7
+          "open": 972.5,
+          "high": 973.24,
+          "low": 963.14,
+          "close": 968.91
         },
         {
           "time": "2026-12-15",
-          "open": 978.22,
-          "high": 979.1,
-          "low": 970.21,
-          "close": 973.06
+          "open": 972.41,
+          "high": 973.29,
+          "low": 964.45,
+          "close": 967.28
         },
         {
           "time": "2026-12-16",
-          "open": 969.2,
-          "high": 971.62,
-          "low": 961.42,
-          "close": 962.43
+          "open": 963.44,
+          "high": 965.84,
+          "low": 955.71,
+          "close": 956.71
         },
         {
           "time": "2026-12-17",
-          "open": 960.94,
-          "high": 963.96,
-          "low": 955.63,
-          "close": 963
+          "open": 955.23,
+          "high": 958.23,
+          "low": 949.95,
+          "close": 957.28
         },
         {
           "time": "2026-12-18",
-          "open": 964.24,
-          "high": 967.62,
-          "low": 958.2,
-          "close": 963.78
+          "open": 958.51,
+          "high": 961.87,
+          "low": 952.51,
+          "close": 958.05
         },
         {
           "time": "2026-12-21",
-          "open": 963.31,
-          "high": 965.48,
-          "low": 957.5,
-          "close": 959.44
+          "open": 957.59,
+          "high": 959.75,
+          "low": 951.81,
+          "close": 953.74
         },
         {
           "time": "2026-12-22",
-          "open": 958.44,
-          "high": 960.57,
-          "low": 946.48,
-          "close": 954.3
+          "open": 952.75,
+          "high": 954.86,
+          "low": 940.85,
+          "close": 948.63
         },
         {
           "time": "2026-12-23",
-          "open": 953.69,
-          "high": 957.05,
-          "low": 948.72,
-          "close": 955.84
+          "open": 948.03,
+          "high": 951.37,
+          "low": 943.08,
+          "close": 950.16
+        },
+        {
+          "time": "2026-12-24",
+          "open": 950.45,
+          "high": 950.54,
+          "low": 947.03,
+          "close": 948.45
         }
       ],
       "isIndex": false,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 40,
-        "flat": 36,
-        "bearish": 24
+        "bullish": 27,
+        "flat": 40,
+        "bearish": 33
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
-          "flat": 36,
-          "bearish": 24
+          "bullish": 27,
+          "flat": 40,
+          "bearish": 33
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 40,
-        "flatProb": 36,
-        "bearishProb": 24,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
+        "regimeType": "FLAT",
+        "bullishProb": 27,
+        "flatProb": 40,
+        "bearishProb": 33,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
         "primaryProb": 40,
-        "secondaryText": "Flat: 36% | Bearish: 24%",
-        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 36%, Hammer, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "secondaryText": "Bullish: 27% | Bearish: 33%",
+        "driverLine": "Move -0.59% (-0.7σ), mid-range, 1W pos 36%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "Hammer",
+        "patternLabel": "",
         "weekSignal": -0.28,
-        "dirScore": 0.233
+        "dirScore": -0.075
       },
       "support": [
-        948.72,
-        939.8,
-        925.49
+        947.03,
+        943.08,
+        934.22
       ],
       "resistance": [
-        957.05,
-        963.96,
-        969.17
+        950.54,
+        954.86,
+        959.75
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 7.83,
-        "move1w": 17.51,
-        "bandLow": 946.28,
-        "bandHigh": 961.94,
-        "band2Low": 938.45,
-        "band2High": 969.77,
-        "bear": 947.1,
-        "base": 954.93,
-        "bull": 962.76,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹7.83",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹17.51",
-        "volBandStr": "₹946.28 – ₹961.94",
-        "volBand2Str": "₹938.45 – ₹969.77",
-        "bearStr": "₹947.10",
-        "baseStr": "₹954.93",
-        "bullStr": "₹962.76",
-        "driftPct": 0.09
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 7.84,
+        "move1w": 17.54,
+        "bandLow": 940.61,
+        "bandHigh": 956.29,
+        "band2Low": 932.76,
+        "band2High": 964.14,
+        "bear": 940.31,
+        "base": 948.18,
+        "bull": 956.05,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹7.84",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹17.54",
+        "volBandStr": "₹940.61 – ₹956.29",
+        "volBand2Str": "₹932.76 – ₹964.14",
+        "bearStr": "₹940.31",
+        "baseStr": "₹948.18",
+        "bullStr": "₹956.05",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -1046,16 +1053,16 @@
     "BANKBEES": {
       "symbol": "BANKBEES.NS",
       "currency": "INR",
-      "price": 651.43,
+      "price": 651.57,
       "prevClose": 650.04,
-      "change": 1.39,
-      "changePct": 0.21,
+      "change": 1.53,
+      "changePct": 0.24,
       "dayLow": 646.01,
       "dayHigh": 654.59,
       "w52Low": 515.98,
       "w52High": 676.64,
-      "volume": 19954,
-      "marketTime": "2026-12-24T03:46:59.000Z",
+      "volume": 47538,
+      "marketTime": "2026-12-24T04:16:35.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -1468,7 +1475,7 @@
           "open": 646.01,
           "high": 654.59,
           "low": 646.01,
-          "close": 651.43
+          "close": 651.57
         }
       ],
       "isIndex": false,
@@ -1492,15 +1499,15 @@
         "primaryLabel": "Bullish",
         "primaryProb": 39,
         "secondaryText": "Flat: 37% | Bearish: 24%",
-        "driverLine": "Move +0.21% (0.3σ), upper-range, 1W pos 36%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "driverLine": "Move +0.24% (0.3σ), upper-range, 1W pos 36%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.29,
-        "dirScore": 0.201
+        "weekSignal": -0.28,
+        "dirScore": 0.206
       },
       "support": [
-        650.68,
+        650.72,
         646.73,
         640.72
       ],
@@ -1510,29 +1517,29 @@
         664.02
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 5.35,
-        "move1w": 11.96,
-        "bandLow": 646.08,
-        "bandHigh": 656.78,
-        "band2Low": 640.74,
-        "band2High": 662.12,
-        "bear": 646.57,
-        "base": 651.91,
-        "bull": 657.26,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹5.35",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹11.96",
-        "volBandStr": "₹646.08 – ₹656.78",
-        "volBand2Str": "₹640.74 – ₹662.12",
-        "bearStr": "₹646.57",
-        "baseStr": "₹651.91",
-        "bullStr": "₹657.26",
-        "driftPct": 0.07
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 5.39,
+        "move1w": 12.05,
+        "bandLow": 646.18,
+        "bandHigh": 656.96,
+        "band2Low": 640.79,
+        "band2High": 662.35,
+        "bear": 646.66,
+        "base": 652.07,
+        "bull": 657.48,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹5.39",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹12.05",
+        "volBandStr": "₹646.18 – ₹656.96",
+        "volBand2Str": "₹640.79 – ₹662.35",
+        "bearStr": "₹646.66",
+        "baseStr": "₹652.07",
+        "bullStr": "₹657.48",
+        "driftPct": 0.08
       },
       "drivers": [
         {
@@ -1560,16 +1567,16 @@
     "GOLDBEES": {
       "symbol": "GOLDBEES.NS",
       "currency": "INR",
-      "price": 102.33,
+      "price": 102.59,
       "prevClose": 101.27,
-      "change": 1.06,
-      "changePct": 1.05,
+      "change": 1.32,
+      "changePct": 1.3,
       "dayLow": 102.28,
-      "dayHigh": 102.48,
+      "dayHigh": 102.59,
       "w52Low": 99.88,
       "w52High": 148.14,
-      "volume": 1083867,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "volume": 2831064,
+      "marketTime": "2026-12-24T04:16:57.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -1980,73 +1987,73 @@
         {
           "time": "2026-12-24",
           "open": 102.48,
-          "high": 102.48,
+          "high": 102.59,
           "low": 102.28,
-          "close": 102.33
+          "close": 102.59
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 50,
-        "flat": 31,
-        "bearish": 19
+        "bullish": 62,
+        "flat": 23,
+        "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 50,
-          "flat": 31,
-          "bearish": 19
+          "bullish": 62,
+          "flat": 23,
+          "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 50,
-        "flatProb": 31,
-        "bearishProb": 19,
+        "bullishProb": 62,
+        "flatProb": 23,
+        "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 50,
-        "secondaryText": "Flat: 31% | Bearish: 19%",
-        "driverLine": "Move +1.05% (1.3σ), lower-range, 1W pos 50%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "primaryProb": 62,
+        "secondaryText": "Flat: 23% | Bearish: 15%",
+        "driverLine": "Move +1.30% (1.6σ), upper-range, 1W pos 60%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": 0,
-        "dirScore": 0.407
+        "weekSignal": 0.19,
+        "dirScore": 0.664
       },
       "support": [
-        102.21,
+        102.49,
         101.28,
         100.74
       ],
       "resistance": [
-        102.45,
-        103.2,
-        103.67
+        102.82,
+        103.29,
+        103.79
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 0.84,
-        "move1w": 1.88,
-        "bandLow": 101.49,
-        "bandHigh": 103.17,
-        "band2Low": 100.65,
-        "band2High": 104.01,
-        "bear": 101.64,
-        "base": 102.48,
-        "bull": 103.32,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹0.84",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹1.88",
-        "volBandStr": "₹101.49 – ₹103.17",
-        "volBand2Str": "₹100.65 – ₹104.01",
-        "bearStr": "₹101.64",
-        "baseStr": "₹102.48",
-        "bullStr": "₹103.32",
-        "driftPct": 0.15
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 0.85,
+        "move1w": 1.9,
+        "bandLow": 101.74,
+        "bandHigh": 103.44,
+        "band2Low": 100.89,
+        "band2High": 104.29,
+        "bear": 101.99,
+        "base": 102.84,
+        "bull": 103.7,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹0.85",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹1.90",
+        "volBandStr": "₹101.74 – ₹103.44",
+        "volBand2Str": "₹100.89 – ₹104.29",
+        "bearStr": "₹101.99",
+        "baseStr": "₹102.84",
+        "bullStr": "₹103.70",
+        "driftPct": 0.25
       },
       "drivers": [
         {
@@ -2074,16 +2081,16 @@
     "RELIANCE": {
       "symbol": "RELIANCE.NS",
       "currency": "INR",
-      "price": 1232.1,
+      "price": 1229.8,
       "prevClose": 1235,
-      "change": -2.9,
-      "changePct": -0.23,
+      "change": -5.2,
+      "changePct": -0.42,
       "dayLow": 1228,
-      "dayHigh": 1235,
+      "dayHigh": 1235.6,
       "w52Low": 1152.2,
       "w52High": 1611.8,
-      "volume": 216265,
-      "marketTime": "2026-12-24T03:47:02.000Z",
+      "volume": 918962,
+      "marketTime": "2026-12-24T04:17:02.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -2515,73 +2522,73 @@
         {
           "time": "2026-12-24",
           "open": 1235,
-          "high": 1235,
+          "high": 1235.6,
           "low": 1228,
-          "close": 1232.1
+          "close": 1229.8
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 41,
-        "bearish": 28
+        "bullish": 27,
+        "flat": 39,
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 41,
-          "bearish": 28
+          "bullish": 27,
+          "flat": 39,
+          "bearish": 34
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 41,
-        "bearishProb": 28,
+        "bullishProb": 27,
+        "flatProb": 39,
+        "bearishProb": 34,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 31% | Bearish: 28%",
-        "driverLine": "Move -0.23% (-0.3σ), mid-range, 1W pos 31%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 27% | Bearish: 34%",
+        "driverLine": "Move -0.42% (-0.5σ), lower-range, 1W pos 26%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.38,
-        "dirScore": 0.046
+        "weekSignal": -0.49,
+        "dirScore": -0.111
       },
       "support": [
-        1229.2,
-        1223.4,
-        1213.62
+        1228,
+        1219.2,
+        1211.35
       ],
       "resistance": [
-        1235,
-        1247.2,
-        1261
+        1231.13,
+        1237.5,
+        1247.2
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 10.11,
-        "move1w": 22.61,
-        "bandLow": 1221.99,
-        "bandHigh": 1242.21,
-        "band2Low": 1211.87,
-        "band2High": 1252.33,
-        "bear": 1222.2,
-        "base": 1232.31,
-        "bull": 1242.41,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹10.11",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹22.61",
-        "volBandStr": "₹1,221.99 – ₹1,242.21",
-        "volBand2Str": "₹1,211.87 – ₹1,252.33",
-        "bearStr": "₹1,222.20",
-        "baseStr": "₹1,232.31",
-        "bullStr": "₹1,242.41",
-        "driftPct": 0.02
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 10.17,
+        "move1w": 22.74,
+        "bandLow": 1219.63,
+        "bandHigh": 1239.97,
+        "band2Low": 1209.46,
+        "band2High": 1250.14,
+        "bear": 1219.09,
+        "base": 1229.29,
+        "bull": 1239.49,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹10.17",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹22.74",
+        "volBandStr": "₹1,219.63 – ₹1,239.97",
+        "volBand2Str": "₹1,209.46 – ₹1,250.14",
+        "bearStr": "₹1,219.09",
+        "baseStr": "₹1,229.29",
+        "bullStr": "₹1,239.49",
+        "driftPct": -0.04
       },
       "drivers": [
         {
@@ -2609,16 +2616,16 @@
     "HDFCBANK": {
       "symbol": "HDFCBANK.NS",
       "currency": "INR",
-      "price": 859.9,
+      "price": 858.1,
       "prevClose": 865,
-      "change": -5.1,
-      "changePct": -0.59,
-      "dayLow": 858.1,
-      "dayHigh": 864.4,
+      "change": -6.9,
+      "changePct": -0.8,
+      "dayLow": 857.7,
+      "dayHigh": 865,
       "w52Low": 669.2,
       "w52High": 1006.4,
-      "volume": 444159,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "volume": 1642111,
+      "marketTime": "2026-12-24T04:17:02.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -3050,73 +3057,73 @@
         {
           "time": "2026-12-24",
           "open": 862.5,
-          "high": 864.4,
-          "low": 858.1,
-          "close": 859.9
+          "high": 865,
+          "low": 857.7,
+          "close": 858.1
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 38,
-        "bearish": 36
+        "bullish": 22,
+        "flat": 35,
+        "bearish": 43
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 38,
-          "bearish": 36
+          "bullish": 22,
+          "flat": 35,
+          "bearish": 43
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 38,
-        "bearishProb": 36,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 38,
-        "secondaryText": "Bullish: 26% | Bearish: 36%",
-        "driverLine": "Move -0.59% (-0.7σ), lower-range, 1W pos 25%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "BEARISH",
+        "bullishProb": 22,
+        "flatProb": 35,
+        "bearishProb": 43,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 43,
+        "secondaryText": "Flat: 35% | Bullish: 22%",
+        "driverLine": "Move -0.80% (-1.0σ), lower-range, 1W pos 19%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.5,
-        "dirScore": -0.146
+        "weekSignal": -0.62,
+        "dirScore": -0.283
       },
       "support": [
-        858.4,
-        854,
-        850.1
+        855.9,
+        852.3,
+        848
       ],
       "resistance": [
-        860.8,
-        864.4,
+        860.27,
+        865,
         869.05
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 7.06,
-        "move1w": 15.78,
-        "bandLow": 852.84,
-        "bandHigh": 866.96,
-        "band2Low": 845.78,
-        "band2High": 874.02,
-        "bear": 852.39,
-        "base": 859.44,
-        "bull": 866.48,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹7.06",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹15.78",
-        "volBandStr": "₹852.84 – ₹866.96",
-        "volBand2Str": "₹845.78 – ₹874.02",
-        "bearStr": "₹852.39",
-        "baseStr": "₹859.44",
-        "bullStr": "₹866.48",
-        "driftPct": -0.05
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 7.1,
+        "move1w": 15.87,
+        "bandLow": 851,
+        "bandHigh": 865.2,
+        "band2Low": 843.91,
+        "band2High": 872.29,
+        "bear": 850.08,
+        "base": 857.19,
+        "bull": 864.31,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹7.10",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹15.87",
+        "volBandStr": "₹851.00 – ₹865.20",
+        "volBand2Str": "₹843.91 – ₹872.29",
+        "bearStr": "₹850.08",
+        "baseStr": "₹857.19",
+        "bullStr": "₹864.31",
+        "driftPct": -0.11
       },
       "drivers": [
         {
@@ -3144,16 +3151,16 @@
     "TCS": {
       "symbol": "TCS.NS",
       "currency": "INR",
-      "price": 2504,
+      "price": 2491.6,
       "prevClose": 2500,
-      "change": 4,
-      "changePct": 0.16,
+      "change": -8.4,
+      "changePct": -0.34,
       "dayLow": 2484,
-      "dayHigh": 2507.4,
+      "dayHigh": 2509.6,
       "w52Low": 1976.8,
       "w52High": 3350,
-      "volume": 73739,
-      "marketTime": "2026-12-24T03:47:02.000Z",
+      "volume": 214411,
+      "marketTime": "2026-12-24T04:16:59.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -3585,73 +3592,73 @@
         {
           "time": "2026-12-24",
           "open": 2506,
-          "high": 2507.4,
+          "high": 2509.6,
           "low": 2484,
-          "close": 2504
+          "close": 2491.6
         }
       ],
       "isIndex": false,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 41,
-        "flat": 36,
-        "bearish": 23
+        "bullish": 28,
+        "flat": 40,
+        "bearish": 32
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 41,
-          "flat": 36,
-          "bearish": 23
+          "bullish": 28,
+          "flat": 40,
+          "bearish": 32
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 41,
-        "flatProb": 36,
-        "bearishProb": 23,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 36% | Bearish: 23%",
-        "driverLine": "Move +0.16% (0.2σ), upper-range, 1W pos 42%, Doji, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "FLAT",
+        "bullishProb": 28,
+        "flatProb": 40,
+        "bearishProb": 32,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 28% | Bearish: 32%",
+        "driverLine": "Move -0.34% (-0.4σ), lower-range, 1W pos 28%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "Doji",
-        "weekSignal": -0.16,
-        "dirScore": 0.254
+        "patternLabel": "",
+        "weekSignal": -0.45,
+        "dirScore": -0.069
       },
       "support": [
-        2498.47,
         2486,
-        2468.3
+        2468.3,
+        2454.23
       ],
       "resistance": [
-        2507.4,
-        2539.9,
-        2552
+        2495.07,
+        2509.6,
+        2539.9
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 20.55,
-        "move1w": 45.96,
-        "bandLow": 2483.45,
-        "bandHigh": 2524.55,
-        "band2Low": 2462.89,
-        "band2High": 2545.11,
-        "bear": 2485.79,
-        "base": 2506.35,
-        "bull": 2526.9,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹20.55",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹45.96",
-        "volBandStr": "₹2,483.45 – ₹2,524.55",
-        "volBand2Str": "₹2,462.89 – ₹2,545.11",
-        "bearStr": "₹2,485.79",
-        "baseStr": "₹2,506.35",
-        "bullStr": "₹2,526.90",
-        "driftPct": 0.09
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 20.61,
+        "move1w": 46.08,
+        "bandLow": 2470.99,
+        "bandHigh": 2512.21,
+        "band2Low": 2450.38,
+        "band2High": 2532.82,
+        "bear": 2470.28,
+        "base": 2490.96,
+        "bull": 2511.63,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹20.61",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹46.08",
+        "volBandStr": "₹2,470.99 – ₹2,512.21",
+        "volBand2Str": "₹2,450.38 – ₹2,532.82",
+        "bearStr": "₹2,470.28",
+        "baseStr": "₹2,490.96",
+        "bullStr": "₹2,511.63",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -3679,16 +3686,16 @@
     "INFY": {
       "symbol": "INFY.NS",
       "currency": "INR",
-      "price": 1106.1,
+      "price": 1102.8,
       "prevClose": 1106,
-      "change": 0.1,
-      "changePct": 0.01,
-      "dayLow": 1103.2,
-      "dayHigh": 1108.8,
+      "change": -3.2,
+      "changePct": -0.29,
+      "dayLow": 1100.5,
+      "dayHigh": 1109.5,
       "w52Low": 980.4,
       "w52High": 1728,
-      "volume": 160539,
-      "marketTime": "2026-12-24T03:47:02.000Z",
+      "volume": 931020,
+      "marketTime": "2026-12-24T04:16:57.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -4120,73 +4127,73 @@
         {
           "time": "2026-12-24",
           "open": 1105.8,
-          "high": 1108.8,
-          "low": 1103.2,
-          "close": 1106.1
+          "high": 1109.5,
+          "low": 1100.5,
+          "close": 1102.8
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 35,
-        "flat": 39,
-        "bearish": 26
+        "bullish": 27,
+        "flat": 40,
+        "bearish": 33
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 39,
-          "bearish": 26
+          "bullish": 27,
+          "flat": 40,
+          "bearish": 33
         },
         "regimeType": "FLAT",
-        "bullishProb": 35,
-        "flatProb": 39,
-        "bearishProb": 26,
+        "bullishProb": 27,
+        "flatProb": 40,
+        "bearishProb": 33,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 39,
-        "secondaryText": "Bullish: 35% | Bearish: 26%",
-        "driverLine": "Move +0.01% (0.0σ), mid-range, 1W pos 41%, Doji, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 27% | Bearish: 33%",
+        "driverLine": "Move -0.29% (-0.3σ), lower-range, 1W pos 34%, 3-Day Downtrend, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "Doji",
-        "weekSignal": -0.19,
-        "dirScore": 0.129
+        "patternLabel": "3-Day Downtrend",
+        "weekSignal": -0.33,
+        "dirScore": -0.091
       },
       "support": [
-        1103.2,
+        1100.5,
         1093.4,
         1087.8
       ],
       "resistance": [
-        1108.8,
-        1117.5,
-        1123.8
+        1104.27,
+        1109,
+        1117.5
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 9.08,
-        "move1w": 20.3,
-        "bandLow": 1097.02,
-        "bandHigh": 1115.18,
-        "band2Low": 1087.94,
-        "band2High": 1124.26,
-        "bear": 1097.55,
-        "base": 1106.63,
-        "bull": 1115.7,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹9.08",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹20.30",
-        "volBandStr": "₹1,097.02 – ₹1,115.18",
-        "volBand2Str": "₹1,087.94 – ₹1,124.26",
-        "bearStr": "₹1,097.55",
-        "baseStr": "₹1,106.63",
-        "bullStr": "₹1,115.70",
-        "driftPct": 0.05
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 9.12,
+        "move1w": 20.4,
+        "bandLow": 1093.68,
+        "bandHigh": 1111.92,
+        "band2Low": 1084.56,
+        "band2High": 1121.04,
+        "bear": 1093.28,
+        "base": 1102.43,
+        "bull": 1111.58,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹9.12",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹20.40",
+        "volBandStr": "₹1,093.68 – ₹1,111.92",
+        "volBand2Str": "₹1,084.56 – ₹1,121.04",
+        "bearStr": "₹1,093.28",
+        "baseStr": "₹1,102.43",
+        "bullStr": "₹1,111.58",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -4214,16 +4221,16 @@
     "ICICIBANK": {
       "symbol": "ICICIBANK.NS",
       "currency": "INR",
-      "price": 1629.1,
+      "price": 1626.2,
       "prevClose": 1632.1,
-      "change": -3,
-      "changePct": -0.18,
-      "dayLow": 1627,
+      "change": -5.9,
+      "changePct": -0.36,
+      "dayLow": 1622.5,
       "dayHigh": 1632.9,
       "w52Low": 1187.6,
       "w52High": 1685.1,
-      "volume": 261815,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "volume": 2046034,
+      "marketTime": "2026-12-24T04:16:57.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -4656,72 +4663,72 @@
           "time": "2026-12-24",
           "open": 1630,
           "high": 1632.9,
-          "low": 1627,
-          "close": 1629.1
+          "low": 1622.5,
+          "close": 1626.2
         }
       ],
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
+        "bullish": 28,
         "flat": 41,
-        "bearish": 28
+        "bearish": 31
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
+          "bullish": 28,
           "flat": 41,
-          "bearish": 28
+          "bearish": 31
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
+        "bullishProb": 28,
         "flatProb": 41,
-        "bearishProb": 28,
+        "bearishProb": 31,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
         "primaryProb": 41,
-        "secondaryText": "Bullish: 31% | Bearish: 28%",
-        "driverLine": "Move -0.18% (-0.2σ), lower-range, 1W pos 41%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "secondaryText": "Bullish: 28% | Bearish: 31%",
+        "driverLine": "Move -0.36% (-0.4σ), lower-range, 1W pos 35%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.19,
-        "dirScore": 0.035
+        "weekSignal": -0.31,
+        "dirScore": -0.042
       },
       "support": [
-        1627,
+        1622.5,
         1612.2,
         1584.9
       ],
       "resistance": [
         1632.9,
         1640.8,
-        1648.96
+        1648.81
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 13.37,
-        "move1w": 29.9,
-        "bandLow": 1615.73,
-        "bandHigh": 1642.47,
-        "band2Low": 1602.36,
-        "band2High": 1655.84,
-        "bear": 1615.95,
-        "base": 1629.31,
-        "bull": 1642.67,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹13.37",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹29.90",
-        "volBandStr": "₹1,615.73 – ₹1,642.47",
-        "volBand2Str": "₹1,602.36 – ₹1,655.84",
-        "bearStr": "₹1,615.95",
-        "baseStr": "₹1,629.31",
-        "bullStr": "₹1,642.67",
-        "driftPct": 0.01
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 13.45,
+        "move1w": 30.08,
+        "bandLow": 1612.75,
+        "bandHigh": 1639.65,
+        "band2Low": 1599.3,
+        "band2High": 1653.1,
+        "bear": 1612.45,
+        "base": 1625.94,
+        "bull": 1639.44,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹13.45",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹30.08",
+        "volBandStr": "₹1,612.75 – ₹1,639.65",
+        "volBand2Str": "₹1,599.30 – ₹1,653.10",
+        "bearStr": "₹1,612.45",
+        "baseStr": "₹1,625.94",
+        "bullStr": "₹1,639.44",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -4749,16 +4756,16 @@
     "SBIN": {
       "symbol": "SBIN.NS",
       "currency": "INR",
-      "price": 1090.4,
+      "price": 1088.8,
       "prevClose": 1091.8,
-      "change": -1.4,
-      "changePct": -0.13,
-      "dayLow": 1086.8,
-      "dayHigh": 1093.3,
+      "change": -3,
+      "changePct": -0.27,
+      "dayLow": 1085.3,
+      "dayHigh": 1095.7,
       "w52Low": 933.9,
       "w52High": 1234.7,
-      "volume": 223057,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "volume": 654638,
+      "marketTime": "2026-12-24T04:16:59.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -5190,73 +5197,73 @@
         {
           "time": "2026-12-24",
           "open": 1091.7,
-          "high": 1093.3,
-          "low": 1086.8,
-          "close": 1090.4
+          "high": 1095.7,
+          "low": 1085.3,
+          "close": 1088.8
         }
       ],
       "isIndex": false,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 38,
-        "flat": 37,
-        "bearish": 25
+        "bullish": 33,
+        "flat": 40,
+        "bearish": 27
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
-          "flat": 37,
-          "bearish": 25
+          "bullish": 33,
+          "flat": 40,
+          "bearish": 27
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 38,
-        "flatProb": 37,
-        "bearishProb": 25,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 38,
-        "secondaryText": "Flat: 37% | Bearish: 25%",
-        "driverLine": "Move -0.13% (-0.2σ), mid-range, 1W pos 57%, Higher Highs, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "FLAT",
+        "bullishProb": 33,
+        "flatProb": 40,
+        "bearishProb": 27,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 33% | Bearish: 27%",
+        "driverLine": "Move -0.27% (-0.3σ), lower-range, 1W pos 54%, Higher Highs, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "Higher Highs",
-        "weekSignal": 0.14,
-        "dirScore": 0.19
+        "weekSignal": 0.07,
+        "dirScore": 0.094
       },
       "support": [
-        1086.8,
+        1085.3,
         1078,
         1073
       ],
       "resistance": [
-        1091.8,
-        1109,
-        1116.2
+        1089.93,
+        1095.7,
+        1109
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 8.95,
-        "move1w": 20.01,
-        "bandLow": 1081.45,
-        "bandHigh": 1099.35,
-        "band2Low": 1072.5,
-        "band2High": 1108.3,
-        "bear": 1082.22,
-        "base": 1091.16,
-        "bull": 1100.11,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹8.95",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹20.01",
-        "volBandStr": "₹1,081.45 – ₹1,099.35",
-        "volBand2Str": "₹1,072.50 – ₹1,108.30",
-        "bearStr": "₹1,082.22",
-        "baseStr": "₹1,091.16",
-        "bullStr": "₹1,100.11",
-        "driftPct": 0.07
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 9.01,
+        "move1w": 20.14,
+        "bandLow": 1079.79,
+        "bandHigh": 1097.81,
+        "band2Low": 1070.79,
+        "band2High": 1106.81,
+        "bear": 1080.14,
+        "base": 1089.18,
+        "bull": 1098.22,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹9.01",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹20.14",
+        "volBandStr": "₹1,079.79 – ₹1,097.81",
+        "volBand2Str": "₹1,070.79 – ₹1,106.81",
+        "bearStr": "₹1,080.14",
+        "baseStr": "₹1,089.18",
+        "bullStr": "₹1,098.22",
+        "driftPct": 0.04
       },
       "drivers": [
         {
@@ -5284,16 +5291,16 @@
     "ITC": {
       "symbol": "ITC.NS",
       "currency": "INR",
-      "price": 302.1,
+      "price": 300.5,
       "prevClose": 303.9,
-      "change": -1.8,
-      "changePct": -0.59,
-      "dayLow": 301.9,
+      "change": -3.4,
+      "changePct": -1.12,
+      "dayLow": 300.3,
       "dayHigh": 304.3,
       "w52Low": 252.8,
       "w52High": 409.5,
-      "volume": 414660,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "volume": 1659286,
+      "marketTime": "2026-12-24T04:16:57.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -5726,72 +5733,72 @@
           "time": "2026-12-24",
           "open": 304,
           "high": 304.3,
-          "low": 301.9,
-          "close": 302.1
+          "low": 300.3,
+          "close": 300.5
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 39,
-        "bearish": 35
+        "bullish": 19,
+        "flat": 31,
+        "bearish": 50
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 39,
-          "bearish": 35
+          "bullish": 19,
+          "flat": 31,
+          "bearish": 50
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 39,
-        "bearishProb": 35,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 39,
-        "secondaryText": "Bullish: 26% | Bearish: 35%",
-        "driverLine": "Move -0.59% (-0.7σ), lower-range, 1W pos 49%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "BEARISH",
+        "bullishProb": 19,
+        "flatProb": 31,
+        "bearishProb": 50,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 50,
+        "secondaryText": "Flat: 31% | Bullish: 19%",
+        "driverLine": "Move -1.12% (-1.3σ), lower-range, 1W pos 26%, Bearish Engulfing, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "",
-        "weekSignal": -0.02,
-        "dirScore": -0.127
+        "patternLabel": "Bearish Engulfing",
+        "weekSignal": -0.48,
+        "dirScore": -0.409
       },
       "support": [
-        301.25,
-        299.9,
-        298.15
+        300.15,
+        298.7,
+        297
       ],
       "resistance": [
+        300.95,
         302.5,
-        304.05,
-        305.55
+        304.05
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 2.48,
-        "move1w": 5.54,
-        "bandLow": 299.62,
-        "bandHigh": 304.58,
-        "band2Low": 297.14,
-        "band2High": 307.06,
-        "bear": 299.48,
-        "base": 301.96,
-        "bull": 304.43,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹2.48",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹5.54",
-        "volBandStr": "₹299.62 – ₹304.58",
-        "volBand2Str": "₹297.14 – ₹307.06",
-        "bearStr": "₹299.48",
-        "baseStr": "₹301.96",
-        "bullStr": "₹304.43",
-        "driftPct": -0.05
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 2.49,
+        "move1w": 5.56,
+        "bandLow": 298.01,
+        "bandHigh": 302.99,
+        "band2Low": 295.53,
+        "band2High": 305.47,
+        "bear": 297.55,
+        "base": 300.04,
+        "bull": 302.53,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹2.49",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹5.56",
+        "volBandStr": "₹298.01 – ₹302.99",
+        "volBand2Str": "₹295.53 – ₹305.47",
+        "bearStr": "₹297.55",
+        "baseStr": "₹300.04",
+        "bullStr": "₹302.53",
+        "driftPct": -0.15
       },
       "drivers": [
         {
@@ -5819,16 +5826,16 @@
     "NIFTY50": {
       "symbol": "^NSEI",
       "currency": "INR",
-      "price": 25455.8,
+      "price": 25394.95,
       "prevClose": 25526,
-      "change": -70.2,
-      "changePct": -0.28,
-      "dayLow": 25422.75,
-      "dayHigh": 25496.1,
+      "change": -131.05,
+      "changePct": -0.51,
+      "dayLow": 25392.6,
+      "dayHigh": 25496.25,
       "w52Low": 22179.9,
       "w52High": 26373.2,
       "volume": 0,
-      "marketTime": "2026-12-24T03:47:02.000Z",
+      "marketTime": "2026-12-24T04:17:02.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -6260,73 +6267,73 @@
         {
           "time": "2026-12-24",
           "open": 25490.45,
-          "high": 25496.1,
-          "low": 25422.75,
-          "close": 25455.8
+          "high": 25496.25,
+          "low": 25392.6,
+          "close": 25394.95
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 30,
-        "flat": 41,
-        "bearish": 29
+        "bullish": 25,
+        "flat": 37,
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 41,
-          "bearish": 29
+          "bullish": 25,
+          "flat": 37,
+          "bearish": 38
         },
-        "regimeType": "FLAT",
-        "bullishProb": 30,
-        "flatProb": 41,
-        "bearishProb": 29,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 30% | Bearish: 29%",
-        "driverLine": "Move -0.28% (-0.3σ), mid-range, 1W pos 37%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "BEARISH",
+        "bullishProb": 25,
+        "flatProb": 37,
+        "bearishProb": 38,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 38,
+        "secondaryText": "Flat: 37% | Bullish: 25%",
+        "driverLine": "Move -0.51% (-0.6σ), lower-range, 1W pos 26%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.27,
-        "dirScore": 0.015
+        "weekSignal": -0.49,
+        "dirScore": -0.186
       },
       "support": [
-        25422.75,
         25312.4,
-        25073.96
+        25014.03,
+        24633.1
       ],
       "resistance": [
-        25496.1,
+        25427.93,
         25609.55,
-        25751.34
+        25748.29
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 208.94,
-        "move1w": 467.21,
-        "bandLow": 25246.86,
-        "bandHigh": 25664.74,
-        "band2Low": 25037.91,
-        "band2High": 25873.69,
-        "bear": 25248.46,
-        "base": 25457.21,
-        "bull": 25665.96,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹208.94",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹467.21",
-        "volBandStr": "₹25,246.86 – ₹25,664.74",
-        "volBand2Str": "₹25,037.91 – ₹25,873.69",
-        "bearStr": "₹25,248.46",
-        "baseStr": "₹25,457.21",
-        "bullStr": "₹25,665.96",
-        "driftPct": 0.01
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 210.04,
+        "move1w": 469.67,
+        "bandLow": 25184.91,
+        "bandHigh": 25604.99,
+        "band2Low": 24974.86,
+        "band2High": 25815.04,
+        "bear": 25166.68,
+        "base": 25377.31,
+        "bull": 25587.94,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹210.04",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹469.67",
+        "volBandStr": "₹25,184.91 – ₹25,604.99",
+        "volBand2Str": "₹24,974.86 – ₹25,815.04",
+        "bearStr": "₹25,166.68",
+        "baseStr": "₹25,377.31",
+        "bullStr": "₹25,587.94",
+        "driftPct": -0.07
       },
       "drivers": [
         {
@@ -6354,16 +6361,16 @@
     "SENSEX": {
       "symbol": "^BSESN",
       "currency": "INR",
-      "price": 82815.05,
-      "prevClose": 82831.56,
-      "change": -16.51,
-      "changePct": -0.02,
-      "dayLow": 82347.31,
-      "dayHigh": 83070.55,
+      "price": 82815.89,
+      "prevClose": 82965.33,
+      "change": -149.44,
+      "changePct": -0.18,
+      "dayLow": 82691.88,
+      "dayHigh": 82998.66,
       "w52Low": 71292.88,
       "w52High": 85883.5,
-      "volume": 10600,
-      "marketTime": "2026-12-23T10:12:24.000Z",
+      "volume": 0,
+      "marketTime": "2026-12-24T04:02:01.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -6791,70 +6798,77 @@
           "high": 83070.55,
           "low": 82347.31,
           "close": 82965.33
+        },
+        {
+          "time": "2026-12-24",
+          "open": 82990.57,
+          "high": 82998.66,
+          "low": 82691.88,
+          "close": 82815.89
         }
       ],
       "isIndex": true,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 38,
-        "flat": 37,
-        "bearish": 25
+        "bullish": 30,
+        "flat": 41,
+        "bearish": 29
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
-          "flat": 37,
-          "bearish": 25
+          "bullish": 30,
+          "flat": 41,
+          "bearish": 29
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 38,
-        "flatProb": 37,
-        "bearishProb": 25,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 38,
-        "secondaryText": "Flat: 37% | Bearish: 25%",
-        "driverLine": "Move -0.02% (-0.0σ), upper-range, 1W pos 36%, Hammer, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "FLAT",
+        "bullishProb": 30,
+        "flatProb": 41,
+        "bearishProb": 29,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 30% | Bearish: 29%",
+        "driverLine": "Move -0.18% (-0.2σ), mid-range, 1W pos 36%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
-        "patternLabel": "Hammer",
+        "patternLabel": "",
         "weekSignal": -0.28,
-        "dirScore": 0.182
+        "dirScore": 0.026
       },
       "support": [
+        82691.88,
         82347.31,
-        81572.82,
-        80330.6
+        81573.65
       ],
       "resistance": [
-        83070.55,
-        83669.79,
-        84122.1
+        82998.66,
+        83375.72,
+        83802.17
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 679.76,
-        "move1w": 1519.98,
-        "bandLow": 82135.29,
-        "bandHigh": 83494.81,
-        "band2Low": 81455.54,
-        "band2High": 84174.56,
-        "bear": 82191.13,
-        "base": 82870.67,
-        "bull": 83550.21,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹679.76",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹1,519.98",
-        "volBandStr": "₹82,135.29 – ₹83,494.81",
-        "volBand2Str": "₹81,455.54 – ₹84,174.56",
-        "bearStr": "₹82,191.13",
-        "baseStr": "₹82,870.67",
-        "bullStr": "₹83,550.21",
-        "driftPct": 0.07
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 684.98,
+        "move1w": 1531.66,
+        "bandLow": 82130.91,
+        "bandHigh": 83500.87,
+        "band2Low": 81445.93,
+        "band2High": 84185.85,
+        "bear": 82136.49,
+        "base": 82823.93,
+        "bull": 83511.37,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹684.98",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹1,531.66",
+        "volBandStr": "₹82,130.91 – ₹83,500.87",
+        "volBand2Str": "₹81,445.93 – ₹84,185.85",
+        "bearStr": "₹82,136.49",
+        "baseStr": "₹82,823.93",
+        "bullStr": "₹83,511.37",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -6882,16 +6896,16 @@
     "INDIAVIX": {
       "symbol": "^INDIAVIX",
       "currency": "INR",
-      "price": 13.03,
+      "price": 13.13,
       "prevClose": 13.38,
-      "change": -0.35,
-      "changePct": -2.63,
+      "change": -0.25,
+      "changePct": -1.89,
       "dayLow": 12.53,
-      "dayHigh": 13.22,
+      "dayHigh": 13.31,
       "w52Low": 8.88,
       "w52High": 28.91,
       "volume": 0,
-      "marketTime": "2026-12-24T03:47:02.000Z",
+      "marketTime": "2026-12-24T04:17:01.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -7316,73 +7330,73 @@
         {
           "time": "2026-12-24",
           "open": 13.07,
-          "high": 13.22,
+          "high": 13.31,
           "low": 12.53,
-          "close": 13.03
+          "close": 13.13
         }
       ],
       "isIndex": true,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 17,
-        "flat": 28,
-        "bearish": 55
+        "bullish": 18,
+        "flat": 30,
+        "bearish": 52
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 17,
-          "flat": 28,
-          "bearish": 55
+          "bullish": 18,
+          "flat": 30,
+          "bearish": 52
         },
         "regimeType": "BEARISH",
-        "bullishProb": 17,
-        "flatProb": 28,
-        "bearishProb": 55,
+        "bullishProb": 18,
+        "flatProb": 30,
+        "bearishProb": 52,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 55,
-        "secondaryText": "Flat: 28% | Bullish: 17%",
-        "driverLine": "Move -2.63% (-3.2σ), upper-range, 1W pos 21%, Lower Lows, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "primaryProb": 52,
+        "secondaryText": "Flat: 30% | Bullish: 18%",
+        "driverLine": "Move -1.89% (-2.3σ), upper-range, 1W pos 25%, Lower Lows, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "Lower Lows",
-        "weekSignal": -0.59,
-        "dirScore": -0.511
+        "weekSignal": -0.5,
+        "dirScore": -0.449
       },
       "support": [
-        12.93,
+        12.99,
         12.54,
-        12.83
+        12.93
       ],
       "resistance": [
-        13.22,
+        13.31,
         13.9,
         14.17
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
         "move1d": 0.11,
         "move1w": 0.24,
-        "bandLow": 12.92,
-        "bandHigh": 13.14,
-        "band2Low": 12.82,
-        "band2High": 13.24,
-        "bear": 12.9,
-        "base": 13.01,
-        "bull": 13.11,
-        "vol1dStr": "±0.82%",
+        "bandLow": 13.02,
+        "bandHigh": 13.24,
+        "band2Low": 12.91,
+        "band2High": 13.35,
+        "bear": 13,
+        "base": 13.11,
+        "bull": 13.22,
+        "vol1dStr": "±0.83%",
         "vol1dSub": "±₹0.11",
-        "vol1wStr": "±1.84%",
+        "vol1wStr": "±1.85%",
         "vol1wSub": "±₹0.24",
-        "volBandStr": "₹12.92 – ₹13.14",
-        "volBand2Str": "₹12.82 – ₹13.24",
-        "bearStr": "₹12.90",
-        "baseStr": "₹13.01",
-        "bullStr": "₹13.11",
-        "driftPct": -0.19
+        "volBandStr": "₹13.02 – ₹13.24",
+        "volBand2Str": "₹12.91 – ₹13.35",
+        "bearStr": "₹13.00",
+        "baseStr": "₹13.11",
+        "bullStr": "₹13.22",
+        "driftPct": -0.17
       },
       "drivers": [
         {
@@ -7410,16 +7424,16 @@
     "USDINR": {
       "symbol": "INR=X",
       "currency": "INR",
-      "price": 92.73,
+      "price": 92.78,
       "prevClose": 92.75,
-      "change": -0.02,
-      "changePct": -0.02,
-      "dayLow": 92.71,
+      "change": 0.03,
+      "changePct": 0.03,
+      "dayLow": 92.7,
       "dayHigh": 92.85,
       "w52Low": 85.86,
       "w52High": 97.05,
       "volume": 0,
-      "marketTime": "2026-12-24T03:47:01.000Z",
+      "marketTime": "2026-12-24T04:16:56.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -7880,37 +7894,37 @@
           "time": "2026-12-24",
           "open": 92.83,
           "high": 92.85,
-          "low": 92.71,
-          "close": 92.73
+          "low": 92.7,
+          "close": 92.78
         }
       ],
       "isIndex": true,
-      "regimeType": "FLAT",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 34,
-        "flat": 39,
-        "bearish": 27
+        "bullish": 40,
+        "flat": 36,
+        "bearish": 24
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 34,
-          "flat": 39,
-          "bearish": 27
+          "bullish": 40,
+          "flat": 36,
+          "bearish": 24
         },
-        "regimeType": "FLAT",
-        "bullishProb": 34,
-        "flatProb": 39,
-        "bearishProb": 27,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 39,
-        "secondaryText": "Bullish: 34% | Bearish: 27%",
-        "driverLine": "Move -0.02% (-0.0σ), lower-range, 1W pos 68%, macro +0.33, drivers +0.33, VIX 13.0, F&G 55/100.",
-        "macroSignal": 0.33,
+        "regimeType": "BULLISH",
+        "bullishProb": 40,
+        "flatProb": 36,
+        "bearishProb": 24,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 36% | Bearish: 24%",
+        "driverLine": "Move +0.03% (0.0σ), mid-range, 1W pos 74%, macro +0.31, drivers +0.33, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0.31,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": 0.36,
-        "dirScore": 0.109
+        "weekSignal": 0.48,
+        "dirScore": 0.22
       },
       "support": [
         92.59,
@@ -7918,34 +7932,34 @@
         91.62
       ],
       "resistance": [
-        92.84,
+        93,
         93.54,
-        94.12
+        94.17
       ],
       "vol": {
-        "vix": 13.03,
+        "vix": 13.13,
         "tradingDays": 252,
-        "vol1dPct": 0.82,
-        "vol1wPct": 1.84,
-        "move1d": 0.76,
-        "move1w": 1.7,
-        "bandLow": 91.97,
-        "bandHigh": 93.49,
-        "band2Low": 91.21,
-        "band2High": 94.25,
-        "bear": 92.01,
-        "base": 92.77,
-        "bull": 93.53,
-        "vol1dStr": "±0.82%",
-        "vol1dSub": "±₹0.76",
-        "vol1wStr": "±1.84%",
-        "vol1wSub": "±₹1.70",
-        "volBandStr": "₹91.97 – ₹93.49",
-        "volBand2Str": "₹91.21 – ₹94.25",
-        "bearStr": "₹92.01",
-        "baseStr": "₹92.77",
-        "bullStr": "₹93.53",
-        "driftPct": 0.04
+        "vol1dPct": 0.83,
+        "vol1wPct": 1.85,
+        "move1d": 0.77,
+        "move1w": 1.72,
+        "bandLow": 92.01,
+        "bandHigh": 93.55,
+        "band2Low": 91.25,
+        "band2High": 94.31,
+        "bear": 92.09,
+        "base": 92.86,
+        "bull": 93.63,
+        "vol1dStr": "±0.83%",
+        "vol1dSub": "±₹0.77",
+        "vol1wStr": "±1.85%",
+        "vol1wSub": "±₹1.72",
+        "volBandStr": "₹92.01 – ₹93.55",
+        "volBand2Str": "₹91.25 – ₹94.31",
+        "bearStr": "₹92.09",
+        "baseStr": "₹92.86",
+        "bullStr": "₹93.63",
+        "driftPct": 0.08
       },
       "drivers": [
         {
@@ -8443,30 +8457,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 46,
-        "flat": 34,
+        "bullish": 47,
+        "flat": 33,
         "bearish": 20
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 46,
-          "flat": 34,
+          "bullish": 47,
+          "flat": 33,
           "bearish": 20
         },
         "regimeType": "BULLISH",
-        "bullishProb": 46,
-        "flatProb": 34,
+        "bullishProb": 47,
+        "flatProb": 33,
         "bearishProb": 20,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 34% | Bearish: 20%",
-        "driverLine": "Move +0.79% (0.8σ), upper-range, 1W pos 99%, Bullish Engulfing, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "primaryProb": 47,
+        "secondaryText": "Flat: 33% | Bearish: 20%",
+        "driverLine": "Move +0.79% (0.8σ), upper-range, 1W pos 99%, Bullish Engulfing, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": 0.97,
-        "dirScore": 0.356
+        "dirScore": 0.357
       },
       "support": [
         733.44,
@@ -8489,8 +8503,8 @@
         "bandHigh": 741.69,
         "band2Low": 719.93,
         "band2High": 748.95,
-        "bear": 728.32,
-        "base": 735.6,
+        "bear": 728.33,
+        "base": 735.61,
         "bull": 742.89,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$7.25",
@@ -8498,8 +8512,8 @@
         "vol1wSub": "±$16.22",
         "volBandStr": "$727.19 – $741.69",
         "volBand2Str": "$719.93 – $748.95",
-        "bearStr": "$728.32",
-        "baseStr": "$735.60",
+        "bearStr": "$728.33",
+        "baseStr": "$735.61",
         "bullStr": "$742.89",
         "driftPct": 0.16
       },
@@ -9015,12 +9029,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 49,
         "secondaryText": "Flat: 32% | Bearish: 19%",
-        "driverLine": "Move +1.21% (1.2σ), upper-range, 1W pos 86%, Bullish Engulfing, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +1.21% (1.2σ), upper-range, 1W pos 86%, Bullish Engulfing, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": 0.72,
-        "dirScore": 0.42
+        "dirScore": 0.422
       },
       "support": [
         673.8,
@@ -9043,18 +9057,18 @@
         "bandHigh": 683.95,
         "band2Low": 663.88,
         "band2High": 690.64,
-        "bear": 671.81,
+        "bear": 671.82,
         "base": 678.53,
-        "bull": 685.24,
+        "bull": 685.25,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$6.69",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$14.96",
         "volBandStr": "$670.57 – $683.95",
         "volBand2Str": "$663.88 – $690.64",
-        "bearStr": "$671.81",
+        "bearStr": "$671.82",
         "baseStr": "$678.53",
-        "bullStr": "$685.24",
+        "bullStr": "$685.25",
         "driftPct": 0.19
       },
       "drivers": [
@@ -9569,12 +9583,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 40,
         "secondaryText": "Flat: 37% | Bearish: 23%",
-        "driverLine": "Move +0.61% (0.6σ), upper-range, 1W pos 99%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.61% (0.6σ), upper-range, 1W pos 99%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.97,
-        "dirScore": 0.247
+        "dirScore": 0.249
       },
       "support": [
         499.27,
@@ -9597,7 +9611,7 @@
         "bandHigh": 505.11,
         "band2Low": 490.29,
         "band2High": 510.05,
-        "bear": 495.76,
+        "bear": 495.77,
         "base": 500.72,
         "bull": 505.68,
         "vol1dStr": "±0.99%",
@@ -9606,7 +9620,7 @@
         "vol1wSub": "±$11.05",
         "volBandStr": "$495.23 – $505.11",
         "volBand2Str": "$490.29 – $510.05",
-        "bearStr": "$495.76",
+        "bearStr": "$495.77",
         "baseStr": "$500.72",
         "bullStr": "$505.68",
         "driftPct": 0.11
@@ -10123,12 +10137,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 41,
         "secondaryText": "Bullish: 32% | Bearish: 27%",
-        "driverLine": "Move +0.45% (0.5σ), upper-range, 1W pos 81%, Lower Lows, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.45% (0.5σ), upper-range, 1W pos 81%, Lower Lows, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Lower Lows",
         "weekSignal": 0.61,
-        "dirScore": 0.075
+        "dirScore": 0.077
       },
       "support": [
         266.11,
@@ -10677,12 +10691,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 60,
         "secondaryText": "Flat: 25% | Bearish: 15%",
-        "driverLine": "Move +4.36% (4.4σ), upper-range, 1W pos 67%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +4.36% (4.4σ), upper-range, 1W pos 67%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.34,
-        "dirScore": 0.637
+        "dirScore": 0.639
       },
       "support": [
         140.19,
@@ -11231,12 +11245,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 33% | Bearish: 27%",
-        "driverLine": "Move +0.26% (0.3σ), upper-range, 1W pos 85%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.26% (0.3σ), upper-range, 1W pos 85%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 0.69,
-        "dirScore": 0.085
+        "dirScore": 0.087
       },
       "support": [
         341.97,
@@ -11785,12 +11799,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 39,
         "secondaryText": "Bullish: 37% | Bearish: 24%",
-        "driverLine": "Move +0.28% (0.3σ), upper-range, 1W pos 84%, Hammer, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.28% (0.3σ), upper-range, 1W pos 84%, Hammer, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Hammer",
         "weekSignal": 0.68,
-        "dirScore": 0.186
+        "dirScore": 0.187
       },
       "support": [
         458.38,
@@ -12321,30 +12335,30 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 27,
-        "flat": 42,
+        "bullish": 28,
+        "flat": 41,
         "bearish": 31
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 42,
+          "bullish": 28,
+          "flat": 41,
           "bearish": 31
         },
         "regimeType": "FLAT",
-        "bullishProb": 27,
-        "flatProb": 42,
+        "bullishProb": 28,
+        "flatProb": 41,
         "bearishProb": 31,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 42,
-        "secondaryText": "Bullish: 27% | Bearish: 31%",
-        "driverLine": "Move -0.17% (-0.2σ), upper-range, 1W pos 72%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 28% | Bearish: 31%",
+        "driverLine": "Move -0.17% (-0.2σ), upper-range, 1W pos 72%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 0.44,
-        "dirScore": -0.055
+        "dirScore": -0.053
       },
       "support": [
         288.85,
@@ -12367,18 +12381,18 @@
         "bandHigh": 292.28,
         "band2Low": 283.7,
         "band2High": 295.14,
-        "bear": 286.48,
+        "bear": 286.49,
         "base": 289.35,
-        "bull": 292.21,
+        "bull": 292.22,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$2.86",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$6.39",
         "volBandStr": "$286.56 – $292.28",
         "volBand2Str": "$283.70 – $295.14",
-        "bearStr": "$286.48",
+        "bearStr": "$286.49",
         "baseStr": "$289.35",
-        "bullStr": "$292.21",
+        "bullStr": "$292.22",
         "driftPct": -0.02
       },
       "drivers": [
@@ -12893,12 +12907,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 38,
         "secondaryText": "Flat: 38% | Bearish: 24%",
-        "driverLine": "Move +0.15% (0.2σ), upper-range, 1W pos 99%, Higher Highs, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.15% (0.2σ), upper-range, 1W pos 99%, Higher Highs, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Higher Highs",
         "weekSignal": 0.97,
-        "dirScore": 0.193
+        "dirScore": 0.194
       },
       "support": [
         272.25,
@@ -12922,7 +12936,7 @@
         "band2Low": 267.84,
         "band2High": 278.64,
         "bear": 270.77,
-        "base": 273.47,
+        "base": 273.48,
         "bull": 276.18,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$2.70",
@@ -12931,7 +12945,7 @@
         "volBandStr": "$270.54 – $275.94",
         "volBand2Str": "$267.84 – $278.64",
         "bearStr": "$270.77",
-        "baseStr": "$273.47",
+        "baseStr": "$273.48",
         "bullStr": "$276.18",
         "driftPct": 0.09
       },
@@ -13440,12 +13454,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 41,
         "secondaryText": "Flat: 36% | Bearish: 23%",
-        "driverLine": "Move +1.07% (1.1σ), mid-range, 1W pos 93%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +1.07% (1.1σ), mid-range, 1W pos 93%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.85,
-        "dirScore": 0.258
+        "dirScore": 0.26
       },
       "support": [
         725.08,
@@ -13468,8 +13482,8 @@
         "bandHigh": 737.43,
         "band2Low": 715.79,
         "band2High": 744.65,
-        "bear": 723.82,
-        "base": 731.06,
+        "bear": 723.83,
+        "base": 731.07,
         "bull": 738.3,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$7.21",
@@ -13477,10 +13491,10 @@
         "vol1wSub": "±$16.13",
         "volBandStr": "$723.01 – $737.43",
         "volBand2Str": "$715.79 – $744.65",
-        "bearStr": "$723.82",
-        "baseStr": "$731.06",
+        "bearStr": "$723.83",
+        "baseStr": "$731.07",
         "bullStr": "$738.30",
-        "driftPct": 0.11
+        "driftPct": 0.12
       },
       "drivers": [
         {
@@ -13994,12 +14008,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 38,
         "secondaryText": "Bullish: 37% | Bearish: 25%",
-        "driverLine": "Move +0.47% (0.5σ), upper-range, 1W pos 66%, Hammer, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.47% (0.5σ), upper-range, 1W pos 66%, Hammer, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Hammer",
         "weekSignal": 0.31,
-        "dirScore": 0.168
+        "dirScore": 0.17
       },
       "support": [
         391.39,
@@ -14023,7 +14037,7 @@
         "band2Low": 386.24,
         "band2High": 401.8,
         "bear": 390.41,
-        "base": 394.31,
+        "base": 394.32,
         "bull": 398.22,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$3.89",
@@ -14032,9 +14046,9 @@
         "volBandStr": "$390.13 – $397.91",
         "volBand2Str": "$386.24 – $401.80",
         "bearStr": "$390.41",
-        "baseStr": "$394.31",
+        "baseStr": "$394.32",
         "bullStr": "$398.22",
-        "driftPct": 0.07
+        "driftPct": 0.08
       },
       "drivers": [
         {
@@ -14071,7 +14085,7 @@
       "w52Low": 6316.91,
       "w52High": 7844.52,
       "volume": 2125244000,
-      "marketTime": "2026-12-23T21:31:24.000Z",
+      "marketTime": "2026-12-23T21:00:00.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -14543,12 +14557,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 45,
         "secondaryText": "Flat: 34% | Bearish: 21%",
-        "driverLine": "Move +0.82% (0.8σ), upper-range, 1W pos 100%, 3-Day Uptrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.82% (0.8σ), upper-range, 1W pos 100%, 3-Day Uptrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.99,
-        "dirScore": 0.331
+        "dirScore": 0.333
       },
       "support": [
         7353.52,
@@ -14571,18 +14585,18 @@
         "bandHigh": 7451.32,
         "band2Low": 7232.68,
         "band2High": 7524.2,
-        "bear": 7316.17,
-        "base": 7389.32,
-        "bull": 7462.47,
+        "bear": 7316.23,
+        "base": 7389.39,
+        "bull": 7462.54,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$72.88",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$162.97",
         "volBandStr": "$7,305.56 – $7,451.32",
         "volBand2Str": "$7,232.68 – $7,524.20",
-        "bearStr": "$7,316.17",
-        "baseStr": "$7,389.32",
-        "bullStr": "$7,462.47",
+        "bearStr": "$7,316.23",
+        "baseStr": "$7,389.39",
+        "bullStr": "$7,462.54",
         "driftPct": 0.15
       },
       "drivers": [
@@ -15106,12 +15120,12 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Move -9.63% (-9.7σ), lower-range, 1W pos 0%, 3-Day Downtrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move -9.63% (-9.7σ), lower-range, 1W pos 0%, 3-Day Downtrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -1,
-        "dirScore": -0.934
+        "dirScore": -0.933
       },
       "support": [
         15.44,
@@ -15662,12 +15676,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 34% | Bearish: 26%",
-        "driverLine": "Move +0.36% (0.4σ), upper-range, 1W pos 90%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.36% (0.4σ), upper-range, 1W pos 90%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.8,
-        "dirScore": 0.106
+        "dirScore": 0.108
       },
       "support": [
         5.02,
@@ -16218,12 +16232,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 42,
         "secondaryText": "Bullish: 29% | Bearish: 29%",
-        "driverLine": "Move +0.00% (0.0σ), mid-range, 1W pos 100%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.00% (0.0σ), mid-range, 1W pos 100%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 1,
-        "dirScore": 0.006
+        "dirScore": 0.008
       },
       "support": [
         4.81,
@@ -16286,16 +16300,16 @@
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7449,
+      "price": 7451.75,
       "prevClose": 7441.5,
-      "change": 7.5,
-      "changePct": 0.1,
+      "change": 10.25,
+      "changePct": 0.14,
       "dayLow": 7440,
       "dayHigh": 7464.5,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 34025,
-      "marketTime": "2026-12-24T03:37:01.000Z",
+      "volume": 35435,
+      "marketTime": "2026-12-24T04:07:00.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -16757,36 +16771,36 @@
           "open": 7454.25,
           "high": 7464.5,
           "low": 7440,
-          "close": 7449
+          "close": 7451.75
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 31,
-        "flat": 42,
+        "bullish": 33,
+        "flat": 40,
         "bearish": 27
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 31,
-          "flat": 42,
+          "bullish": 33,
+          "flat": 40,
           "bearish": 27
         },
         "regimeType": "FLAT",
-        "bullishProb": 31,
-        "flatProb": 42,
+        "bullishProb": 33,
+        "flatProb": 40,
         "bearishProb": 27,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 42,
-        "secondaryText": "Bullish: 31% | Bearish: 27%",
-        "driverLine": "Move +0.10% (0.1σ), lower-range, 1W pos 95%, Higher Highs, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 33% | Bearish: 27%",
+        "driverLine": "Move +0.14% (0.1σ), mid-range, 1W pos 96%, Higher Highs, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Higher Highs",
-        "weekSignal": 0.9,
-        "dirScore": 0.055
+        "weekSignal": 0.92,
+        "dirScore": 0.09
       },
       "support": [
         7440,
@@ -16795,33 +16809,33 @@
       ],
       "resistance": [
         7464.5,
-        7560.74,
-        7672.47
+        7563.53,
+        7675.3
       ],
       "vol": {
         "vix": 15.68,
         "tradingDays": 252,
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
-        "move1d": 73.58,
-        "move1w": 164.52,
-        "bandLow": 7375.42,
-        "bandHigh": 7522.58,
-        "band2Low": 7301.85,
-        "band2High": 7596.15,
-        "bear": 7377.06,
-        "base": 7450.83,
-        "bull": 7524.59,
+        "move1d": 73.6,
+        "move1w": 164.58,
+        "bandLow": 7378.15,
+        "bandHigh": 7525.35,
+        "band2Low": 7304.54,
+        "band2High": 7598.96,
+        "bear": 7380.94,
+        "base": 7454.74,
+        "bull": 7528.54,
         "vol1dStr": "±0.99%",
-        "vol1dSub": "±$73.58",
+        "vol1dSub": "±$73.60",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$164.52",
-        "volBandStr": "$7,375.42 – $7,522.58",
-        "volBand2Str": "$7,301.85 – $7,596.15",
-        "bearStr": "$7,377.06",
-        "baseStr": "$7,450.83",
-        "bullStr": "$7,524.59",
-        "driftPct": 0.02
+        "vol1wSub": "±$164.58",
+        "volBandStr": "$7,378.15 – $7,525.35",
+        "volBand2Str": "$7,304.54 – $7,598.96",
+        "bearStr": "$7,380.94",
+        "baseStr": "$7,454.74",
+        "bullStr": "$7,528.54",
+        "driftPct": 0.04
       },
       "drivers": [
         {
@@ -16851,14 +16865,14 @@
       "currency": "USD",
       "price": 106.24,
       "prevClose": 106.37,
-      "change": -0.14,
-      "changePct": -0.13,
+      "change": -0.13,
+      "changePct": -0.12,
       "dayLow": 106.17,
       "dayHigh": 106.35,
       "w52Low": 95.55,
       "w52High": 106.65,
       "volume": 0,
-      "marketTime": "2026-12-24T03:37:01.000Z",
+      "marketTime": "2026-12-24T04:07:02.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -17327,29 +17341,29 @@
       "regimeType": "FLAT",
       "regimeProbs": {
         "bullish": 25,
-        "flat": 39,
-        "bearish": 36
+        "flat": 40,
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 25,
-          "flat": 39,
-          "bearish": 36
+          "flat": 40,
+          "bearish": 35
         },
         "regimeType": "FLAT",
         "bullishProb": 25,
-        "flatProb": 39,
-        "bearishProb": 36,
+        "flatProb": 40,
+        "bearishProb": 35,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 39,
-        "secondaryText": "Bullish: 25% | Bearish: 36%",
-        "driverLine": "Move -0.13% (-0.1σ), mid-range, 1W pos 64%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 25% | Bearish: 35%",
+        "driverLine": "Move -0.12% (-0.1σ), mid-range, 1W pos 64%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.28,
-        "dirScore": -0.149
+        "dirScore": -0.144
       },
       "support": [
         106.05,
@@ -17384,7 +17398,7 @@
         "bearStr": "$105.12",
         "baseStr": "$106.17",
         "bullStr": "$107.22",
-        "driftPct": -0.07
+        "driftPct": -0.06
       },
       "drivers": [
         {
@@ -17898,12 +17912,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 35% | Bearish: 25%",
-        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 84%, 3-Day Uptrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 84%, 3-Day Uptrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.67,
-        "dirScore": 0.14
+        "dirScore": 0.141
       },
       "support": [
         76.12,
@@ -17969,13 +17983,13 @@
       "price": 1.07,
       "prevClose": 1.07,
       "change": 0,
-      "changePct": -0.11,
+      "changePct": -0.08,
       "dayLow": 1.07,
       "dayHigh": 1.07,
       "w52Low": 1.07,
       "w52High": 1.2,
       "volume": 0,
-      "marketTime": "2026-12-24T03:46:08.000Z",
+      "marketTime": "2026-12-24T04:16:08.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -18461,12 +18475,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 38,
         "secondaryText": "Bullish: 25% | Bearish: 37%",
-        "driverLine": "Move -0.11% (-0.1σ), mid-range, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move -0.08% (-0.1σ), mid-range, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": null,
-        "dirScore": -0.181
+        "dirScore": -0.17
       },
       "support": [
         1.05,
@@ -18531,16 +18545,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3649.5,
+      "price": 3648.1,
       "prevClose": 3618.6,
-      "change": 30.9,
-      "changePct": 0.85,
+      "change": 29.5,
+      "changePct": 0.82,
       "dayLow": 3621.4,
-      "dayHigh": 3650.8,
+      "dayHigh": 3653.1,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 12820,
-      "marketTime": "2026-12-24T03:37:00.000Z",
+      "volume": 13963,
+      "marketTime": "2026-12-24T04:06:59.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -19000,38 +19014,38 @@
         {
           "time": "2026-12-24",
           "open": 3641.6,
-          "high": 3650.8,
+          "high": 3653.1,
           "low": 3621.4,
-          "close": 3649.5
+          "close": 3648.1
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 35,
-        "bearish": 22
+        "bullish": 40,
+        "flat": 37,
+        "bearish": 23
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 35,
-          "bearish": 22
+          "bullish": 40,
+          "flat": 37,
+          "bearish": 23
         },
         "regimeType": "BULLISH",
-        "bullishProb": 43,
-        "flatProb": 35,
-        "bearishProb": 22,
+        "bullishProb": 40,
+        "flatProb": 37,
+        "bearishProb": 23,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 35% | Bearish: 22%",
-        "driverLine": "Move +0.85% (0.9σ), upper-range, 1W pos 45%, Hammer, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 37% | Bearish: 23%",
+        "driverLine": "Move +0.82% (0.8σ), upper-range, 1W pos 45%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
-        "patternLabel": "Hammer",
-        "weekSignal": -0.1,
-        "dirScore": 0.307
+        "patternLabel": "",
+        "weekSignal": -0.11,
+        "dirScore": 0.245
       },
       "support": [
         3644.2,
@@ -19039,34 +19053,34 @@
         3613.1
       ],
       "resistance": [
+        3653.1,
         3683.5,
-        3701.52,
-        3727.2
+        3701.45
       ],
       "vol": {
         "vix": 15.68,
         "tradingDays": 252,
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
-        "move1d": 36.05,
-        "move1w": 80.61,
-        "bandLow": 3613.45,
-        "bandHigh": 3685.55,
-        "band2Low": 3577.4,
-        "band2High": 3721.6,
-        "bear": 3618.31,
-        "base": 3654.49,
-        "bull": 3690.67,
+        "move1d": 36.03,
+        "move1w": 80.57,
+        "bandLow": 3612.07,
+        "bandHigh": 3684.13,
+        "band2Low": 3576.03,
+        "band2High": 3720.17,
+        "bear": 3615.93,
+        "base": 3652.08,
+        "bull": 3688.24,
         "vol1dStr": "±0.99%",
-        "vol1dSub": "±$36.05",
+        "vol1dSub": "±$36.03",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$80.61",
-        "volBandStr": "$3,613.45 – $3,685.55",
-        "volBand2Str": "$3,577.40 – $3,721.60",
-        "bearStr": "$3,618.31",
-        "baseStr": "$3,654.49",
-        "bullStr": "$3,690.67",
-        "driftPct": 0.14
+        "vol1wSub": "±$80.57",
+        "volBandStr": "$3,612.07 – $3,684.13",
+        "volBand2Str": "$3,576.03 – $3,720.17",
+        "bearStr": "$3,615.93",
+        "baseStr": "$3,652.08",
+        "bullStr": "$3,688.24",
+        "driftPct": 0.11
       },
       "drivers": [
         {
@@ -19094,16 +19108,16 @@
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 88.12,
+      "price": 87.89,
       "prevClose": 90.65,
-      "change": -2.53,
-      "changePct": -2.79,
-      "dayLow": 88.02,
+      "change": -2.76,
+      "changePct": -3.04,
+      "dayLow": 87.88,
       "dayHigh": 88.51,
       "w52Low": 59.45,
       "w52High": 126.1,
-      "volume": 1000,
-      "marketTime": "2026-12-24T03:36:01.000Z",
+      "volume": 1179,
+      "marketTime": "2026-12-24T04:06:54.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -19564,47 +19578,47 @@
           "time": "2026-12-24",
           "open": 88.24,
           "high": 88.51,
-          "low": 88.02,
-          "close": 88.12
+          "low": 87.88,
+          "close": 87.89
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 17,
-        "bearish": 68
+        "flat": 16,
+        "bearish": 69
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 17,
-          "bearish": 68
+          "flat": 16,
+          "bearish": 69
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 17,
-        "bearishProb": 68,
+        "flatProb": 16,
+        "bearishProb": 69,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 68,
-        "secondaryText": "Flat: 17% | Bullish: 15%",
-        "driverLine": "Move -2.79% (-2.8σ), lower-range, 1W pos 2%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 69,
+        "secondaryText": "Flat: 16% | Bullish: 15%",
+        "driverLine": "Move -3.04% (-3.1σ), lower-range, 1W pos 0%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
         "patternLabel": "",
-        "weekSignal": -0.97,
-        "dirScore": -0.839
+        "weekSignal": -1,
+        "dirScore": -0.883
       },
       "support": [
-        88.02,
         86.39,
-        84.44
+        84.44,
+        83.74
       ],
       "resistance": [
-        88.22,
-        89.53,
-        90.41
+        88.09,
+        88.51,
+        89.53
       ],
       "vol": {
         "vix": 15.68,
@@ -19612,24 +19626,24 @@
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
         "move1d": 0.87,
-        "move1w": 1.95,
-        "bandLow": 87.25,
-        "bandHigh": 88.99,
-        "band2Low": 86.38,
-        "band2High": 89.86,
-        "bear": 86.92,
-        "base": 87.79,
-        "bull": 88.66,
+        "move1w": 1.94,
+        "bandLow": 87.02,
+        "bandHigh": 88.76,
+        "band2Low": 86.15,
+        "band2High": 89.63,
+        "bear": 86.68,
+        "base": 87.54,
+        "bull": 88.41,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.87",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$1.95",
-        "volBandStr": "$87.25 – $88.99",
-        "volBand2Str": "$86.38 – $89.86",
-        "bearStr": "$86.92",
-        "baseStr": "$87.79",
-        "bullStr": "$88.66",
-        "driftPct": -0.37
+        "vol1wSub": "±$1.94",
+        "volBandStr": "$87.02 – $88.76",
+        "volBand2Str": "$86.15 – $89.63",
+        "bearStr": "$86.68",
+        "baseStr": "$87.54",
+        "bullStr": "$88.41",
+        "driftPct": -0.39
       },
       "drivers": [
         {
@@ -19657,16 +19671,16 @@
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 81.09,
+      "price": 80.9,
       "prevClose": 81.29,
-      "change": -0.2,
-      "changePct": -0.25,
-      "dayLow": 81.01,
+      "change": -0.39,
+      "changePct": -0.48,
+      "dayLow": 80.88,
       "dayHigh": 81.43,
       "w52Low": 55.76,
       "w52High": 119.48,
-      "volume": 5592,
-      "marketTime": "2026-12-24T03:36:50.000Z",
+      "volume": 6430,
+      "marketTime": "2026-12-24T04:06:58.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -20127,37 +20141,37 @@
           "time": "2026-12-24",
           "open": 81.18,
           "high": 81.43,
-          "low": 81.01,
-          "close": 81.09
+          "low": 80.88,
+          "close": 80.9
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 23,
-        "flat": 37,
-        "bearish": 40
+        "bullish": 20,
+        "flat": 34,
+        "bearish": 46
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 23,
-          "flat": 37,
-          "bearish": 40
+          "bullish": 20,
+          "flat": 34,
+          "bearish": 46
         },
         "regimeType": "BEARISH",
-        "bullishProb": 23,
-        "flatProb": 37,
-        "bearishProb": 40,
+        "bullishProb": 20,
+        "flatProb": 34,
+        "bearishProb": 46,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 37% | Bullish: 23%",
-        "driverLine": "Move -0.25% (-0.3σ), lower-range, 1W pos 16%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 46,
+        "secondaryText": "Flat: 34% | Bullish: 20%",
+        "driverLine": "Move -0.48% (-0.5σ), lower-range, 1W pos 12%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
         "patternLabel": "",
-        "weekSignal": -0.69,
-        "dirScore": -0.249
+        "weekSignal": -0.77,
+        "dirScore": -0.35
       },
       "support": [
         80.8,
@@ -20165,9 +20179,9 @@
         78.59
       ],
       "resistance": [
-        81.18,
-        81.74,
-        82.15
+        81.07,
+        81.43,
+        82.05
       ],
       "vol": {
         "vix": 15.68,
@@ -20176,23 +20190,23 @@
         "vol1wPct": 2.21,
         "move1d": 0.8,
         "move1w": 1.79,
-        "bandLow": 80.29,
-        "bandHigh": 81.89,
-        "band2Low": 79.49,
-        "band2High": 82.69,
-        "bear": 80.2,
-        "base": 81,
-        "bull": 81.8,
+        "bandLow": 80.1,
+        "bandHigh": 81.7,
+        "band2Low": 79.3,
+        "band2High": 82.5,
+        "bear": 79.97,
+        "base": 80.77,
+        "bull": 81.57,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.80",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$1.79",
-        "volBandStr": "$80.29 – $81.89",
-        "volBand2Str": "$79.49 – $82.69",
-        "bearStr": "$80.20",
-        "baseStr": "$81.00",
-        "bullStr": "$81.80",
-        "driftPct": -0.11
+        "volBandStr": "$80.10 – $81.70",
+        "volBand2Str": "$79.30 – $82.50",
+        "bearStr": "$79.97",
+        "baseStr": "$80.77",
+        "bullStr": "$81.57",
+        "driftPct": -0.16
       },
       "drivers": [
         {
@@ -20220,16 +20234,16 @@
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 42.36,
+      "price": 42.34,
       "prevClose": 41.46,
-      "change": 0.89,
-      "changePct": 2.16,
+      "change": 0.88,
+      "changePct": 2.12,
       "dayLow": 41.85,
       "dayHigh": 42.66,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 5581,
-      "marketTime": "2026-12-24T03:36:02.000Z",
+      "volume": 5870,
+      "marketTime": "2026-12-24T04:06:55.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -20691,7 +20705,7 @@
           "open": 42.31,
           "high": 42.66,
           "low": 41.85,
-          "close": 42.35
+          "close": 42.34
         }
       ],
       "isIndex": false,
@@ -20715,15 +20729,15 @@
         "primaryLabel": "Bullish",
         "primaryProb": 59,
         "secondaryText": "Flat: 26% | Bearish: 15%",
-        "driverLine": "Move +2.16% (2.2σ), upper-range, 1W pos 81%, 3-Day Uptrend, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "driverLine": "Move +2.12% (2.1σ), mid-range, 1W pos 80%, 3-Day Uptrend, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
         "patternLabel": "3-Day Uptrend",
-        "weekSignal": 0.61,
-        "dirScore": 0.607
+        "weekSignal": 0.59,
+        "dirScore": 0.593
       },
       "support": [
-        42.29,
+        42.28,
         42.11,
         41.92
       ],
@@ -20739,23 +20753,23 @@
         "vol1wPct": 2.21,
         "move1d": 0.42,
         "move1w": 0.94,
-        "bandLow": 41.94,
-        "bandHigh": 42.78,
-        "band2Low": 41.52,
-        "band2High": 43.2,
-        "bear": 42.05,
-        "base": 42.47,
-        "bull": 42.9,
+        "bandLow": 41.92,
+        "bandHigh": 42.76,
+        "band2Low": 41.5,
+        "band2High": 43.18,
+        "bear": 42.03,
+        "base": 42.45,
+        "bull": 42.87,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.42",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$0.94",
-        "volBandStr": "$41.94 – $42.78",
-        "volBand2Str": "$41.52 – $43.20",
-        "bearStr": "$42.05",
-        "baseStr": "$42.47",
-        "bullStr": "$42.90",
-        "driftPct": 0.27
+        "volBandStr": "$41.92 – $42.76",
+        "volBand2Str": "$41.50 – $43.18",
+        "bearStr": "$42.03",
+        "baseStr": "$42.45",
+        "bullStr": "$42.87",
+        "driftPct": 0.26
       },
       "drivers": [
         {
@@ -20783,16 +20797,16 @@
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 3.153,
+      "price": 3.154,
       "prevClose": 3.543,
-      "change": -0.39,
-      "changePct": -11.01,
+      "change": -0.389,
+      "changePct": -10.98,
       "dayLow": 3.142,
       "dayHigh": 3.192,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 2943,
-      "marketTime": "2026-12-24T03:36:59.000Z",
+      "volume": 3252,
+      "marketTime": "2026-12-24T04:06:41.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -21254,7 +21268,7 @@
           "open": 3.181,
           "high": 3.192,
           "low": 3.142,
-          "close": 3.153
+          "close": 3.154
         }
       ],
       "isIndex": false,
@@ -21278,20 +21292,20 @@
         "primaryLabel": "Bearish",
         "primaryProb": 67,
         "secondaryText": "Flat: 18% | Bullish: 15%",
-        "driverLine": "Move -11.01% (-11.1σ), lower-range, 1W pos 2%, Lower Lows, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "driverLine": "Move -10.98% (-11.1σ), lower-range, 1W pos 3%, Lower Lows, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
         "patternLabel": "Lower Lows",
-        "weekSignal": -0.96,
-        "dirScore": -0.808
+        "weekSignal": -0.95,
+        "dirScore": -0.801
       },
       "support": [
         3.142,
-        3.106,
-        3.058
+        3.107,
+        3.059
       ],
       "resistance": [
-        3.162,
+        3.163,
         3.192,
         3.471
       ],
@@ -21302,22 +21316,22 @@
         "vol1wPct": 2.21,
         "move1d": 0.031,
         "move1w": 0.07,
-        "bandLow": 3.122,
-        "bandHigh": 3.184,
-        "band2Low": 3.091,
-        "band2High": 3.215,
-        "bear": 3.111,
-        "base": 3.142,
-        "bull": 3.173,
+        "bandLow": 3.123,
+        "bandHigh": 3.185,
+        "band2Low": 3.092,
+        "band2High": 3.216,
+        "bear": 3.112,
+        "base": 3.143,
+        "bull": 3.174,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.031",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$0.070",
-        "volBandStr": "$3.122 – $3.184",
-        "volBand2Str": "$3.091 – $3.215",
-        "bearStr": "$3.111",
-        "baseStr": "$3.142",
-        "bullStr": "$3.173",
+        "volBandStr": "$3.123 – $3.185",
+        "volBand2Str": "$3.092 – $3.216",
+        "bearStr": "$3.112",
+        "baseStr": "$3.143",
+        "bullStr": "$3.174",
         "driftPct": -0.36
       },
       "drivers": [
@@ -21349,13 +21363,13 @@
       "price": 5.51,
       "prevClose": 5.41,
       "change": 0.1,
-      "changePct": 1.87,
+      "changePct": 1.84,
       "dayLow": 5.47,
       "dayHigh": 5.52,
       "w52Low": 5.19,
       "w52High": 6.83,
-      "volume": 3651,
-      "marketTime": "2026-12-24T03:36:30.000Z",
+      "volume": 3923,
+      "marketTime": "2026-12-24T04:05:50.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -21841,12 +21855,12 @@
         "primaryLabel": "Bullish",
         "primaryProb": 60,
         "secondaryText": "Flat: 25% | Bearish: 15%",
-        "driverLine": "Move +1.87% (1.9σ), upper-range, 1W pos 94%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "driverLine": "Move +1.84% (1.9σ), upper-range, 1W pos 94%, macro +0.22, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.22,
         "newsSignal": -0.5,
         "patternLabel": "",
         "weekSignal": 0.88,
-        "dirScore": 0.629
+        "dirScore": 0.624
       },
       "support": [
         5.5,
@@ -21912,10 +21926,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 47025,
-        "changePct": -0.04,
-        "marketCap": 945882368678.2379,
-        "volume24h": 21835816621.64141,
+        "price": 47150,
+        "changePct": 0.33,
+        "marketCap": 948995032988.838,
+        "volume24h": 21685881381.083546,
         "candles": [
           {
             "time": "2026-09-25",
@@ -22545,75 +22559,75 @@
             "open": 47000.47,
             "high": 47196.93,
             "low": 46905.84,
-            "close": 47052.31
+            "close": 47172.99
           }
         ],
         "dayLow": 46905.84,
         "dayHigh": 47196.93,
         "w52Low": 40863.93,
         "w52High": 97860.6,
-        "marketTime": "2026-12-24T03:47:02.000Z",
+        "marketTime": "2026-12-24T04:16:57.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 25,
+          "bullish": 31,
           "flat": 42,
-          "bearish": 33
+          "bearish": 27
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 25,
+            "bullish": 31,
             "flat": 42,
-            "bearish": 33
+            "bearish": 27
           },
           "regimeType": "FLAT",
-          "bullishProb": 25,
+          "bullishProb": 31,
           "flatProb": 42,
-          "bearishProb": 33,
+          "bearishProb": 27,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
           "primaryProb": 42,
-          "secondaryText": "Bullish: 25% | Bearish: 33%",
-          "driverLine": "Move -0.04% (-0.0σ), mid-range, 1W pos 56%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "secondaryText": "Bullish: 31% | Bearish: 27%",
+          "driverLine": "Move +0.33% (0.1σ), upper-range, 1W pos 59%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.13,
-          "dirScore": -0.12
+          "weekSignal": 0.18,
+          "dirScore": 0.061
         },
         "support": [
-          46915.13,
-          46658.89,
-          46338.49
+          47091.92,
+          46805.16,
+          46344.53
         ],
         "resistance": [
-          47196.93,
-          47395.79,
-          47986.39
+          47245.13,
+          47986.39,
+          48234.84
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1353.77,
-          "move1w": 3581.74,
-          "bandLow": 45671.23,
-          "bandHigh": 48378.77,
-          "band2Low": 44317.46,
-          "band2High": 49732.54,
-          "bear": 45599.65,
-          "base": 46951.87,
-          "bull": 48304.08,
+          "move1d": 1357.37,
+          "move1w": 3591.26,
+          "bandLow": 45792.63,
+          "bandHigh": 48507.37,
+          "band2Low": 44435.26,
+          "band2High": 49864.74,
+          "bear": 45828.28,
+          "base": 47187.27,
+          "bull": 48546.27,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,353.77",
+          "vol1dSub": "±$1,357.37",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,581.74",
-          "volBandStr": "$45,671.23 – $48,378.77",
-          "volBand2Str": "$44,317.46 – $49,732.54",
-          "bearStr": "$45,599.65",
-          "baseStr": "$46,951.87",
-          "bullStr": "$48,304.08",
-          "driftPct": -0.16
+          "vol1wSub": "±$3,591.26",
+          "volBandStr": "$45,792.63 – $48,507.37",
+          "volBand2Str": "$44,435.26 – $49,864.74",
+          "bearStr": "$45,828.28",
+          "baseStr": "$47,187.27",
+          "bullStr": "$48,546.27",
+          "driftPct": 0.08
         },
         "drivers": [
           {
@@ -22641,10 +22655,10 @@
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1525.61,
-        "changePct": 0.66,
-        "marketCap": 186615119820.6933,
-        "volume24h": 8131235136.558127,
+        "price": 1528.26,
+        "changePct": 0.87,
+        "marketCap": 186955797768.06067,
+        "volume24h": 8020100214.909904,
         "candles": [
           {
             "time": "2026-09-25",
@@ -23274,40 +23288,40 @@
             "open": 1524.1,
             "high": 1534.19,
             "low": 1520.57,
-            "close": 1526.26
+            "close": 1529.34
           }
         ],
         "dayLow": 1520.57,
         "dayHigh": 1534.19,
         "w52Low": 1245.52,
         "w52High": 3397.9,
-        "marketTime": "2026-12-24T03:46:58.000Z",
+        "marketTime": "2026-12-24T04:17:02.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 44,
-          "bearish": 28
+          "bullish": 32,
+          "flat": 42,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 28,
-            "flat": 44,
-            "bearish": 28
+            "bullish": 32,
+            "flat": 42,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 28,
-          "flatProb": 44,
-          "bearishProb": 28,
+          "bullishProb": 32,
+          "flatProb": 42,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 44,
-          "secondaryText": "Bullish: 28% | Bearish: 28%",
-          "driverLine": "Move +0.66% (0.2σ), lower-range, 1W pos 74%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 32% | Bearish: 26%",
+          "driverLine": "Move +0.87% (0.3σ), mid-range, 1W pos 75%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.47,
-          "dirScore": -0.003
+          "weekSignal": 0.49,
+          "dirScore": 0.093
         },
         "support": [
           1520.57,
@@ -23324,25 +23338,25 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 43.92,
-          "move1w": 116.2,
-          "bandLow": 1481.69,
-          "bandHigh": 1569.53,
-          "band2Low": 1437.77,
-          "band2High": 1613.45,
-          "bear": 1481.61,
-          "base": 1525.55,
-          "bull": 1569.49,
+          "move1d": 44,
+          "move1w": 116.4,
+          "bandLow": 1484.26,
+          "bandHigh": 1572.26,
+          "band2Low": 1440.27,
+          "band2High": 1616.25,
+          "bear": 1486.04,
+          "base": 1530.1,
+          "bull": 1574.17,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$43.92",
+          "vol1dSub": "±$44.00",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$116.20",
-          "volBandStr": "$1,481.69 – $1,569.53",
-          "volBand2Str": "$1,437.77 – $1,613.45",
-          "bearStr": "$1,481.61",
-          "baseStr": "$1,525.55",
-          "bullStr": "$1,569.49",
-          "driftPct": 0
+          "vol1wSub": "±$116.40",
+          "volBandStr": "$1,484.26 – $1,572.26",
+          "volBand2Str": "$1,440.27 – $1,616.25",
+          "bearStr": "$1,486.04",
+          "baseStr": "$1,530.10",
+          "bullStr": "$1,574.17",
+          "driftPct": 0.12
         },
         "drivers": [
           {
@@ -23370,10 +23384,10 @@
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 58.91,
-        "changePct": 0.94,
-        "marketCap": 35140898689.788605,
-        "volume24h": 2812365005.5763626,
+        "price": 59.06,
+        "changePct": 1.13,
+        "marketCap": 35229380234.39568,
+        "volume24h": 2771185580.1007757,
         "candles": [
           {
             "time": "2026-09-25",
@@ -24003,48 +24017,48 @@
             "open": 59.15,
             "high": 59.21,
             "low": 58.81,
-            "close": 58.99
+            "close": 59.13
           }
         ],
         "dayLow": 58.81,
         "dayHigh": 59.21,
         "w52Low": 53,
         "w52High": 148.22,
-        "marketTime": "2026-12-24T03:46:55.000Z",
+        "marketTime": "2026-12-24T04:16:57.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 43,
-          "bearish": 30
+          "bullish": 32,
+          "flat": 42,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 27,
-            "flat": 43,
-            "bearish": 30
+            "bullish": 32,
+            "flat": 42,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 27,
-          "flatProb": 43,
-          "bearishProb": 30,
+          "bullishProb": 32,
+          "flatProb": 42,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 27% | Bearish: 30%",
-          "driverLine": "Move +0.94% (0.3σ), lower-range, 1W pos 61%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 32% | Bearish: 26%",
+          "driverLine": "Move +1.13% (0.4σ), upper-range, 1W pos 63%, Doji, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
-          "patternLabel": "",
-          "weekSignal": 0.21,
-          "dirScore": -0.049
+          "patternLabel": "Doji",
+          "weekSignal": 0.25,
+          "dirScore": 0.097
         },
         "support": [
-          58.81,
-          58.49,
-          58.1
+          58.9,
+          58.64,
+          58.11
         ],
         "resistance": [
-          59,
+          59.21,
           59.45,
           60.58
         ],
@@ -24054,24 +24068,24 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 1.7,
-          "move1w": 4.49,
-          "bandLow": 57.21,
-          "bandHigh": 60.61,
-          "band2Low": 55.52,
-          "band2High": 62.3,
-          "bear": 57.18,
-          "base": 58.87,
-          "bull": 60.57,
+          "move1w": 4.5,
+          "bandLow": 57.36,
+          "bandHigh": 60.76,
+          "band2Low": 55.66,
+          "band2High": 62.46,
+          "bear": 57.43,
+          "base": 59.13,
+          "bull": 60.84,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$1.70",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$4.49",
-          "volBandStr": "$57.21 – $60.61",
-          "volBand2Str": "$55.52 – $62.30",
-          "bearStr": "$57.18",
-          "baseStr": "$58.87",
-          "bullStr": "$60.57",
-          "driftPct": -0.06
+          "vol1wSub": "±$4.50",
+          "volBandStr": "$57.36 – $60.76",
+          "volBand2Str": "$55.66 – $62.46",
+          "bearStr": "$57.43",
+          "baseStr": "$59.13",
+          "bullStr": "$60.84",
+          "driftPct": 0.13
         },
         "drivers": [
           {
@@ -24099,10 +24113,10 @@
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 452.28,
-        "changePct": 0.93,
-        "marketCap": 59483115863.63988,
-        "volume24h": 364857012.1014835,
+        "price": 453.08,
+        "changePct": 1.05,
+        "marketCap": 59596542644.22438,
+        "volume24h": 360508587.7088699,
         "candles": [
           {
             "time": "2026-09-25",
@@ -24732,48 +24746,48 @@
             "open": 453.5,
             "high": 454.2,
             "low": 451.9,
-            "close": 452.52
+            "close": 453.31
           }
         ],
         "dayLow": 451.9,
         "dayHigh": 454.2,
         "w52Low": 407.59,
         "w52High": 954.86,
-        "marketTime": "2026-12-24T03:46:32.000Z",
+        "marketTime": "2026-12-24T04:16:19.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 42,
-          "bearish": 32
+          "bullish": 30,
+          "flat": 43,
+          "bearish": 27
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 26,
-            "flat": 42,
-            "bearish": 32
+            "bullish": 30,
+            "flat": 43,
+            "bearish": 27
           },
           "regimeType": "FLAT",
-          "bullishProb": 26,
-          "flatProb": 42,
-          "bearishProb": 32,
+          "bullishProb": 30,
+          "flatProb": 43,
+          "bearishProb": 27,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 26% | Bearish: 32%",
-          "driverLine": "Move +0.93% (0.3σ), lower-range, 1W pos 58%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "primaryProb": 43,
+          "secondaryText": "Bullish: 30% | Bearish: 27%",
+          "driverLine": "Move +1.05% (0.4σ), mid-range, 1W pos 60%, Doji, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
-          "patternLabel": "",
-          "weekSignal": 0.16,
-          "dirScore": -0.081
+          "patternLabel": "Doji",
+          "weekSignal": 0.2,
+          "dirScore": 0.05
         },
         "support": [
+          451.9,
           448.08,
-          446.07,
-          444.2
+          446.07
         ],
         "resistance": [
-          452.87,
+          454.2,
           456.7,
           463.83
         ],
@@ -24782,25 +24796,25 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 13.02,
-          "move1w": 34.45,
-          "bandLow": 439.26,
-          "bandHigh": 465.3,
-          "band2Low": 426.24,
-          "band2High": 478.32,
-          "bear": 438.79,
-          "base": 451.81,
-          "bull": 464.82,
+          "move1d": 13.04,
+          "move1w": 34.51,
+          "bandLow": 440.04,
+          "bandHigh": 466.12,
+          "band2Low": 426.99,
+          "band2High": 479.17,
+          "bear": 440.32,
+          "base": 453.37,
+          "bull": 466.43,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$13.02",
+          "vol1dSub": "±$13.04",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$34.45",
-          "volBandStr": "$439.26 – $465.30",
-          "volBand2Str": "$426.24 – $478.32",
-          "bearStr": "$438.79",
-          "baseStr": "$451.81",
-          "bullStr": "$464.82",
-          "driftPct": -0.1
+          "vol1wSub": "±$34.51",
+          "volBandStr": "$440.04 – $466.12",
+          "volBand2Str": "$426.99 – $479.17",
+          "bearStr": "$440.32",
+          "baseStr": "$453.37",
+          "bullStr": "$466.43",
+          "driftPct": 0.06
         },
         "drivers": [
           {
@@ -24828,10 +24842,10 @@
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7767,
-        "changePct": 1.94,
-        "marketCap": 49503989934.91013,
-        "volume24h": 1206194035.3323917,
+        "price": 0.7797,
+        "changePct": 2.21,
+        "marketCap": 49732230256.389435,
+        "volume24h": 1167427964.8773167,
         "candles": [
           {
             "time": "2026-09-25",
@@ -25459,52 +25473,52 @@
           {
             "time": "2026-12-24",
             "open": 0.7746,
-            "high": 0.7765,
+            "high": 0.7795,
             "low": 0.7717,
-            "close": 0.7785
+            "close": 0.78
           }
         ],
         "dayLow": 0.7717,
-        "dayHigh": 0.7785,
+        "dayHigh": 0.78,
         "w52Low": 0.6843,
         "w52High": 2.4103,
-        "marketTime": "2026-12-24T03:46:56.000Z",
-        "regimeType": "FLAT",
+        "marketTime": "2026-12-24T04:17:00.000Z",
+        "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 37,
-          "flat": 40,
-          "bearish": 23
+          "bullish": 43,
+          "flat": 36,
+          "bearish": 21
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 37,
-            "flat": 40,
-            "bearish": 23
+            "bullish": 43,
+            "flat": 36,
+            "bearish": 21
           },
-          "regimeType": "FLAT",
-          "bullishProb": 37,
-          "flatProb": 40,
-          "bearishProb": 23,
-          "primaryRegime": "FLAT",
-          "primaryLabel": "Flat",
-          "primaryProb": 40,
-          "secondaryText": "Bullish: 37% | Bearish: 23%",
-          "driverLine": "Move +1.94% (0.7σ), upper-range, 1W pos 66%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "regimeType": "BULLISH",
+          "bullishProb": 43,
+          "flatProb": 36,
+          "bearishProb": 21,
+          "primaryRegime": "BULLISH",
+          "primaryLabel": "Bullish",
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bearish: 21%",
+          "driverLine": "Move +2.21% (0.8σ), upper-range, 1W pos 70%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.32,
-          "dirScore": 0.204
+          "weekSignal": 0.4,
+          "dirScore": 0.324
         },
         "support": [
-          0.7756,
-          0.7717,
-          0.7645
+          0.7772,
+          0.7736,
+          0.77
         ],
         "resistance": [
-          0.7777,
           0.7845,
-          0.7901
+          0.7901,
+          0.7964
         ],
         "vol": {
           "vix": 55,
@@ -25512,24 +25526,24 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 0.0224,
-          "move1w": 0.0592,
-          "bandLow": 0.7543,
-          "bandHigh": 0.7991,
-          "band2Low": 0.732,
-          "band2High": 0.8214,
-          "bear": 0.7563,
-          "base": 0.7788,
-          "bull": 0.8012,
+          "move1w": 0.0594,
+          "bandLow": 0.7573,
+          "bandHigh": 0.8021,
+          "band2Low": 0.7348,
+          "band2High": 0.8246,
+          "bear": 0.7604,
+          "base": 0.783,
+          "bull": 0.8055,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0224",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0592",
-          "volBandStr": "$0.7543 – $0.7991",
-          "volBand2Str": "$0.7320 – $0.8214",
-          "bearStr": "$0.7563",
-          "baseStr": "$0.7788",
-          "bullStr": "$0.8012",
-          "driftPct": 0.26
+          "vol1wSub": "±$0.0594",
+          "volBandStr": "$0.7573 – $0.8021",
+          "volBand2Str": "$0.7348 – $0.8246",
+          "bearStr": "$0.7604",
+          "baseStr": "$0.7830",
+          "bullStr": "$0.8055",
+          "driftPct": 0.42
         },
         "drivers": [
           {
@@ -25557,10 +25571,10 @@
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0498,
-        "changePct": 0.92,
-        "marketCap": 7822493355.628067,
-        "volume24h": 355994299.8657243,
+        "price": 0.05,
+        "changePct": 1.4,
+        "marketCap": 7865837818.352772,
+        "volume24h": 355145471.87544686,
         "candles": [
           {
             "time": "2026-09-25",
@@ -26188,52 +26202,52 @@
           {
             "time": "2026-12-24",
             "open": 0.0497,
-            "high": 0.0499,
+            "high": 0.05,
             "low": 0.0494,
-            "close": 0.0498
+            "close": 0.05
           }
         ],
         "dayLow": 0.0494,
-        "dayHigh": 0.0499,
+        "dayHigh": 0.05,
         "w52Low": 0.0418,
         "w52High": 0.1561,
-        "marketTime": "2026-12-24T03:46:58.000Z",
-        "regimeType": "FLAT",
+        "marketTime": "2026-12-24T04:17:00.000Z",
+        "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 34,
-          "flat": 41,
-          "bearish": 25
+          "bullish": 40,
+          "flat": 38,
+          "bearish": 22
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 34,
-            "flat": 41,
-            "bearish": 25
+            "bullish": 40,
+            "flat": 38,
+            "bearish": 22
           },
-          "regimeType": "FLAT",
-          "bullishProb": 34,
-          "flatProb": 41,
-          "bearishProb": 25,
-          "primaryRegime": "FLAT",
-          "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 34% | Bearish: 25%",
-          "driverLine": "Move +0.92% (0.3σ), upper-range, 1W pos 71%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "regimeType": "BULLISH",
+          "bullishProb": 40,
+          "flatProb": 38,
+          "bearishProb": 22,
+          "primaryRegime": "BULLISH",
+          "primaryLabel": "Bullish",
+          "primaryProb": 40,
+          "secondaryText": "Flat: 38% | Bearish: 22%",
+          "driverLine": "Move +1.40% (0.5σ), upper-range, 1W pos 74%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.42,
-          "dirScore": 0.132
+          "weekSignal": 0.47,
+          "dirScore": 0.262
         },
         "support": [
-          0.0497,
+          0.0498,
           0.0494,
           0.0485
         ],
         "resistance": [
-          0.0499,
           0.0505,
-          0.0507
+          0.0509,
+          0.0522
         ],
         "vol": {
           "vix": 55,
@@ -26242,23 +26256,23 @@
           "vol1wPct": 7.62,
           "move1d": 0.0014,
           "move1w": 0.0038,
-          "bandLow": 0.0484,
-          "bandHigh": 0.0512,
-          "band2Low": 0.0469,
-          "band2High": 0.0527,
-          "bear": 0.0484,
-          "base": 0.0499,
-          "bull": 0.0513,
+          "bandLow": 0.0486,
+          "bandHigh": 0.0514,
+          "band2Low": 0.0471,
+          "band2High": 0.0529,
+          "bear": 0.0487,
+          "base": 0.0502,
+          "bull": 0.0516,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0014",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0038",
-          "volBandStr": "$0.0484 – $0.0512",
-          "volBand2Str": "$0.0469 – $0.0527",
-          "bearStr": "$0.0484",
-          "baseStr": "$0.0499",
-          "bullStr": "$0.0513",
-          "driftPct": 0.17
+          "volBandStr": "$0.0486 – $0.0514",
+          "volBand2Str": "$0.0471 – $0.0529",
+          "bearStr": "$0.0487",
+          "baseStr": "$0.0502",
+          "bullStr": "$0.0516",
+          "driftPct": 0.34
         },
         "drivers": [
           {
@@ -26286,10 +26300,10 @@
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1274,
-        "changePct": 1.48,
-        "marketCap": 4789882395.5061655,
-        "volume24h": 218322886.35929054,
+        "price": 0.1275,
+        "changePct": 1.41,
+        "marketCap": 4794703382.47908,
+        "volume24h": 214639529.6100942,
         "candles": [
           {
             "time": "2026-09-25",
@@ -26919,45 +26933,45 @@
             "open": 0.1273,
             "high": 0.1278,
             "low": 0.1268,
-            "close": 0.1274
+            "close": 0.1275
           }
         ],
         "dayLow": 0.1268,
         "dayHigh": 0.1278,
         "w52Low": 0.1137,
         "w52High": 0.4357,
-        "marketTime": "2026-12-24T03:47:00.000Z",
+        "marketTime": "2026-12-24T04:16:58.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 43,
-          "bearish": 27
+          "bullish": 32,
+          "flat": 42,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 30,
-            "flat": 43,
-            "bearish": 27
+            "bullish": 32,
+            "flat": 42,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 30,
-          "flatProb": 43,
-          "bearishProb": 27,
+          "bullishProb": 32,
+          "flatProb": 42,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 30% | Bearish: 27%",
-          "driverLine": "Move +1.48% (0.5σ), mid-range, 1W pos 46%, Doji, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 32% | Bearish: 26%",
+          "driverLine": "Move +1.41% (0.5σ), upper-range, 1W pos 47%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
-          "patternLabel": "Doji",
-          "weekSignal": -0.08,
-          "dirScore": 0.055
+          "patternLabel": "",
+          "weekSignal": -0.06,
+          "dirScore": 0.096
         },
         "support": [
+          0.1274,
           0.1268,
-          0.1261,
-          0.125
+          0.1261
         ],
         "resistance": [
           0.1278,
@@ -26971,23 +26985,23 @@
           "vol1wPct": 7.62,
           "move1d": 0.0037,
           "move1w": 0.0097,
-          "bandLow": 0.1237,
-          "bandHigh": 0.1311,
-          "band2Low": 0.1201,
-          "band2High": 0.1347,
-          "bear": 0.1238,
-          "base": 0.1275,
-          "bull": 0.1312,
+          "bandLow": 0.1238,
+          "bandHigh": 0.1312,
+          "band2Low": 0.1202,
+          "band2High": 0.1348,
+          "bear": 0.124,
+          "base": 0.1277,
+          "bull": 0.1313,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0037",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0097",
-          "volBandStr": "$0.1237 – $0.1311",
-          "volBand2Str": "$0.1201 – $0.1347",
-          "bearStr": "$0.1238",
-          "baseStr": "$0.1275",
-          "bullStr": "$0.1312",
-          "driftPct": 0.07
+          "volBandStr": "$0.1238 – $0.1312",
+          "volBand2Str": "$0.1202 – $0.1348",
+          "bearStr": "$0.1240",
+          "baseStr": "$0.1277",
+          "bullStr": "$0.1313",
+          "driftPct": 0.12
         },
         "drivers": [
           {
@@ -27016,9 +27030,9 @@
         "id": "chainlink",
         "symbol": "LINK-USD",
         "price": 7.73,
-        "changePct": 1.27,
-        "marketCap": 6016687720.045945,
-        "volume24h": 121199728.09899803,
+        "changePct": 1.13,
+        "marketCap": 6018578872.860656,
+        "volume24h": 119110585.09548101,
         "candles": [
           {
             "time": "2026-09-25",
@@ -27655,7 +27669,7 @@
         "dayHigh": 7.79,
         "w52Low": 6.71,
         "w52High": 15.74,
-        "marketTime": "2026-12-24T03:46:56.000Z",
+        "marketTime": "2026-12-24T04:16:51.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
           "bullish": 30,
@@ -27676,12 +27690,12 @@
           "primaryLabel": "Flat",
           "primaryProb": 43,
           "secondaryText": "Bullish: 30% | Bearish: 27%",
-          "driverLine": "Move +1.27% (0.4σ), lower-range, 1W pos 70%, macro -0.11, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.11,
+          "driverLine": "Move +1.13% (0.4σ), lower-range, 1W pos 70%, macro -0.05, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.05,
           "newsSignal": 0,
           "patternLabel": "",
           "weekSignal": 0.4,
-          "dirScore": 0.039
+          "dirScore": 0.043
         },
         "support": [
           7.7,
@@ -27704,19 +27718,19 @@
           "bandHigh": 7.9525,
           "band2Low": 7.2849,
           "band2High": 8.1751,
-          "bear": 7.5112,
-          "base": 7.7339,
-          "bull": 7.9566,
+          "bear": 7.5116,
+          "base": 7.7343,
+          "bull": 7.9571,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.2225",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.5888",
           "volBandStr": "$7.5075 – $7.9525",
           "volBand2Str": "$7.2849 – $8.1751",
-          "bearStr": "$7.5112",
-          "baseStr": "$7.7339",
-          "bullStr": "$7.9566",
-          "driftPct": 0.05
+          "bearStr": "$7.5116",
+          "baseStr": "$7.7343",
+          "bullStr": "$7.9571",
+          "driftPct": 0.06
         },
         "drivers": [
           {
@@ -27748,9 +27762,9 @@
       "timestamp": "2026-12-24T00:00:00.000Z"
     },
     "global": {
-      "totalMarketCapUsd": 1760120465823,
-      "mcapChangePct": -3.19,
-      "btcDominance": 53.7
+      "totalMarketCapUsd": 1761784894142,
+      "mcapChangePct": -2.46,
+      "btcDominance": 53.8
     }
   },
   "cues": {
@@ -27760,43 +27774,43 @@
       "yield2y": 4.82,
       "yield2yChangePct": 0,
       "dxy": 106.24,
-      "dxyChangePct": -0.13,
-      "brent": 88.12,
-      "brentChangePct": -2.79,
-      "gold": 3649.5,
-      "goldChangePct": 0.85,
-      "futuresDelta": 0.1
+      "dxyChangePct": -0.12,
+      "brent": 87.89,
+      "brentChangePct": -3.04,
+      "gold": 3648.1,
+      "goldChangePct": 0.82,
+      "futuresDelta": 0.14
     },
     "india": {
-      "giftNifty": 25455.8,
-      "giftNiftyChangePct": -0.28,
-      "usdInr": 92.73,
-      "usdInrChangePct": -0.02,
-      "brent": 88.12,
-      "brentChangePct": -2.79,
+      "giftNifty": 25394.95,
+      "giftNiftyChangePct": -0.51,
+      "usdInr": 92.78,
+      "usdInrChangePct": 0.03,
+      "brent": 87.89,
+      "brentChangePct": -3.04,
       "usSpyClose": 734.44,
       "usSpyChangePct": 0.79,
       "tnx10y": 5.03,
       "tnxChangePct": 0.36,
       "dxy": 106.24,
-      "dxyChangePct": -0.13,
-      "gold": 3649.5,
-      "goldChangePct": 0.85
+      "dxyChangePct": -0.12,
+      "gold": 3648.1,
+      "goldChangePct": 0.82
     },
     "crypto": {
-      "usdInr": 92.73,
-      "btcInr": 4360628,
-      "btcChangePct": -0.04,
-      "totalMarketCapUsd": 1760120465823,
-      "mcapChangePct": -3.19,
-      "btcDominance": 53.7,
+      "usdInr": 92.78,
+      "btcInr": 4374577,
+      "btcChangePct": 0.33,
+      "totalMarketCapUsd": 1761784894142,
+      "mcapChangePct": -2.46,
+      "btcDominance": 53.8,
       "dxy": 106.24,
-      "dxyChangePct": -0.13,
+      "dxyChangePct": -0.12,
       "tnx10y": 5.03,
       "tnxChangePct": 0.36,
       "qqq": 677.26,
       "qqqChangePct": 1.21,
-      "futuresDelta": 0.1,
+      "futuresDelta": 0.14,
       "fearGreed": {
         "value": 13,
         "classification": "Extreme Fear",
@@ -27805,12 +27819,12 @@
     },
     "commodities": {
       "dxy": 106.24,
-      "dxyChangePct": -0.13,
-      "futuresDelta": 0.1,
+      "dxyChangePct": -0.12,
+      "futuresDelta": 0.14,
       "vix": 15.68,
       "vixChangePct": -9.63,
       "eurUsd": 1.07,
-      "eurUsdChangePct": -0.11,
+      "eurUsdChangePct": -0.08,
       "hyg": 76.2,
       "hygChangePct": 0.11,
       "usSpyClose": 734.44,
@@ -27823,7 +27837,7 @@
         "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
         "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday.",
         "link": "https://www.livemint.com/market/stock-market-news/indian-shares-may-open-lower-as-us-inflation-data-reinforces-fed-rate-hike-bets-11798080552518.html",
-        "time": "56m ago"
+        "time": "1h ago"
       },
       {
         "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
@@ -27835,19 +27849,19 @@
         "title": "Bosch among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
         "summary": "127 NSE 500 stocks gained over 20% in 2026, with earnings growth driving outperformance. What does this mean for investors as Emkay sees Nifty at 29,500 in 2027?",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/bosch-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/slideshow/136984236.cms",
-        "time": "15h ago"
+        "time": "16h ago"
       },
       {
         "title": "Sebi approves removal of additional disclosure framework for FPIs. Here the key changes investors should know",
         "summary": "Sebi has approved scrapping additional disclosure requirements for FPIs and eased SME IPO norms, while introducing changes to market infrastructure institutions, AIF...",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms",
-        "time": "12h ago"
+        "time": "13h ago"
       },
       {
         "title": "India retains top rank among EM peers as rupee, equities recover in November",
         "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong...",
         "link": "https://www.livemint.com/market/india-retains-top-rank-among-em-peers-as-rupee-equities-recover-in-november-11798016147530.html",
-        "time": "3h ago"
+        "time": "4h ago"
       }
     ],
     "crypto": [
@@ -27855,13 +27869,13 @@
         "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
         "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December.",
         "link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "10h ago"
+        "time": "11h ago"
       },
       {
         "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
         "summary": "Tether froze more than $3.7 billion in illicit assets this year.",
         "link": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "54m ago"
+        "time": "1h ago"
       },
       {
         "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -27873,13 +27887,13 @@
         "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
         "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year.",
         "link": "https://www.theblock.co/news/business/2026-12-23-cz-to-crypto-mom-10-standout-interviews-from-the-block-2026-456017",
-        "time": "4h ago"
+        "time": "5h ago"
       },
       {
         "title": "Bitcoin’s Attention Vacuum",
         "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion...",
         "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563",
-        "time": "10h ago"
+        "time": "11h ago"
       }
     ],
     "commodities": [
@@ -27925,7 +27939,7 @@
         "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
         "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
         "link": "https://www.marketwatch.com/story/ai-is-getting-smarter-than-people-sam-altman-warns-as-he-pitches-new-federal-guardrails-7d327936?mod=mw_rss_topstories",
-        "time": "55m ago"
+        "time": "1h ago"
       },
       {
         "title": "Why TV prices are beating inflation",
@@ -27937,7 +27951,7 @@
         "title": "Anthropic's internal AI agents could cheat safety controls, report says",
         "summary": "Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.",
         "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
-        "time": "15h ago"
+        "time": "16h ago"
       },
       {
         "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
@@ -27950,16 +27964,16 @@
   "forex": {
     "base": "USD",
     "source": "Yahoo Finance (live)",
-    "updatedUtc": "Thu, 24 Dec 2026 03:47:03 GMT",
+    "updatedUtc": "Thu, 24 Dec 2026 04:17:02 GMT",
     "rates": {
-      "INR": 92.7275,
-      "EUR": 0.9356,
-      "GBP": 0.7829,
-      "JPY": 161.77,
+      "INR": 92.78,
+      "EUR": 0.9354,
+      "GBP": 0.7828,
+      "JPY": 161.777,
       "AED": 3.6726,
-      "CHF": 0.8641,
-      "CAD": 1.4355,
-      "AUD": 1.5344
+      "CHF": 0.8638,
+      "CAD": 1.4353,
+      "AUD": 1.5333
     }
   },
   "astro": {
@@ -27968,7 +27982,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:03.968Z",
+        "fetchedAt": "2026-12-24T04:17:04.065Z",
         "luckyNumber": 4,
         "luckyColor": "Crimson",
         "overall": "Today, you may get to share your ideas and opinions with like-minded people. Ganesha says you may finally have a heart-to-heart chat with your beloved, and express your deep commitment. You may even talk of your long cherished dreams.",
@@ -27981,7 +27995,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:03.965Z",
+        "fetchedAt": "2026-12-24T04:17:04.069Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "For you, it’s creativity today and logic tomorrow, even where work is concerned. You seem determined to succeed, but Ganesha says this requires steadiness and dedication to work. You may want to spend a quiet evening with your spouse, or your book.",
@@ -27996,7 +28010,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.021Z",
+        "fetchedAt": "2026-12-24T04:17:04.087Z",
         "luckyNumber": 5,
         "luckyColor": "Cream",
         "overall": "Logic may be your forte today, but in the game of life, sometimes the heart wins and sometimes the head. Your analytical skills will help you understand things better, in turn, making you wiser. You may feel an urge to spend on music cassettes, CDs and electronic gadgets.",
@@ -28009,7 +28023,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.025Z",
+        "fetchedAt": "2026-12-24T04:17:04.090Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha predicts that you will work extremely hard to meet your targets today. The dividends may not be what you anticipated, but do not let that bog you down. There will be no cause for anxiety or trouble today, says Ganesha. Partnership matters may end up in a cat and mouse chase.",
@@ -28024,7 +28038,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.041Z",
+        "fetchedAt": "2026-12-24T04:17:04.135Z",
         "luckyNumber": 6,
         "luckyColor": "Yellow",
         "overall": "Your highly competitive nature will push you to perform better and better. You don’t even know what being second best means. Getting in touch with like-minded people will only make your resolve stronger. Your desire to be the best will make you take interest in everything that can help you improve. You may even study new subjects. Your efforts will bear fruits, says Ganesha.",
@@ -28037,7 +28051,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.037Z",
+        "fetchedAt": "2026-12-24T04:17:04.131Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "It will be more or less a hassle-free day, predicts Ganesha. Some of your personal belongings are very dear to you. But you need not be too possessive about them, especially when you have no options but to share them with others. Your ability to keep the mood light during the most morbid of situations will be tested today.",
@@ -28052,7 +28066,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.061Z",
+        "fetchedAt": "2026-12-24T04:17:04.165Z",
         "luckyNumber": 7,
         "luckyColor": "Silver",
         "overall": "Lack of support from family members will disable your efforts. Children also disappoint you. Discord or difference of opinion in family is indicated. Beware of neighbours. Yet, says Ganesha, face circumstances with a smile.",
@@ -28065,7 +28079,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.065Z",
+        "fetchedAt": "2026-12-24T04:17:04.162Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "There is a sound prospect that you will work hard to improve the welfare of your children, portends Ganesha. In the afternoon, you may hear good news about their academic success. In the evening, meditation and prayer will take much of your time, hopes Ganesha.",
@@ -28080,7 +28094,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.080Z",
+        "fetchedAt": "2026-12-24T04:17:04.179Z",
         "luckyNumber": 8,
         "luckyColor": "Light Bright Yellow",
         "overall": "Motivating people through your own actions is one way; the other is to let your words do the talking. Both are equally effective, says Ganesha. With a bit of help from the stars, today, it is your words that shall hold more weight than your actions, as you make optimum use of your presentation skills. It seems like a good idea to keep an open mind and learn new things that will go a long way in improving your communication skills. So, reconsider taking another look at the latest that technology has to offer to you. Remember, good communicators make better managers at any given opportunity.",
@@ -28093,7 +28107,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.076Z",
+        "fetchedAt": "2026-12-24T04:17:04.183Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Humanity is something that is missing a lot these days, and you believe it to be your duty to ensure that you reach out to everyone around you, says Ganesha. But don’t expect anything as revolutionary and emphatic in your personal life. At work, you may expect smooth sailing of sorts towards the latter part of the day, says Ganesha.",
@@ -28108,7 +28122,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.101Z",
+        "fetchedAt": "2026-12-24T04:17:04.200Z",
         "luckyNumber": 3,
         "luckyColor": "Light Brown",
         "overall": "It is quite possible that you will love financial challenges that are thrown at you, as they whet your appetite for success. You will come up with innovative ideas and improved methods of problem-solving. Ganesha assures you that your current business ideas will work wonders.",
@@ -28121,7 +28135,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.095Z",
+        "fetchedAt": "2026-12-24T04:17:04.193Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Sunshine time today, says Ganesha. The spotlight is on you, and it’ll be one of those excellent days. Difference of opinions might crop up at work, but stroll over them, says Ganesha. Late in the day, candles and dinner will make you feel blessed. You’ll make quite an impression today.",
@@ -28136,7 +28150,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.115Z",
+        "fetchedAt": "2026-12-24T04:17:04.215Z",
         "luckyNumber": 6,
         "luckyColor": "Light Baby Pink",
         "overall": "Ganesha says the inner artist in you will come to the surface today and you will showcase your imagination powers too. You will be able to focus on topics of interest today. Those of you in the field of interest will find themselves moving ahead. There may be signing of beneficial legal deals today for you. Ganesha says today is going to be a very good and successful day for you.",
@@ -28149,7 +28163,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.112Z",
+        "fetchedAt": "2026-12-24T04:17:04.212Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Some private possessions are close to your heart, and you may want to keep them that way, says Ganesha. Let your mind walk the hidden alleyways of mysticism in the afternoon as you seek peace of mind. Also, do not discount a trip to a sacred place, says Ganesha.",
@@ -28164,7 +28178,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.135Z",
+        "fetchedAt": "2026-12-24T04:17:04.233Z",
         "luckyNumber": 7,
         "luckyColor": "Deep Wine Red",
         "overall": "You will live the day in two dominant shades, feels Ganesha. One part of your day will be tinted in nostalgia and thinking, while the other will be spent in making up for the time you lost while star gazing and ignoring your work. Do not let the ghosts of your past haunt you because some things are best left behind while making a new beginning, says Ganesha.",
@@ -28177,7 +28191,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.128Z",
+        "fetchedAt": "2026-12-24T04:17:04.226Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Health issues are on top of the list today. Spend more time working out those muscles than working, says Ganesha. Those in marketing and advertising shall have a golden day today. The correct dose of marketing mix will help reap maximum profits.",
@@ -28192,7 +28206,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.150Z",
+        "fetchedAt": "2026-12-24T04:17:04.242Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Indigo",
         "overall": "Suddenly, you discover that you are fully dedicated to your family. Kith and kins form the crux of your life, says Ganesha. Showing your love and affection to your kids will give you a feeling of satisfaction. Spend some quality time with your partner!.",
@@ -28205,7 +28219,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.147Z",
+        "fetchedAt": "2026-12-24T04:17:04.249Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Investments for the future, especially for your children, should be made today, advises Ganesha. Work extra hard to clear up tasks you have been putting off for sometime now. Romance is stirring, so take a break from your usual routing to enjoy its sweet smell.",
@@ -28220,7 +28234,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.163Z",
+        "fetchedAt": "2026-12-24T04:17:04.262Z",
         "luckyNumber": 4,
         "luckyColor": "Deep Grey",
         "overall": "It will be one of those mundane days with nothing remarkable happening on any front. But don’t be disheartened, advises Ganesha; planetary movements indicate there may be a change coming soon, most likely a good one. So, perk up and look forward to tomorrow.",
@@ -28233,7 +28247,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.160Z",
+        "fetchedAt": "2026-12-24T04:17:04.259Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "The usually high spirit that you display at work is likely be dampened today by a trivial issue. So, try not to let too many thoughts trouble your mind today, advises Ganesha. Money matters may be pressing, forcing you to take risks. In the circumstances, keeping your cool will be the best thing to do, for a minor slip can cost you all that you may not be prepared to lose. So get back to your usual self and take things as they come; life without troubles is no life at all.",
@@ -28248,7 +28262,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.191Z",
+        "fetchedAt": "2026-12-24T04:17:04.281Z",
         "luckyNumber": 4,
         "luckyColor": "Electric Blue",
         "overall": "Your ideas are bang on target today! Everything you touch turns into gold. You have it in you to make it big, and the time is now. When the going gets tough, the tough get going — you’ve heard this before, now it’s time for some action, says Ganesha.",
@@ -28261,7 +28275,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.188Z",
+        "fetchedAt": "2026-12-24T04:17:04.278Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Mixed fortunes today. At work, demanding schedules may drive you up the wall, and you may struggle to keep pace with others. Don’t be dejected, says Ganesha, these things happen once in a while. It is only after such a busy day that you can bask in the pleasure of a foot massage from your beloved.",
@@ -28276,7 +28290,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.202Z",
+        "fetchedAt": "2026-12-24T04:17:04.301Z",
         "luckyNumber": 2,
         "luckyColor": "Aqua Blue",
         "overall": "Stabbing with a pen is so much more satisfying than slicing with a sword. With these lofty ideals in mind, you will launch an assault upon your unsuspecting prey with your lethal presentation skills, eliciting cries of sheer ecstasy and tremendous applause. Don’t get carried away though, says Ganesha.",
@@ -28289,7 +28303,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T03:47:04.205Z",
+        "fetchedAt": "2026-12-24T04:17:04.297Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "An important day awaits you. Your spirits will be high, and your intuition uncanny. Guided by these, it is likely that you will make several significant decisions today in matters of finance and relationships. Your energy levels will be unflagging and you will find yourself at the peak of your abilities, says Ganesha.",
@@ -28335,7 +28349,7 @@
         "tag": "AL JAZEERA",
         "title": "US and China extend trade truce by 6 months, Trump administration says",
         "summary": "US Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer say pause will extend to July 10, 2027.",
-        "time": "3h ago",
+        "time": "4h ago",
         "link": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss"
       },
       {
@@ -28343,7 +28357,7 @@
         "tag": "BBC WORLD",
         "title": "US and China agree to extend trade truce by six months",
         "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-        "time": "3h ago",
+        "time": "4h ago",
         "link": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -28351,7 +28365,7 @@
         "tag": "BBC WORLD",
         "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
         "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-        "time": "9h ago",
+        "time": "10h ago",
         "link": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
       }
     ],
@@ -28361,7 +28375,7 @@
         "tag": "CNBC",
         "title": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
         "summary": "Investors were encouraged by the extended truce, which is a small thaw in increasingly chilly conditions in the U.S.-China chip trade.",
-        "time": "3h ago",
+        "time": "4h ago",
         "link": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
       },
       {
@@ -28385,7 +28399,7 @@
         "tag": "NPR US",
         "title": "Volunteers in Georgia help parents with gifts to give",
         "summary": "To help ease the stress of Christmas shopping, dozens of volunteers with one organization in Atlanta get together, every year, to create a version of Santa's Workshop for...",
-        "time": "4h ago",
+        "time": "5h ago",
         "link": "https://www.npr.org/2026/12/23/nx-s1-6077490/volunteers-in-georgia-help-parents-with-gifts-to-give"
       }
     ],
@@ -28395,7 +28409,7 @@
         "tag": "LIVEMINT",
         "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
         "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday.",
-        "time": "56m ago",
+        "time": "1h ago",
         "link": "https://www.livemint.com/market/stock-market-news/indian-shares-may-open-lower-as-us-inflation-data-reinforces-fed-rate-hike-bets-11798080552518.html"
       },
       {
@@ -28437,7 +28451,7 @@
         "tag": "NASA",
         "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
         "summary": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec.",
-        "time": "5h ago",
+        "time": "6h ago",
         "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/"
       },
       {
@@ -28445,7 +28459,7 @@
         "tag": "MIT RESEARCH",
         "title": "Physicists use light to “see” an atom, without actually illuminating it",
         "summary": "Offering a nondestructive way to measure an atom’s quantum state, the technique could speed up the read-out step in future quantum computers.",
-        "time": "10h ago",
+        "time": "11h ago",
         "link": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223"
       },
       {
