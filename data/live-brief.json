@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T02:47:07.849Z",
+  "generatedAt": "2026-12-24T03:17:08.091Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
@@ -432,30 +432,30 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 28,
-        "flat": 41,
-        "bearish": 31
+        "bullish": 26,
+        "flat": 38,
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 41,
-          "bearish": 31
+          "bullish": 26,
+          "flat": 38,
+          "bearish": 36
         },
         "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 41,
-        "bearishProb": 31,
+        "bullishProb": 26,
+        "flatProb": 38,
+        "bearishProb": 36,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 28% | Bearish: 31%",
-        "driverLine": "Move -0.77% (-0.9σ), upper-range, 1W pos 22%, 3-Day Downtrend, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 38,
+        "secondaryText": "Bullish: 26% | Bearish: 36%",
+        "driverLine": "Move -0.77% (-0.9σ), upper-range, 1W pos 22%, 3-Day Downtrend, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -0.56,
-        "dirScore": -0.046
+        "dirScore": -0.148
       },
       "support": [
         289.01,
@@ -478,21 +478,25 @@
         "bandHigh": 292.77,
         "band2Low": 285.6,
         "band2High": 295.16,
-        "bear": 287.95,
-        "base": 290.33,
-        "bull": 292.71,
+        "bear": 287.84,
+        "base": 290.22,
+        "bull": 292.6,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹2.39",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹5.35",
         "volBandStr": "₹287.99 – ₹292.77",
         "volBand2Str": "₹285.60 – ₹295.16",
-        "bearStr": "₹287.95",
-        "baseStr": "₹290.33",
-        "bullStr": "₹292.71",
-        "driftPct": -0.02
+        "bearStr": "₹287.84",
+        "baseStr": "₹290.22",
+        "bullStr": "₹292.60",
+        "driftPct": -0.05
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -508,10 +512,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -967,30 +967,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 46,
-        "flat": 33,
-        "bearish": 21
+        "bullish": 41,
+        "flat": 36,
+        "bearish": 23
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 46,
-          "flat": 33,
-          "bearish": 21
+          "bullish": 41,
+          "flat": 36,
+          "bearish": 23
         },
         "regimeType": "BULLISH",
-        "bullishProb": 46,
-        "flatProb": 33,
-        "bearishProb": 21,
+        "bullishProb": 41,
+        "flatProb": 36,
+        "bearishProb": 23,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 33% | Bearish: 21%",
-        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 36%, Hammer, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 41,
+        "secondaryText": "Flat: 36% | Bearish: 23%",
+        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 36%, Hammer, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Hammer",
         "weekSignal": -0.28,
-        "dirScore": 0.34
+        "dirScore": 0.238
       },
       "support": [
         948.72,
@@ -1013,21 +1013,25 @@
         "bandHigh": 961.97,
         "band2Low": 938.4,
         "band2High": 969.82,
-        "bear": 947.47,
-        "base": 955.31,
-        "bull": 963.14,
+        "bear": 947.12,
+        "base": 954.95,
+        "bull": 962.78,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹7.86",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹17.57",
         "volBandStr": "₹946.25 – ₹961.97",
         "volBand2Str": "₹938.40 – ₹969.82",
-        "bearStr": "₹947.47",
-        "baseStr": "₹955.31",
-        "bullStr": "₹963.14",
-        "driftPct": 0.13
+        "bearStr": "₹947.12",
+        "baseStr": "₹954.95",
+        "bullStr": "₹962.78",
+        "driftPct": 0.09
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -1043,10 +1047,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -1481,30 +1481,30 @@
       "isIndex": false,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 28,
-        "flat": 40,
-        "bearish": 32
+        "bullish": 25,
+        "flat": 38,
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 40,
-          "bearish": 32
+          "bullish": 25,
+          "flat": 38,
+          "bearish": 37
         },
         "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 40,
-        "bearishProb": 32,
+        "bullishProb": 25,
+        "flatProb": 38,
+        "bearishProb": 37,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 40,
-        "secondaryText": "Bullish: 28% | Bearish: 32%",
-        "driverLine": "Move -0.94% (-1.1σ), upper-range, 1W pos 33%, Lower Lows, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 38,
+        "secondaryText": "Bullish: 25% | Bearish: 37%",
+        "driverLine": "Move -0.94% (-1.1σ), upper-range, 1W pos 33%, Lower Lows, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Lower Lows",
         "weekSignal": -0.34,
-        "dirScore": -0.062
+        "dirScore": -0.164
       },
       "support": [
         648.7,
@@ -1527,21 +1527,25 @@
         "bandHigh": 656.69,
         "band2Low": 640.6,
         "band2High": 662.06,
-        "bear": 645.84,
-        "base": 651.18,
-        "bull": 656.52,
+        "bear": 645.6,
+        "base": 650.94,
+        "bull": 656.27,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹5.36",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹11.99",
         "volBandStr": "₹645.97 – ₹656.69",
         "volBand2Str": "₹640.60 – ₹662.06",
-        "bearStr": "₹645.84",
-        "baseStr": "₹651.18",
-        "bullStr": "₹656.52",
-        "driftPct": -0.02
+        "bearStr": "₹645.60",
+        "baseStr": "₹650.94",
+        "bullStr": "₹656.27",
+        "driftPct": -0.06
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -1557,10 +1561,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -1995,30 +1995,30 @@
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 25,
-        "flat": 37,
-        "bearish": 38
+        "bullish": 22,
+        "flat": 34,
+        "bearish": 44
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 25,
-          "flat": 37,
-          "bearish": 38
+          "bullish": 22,
+          "flat": 34,
+          "bearish": 44
         },
         "regimeType": "BEARISH",
-        "bullishProb": 25,
-        "flatProb": 37,
-        "bearishProb": 38,
+        "bullishProb": 22,
+        "flatProb": 34,
+        "bearishProb": 44,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 38,
-        "secondaryText": "Flat: 37% | Bullish: 25%",
-        "driverLine": "Move -1.34% (-1.6σ), upper-range, 1W pos 22%, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 44,
+        "secondaryText": "Flat: 34% | Bullish: 22%",
+        "driverLine": "Move -1.34% (-1.6σ), upper-range, 1W pos 22%, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "",
         "weekSignal": -0.55,
-        "dirScore": -0.182
+        "dirScore": -0.297
       },
       "support": [
         101.35,
@@ -2041,21 +2041,25 @@
         "bandHigh": 102.5,
         "band2Low": 99.99,
         "band2High": 103.33,
-        "bear": 100.76,
-        "base": 101.59,
-        "bull": 102.42,
+        "bear": 100.72,
+        "base": 101.55,
+        "bull": 102.38,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹0.84",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹1.87",
         "volBandStr": "₹100.82 – ₹102.50",
         "volBand2Str": "₹99.99 – ₹103.33",
-        "bearStr": "₹100.76",
-        "baseStr": "₹101.59",
-        "bullStr": "₹102.42",
-        "driftPct": -0.07
+        "bearStr": "₹100.72",
+        "baseStr": "₹101.55",
+        "bullStr": "₹102.38",
+        "driftPct": -0.11
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -2071,10 +2075,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -2530,30 +2530,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 46,
-        "flat": 33,
-        "bearish": 21
+        "bullish": 39,
+        "flat": 37,
+        "bearish": 24
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 46,
-          "flat": 33,
-          "bearish": 21
+          "bullish": 39,
+          "flat": 37,
+          "bearish": 24
         },
         "regimeType": "BULLISH",
-        "bullishProb": 46,
-        "flatProb": 33,
-        "bearishProb": 21,
+        "bullishProb": 39,
+        "flatProb": 37,
+        "bearishProb": 24,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 33% | Bearish: 21%",
-        "driverLine": "Move +0.00% (0.0σ), upper-range, 1W pos 38%, Doji, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 37% | Bearish: 24%",
+        "driverLine": "Move +0.00% (0.0σ), upper-range, 1W pos 38%, Doji, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Doji",
         "weekSignal": -0.24,
-        "dirScore": 0.333
+        "dirScore": 0.218
       },
       "support": [
         1231.4,
@@ -2576,21 +2576,25 @@
         "bandHigh": 1245.17,
         "band2Low": 1214.66,
         "band2High": 1255.34,
-        "bear": 1226.38,
-        "base": 1236.52,
-        "bull": 1246.66,
+        "bear": 1225.86,
+        "base": 1235.99,
+        "bull": 1246.13,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹10.17",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹22.74",
         "volBandStr": "₹1,224.83 – ₹1,245.17",
         "volBand2Str": "₹1,214.66 – ₹1,255.34",
-        "bearStr": "₹1,226.38",
-        "baseStr": "₹1,236.52",
-        "bullStr": "₹1,246.66",
-        "driftPct": 0.12
+        "bearStr": "₹1,225.86",
+        "baseStr": "₹1,235.99",
+        "bullStr": "₹1,246.13",
+        "driftPct": 0.08
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -2606,10 +2610,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -3063,32 +3063,32 @@
         }
       ],
       "isIndex": false,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 40,
-        "flat": 36,
-        "bearish": 24
+        "bullish": 35,
+        "flat": 39,
+        "bearish": 26
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
-          "flat": 36,
-          "bearish": 24
+          "bullish": 35,
+          "flat": 39,
+          "bearish": 26
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 40,
-        "flatProb": 36,
-        "bearishProb": 24,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 36% | Bearish: 24%",
-        "driverLine": "Move +0.03% (0.0σ), upper-range, 1W pos 42%, Lower Lows, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "regimeType": "FLAT",
+        "bullishProb": 35,
+        "flatProb": 39,
+        "bearishProb": 26,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 39,
+        "secondaryText": "Bullish: 35% | Bearish: 26%",
+        "driverLine": "Move +0.03% (0.0σ), upper-range, 1W pos 42%, Lower Lows, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Lower Lows",
         "weekSignal": -0.17,
-        "dirScore": 0.235
+        "dirScore": 0.132
       },
       "support": [
         862.65,
@@ -3111,21 +3111,25 @@
         "bandHigh": 872.12,
         "band2Low": 850.76,
         "band2High": 879.24,
-        "bear": 858.65,
-        "base": 865.75,
-        "bull": 872.85,
+        "bear": 858.32,
+        "base": 865.42,
+        "bull": 872.52,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹7.12",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹15.92",
         "volBandStr": "₹857.88 – ₹872.12",
         "volBand2Str": "₹850.76 – ₹879.24",
-        "bearStr": "₹858.65",
-        "baseStr": "₹865.75",
-        "bullStr": "₹872.85",
-        "driftPct": 0.09
+        "bearStr": "₹858.32",
+        "baseStr": "₹865.42",
+        "bullStr": "₹872.52",
+        "driftPct": 0.05
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -3141,10 +3145,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -3600,30 +3600,30 @@
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 22,
-        "flat": 34,
-        "bearish": 44
+        "bullish": 19,
+        "flat": 31,
+        "bearish": 50
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 22,
-          "flat": 34,
-          "bearish": 44
+          "bullish": 19,
+          "flat": 31,
+          "bearish": 50
         },
         "regimeType": "BEARISH",
-        "bullishProb": 22,
-        "flatProb": 34,
-        "bearishProb": 44,
+        "bullishProb": 19,
+        "flatProb": 31,
+        "bearishProb": 50,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 44,
-        "secondaryText": "Flat: 34% | Bullish: 22%",
-        "driverLine": "Move -1.30% (-1.6σ), lower-range, 1W pos 35%, Bearish Engulfing, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 50,
+        "secondaryText": "Flat: 31% | Bullish: 19%",
+        "driverLine": "Move -1.30% (-1.6σ), lower-range, 1W pos 35%, Bearish Engulfing, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.31,
-        "dirScore": -0.304
+        "dirScore": -0.407
       },
       "support": [
         2496.1,
@@ -3646,21 +3646,25 @@
         "bandHigh": 2520.58,
         "band2Low": 2458.83,
         "band2High": 2541.17,
-        "bear": 2476.72,
-        "base": 2497.2,
-        "bull": 2517.67,
+        "bear": 2475.78,
+        "base": 2496.25,
+        "bull": 2516.71,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹20.58",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹46.03",
         "volBandStr": "₹2,479.42 – ₹2,520.58",
         "volBand2Str": "₹2,458.83 – ₹2,541.17",
-        "bearStr": "₹2,476.72",
-        "baseStr": "₹2,497.20",
-        "bullStr": "₹2,517.67",
-        "driftPct": -0.11
+        "bearStr": "₹2,475.78",
+        "baseStr": "₹2,496.25",
+        "bullStr": "₹2,516.71",
+        "driftPct": -0.15
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -3676,10 +3680,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -4133,32 +4133,32 @@
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 26,
-        "flat": 38,
-        "bearish": 36
+        "bullish": 23,
+        "flat": 35,
+        "bearish": 42
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 26,
-          "flat": 38,
-          "bearish": 36
+          "bullish": 23,
+          "flat": 35,
+          "bearish": 42
         },
-        "regimeType": "FLAT",
-        "bullishProb": 26,
-        "flatProb": 38,
-        "bearishProb": 36,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 38,
-        "secondaryText": "Bullish: 26% | Bearish: 36%",
-        "driverLine": "Move -1.08% (-1.3σ), lower-range, 1W pos 41%, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "regimeType": "BEARISH",
+        "bullishProb": 23,
+        "flatProb": 35,
+        "bearishProb": 42,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 42,
+        "secondaryText": "Flat: 35% | Bullish: 23%",
+        "driverLine": "Move -1.08% (-1.3σ), lower-range, 1W pos 41%, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "",
         "weekSignal": -0.19,
-        "dirScore": -0.142
+        "dirScore": -0.257
       },
       "support": [
         1100,
@@ -4181,21 +4181,25 @@
         "bandHigh": 1115.11,
         "band2Low": 1087.79,
         "band2High": 1124.21,
-        "bear": 1096.36,
-        "base": 1105.42,
-        "bull": 1114.48,
+        "bear": 1095.89,
+        "base": 1104.95,
+        "bull": 1114.01,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹9.11",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹20.36",
         "volBandStr": "₹1,096.89 – ₹1,115.11",
         "volBand2Str": "₹1,087.79 – ₹1,124.21",
-        "bearStr": "₹1,096.36",
-        "baseStr": "₹1,105.42",
-        "bullStr": "₹1,114.48",
-        "driftPct": -0.05
+        "bearStr": "₹1,095.89",
+        "baseStr": "₹1,104.95",
+        "bullStr": "₹1,114.01",
+        "driftPct": -0.09
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -4211,10 +4215,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -4670,30 +4670,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 57,
-        "flat": 27,
-        "bearish": 16
+        "bullish": 52,
+        "flat": 30,
+        "bearish": 18
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 57,
-          "flat": 27,
-          "bearish": 16
+          "bullish": 52,
+          "flat": 30,
+          "bearish": 18
         },
         "regimeType": "BULLISH",
-        "bullishProb": 57,
-        "flatProb": 27,
-        "bearishProb": 16,
+        "bullishProb": 52,
+        "flatProb": 30,
+        "bearishProb": 18,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 57,
-        "secondaryText": "Flat: 27% | Bearish: 16%",
-        "driverLine": "Move +0.75% (0.9σ), upper-range, 1W pos 42%, Bullish Engulfing, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 52,
+        "secondaryText": "Flat: 30% | Bearish: 18%",
+        "driverLine": "Move +0.75% (0.9σ), upper-range, 1W pos 42%, Bullish Engulfing, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": -0.17,
-        "dirScore": 0.553
+        "dirScore": 0.45
       },
       "support": [
         1630.1,
@@ -4716,21 +4716,25 @@
         "bandHigh": 1645.54,
         "band2Low": 1605.22,
         "band2High": 1658.98,
-        "bear": 1622.02,
-        "base": 1635.43,
-        "bull": 1648.84,
+        "bear": 1621.4,
+        "base": 1634.81,
+        "bull": 1648.22,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹13.44",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹30.05",
         "volBandStr": "₹1,618.66 – ₹1,645.54",
         "volBand2Str": "₹1,605.22 – ₹1,658.98",
-        "bearStr": "₹1,622.02",
-        "baseStr": "₹1,635.43",
-        "bullStr": "₹1,648.84",
-        "driftPct": 0.2
+        "bearStr": "₹1,621.40",
+        "baseStr": "₹1,634.81",
+        "bullStr": "₹1,648.22",
+        "driftPct": 0.17
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -4746,10 +4750,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -5205,30 +5205,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 57,
-        "flat": 27,
-        "bearish": 16
+        "bullish": 52,
+        "flat": 30,
+        "bearish": 18
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 57,
-          "flat": 27,
-          "bearish": 16
+          "bullish": 52,
+          "flat": 30,
+          "bearish": 18
         },
         "regimeType": "BULLISH",
-        "bullishProb": 57,
-        "flatProb": 27,
-        "bearishProb": 16,
+        "bullishProb": 52,
+        "flatProb": 30,
+        "bearishProb": 18,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 57,
-        "secondaryText": "Flat: 27% | Bearish: 16%",
-        "driverLine": "Move +0.52% (0.6σ), upper-range, 1W pos 60%, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 52,
+        "secondaryText": "Flat: 30% | Bearish: 18%",
+        "driverLine": "Move +0.52% (0.6σ), upper-range, 1W pos 60%, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "",
         "weekSignal": 0.19,
-        "dirScore": 0.562
+        "dirScore": 0.447
       },
       "support": [
         1087.2,
@@ -5251,21 +5251,25 @@
         "bandHigh": 1100.79,
         "band2Low": 1073.82,
         "band2High": 1109.78,
-        "bear": 1085.09,
-        "base": 1094.06,
-        "bull": 1103.04,
+        "bear": 1084.63,
+        "base": 1093.6,
+        "bull": 1102.57,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹8.99",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹20.10",
         "volBandStr": "₹1,082.81 – ₹1,100.79",
         "volBand2Str": "₹1,073.82 – ₹1,109.78",
-        "bearStr": "₹1,085.09",
-        "baseStr": "₹1,094.06",
-        "bullStr": "₹1,103.04",
-        "driftPct": 0.21
+        "bearStr": "₹1,084.63",
+        "baseStr": "₹1,093.60",
+        "bullStr": "₹1,102.57",
+        "driftPct": 0.16
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -5281,10 +5285,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -5740,30 +5740,30 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 61,
-        "flat": 24,
-        "bearish": 15
+        "bullish": 55,
+        "flat": 28,
+        "bearish": 17
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 61,
-          "flat": 24,
-          "bearish": 15
+          "bullish": 55,
+          "flat": 28,
+          "bearish": 17
         },
         "regimeType": "BULLISH",
-        "bullishProb": 61,
-        "flatProb": 24,
-        "bearishProb": 15,
+        "bullishProb": 55,
+        "flatProb": 28,
+        "bearishProb": 17,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 61,
-        "secondaryText": "Flat: 24% | Bearish: 15%",
-        "driverLine": "Move +0.66% (0.8σ), upper-range, 1W pos 87%, Bullish Engulfing, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 55,
+        "secondaryText": "Flat: 28% | Bearish: 17%",
+        "driverLine": "Move +0.66% (0.8σ), upper-range, 1W pos 87%, Bullish Engulfing, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": 0.74,
-        "dirScore": 0.631
+        "dirScore": 0.528
       },
       "support": [
         303.2,
@@ -5786,21 +5786,25 @@
         "bandHigh": 306.4,
         "band2Low": 298.9,
         "band2High": 308.9,
-        "bear": 302.11,
-        "base": 304.61,
-        "bull": 307.11,
+        "bear": 302,
+        "base": 304.49,
+        "bull": 306.99,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹2.50",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹5.59",
         "volBandStr": "₹301.40 – ₹306.40",
         "volBand2Str": "₹298.90 – ₹308.90",
-        "bearStr": "₹302.11",
-        "baseStr": "₹304.61",
-        "bullStr": "₹307.11",
-        "driftPct": 0.23
+        "bearStr": "₹302.00",
+        "baseStr": "₹304.49",
+        "bullStr": "₹306.99",
+        "driftPct": 0.19
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -5816,10 +5820,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -6275,30 +6275,30 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 52,
-        "flat": 30,
-        "bearish": 18
+        "bullish": 46,
+        "flat": 33,
+        "bearish": 21
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 52,
-          "flat": 30,
-          "bearish": 18
+          "bullish": 46,
+          "flat": 33,
+          "bearish": 21
         },
         "regimeType": "BULLISH",
-        "bullishProb": 52,
-        "flatProb": 30,
-        "bearishProb": 18,
+        "bullishProb": 46,
+        "flatProb": 33,
+        "bearishProb": 21,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 52,
-        "secondaryText": "Flat: 30% | Bearish: 18%",
-        "driverLine": "Move +0.24% (0.3σ), upper-range, 1W pos 49%, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 46,
+        "secondaryText": "Flat: 33% | Bearish: 21%",
+        "driverLine": "Move +0.24% (0.3σ), upper-range, 1W pos 49%, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "",
         "weekSignal": -0.03,
-        "dirScore": 0.448
+        "dirScore": 0.333
       },
       "support": [
         25480.75,
@@ -6321,21 +6321,25 @@
         "bandHigh": 25736.16,
         "band2Low": 25105.67,
         "band2High": 25946.33,
-        "bear": 25358.54,
-        "base": 25568.2,
-        "bull": 25777.86,
+        "bear": 25347.8,
+        "base": 25557.37,
+        "bull": 25766.94,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹210.16",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹469.94",
         "volBandStr": "₹25,315.84 – ₹25,736.16",
         "volBand2Str": "₹25,105.67 – ₹25,946.33",
-        "bearStr": "₹25,358.54",
-        "baseStr": "₹25,568.20",
-        "bullStr": "₹25,777.86",
-        "driftPct": 0.17
+        "bearStr": "₹25,347.80",
+        "baseStr": "₹25,557.37",
+        "bullStr": "₹25,766.94",
+        "driftPct": 0.12
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -6351,10 +6355,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -6810,30 +6810,30 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 35,
-        "bearish": 22
+        "bullish": 38,
+        "flat": 37,
+        "bearish": 25
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 35,
-          "bearish": 22
+          "bullish": 38,
+          "flat": 37,
+          "bearish": 25
         },
         "regimeType": "BULLISH",
-        "bullishProb": 43,
-        "flatProb": 35,
-        "bearishProb": 22,
+        "bullishProb": 38,
+        "flatProb": 37,
+        "bearishProb": 25,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 35% | Bearish: 22%",
-        "driverLine": "Move -0.02% (-0.0σ), upper-range, 1W pos 36%, Hammer, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 38,
+        "secondaryText": "Flat: 37% | Bearish: 25%",
+        "driverLine": "Move -0.02% (-0.0σ), upper-range, 1W pos 36%, Hammer, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Hammer",
         "weekSignal": -0.28,
-        "dirScore": 0.289
+        "dirScore": 0.186
       },
       "support": [
         82347.31,
@@ -6856,21 +6856,25 @@
         "bandHigh": 83496.89,
         "band2Low": 81451.36,
         "band2High": 84178.74,
-        "bear": 82223.56,
-        "base": 82903.36,
-        "bull": 83583.17,
+        "bear": 82192.34,
+        "base": 82871.89,
+        "bull": 83551.44,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹681.84",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹1,524.65",
         "volBandStr": "₹82,133.21 – ₹83,496.89",
         "volBand2Str": "₹81,451.36 – ₹84,178.74",
-        "bearStr": "₹82,223.56",
-        "baseStr": "₹82,903.36",
-        "bullStr": "₹83,583.17",
-        "driftPct": 0.11
+        "bearStr": "₹82,192.34",
+        "baseStr": "₹82,871.89",
+        "bullStr": "₹83,551.44",
+        "driftPct": 0.07
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -6886,10 +6890,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -7339,29 +7339,29 @@
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 26,
-        "bearish": 59
+        "flat": 22,
+        "bearish": 63
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 26,
-          "bearish": 59
+          "flat": 22,
+          "bearish": 63
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 26,
-        "bearishProb": 59,
+        "flatProb": 22,
+        "bearishProb": 63,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 59,
-        "secondaryText": "Flat: 26% | Bullish: 15%",
-        "driverLine": "Move -4.02% (-4.9σ), lower-range, 1W pos 0%, Bearish Engulfing, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "primaryProb": 63,
+        "secondaryText": "Flat: 22% | Bullish: 15%",
+        "driverLine": "Move -4.02% (-4.9σ), lower-range, 1W pos 0%, Bearish Engulfing, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -1,
-        "dirScore": -0.592
+        "dirScore": -0.694
       },
       "support": [
         12.54,
@@ -7386,7 +7386,7 @@
         "band2High": 13.29,
         "bear": 12.93,
         "base": 13.04,
-        "bull": 13.15,
+        "bull": 13.14,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹0.11",
         "vol1wStr": "±1.84%",
@@ -7395,10 +7395,14 @@
         "volBand2Str": "₹12.85 – ₹13.29",
         "bearStr": "₹12.93",
         "baseStr": "₹13.04",
-        "bullStr": "₹13.15",
-        "driftPct": -0.22
+        "bullStr": "₹13.14",
+        "driftPct": -0.26
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -7414,10 +7418,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     },
@@ -7433,7 +7433,7 @@
       "w52Low": 85.86,
       "w52High": 97.05,
       "volume": 0,
-      "marketTime": "2026-12-24T02:46:33.000Z",
+      "marketTime": "2026-12-24T03:16:39.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -7899,32 +7899,32 @@
         }
       ],
       "isIndex": true,
-      "regimeType": "BULLISH",
+      "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 39,
-        "flat": 37,
-        "bearish": 24
+        "bullish": 33,
+        "flat": 40,
+        "bearish": 27
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 37,
-          "bearish": 24
+          "bullish": 33,
+          "flat": 40,
+          "bearish": 27
         },
-        "regimeType": "BULLISH",
-        "bullishProb": 39,
-        "flatProb": 37,
-        "bearishProb": 24,
-        "primaryRegime": "BULLISH",
-        "primaryLabel": "Bullish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 37% | Bearish: 24%",
-        "driverLine": "Move -0.01% (-0.0σ), lower-range, 1W pos 69%, macro +0.34, drivers +1.00, VIX 13.1, F&G 58/100.",
-        "macroSignal": 0.34,
-        "newsSignal": 1,
+        "regimeType": "FLAT",
+        "bullishProb": 33,
+        "flatProb": 40,
+        "bearishProb": 27,
+        "primaryRegime": "FLAT",
+        "primaryLabel": "Flat",
+        "primaryProb": 40,
+        "secondaryText": "Bullish: 33% | Bearish: 27%",
+        "driverLine": "Move -0.01% (-0.0σ), lower-range, 1W pos 69%, macro +0.33, drivers +0.33, VIX 13.1, F&G 58/100.",
+        "macroSignal": 0.33,
+        "newsSignal": 0.33,
         "patternLabel": "",
         "weekSignal": 0.38,
-        "dirScore": 0.203
+        "dirScore": 0.088
       },
       "support": [
         92.59,
@@ -7947,21 +7947,25 @@
         "bandHigh": 93.5,
         "band2Low": 91.21,
         "band2High": 94.27,
-        "bear": 92.05,
-        "base": 92.81,
-        "bull": 93.57,
+        "bear": 92.01,
+        "base": 92.77,
+        "bull": 93.53,
         "vol1dStr": "±0.82%",
         "vol1dSub": "±₹0.76",
         "vol1wStr": "±1.84%",
         "vol1wSub": "±₹1.71",
         "volBandStr": "₹91.98 – ₹93.50",
         "volBand2Str": "₹91.21 – ₹94.27",
-        "bearStr": "₹92.05",
-        "baseStr": "₹92.81",
-        "bullStr": "₹93.57",
-        "driftPct": 0.07
+        "bearStr": "₹92.01",
+        "baseStr": "₹92.77",
+        "bullStr": "₹93.53",
+        "driftPct": 0.03
       },
       "drivers": [
+        {
+          "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+          "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday."
+        },
         {
           "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
           "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start."
@@ -7977,10 +7981,6 @@
         {
           "title": "India retains top rank among EM peers as rupee, equities recover in November",
           "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong..."
-        },
-        {
-          "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-          "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts."
         }
       ]
     }
@@ -8475,8 +8475,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 46,
         "secondaryText": "Flat: 34% | Bearish: 20%",
-        "driverLine": "Move +0.79% (0.8σ), upper-range, 1W pos 99%, Bullish Engulfing, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.79% (0.8σ), upper-range, 1W pos 99%, Bullish Engulfing, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": 0.97,
@@ -8523,6 +8523,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -8533,10 +8537,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -9029,8 +9029,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 49,
         "secondaryText": "Flat: 32% | Bearish: 19%",
-        "driverLine": "Move +1.21% (1.2σ), upper-range, 1W pos 86%, Bullish Engulfing, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +1.21% (1.2σ), upper-range, 1W pos 86%, Bullish Engulfing, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Bullish Engulfing",
         "weekSignal": 0.72,
@@ -9077,6 +9077,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -9087,10 +9091,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -9583,8 +9583,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 40,
         "secondaryText": "Flat: 37% | Bearish: 23%",
-        "driverLine": "Move +0.61% (0.6σ), upper-range, 1W pos 99%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.61% (0.6σ), upper-range, 1W pos 99%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.97,
@@ -9631,6 +9631,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -9641,10 +9645,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -10137,8 +10137,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 41,
         "secondaryText": "Bullish: 32% | Bearish: 27%",
-        "driverLine": "Move +0.45% (0.5σ), upper-range, 1W pos 81%, Lower Lows, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.45% (0.5σ), upper-range, 1W pos 81%, Lower Lows, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Lower Lows",
         "weekSignal": 0.61,
@@ -10185,6 +10185,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -10195,10 +10199,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -10691,8 +10691,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 60,
         "secondaryText": "Flat: 25% | Bearish: 15%",
-        "driverLine": "Move +4.36% (4.4σ), upper-range, 1W pos 67%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +4.36% (4.4σ), upper-range, 1W pos 67%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.34,
@@ -10739,6 +10739,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -10749,10 +10753,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -11245,8 +11245,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 33% | Bearish: 27%",
-        "driverLine": "Move +0.26% (0.3σ), upper-range, 1W pos 85%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.26% (0.3σ), upper-range, 1W pos 85%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 0.69,
@@ -11293,6 +11293,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -11303,10 +11307,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -11799,8 +11799,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 39,
         "secondaryText": "Bullish: 37% | Bearish: 24%",
-        "driverLine": "Move +0.28% (0.3σ), upper-range, 1W pos 84%, Hammer, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.28% (0.3σ), upper-range, 1W pos 84%, Hammer, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Hammer",
         "weekSignal": 0.68,
@@ -11847,6 +11847,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -11857,10 +11861,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -12353,8 +12353,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 42,
         "secondaryText": "Bullish: 27% | Bearish: 31%",
-        "driverLine": "Move -0.17% (-0.2σ), upper-range, 1W pos 72%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move -0.17% (-0.2σ), upper-range, 1W pos 72%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 0.44,
@@ -12401,6 +12401,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -12411,10 +12415,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -12907,8 +12907,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 38,
         "secondaryText": "Flat: 38% | Bearish: 24%",
-        "driverLine": "Move +0.15% (0.2σ), upper-range, 1W pos 99%, Higher Highs, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.15% (0.2σ), upper-range, 1W pos 99%, Higher Highs, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Higher Highs",
         "weekSignal": 0.97,
@@ -12955,6 +12955,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -12965,10 +12969,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -13454,8 +13454,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 41,
         "secondaryText": "Flat: 36% | Bearish: 23%",
-        "driverLine": "Move +1.07% (1.1σ), mid-range, 1W pos 93%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +1.07% (1.1σ), mid-range, 1W pos 93%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.85,
@@ -13502,6 +13502,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -13512,10 +13516,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -14008,8 +14008,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 38,
         "secondaryText": "Bullish: 37% | Bearish: 25%",
-        "driverLine": "Move +0.47% (0.5σ), upper-range, 1W pos 66%, Hammer, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.47% (0.5σ), upper-range, 1W pos 66%, Hammer, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Hammer",
         "weekSignal": 0.31,
@@ -14056,6 +14056,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -14066,10 +14070,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -14557,8 +14557,8 @@
         "primaryLabel": "Bullish",
         "primaryProb": 45,
         "secondaryText": "Flat: 34% | Bearish: 21%",
-        "driverLine": "Move +0.82% (0.8σ), upper-range, 1W pos 100%, 3-Day Uptrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.82% (0.8σ), upper-range, 1W pos 100%, 3-Day Uptrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.99,
@@ -14605,6 +14605,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -14615,10 +14619,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -15120,8 +15120,8 @@
         "primaryLabel": "Bearish",
         "primaryProb": 70,
         "secondaryText": "Flat: 15% | Bullish: 15%",
-        "driverLine": "Move -9.63% (-9.7σ), lower-range, 1W pos 0%, 3-Day Downtrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move -9.63% (-9.7σ), lower-range, 1W pos 0%, 3-Day Downtrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -1,
@@ -15168,6 +15168,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -15178,10 +15182,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -15676,8 +15676,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 34% | Bearish: 26%",
-        "driverLine": "Move +0.36% (0.4σ), upper-range, 1W pos 90%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.36% (0.4σ), upper-range, 1W pos 90%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
         "weekSignal": 0.8,
@@ -15724,6 +15724,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -15734,10 +15738,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -16232,8 +16232,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 42,
         "secondaryText": "Bullish: 29% | Bearish: 29%",
-        "driverLine": "Move +0.00% (0.0σ), mid-range, 1W pos 100%, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.00% (0.0σ), mid-range, 1W pos 100%, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": 1,
@@ -16280,6 +16280,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -16290,26 +16294,22 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7443.75,
+      "price": 7448.25,
       "prevClose": 7441.5,
-      "change": 2.25,
-      "changePct": 0.03,
+      "change": 6.75,
+      "changePct": 0.09,
       "dayLow": 7440,
       "dayHigh": 7464.5,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 29282,
-      "marketTime": "2026-12-24T02:37:00.000Z",
+      "volume": 31842,
+      "marketTime": "2026-12-24T03:07:01.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -16771,76 +16771,80 @@
           "open": 7454.25,
           "high": 7464.5,
           "low": 7440,
-          "close": 7443.75
+          "close": 7448.25
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 29,
-        "flat": 42,
-        "bearish": 29
+        "bullish": 31,
+        "flat": 41,
+        "bearish": 28
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 29,
-          "flat": 42,
-          "bearish": 29
+          "bullish": 31,
+          "flat": 41,
+          "bearish": 28
         },
         "regimeType": "FLAT",
-        "bullishProb": 29,
-        "flatProb": 42,
-        "bearishProb": 29,
+        "bullishProb": 31,
+        "flatProb": 41,
+        "bearishProb": 28,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
-        "primaryProb": 42,
-        "secondaryText": "Bullish: 29% | Bearish: 29%",
-        "driverLine": "Move +0.03% (0.0σ), lower-range, 1W pos 94%, Higher Highs, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "primaryProb": 41,
+        "secondaryText": "Bullish: 31% | Bearish: 28%",
+        "driverLine": "Move +0.09% (0.1σ), lower-range, 1W pos 95%, Higher Highs, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Higher Highs",
-        "weekSignal": 0.87,
-        "dirScore": -0.007
+        "weekSignal": 0.89,
+        "dirScore": 0.045
       },
       "support": [
+        7440,
         7380.5,
-        7344.25,
-        7309.25
+        7344.25
       ],
       "resistance": [
-        7455,
-        7555.41,
-        7667.06
+        7464.5,
+        7559.97,
+        7671.7
       ],
       "vol": {
         "vix": 15.68,
         "tradingDays": 252,
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
-        "move1d": 73.53,
-        "move1w": 164.41,
-        "bandLow": 7370.22,
-        "bandHigh": 7517.28,
-        "band2Low": 7296.7,
-        "band2High": 7590.8,
-        "bear": 7369.83,
-        "base": 7443.52,
-        "bull": 7517.21,
+        "move1d": 73.57,
+        "move1w": 164.51,
+        "bandLow": 7374.68,
+        "bandHigh": 7521.82,
+        "band2Low": 7301.11,
+        "band2High": 7595.39,
+        "bear": 7375.99,
+        "base": 7449.74,
+        "bull": 7523.5,
         "vol1dStr": "±0.99%",
-        "vol1dSub": "±$73.53",
+        "vol1dSub": "±$73.57",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$164.41",
-        "volBandStr": "$7,370.22 – $7,517.28",
-        "volBand2Str": "$7,296.70 – $7,590.80",
-        "bearStr": "$7,369.83",
-        "baseStr": "$7,443.52",
-        "bullStr": "$7,517.21",
-        "driftPct": 0
+        "vol1wSub": "±$164.51",
+        "volBandStr": "$7,374.68 – $7,521.82",
+        "volBand2Str": "$7,301.11 – $7,595.39",
+        "bearStr": "$7,375.99",
+        "baseStr": "$7,449.74",
+        "bullStr": "$7,523.50",
+        "driftPct": 0.02
       },
       "drivers": [
         {
           "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
+        },
+        {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
         },
         {
           "title": "Why TV prices are beating inflation",
@@ -16853,26 +16857,22 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
     "DXY": {
       "symbol": "DX-Y.NYB",
       "currency": "USD",
-      "price": 106.22,
+      "price": 106.23,
       "prevClose": 106.37,
-      "change": -0.15,
-      "changePct": -0.14,
+      "change": -0.14,
+      "changePct": -0.13,
       "dayLow": 106.17,
       "dayHigh": 106.35,
       "w52Low": 95.55,
       "w52High": 106.65,
       "volume": 0,
-      "marketTime": "2026-12-24T02:37:01.000Z",
+      "marketTime": "2026-12-24T03:07:00.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -17334,36 +17334,36 @@
           "open": 106.33,
           "high": 106.35,
           "low": 106.17,
-          "close": 106.22
+          "close": 106.23
         }
       ],
       "isIndex": true,
       "regimeType": "FLAT",
       "regimeProbs": {
-        "bullish": 24,
+        "bullish": 25,
         "flat": 39,
-        "bearish": 37
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 24,
+          "bullish": 25,
           "flat": 39,
-          "bearish": 37
+          "bearish": 36
         },
         "regimeType": "FLAT",
-        "bullishProb": 24,
+        "bullishProb": 25,
         "flatProb": 39,
-        "bearishProb": 37,
+        "bearishProb": 36,
         "primaryRegime": "FLAT",
         "primaryLabel": "Flat",
         "primaryProb": 39,
-        "secondaryText": "Bullish: 24% | Bearish: 37%",
-        "driverLine": "Move -0.14% (-0.1σ), lower-range, 1W pos 61%, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "secondaryText": "Bullish: 25% | Bearish: 36%",
+        "driverLine": "Move -0.13% (-0.1σ), lower-range, 1W pos 63%, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "",
-        "weekSignal": 0.22,
-        "dirScore": -0.184
+        "weekSignal": 0.25,
+        "dirScore": -0.165
       },
       "support": [
         106.05,
@@ -17372,8 +17372,8 @@
       ],
       "resistance": [
         106.35,
-        107.81,
-        109.41
+        107.82,
+        109.42
       ],
       "vol": {
         "vix": 15.68,
@@ -17382,28 +17382,32 @@
         "vol1wPct": 2.21,
         "move1d": 1.05,
         "move1w": 2.35,
-        "bandLow": 105.17,
-        "bandHigh": 107.27,
-        "band2Low": 104.12,
-        "band2High": 108.32,
-        "bear": 105.08,
-        "base": 106.13,
-        "bull": 107.18,
+        "bandLow": 105.18,
+        "bandHigh": 107.28,
+        "band2Low": 104.13,
+        "band2High": 108.33,
+        "bear": 105.1,
+        "base": 106.15,
+        "bull": 107.2,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$1.05",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$2.35",
-        "volBandStr": "$105.17 – $107.27",
-        "volBand2Str": "$104.12 – $108.32",
-        "bearStr": "$105.08",
-        "baseStr": "$106.13",
-        "bullStr": "$107.18",
-        "driftPct": -0.08
+        "volBandStr": "$105.18 – $107.28",
+        "volBand2Str": "$104.13 – $108.33",
+        "bearStr": "$105.10",
+        "baseStr": "$106.15",
+        "bullStr": "$107.20",
+        "driftPct": -0.07
       },
       "drivers": [
         {
           "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
+        },
+        {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
         },
         {
           "title": "Why TV prices are beating inflation",
@@ -17416,10 +17420,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -17912,8 +17912,8 @@
         "primaryLabel": "Flat",
         "primaryProb": 40,
         "secondaryText": "Bullish: 35% | Bearish: 25%",
-        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 84%, 3-Day Uptrend, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move +0.11% (0.1σ), upper-range, 1W pos 84%, 3-Day Uptrend, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.67,
@@ -17960,6 +17960,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -17970,10 +17974,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     },
@@ -17983,13 +17983,13 @@
       "price": 1.07,
       "prevClose": 1.07,
       "change": 0,
-      "changePct": -0.1,
+      "changePct": -0.11,
       "dayLow": 1.07,
       "dayHigh": 1.07,
       "w52Low": 1.07,
       "w52High": 1.2,
       "volume": 0,
-      "marketTime": "2026-12-24T02:46:12.000Z",
+      "marketTime": "2026-12-24T03:16:07.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -18475,12 +18475,12 @@
         "primaryLabel": "Flat",
         "primaryProb": 38,
         "secondaryText": "Bullish: 25% | Bearish: 37%",
-        "driverLine": "Move -0.10% (-0.1σ), mid-range, Doji, macro +0.09, drivers -1.00, VIX 15.7, F&G 59/100.",
-        "macroSignal": 0.09,
+        "driverLine": "Move -0.11% (-0.1σ), mid-range, Doji, macro +0.10, drivers -1.00, VIX 15.7, F&G 59/100.",
+        "macroSignal": 0.1,
         "newsSignal": -1,
         "patternLabel": "Doji",
         "weekSignal": null,
-        "dirScore": -0.178
+        "dirScore": -0.181
       },
       "support": [
         1.05,
@@ -18523,6 +18523,10 @@
           "summary": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year."
         },
         {
+          "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+          "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”"
+        },
+        {
           "title": "Why TV prices are beating inflation",
           "summary": "When most things are getting more expensive, televisions have become better value. Why is that?"
         },
@@ -18533,10 +18537,6 @@
         {
           "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
           "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan."
-        },
-        {
-          "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-          "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds."
         }
       ]
     }
@@ -18545,16 +18545,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3636.2,
+      "price": 3646.8,
       "prevClose": 3618.6,
-      "change": 17.6,
-      "changePct": 0.49,
+      "change": 28.2,
+      "changePct": 0.78,
       "dayLow": 3621.4,
-      "dayHigh": 3644.3,
+      "dayHigh": 3650.8,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 9666,
-      "marketTime": "2026-12-24T02:36:56.000Z",
+      "volume": 11679,
+      "marketTime": "2026-12-24T03:06:57.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -19014,73 +19014,73 @@
         {
           "time": "2026-12-24",
           "open": 3641.6,
-          "high": 3644.3,
+          "high": 3650.8,
           "low": 3621.4,
-          "close": 3636.2
+          "close": 3646.8
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 35,
-        "flat": 40,
-        "bearish": 25
+        "bullish": 40,
+        "flat": 37,
+        "bearish": 23
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 40,
-          "bearish": 25
+          "bullish": 40,
+          "flat": 37,
+          "bearish": 23
         },
-        "regimeType": "FLAT",
-        "bullishProb": 35,
-        "flatProb": 40,
-        "bearishProb": 25,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
+        "regimeType": "BULLISH",
+        "bullishProb": 40,
+        "flatProb": 37,
+        "bearishProb": 23,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
         "primaryProb": 40,
-        "secondaryText": "Bullish: 35% | Bearish: 25%",
-        "driverLine": "Move +0.49% (0.5σ), upper-range, 1W pos 37%, Hammer, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "secondaryText": "Flat: 37% | Bearish: 23%",
+        "driverLine": "Move +0.78% (0.8σ), upper-range, 1W pos 44%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.21,
         "newsSignal": -0.5,
-        "patternLabel": "Hammer",
-        "weekSignal": -0.27,
-        "dirScore": 0.144
+        "patternLabel": "",
+        "weekSignal": -0.13,
+        "dirScore": 0.235
       },
       "support": [
-        3628.8,
-        3613.1,
+        3639.67,
+        3621.4,
         3594.8
       ],
       "resistance": [
-        3642.2,
+        3650.8,
         3683.5,
-        3700.85
+        3701.38
       ],
       "vol": {
         "vix": 15.68,
         "tradingDays": 252,
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
-        "move1d": 35.92,
-        "move1w": 80.31,
-        "bandLow": 3600.28,
-        "bandHigh": 3672.12,
-        "band2Low": 3564.37,
-        "band2High": 3708.03,
-        "bear": 3602.51,
-        "base": 3638.53,
-        "bull": 3674.55,
+        "move1d": 36.02,
+        "move1w": 80.55,
+        "bandLow": 3610.78,
+        "bandHigh": 3682.82,
+        "band2Low": 3574.76,
+        "band2High": 3718.84,
+        "bear": 3614.48,
+        "base": 3650.62,
+        "bull": 3686.76,
         "vol1dStr": "±0.99%",
-        "vol1dSub": "±$35.92",
+        "vol1dSub": "±$36.02",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$80.31",
-        "volBandStr": "$3,600.28 – $3,672.12",
-        "volBand2Str": "$3,564.37 – $3,708.03",
-        "bearStr": "$3,602.51",
-        "baseStr": "$3,638.53",
-        "bullStr": "$3,674.55",
-        "driftPct": 0.06
+        "vol1wSub": "±$80.55",
+        "volBandStr": "$3,610.78 – $3,682.82",
+        "volBand2Str": "$3,574.76 – $3,718.84",
+        "bearStr": "$3,614.48",
+        "baseStr": "$3,650.62",
+        "bullStr": "$3,686.76",
+        "driftPct": 0.1
       },
       "drivers": [
         {
@@ -19108,16 +19108,16 @@
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 88.38,
+      "price": 88.1,
       "prevClose": 90.65,
-      "change": -2.27,
-      "changePct": -2.5,
-      "dayLow": 88.19,
+      "change": -2.55,
+      "changePct": -2.81,
+      "dayLow": 88.02,
       "dayHigh": 88.51,
       "w52Low": 59.45,
       "w52High": 126.1,
-      "volume": 645,
-      "marketTime": "2026-12-24T02:36:40.000Z",
+      "volume": 896,
+      "marketTime": "2026-12-24T03:06:13.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -19578,47 +19578,47 @@
           "time": "2026-12-24",
           "open": 88.24,
           "high": 88.51,
-          "low": 88.19,
-          "close": 88.38
+          "low": 88.02,
+          "close": 88.1
         }
       ],
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
         "bullish": 15,
-        "flat": 20,
-        "bearish": 65
+        "flat": 17,
+        "bearish": 68
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 15,
-          "flat": 20,
-          "bearish": 65
+          "flat": 17,
+          "bearish": 68
         },
         "regimeType": "BEARISH",
         "bullishProb": 15,
-        "flatProb": 20,
-        "bearishProb": 65,
+        "flatProb": 17,
+        "bearishProb": 68,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 65,
-        "secondaryText": "Flat: 20% | Bullish: 15%",
-        "driverLine": "Move -2.50% (-2.5σ), mid-range, 1W pos 3%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 68,
+        "secondaryText": "Flat: 17% | Bullish: 15%",
+        "driverLine": "Move -2.81% (-2.8σ), lower-range, 1W pos 2%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.21,
         "newsSignal": -0.5,
         "patternLabel": "",
-        "weekSignal": -0.94,
-        "dirScore": -0.748
+        "weekSignal": -0.97,
+        "dirScore": -0.849
       },
       "support": [
-        88.19,
         86.39,
-        84.44
+        84.44,
+        83.74
       ],
       "resistance": [
-        88.51,
+        88.21,
         89.53,
-        90.42
+        90.41
       ],
       "vol": {
         "vix": 15.68,
@@ -19627,23 +19627,23 @@
         "vol1wPct": 2.21,
         "move1d": 0.87,
         "move1w": 1.95,
-        "bandLow": 87.51,
-        "bandHigh": 89.25,
-        "band2Low": 86.63,
-        "band2High": 90.13,
-        "bear": 87.21,
-        "base": 88.09,
-        "bull": 88.96,
+        "bandLow": 87.23,
+        "bandHigh": 88.97,
+        "band2Low": 86.36,
+        "band2High": 89.84,
+        "bear": 86.9,
+        "base": 87.77,
+        "bull": 88.64,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.87",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$1.95",
-        "volBandStr": "$87.51 – $89.25",
-        "volBand2Str": "$86.63 – $90.13",
-        "bearStr": "$87.21",
-        "baseStr": "$88.09",
-        "bullStr": "$88.96",
-        "driftPct": -0.33
+        "volBandStr": "$87.23 – $88.97",
+        "volBand2Str": "$86.36 – $89.84",
+        "bearStr": "$86.90",
+        "baseStr": "$87.77",
+        "bullStr": "$88.64",
+        "driftPct": -0.38
       },
       "drivers": [
         {
@@ -19671,16 +19671,16 @@
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 81.32,
+      "price": 81.1,
       "prevClose": 81.29,
-      "change": 0.03,
-      "changePct": 0.04,
-      "dayLow": 81.05,
+      "change": -0.19,
+      "changePct": -0.23,
+      "dayLow": 81.01,
       "dayHigh": 81.43,
       "w52Low": 55.76,
       "w52High": 119.48,
-      "volume": 4217,
-      "marketTime": "2026-12-24T02:37:00.000Z",
+      "volume": 5090,
+      "marketTime": "2026-12-24T03:06:59.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -20141,47 +20141,47 @@
           "time": "2026-12-24",
           "open": 81.18,
           "high": 81.43,
-          "low": 81.05,
-          "close": 81.32
+          "low": 81.01,
+          "close": 81.1
         }
       ],
       "isIndex": false,
-      "regimeType": "FLAT",
+      "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 28,
-        "flat": 41,
-        "bearish": 31
+        "bullish": 23,
+        "flat": 37,
+        "bearish": 40
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 41,
-          "bearish": 31
+          "bullish": 23,
+          "flat": 37,
+          "bearish": 40
         },
-        "regimeType": "FLAT",
-        "bullishProb": 28,
-        "flatProb": 41,
-        "bearishProb": 31,
-        "primaryRegime": "FLAT",
-        "primaryLabel": "Flat",
-        "primaryProb": 41,
-        "secondaryText": "Bullish: 28% | Bearish: 31%",
-        "driverLine": "Move +0.04% (0.0σ), upper-range, 1W pos 21%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "regimeType": "BEARISH",
+        "bullishProb": 23,
+        "flatProb": 37,
+        "bearishProb": 40,
+        "primaryRegime": "BEARISH",
+        "primaryLabel": "Bearish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 37% | Bullish: 23%",
+        "driverLine": "Move -0.23% (-0.2σ), lower-range, 1W pos 16%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.21,
         "newsSignal": -0.5,
         "patternLabel": "",
-        "weekSignal": -0.59,
-        "dirScore": -0.047
+        "weekSignal": -0.69,
+        "dirScore": -0.239
       },
       "support": [
-        81.21,
-        80.8,
-        80.36
+        81.01,
+        80.63,
+        78.59
       ],
       "resistance": [
-        81.43,
-        82.05,
-        82.65
+        81.39,
+        81.74,
+        82.15
       ],
       "vol": {
         "vix": 15.68,
@@ -20189,24 +20189,24 @@
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
         "move1d": 0.8,
-        "move1w": 1.8,
-        "bandLow": 80.52,
-        "bandHigh": 82.12,
-        "band2Low": 79.71,
-        "band2High": 82.93,
-        "bear": 80.5,
-        "base": 81.3,
-        "bull": 82.11,
+        "move1w": 1.79,
+        "bandLow": 80.3,
+        "bandHigh": 81.9,
+        "band2Low": 79.5,
+        "band2High": 82.7,
+        "bear": 80.21,
+        "base": 81.01,
+        "bull": 81.82,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.80",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$1.80",
-        "volBandStr": "$80.52 – $82.12",
-        "volBand2Str": "$79.71 – $82.93",
-        "bearStr": "$80.50",
-        "baseStr": "$81.30",
-        "bullStr": "$82.11",
-        "driftPct": -0.02
+        "vol1wSub": "±$1.79",
+        "volBandStr": "$80.30 – $81.90",
+        "volBand2Str": "$79.50 – $82.70",
+        "bearStr": "$80.21",
+        "baseStr": "$81.01",
+        "bullStr": "$81.82",
+        "driftPct": -0.11
       },
       "drivers": [
         {
@@ -20234,16 +20234,16 @@
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 42.19,
+      "price": 42.49,
       "prevClose": 41.46,
-      "change": 0.73,
-      "changePct": 1.76,
+      "change": 1.02,
+      "changePct": 2.47,
       "dayLow": 41.85,
-      "dayHigh": 42.41,
+      "dayHigh": 42.66,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 3747,
-      "marketTime": "2026-12-24T02:36:37.000Z",
+      "volume": 5130,
+      "marketTime": "2026-12-24T03:07:01.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -20703,48 +20703,48 @@
         {
           "time": "2026-12-24",
           "open": 42.31,
-          "high": 42.4,
+          "high": 42.66,
           "low": 41.85,
-          "close": 42.19
+          "close": 42.49
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 54,
-        "flat": 29,
-        "bearish": 17
+        "bullish": 64,
+        "flat": 21,
+        "bearish": 15
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 54,
-          "flat": 29,
-          "bearish": 17
+          "bullish": 64,
+          "flat": 21,
+          "bearish": 15
         },
         "regimeType": "BULLISH",
-        "bullishProb": 54,
-        "flatProb": 29,
-        "bearishProb": 17,
+        "bullishProb": 64,
+        "flatProb": 21,
+        "bearishProb": 15,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 54,
-        "secondaryText": "Flat: 29% | Bearish: 17%",
-        "driverLine": "Move +1.76% (1.8σ), mid-range, 1W pos 72%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 64,
+        "secondaryText": "Flat: 21% | Bearish: 15%",
+        "driverLine": "Move +2.47% (2.5σ), upper-range, 1W pos 87%, 3-Day Uptrend, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.21,
         "newsSignal": -0.5,
-        "patternLabel": "",
-        "weekSignal": 0.44,
-        "dirScore": 0.498
+        "patternLabel": "3-Day Uptrend",
+        "weekSignal": 0.74,
+        "dirScore": 0.724
       },
       "support": [
-        42.15,
-        41.92,
-        41.73
+        42.33,
+        42.11,
+        41.92
       ],
       "resistance": [
-        42.4,
-        42.72,
-        42.94
+        42.66,
+        42.94,
+        43.3
       ],
       "vol": {
         "vix": 15.68,
@@ -20752,24 +20752,24 @@
         "vol1dPct": 0.99,
         "vol1wPct": 2.21,
         "move1d": 0.42,
-        "move1w": 0.93,
-        "bandLow": 41.77,
-        "bandHigh": 42.61,
-        "band2Low": 41.36,
-        "band2High": 43.02,
-        "bear": 41.86,
-        "base": 42.28,
-        "bull": 42.7,
+        "move1w": 0.94,
+        "bandLow": 42.07,
+        "bandHigh": 42.91,
+        "band2Low": 41.65,
+        "band2High": 43.33,
+        "bear": 42.21,
+        "base": 42.63,
+        "bull": 43.05,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.42",
         "vol1wStr": "±2.21%",
-        "vol1wSub": "±$0.93",
-        "volBandStr": "$41.77 – $42.61",
-        "volBand2Str": "$41.36 – $43.02",
-        "bearStr": "$41.86",
-        "baseStr": "$42.28",
-        "bullStr": "$42.70",
-        "driftPct": 0.22
+        "vol1wSub": "±$0.94",
+        "volBandStr": "$42.07 – $42.91",
+        "volBand2Str": "$41.65 – $43.33",
+        "bearStr": "$42.21",
+        "baseStr": "$42.63",
+        "bullStr": "$43.05",
+        "driftPct": 0.32
       },
       "drivers": [
         {
@@ -20805,8 +20805,8 @@
       "dayHigh": 3.192,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 2437,
-      "marketTime": "2026-12-24T02:36:13.000Z",
+      "volume": 2665,
+      "marketTime": "2026-12-24T03:06:41.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -21297,7 +21297,7 @@
         "newsSignal": -0.5,
         "patternLabel": "Lower Lows",
         "weekSignal": -0.99,
-        "dirScore": -0.849
+        "dirScore": -0.848
       },
       "support": [
         3.097,
@@ -21360,16 +21360,16 @@
     "COPPER": {
       "symbol": "HG=F",
       "currency": "USD",
-      "price": 5.49,
+      "price": 5.5,
       "prevClose": 5.41,
-      "change": 0.08,
-      "changePct": 1.55,
+      "change": 0.09,
+      "changePct": 1.74,
       "dayLow": 5.47,
-      "dayHigh": 5.51,
+      "dayHigh": 5.52,
       "w52Low": 5.19,
       "w52High": 6.83,
-      "volume": 3067,
-      "marketTime": "2026-12-24T02:36:30.000Z",
+      "volume": 3446,
+      "marketTime": "2026-12-24T03:06:45.000Z",
       "candles": [
         {
           "time": "2026-09-23",
@@ -21829,38 +21829,38 @@
         {
           "time": "2026-12-24",
           "open": 5.5,
-          "high": 5.51,
+          "high": 5.52,
           "low": 5.47,
-          "close": 5.49
+          "close": 5.5
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 52,
-        "flat": 30,
-        "bearish": 18
+        "bullish": 56,
+        "flat": 28,
+        "bearish": 16
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 52,
-          "flat": 30,
-          "bearish": 18
+          "bullish": 56,
+          "flat": 28,
+          "bearish": 16
         },
         "regimeType": "BULLISH",
-        "bullishProb": 52,
-        "flatProb": 30,
-        "bearishProb": 18,
+        "bullishProb": 56,
+        "flatProb": 28,
+        "bearishProb": 16,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 52,
-        "secondaryText": "Flat: 30% | Bearish: 18%",
-        "driverLine": "Move +1.55% (1.6σ), mid-range, 1W pos 87%, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
+        "primaryProb": 56,
+        "secondaryText": "Flat: 28% | Bearish: 16%",
+        "driverLine": "Move +1.74% (1.8σ), mid-range, 1W pos 88%, Doji, macro +0.21, drivers -0.50, VIX 15.7, F&G 54/100.",
         "macroSignal": 0.21,
         "newsSignal": -0.5,
-        "patternLabel": "",
-        "weekSignal": 0.73,
-        "dirScore": 0.461
+        "patternLabel": "Doji",
+        "weekSignal": 0.75,
+        "dirScore": 0.534
       },
       "support": [
         5.47,
@@ -21868,7 +21868,7 @@
         5.41
       ],
       "resistance": [
-        5.51,
+        5.52,
         5.55,
         5.58
       ],
@@ -21879,23 +21879,23 @@
         "vol1wPct": 2.21,
         "move1d": 0.05,
         "move1w": 0.12,
-        "bandLow": 5.44,
-        "bandHigh": 5.54,
-        "band2Low": 5.38,
-        "band2High": 5.6,
-        "bear": 5.45,
-        "base": 5.5,
-        "bull": 5.56,
+        "bandLow": 5.45,
+        "bandHigh": 5.55,
+        "band2Low": 5.39,
+        "band2High": 5.61,
+        "bear": 5.46,
+        "base": 5.51,
+        "bull": 5.57,
         "vol1dStr": "±0.99%",
         "vol1dSub": "±$0.05",
         "vol1wStr": "±2.21%",
         "vol1wSub": "±$0.12",
-        "volBandStr": "$5.44 – $5.54",
-        "volBand2Str": "$5.38 – $5.60",
-        "bearStr": "$5.45",
-        "baseStr": "$5.50",
-        "bullStr": "$5.56",
-        "driftPct": 0.21
+        "volBandStr": "$5.45 – $5.55",
+        "volBand2Str": "$5.39 – $5.61",
+        "bearStr": "$5.46",
+        "baseStr": "$5.51",
+        "bullStr": "$5.57",
+        "driftPct": 0.24
       },
       "drivers": [
         {
@@ -21926,10 +21926,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 47135,
-        "changePct": -0.06,
-        "marketCap": 948425279942.6522,
-        "volume24h": 22359393396.103695,
+        "price": 47075,
+        "changePct": -0.26,
+        "marketCap": 947351496767.8728,
+        "volume24h": 21960703710.680637,
         "candles": [
           {
             "time": "2026-09-25",
@@ -22557,50 +22557,50 @@
           {
             "time": "2026-12-24",
             "open": 47000.47,
-            "high": 47193.61,
+            "high": 47196.93,
             "low": 46905.84,
-            "close": 47144.65
+            "close": 47052.05
           }
         ],
         "dayLow": 46905.84,
-        "dayHigh": 47193.61,
+        "dayHigh": 47196.93,
         "w52Low": 40863.93,
         "w52High": 97860.6,
-        "marketTime": "2026-12-24T02:47:02.000Z",
+        "marketTime": "2026-12-24T03:17:00.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 28,
-          "flat": 44,
-          "bearish": 28
+          "bullish": 26,
+          "flat": 42,
+          "bearish": 32
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 28,
-            "flat": 44,
-            "bearish": 28
+            "bullish": 26,
+            "flat": 42,
+            "bearish": 32
           },
           "regimeType": "FLAT",
-          "bullishProb": 28,
-          "flatProb": 44,
-          "bearishProb": 28,
+          "bullishProb": 26,
+          "flatProb": 42,
+          "bearishProb": 32,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 44,
-          "secondaryText": "Bullish: 28% | Bearish: 28%",
-          "driverLine": "Move -0.06% (-0.0σ), upper-range, 1W pos 59%, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 26% | Bearish: 32%",
+          "driverLine": "Move -0.26% (-0.1σ), mid-range, 1W pos 57%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.17,
-          "dirScore": -0.004
+          "weekSignal": 0.15,
+          "dirScore": -0.089
         },
         "support": [
-          47081.37,
-          46805.16,
-          46343.11
+          46915.13,
+          46658.89,
+          46338.48
         ],
         "resistance": [
-          47193.61,
+          47196.93,
           47395.79,
           47986.39
         ],
@@ -22609,30 +22609,34 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1356.94,
-          "move1w": 3590.12,
-          "bandLow": 45778.06,
-          "bandHigh": 48491.94,
-          "band2Low": 44421.13,
-          "band2High": 49848.87,
-          "bear": 45775.14,
-          "base": 47132.56,
-          "bull": 48489.97,
+          "move1d": 1355.21,
+          "move1w": 3585.55,
+          "bandLow": 45719.79,
+          "bandHigh": 48430.21,
+          "band2Low": 44364.58,
+          "band2High": 49785.42,
+          "bear": 45666.51,
+          "base": 47020.7,
+          "bull": 48374.9,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,356.94",
+          "vol1dSub": "±$1,355.21",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,590.12",
-          "volBandStr": "$45,778.06 – $48,491.94",
-          "volBand2Str": "$44,421.13 – $49,848.87",
-          "bearStr": "$45,775.14",
-          "baseStr": "$47,132.56",
-          "bullStr": "$48,489.97",
-          "driftPct": -0.01
+          "vol1wSub": "±$3,585.55",
+          "volBandStr": "$45,719.79 – $48,430.21",
+          "volBand2Str": "$44,364.58 – $49,785.42",
+          "bearStr": "$45,666.51",
+          "baseStr": "$47,020.70",
+          "bullStr": "$48,374.90",
+          "driftPct": -0.12
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -22643,10 +22647,6 @@
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
           },
           {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
-          },
-          {
             "title": "Bitcoin’s Attention Vacuum",
             "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion..."
           }
@@ -22655,10 +22655,10 @@
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1530.09,
-        "changePct": 0.83,
-        "marketCap": 187174218954.5906,
-        "volume24h": 8278559767.378079,
+        "price": 1529.7,
+        "changePct": 0.52,
+        "marketCap": 187146171846.43494,
+        "volume24h": 8137304460.3934965,
         "candles": [
           {
             "time": "2026-09-25",
@@ -23288,45 +23288,45 @@
             "open": 1524.1,
             "high": 1534.19,
             "low": 1520.57,
-            "close": 1531.09
+            "close": 1528.74
           }
         ],
         "dayLow": 1520.57,
         "dayHigh": 1534.19,
         "w52Low": 1245.52,
         "w52High": 3397.9,
-        "marketTime": "2026-12-24T02:46:58.000Z",
+        "marketTime": "2026-12-24T03:16:59.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 33,
-          "flat": 42,
-          "bearish": 25
+          "bullish": 31,
+          "flat": 43,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 33,
-            "flat": 42,
-            "bearish": 25
+            "bullish": 31,
+            "flat": 43,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 33,
-          "flatProb": 42,
-          "bearishProb": 25,
+          "bullishProb": 31,
+          "flatProb": 43,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 42,
-          "secondaryText": "Bullish: 33% | Bearish: 25%",
-          "driverLine": "Move +0.83% (0.3σ), upper-range, 1W pos 75%, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 43,
+          "secondaryText": "Bullish: 31% | Bearish: 26%",
+          "driverLine": "Move +0.52% (0.2σ), upper-range, 1W pos 75%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "",
           "weekSignal": 0.5,
-          "dirScore": 0.115
+          "dirScore": 0.072
         },
         "support": [
+          1527.83,
           1520.57,
-          1513.81,
-          1459.93
+          1513.81
         ],
         "resistance": [
           1534.19,
@@ -23338,30 +23338,34 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 44.05,
-          "move1w": 116.54,
-          "bandLow": 1486.04,
-          "bandHigh": 1574.14,
-          "band2Low": 1441.99,
-          "band2High": 1618.19,
-          "bear": 1488.24,
-          "base": 1532.37,
-          "bull": 1576.5,
+          "move1d": 44.04,
+          "move1w": 116.51,
+          "bandLow": 1485.66,
+          "bandHigh": 1573.74,
+          "band2Low": 1441.63,
+          "band2High": 1617.77,
+          "bear": 1487.03,
+          "base": 1531.13,
+          "bull": 1575.22,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$44.05",
+          "vol1dSub": "±$44.04",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$116.54",
-          "volBandStr": "$1,486.04 – $1,574.14",
-          "volBand2Str": "$1,441.99 – $1,618.19",
-          "bearStr": "$1,488.24",
-          "baseStr": "$1,532.37",
-          "bullStr": "$1,576.50",
-          "driftPct": 0.15
+          "vol1wSub": "±$116.51",
+          "volBandStr": "$1,485.66 – $1,573.74",
+          "volBand2Str": "$1,441.63 – $1,617.77",
+          "bearStr": "$1,487.03",
+          "baseStr": "$1,531.13",
+          "bullStr": "$1,575.22",
+          "driftPct": 0.09
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -23372,10 +23376,6 @@
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
           },
           {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
-          },
-          {
             "title": "Bitcoin’s Attention Vacuum",
             "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion..."
           }
@@ -23384,10 +23384,10 @@
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 59.09,
-        "changePct": 0.89,
-        "marketCap": 35251193352.002556,
-        "volume24h": 2857055853.1198034,
+        "price": 58.95,
+        "changePct": 0.46,
+        "marketCap": 35166410003.64041,
+        "volume24h": 2811988436.599845,
         "candles": [
           {
             "time": "2026-09-25",
@@ -24017,44 +24017,44 @@
             "open": 59.15,
             "high": 59.21,
             "low": 58.81,
-            "close": 59.1
+            "close": 58.94
           }
         ],
         "dayLow": 58.81,
         "dayHigh": 59.21,
         "w52Low": 53,
         "w52High": 148.22,
-        "marketTime": "2026-12-24T02:47:00.000Z",
+        "marketTime": "2026-12-24T03:16:58.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 32,
+          "bullish": 27,
           "flat": 42,
-          "bearish": 26
+          "bearish": 31
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 32,
+            "bullish": 27,
             "flat": 42,
-            "bearish": 26
+            "bearish": 31
           },
           "regimeType": "FLAT",
-          "bullishProb": 32,
+          "bullishProb": 27,
           "flatProb": 42,
-          "bearishProb": 26,
+          "bearishProb": 31,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
           "primaryProb": 42,
-          "secondaryText": "Bullish: 32% | Bearish: 26%",
-          "driverLine": "Move +0.89% (0.3σ), upper-range, 1W pos 63%, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "secondaryText": "Bullish: 27% | Bearish: 31%",
+          "driverLine": "Move +0.46% (0.2σ), lower-range, 1W pos 61%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.25,
-          "dirScore": 0.081
+          "weekSignal": 0.22,
+          "dirScore": -0.066
         },
         "support": [
-          58.9,
-          58.64,
+          58.81,
+          58.49,
           58.1
         ],
         "resistance": [
@@ -24068,29 +24068,33 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 1.7,
-          "move1w": 4.5,
-          "bandLow": 57.39,
-          "bandHigh": 60.79,
-          "band2Low": 55.69,
-          "band2High": 62.49,
-          "bear": 57.45,
-          "base": 59.15,
-          "bull": 60.86,
+          "move1w": 4.49,
+          "bandLow": 57.25,
+          "bandHigh": 60.65,
+          "band2Low": 55.56,
+          "band2High": 62.34,
+          "bear": 57.2,
+          "base": 58.9,
+          "bull": 60.6,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$1.70",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$4.50",
-          "volBandStr": "$57.39 – $60.79",
-          "volBand2Str": "$55.69 – $62.49",
-          "bearStr": "$57.45",
-          "baseStr": "$59.15",
-          "bullStr": "$60.86",
-          "driftPct": 0.1
+          "vol1wSub": "±$4.49",
+          "volBandStr": "$57.25 – $60.65",
+          "volBand2Str": "$55.56 – $62.34",
+          "bearStr": "$57.20",
+          "baseStr": "$58.90",
+          "bullStr": "$60.60",
+          "driftPct": -0.09
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -24101,10 +24105,6 @@
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
           },
           {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
-          },
-          {
             "title": "Bitcoin’s Attention Vacuum",
             "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion..."
           }
@@ -24113,10 +24113,10 @@
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 453.44,
-        "changePct": 0.67,
-        "marketCap": 59634218248.347534,
-        "volume24h": 381035101.47518706,
+        "price": 453.03,
+        "changePct": 0.66,
+        "marketCap": 59577651988.50126,
+        "volume24h": 369626375.48802227,
         "candles": [
           {
             "time": "2026-09-25",
@@ -24746,40 +24746,40 @@
             "open": 453.5,
             "high": 454.2,
             "low": 451.9,
-            "close": 453.52
+            "close": 453.15
           }
         ],
         "dayLow": 451.9,
         "dayHigh": 454.2,
         "w52Low": 407.59,
         "w52High": 954.86,
-        "marketTime": "2026-12-24T02:46:18.000Z",
+        "marketTime": "2026-12-24T03:16:20.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 30,
-          "flat": 43,
-          "bearish": 27
+          "bullish": 28,
+          "flat": 44,
+          "bearish": 28
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 30,
-            "flat": 43,
-            "bearish": 27
+            "bullish": 28,
+            "flat": 44,
+            "bearish": 28
           },
           "regimeType": "FLAT",
-          "bullishProb": 30,
-          "flatProb": 43,
-          "bearishProb": 27,
+          "bullishProb": 28,
+          "flatProb": 44,
+          "bearishProb": 28,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 43,
-          "secondaryText": "Bullish: 30% | Bearish: 27%",
-          "driverLine": "Move +0.67% (0.2σ), upper-range, 1W pos 61%, Doji, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 44,
+          "secondaryText": "Bullish: 28% | Bearish: 28%",
+          "driverLine": "Move +0.66% (0.2σ), mid-range, 1W pos 60%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
-          "patternLabel": "Doji",
-          "weekSignal": 0.22,
-          "dirScore": 0.045
+          "patternLabel": "",
+          "weekSignal": 0.2,
+          "dirScore": -0.011
         },
         "support": [
           451.9,
@@ -24796,30 +24796,34 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 13.05,
-          "move1w": 34.54,
-          "bandLow": 440.39,
-          "bandHigh": 466.49,
-          "band2Low": 427.33,
-          "band2High": 479.55,
-          "bear": 440.64,
-          "base": 453.7,
-          "bull": 466.77,
+          "move1d": 13.04,
+          "move1w": 34.51,
+          "bandLow": 439.99,
+          "bandHigh": 466.07,
+          "band2Low": 426.95,
+          "band2High": 479.11,
+          "bear": 439.92,
+          "base": 452.97,
+          "bull": 466.01,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$13.05",
+          "vol1dSub": "±$13.04",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$34.54",
-          "volBandStr": "$440.39 – $466.49",
-          "volBand2Str": "$427.33 – $479.55",
-          "bearStr": "$440.64",
-          "baseStr": "$453.70",
-          "bullStr": "$466.77",
-          "driftPct": 0.06
+          "vol1wSub": "±$34.51",
+          "volBandStr": "$439.99 – $466.07",
+          "volBand2Str": "$426.95 – $479.11",
+          "bearStr": "$439.92",
+          "baseStr": "$452.97",
+          "bullStr": "$466.01",
+          "driftPct": -0.01
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -24830,10 +24834,6 @@
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
           },
           {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
-          },
-          {
             "title": "Bitcoin’s Attention Vacuum",
             "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion..."
           }
@@ -24842,10 +24842,10 @@
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7751,
-        "changePct": 1.52,
-        "marketCap": 49423619829.5826,
-        "volume24h": 1178548324.31567,
+        "price": 0.7746,
+        "changePct": 1.27,
+        "marketCap": 49379805811.59977,
+        "volume24h": 1179679931.6562283,
         "candles": [
           {
             "time": "2026-09-25",
@@ -25475,48 +25475,48 @@
             "open": 0.7746,
             "high": 0.7754,
             "low": 0.7717,
-            "close": 0.7749
+            "close": 0.7747
           }
         ],
         "dayLow": 0.7717,
         "dayHigh": 0.7754,
         "w52Low": 0.6843,
         "w52High": 2.4103,
-        "marketTime": "2026-12-24T02:46:58.000Z",
+        "marketTime": "2026-12-24T03:16:54.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 38,
-          "flat": 39,
-          "bearish": 23
+          "bullish": 34,
+          "flat": 41,
+          "bearish": 25
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 38,
-            "flat": 39,
-            "bearish": 23
+            "bullish": 34,
+            "flat": 41,
+            "bearish": 25
           },
           "regimeType": "FLAT",
-          "bullishProb": 38,
-          "flatProb": 39,
-          "bearishProb": 23,
+          "bullishProb": 34,
+          "flatProb": 41,
+          "bearishProb": 25,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 39,
-          "secondaryText": "Bullish: 38% | Bearish: 23%",
-          "driverLine": "Move +1.52% (0.5σ), upper-range, 1W pos 64%, Doji, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 41,
+          "secondaryText": "Bullish: 34% | Bearish: 25%",
+          "driverLine": "Move +1.27% (0.4σ), upper-range, 1W pos 63%, Doji, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "Doji",
-          "weekSignal": 0.27,
-          "dirScore": 0.208
+          "weekSignal": 0.26,
+          "dirScore": 0.141
         },
         "support": [
-          0.774,
+          0.7736,
           0.77,
           0.7645
         ],
         "resistance": [
-          0.7777,
+          0.7754,
           0.7845,
           0.7901
         ],
@@ -25527,28 +25527,32 @@
           "vol1wPct": 7.62,
           "move1d": 0.0223,
           "move1w": 0.059,
-          "bandLow": 0.7528,
-          "bandHigh": 0.7974,
-          "band2Low": 0.7305,
-          "band2High": 0.8197,
-          "bear": 0.7548,
-          "base": 0.7772,
-          "bull": 0.7996,
+          "bandLow": 0.7523,
+          "bandHigh": 0.7969,
+          "band2Low": 0.73,
+          "band2High": 0.8192,
+          "bear": 0.7537,
+          "base": 0.776,
+          "bull": 0.7984,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0223",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0590",
-          "volBandStr": "$0.7528 – $0.7974",
-          "volBand2Str": "$0.7305 – $0.8197",
-          "bearStr": "$0.7548",
-          "baseStr": "$0.7772",
-          "bullStr": "$0.7996",
-          "driftPct": 0.27
+          "volBandStr": "$0.7523 – $0.7969",
+          "volBand2Str": "$0.7300 – $0.8192",
+          "bearStr": "$0.7537",
+          "baseStr": "$0.7760",
+          "bullStr": "$0.7984",
+          "driftPct": 0.18
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -25557,10 +25561,6 @@
           {
             "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
-          },
-          {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
           },
           {
             "title": "Bitcoin’s Attention Vacuum",
@@ -25572,9 +25572,9 @@
         "id": "dogecoin",
         "symbol": "DOGE-USD",
         "price": 0.0498,
-        "changePct": 0.67,
-        "marketCap": 7834273333.350303,
-        "volume24h": 367492757.7004472,
+        "changePct": 0.53,
+        "marketCap": 7828162668.672343,
+        "volume24h": 357728397.0081263,
         "candles": [
           {
             "time": "2026-09-25",
@@ -26202,42 +26202,42 @@
           {
             "time": "2026-12-24",
             "open": 0.0497,
-            "high": 0.0498,
+            "high": 0.0499,
             "low": 0.0494,
             "close": 0.0498
           }
         ],
         "dayLow": 0.0494,
-        "dayHigh": 0.0498,
+        "dayHigh": 0.0499,
         "w52Low": 0.0418,
         "w52High": 0.1561,
-        "marketTime": "2026-12-24T02:47:00.000Z",
+        "marketTime": "2026-12-24T03:16:44.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 38,
-          "flat": 39,
-          "bearish": 23
+          "bullish": 32,
+          "flat": 42,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 38,
-            "flat": 39,
-            "bearish": 23
+            "bullish": 32,
+            "flat": 42,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 38,
-          "flatProb": 39,
-          "bearishProb": 23,
+          "bullishProb": 32,
+          "flatProb": 42,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 39,
-          "secondaryText": "Bullish: 38% | Bearish: 23%",
-          "driverLine": "Move +0.67% (0.2σ), upper-range, 1W pos 71%, Hammer, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 32% | Bearish: 26%",
+          "driverLine": "Move +0.53% (0.2σ), upper-range, 1W pos 71%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
-          "patternLabel": "Hammer",
+          "patternLabel": "",
           "weekSignal": 0.42,
-          "dirScore": 0.216
+          "dirScore": 0.095
         },
         "support": [
           0.0497,
@@ -26245,9 +26245,9 @@
           0.0485
         ],
         "resistance": [
+          0.0499,
           0.0505,
-          0.0507,
-          0.0509
+          0.0507
         ],
         "vol": {
           "vix": 55,
@@ -26260,24 +26260,28 @@
           "bandHigh": 0.0512,
           "band2Low": 0.0469,
           "band2High": 0.0527,
-          "bear": 0.0485,
+          "bear": 0.0484,
           "base": 0.0499,
-          "bull": 0.0514,
+          "bull": 0.0513,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0014",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0038",
           "volBandStr": "$0.0484 – $0.0512",
           "volBand2Str": "$0.0469 – $0.0527",
-          "bearStr": "$0.0485",
+          "bearStr": "$0.0484",
           "baseStr": "$0.0499",
-          "bullStr": "$0.0514",
-          "driftPct": 0.28
+          "bullStr": "$0.0513",
+          "driftPct": 0.12
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -26286,10 +26290,6 @@
           {
             "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
-          },
-          {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
           },
           {
             "title": "Bitcoin’s Attention Vacuum",
@@ -26301,9 +26301,9 @@
         "id": "cardano",
         "symbol": "ADA-USD",
         "price": 0.1276,
-        "changePct": 1.61,
-        "marketCap": 4801388878.622704,
-        "volume24h": 225057464.54674733,
+        "changePct": 1.22,
+        "marketCap": 4798970935.697083,
+        "volume24h": 221813915.4994261,
         "candles": [
           {
             "time": "2026-09-25",
@@ -26933,40 +26933,40 @@
             "open": 0.1273,
             "high": 0.1278,
             "low": 0.1268,
-            "close": 0.1276
+            "close": 0.1275
           }
         ],
         "dayLow": 0.1268,
         "dayHigh": 0.1278,
         "w52Low": 0.1137,
         "w52High": 0.4357,
-        "marketTime": "2026-12-24T02:46:53.000Z",
+        "marketTime": "2026-12-24T03:16:45.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 34,
-          "flat": 41,
-          "bearish": 25
+          "bullish": 32,
+          "flat": 42,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 34,
-            "flat": 41,
-            "bearish": 25
+            "bullish": 32,
+            "flat": 42,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 34,
-          "flatProb": 41,
-          "bearishProb": 25,
+          "bullishProb": 32,
+          "flatProb": 42,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 34% | Bearish: 25%",
-          "driverLine": "Move +1.61% (0.6σ), upper-range, 1W pos 48%, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 42,
+          "secondaryText": "Bullish: 32% | Bearish: 26%",
+          "driverLine": "Move +1.22% (0.4σ), upper-range, 1W pos 48%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "",
           "weekSignal": -0.05,
-          "dirScore": 0.133
+          "dirScore": 0.09
         },
         "support": [
           0.1274,
@@ -26990,8 +26990,8 @@
           "band2Low": 0.1203,
           "band2High": 0.1349,
           "bear": 0.1241,
-          "base": 0.1278,
-          "bull": 0.1315,
+          "base": 0.1277,
+          "bull": 0.1314,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0037",
           "vol1wStr": "±7.62%",
@@ -26999,14 +26999,18 @@
           "volBandStr": "$0.1239 – $0.1313",
           "volBand2Str": "$0.1203 – $0.1349",
           "bearStr": "$0.1241",
-          "baseStr": "$0.1278",
-          "bullStr": "$0.1315",
-          "driftPct": 0.17
+          "baseStr": "$0.1277",
+          "bullStr": "$0.1314",
+          "driftPct": 0.12
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -27017,10 +27021,6 @@
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
           },
           {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
-          },
-          {
             "title": "Bitcoin’s Attention Vacuum",
             "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion..."
           }
@@ -27029,10 +27029,10 @@
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.77,
-        "changePct": 1.47,
-        "marketCap": 6043630505.661575,
-        "volume24h": 124179299.75280808,
+        "price": 7.76,
+        "changePct": 1.16,
+        "marketCap": 6036251429.715881,
+        "volume24h": 121933555.02702297,
         "candles": [
           {
             "time": "2026-09-25",
@@ -27662,43 +27662,43 @@
             "open": 7.71,
             "high": 7.79,
             "low": 7.7,
-            "close": 7.78
+            "close": 7.75
           }
         ],
         "dayLow": 7.7,
         "dayHigh": 7.79,
         "w52Low": 6.71,
         "w52High": 15.74,
-        "marketTime": "2026-12-24T02:46:59.000Z",
+        "marketTime": "2026-12-24T03:16:42.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 37,
-          "flat": 39,
-          "bearish": 24
+          "bullish": 34,
+          "flat": 41,
+          "bearish": 25
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 37,
-            "flat": 39,
-            "bearish": 24
+            "bullish": 34,
+            "flat": 41,
+            "bearish": 25
           },
           "regimeType": "FLAT",
-          "bullishProb": 37,
-          "flatProb": 39,
-          "bearishProb": 24,
+          "bullishProb": 34,
+          "flatProb": 41,
+          "bearishProb": 25,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 39,
-          "secondaryText": "Bullish: 37% | Bearish: 24%",
-          "driverLine": "Move +1.47% (0.5σ), upper-range, 1W pos 74%, macro -0.09, VIX 55.0, F&G 13/100.",
-          "macroSignal": -0.09,
+          "primaryProb": 41,
+          "secondaryText": "Bullish: 34% | Bearish: 25%",
+          "driverLine": "Move +1.16% (0.4σ), upper-range, 1W pos 73%, macro -0.10, VIX 55.0, F&G 13/100.",
+          "macroSignal": -0.1,
           "newsSignal": 0,
           "patternLabel": "",
-          "weekSignal": 0.47,
-          "dirScore": 0.197
+          "weekSignal": 0.46,
+          "dirScore": 0.131
         },
         "support": [
-          7.76,
+          7.7467,
           7.7,
           7.58
         ],
@@ -27712,30 +27712,34 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2237,
-          "move1w": 0.5918,
-          "bandLow": 7.5463,
-          "bandHigh": 7.9937,
-          "band2Low": 7.3226,
-          "band2High": 8.2174,
-          "bear": 7.5655,
-          "base": 7.7898,
-          "bull": 8.0142,
+          "move1d": 0.2234,
+          "move1w": 0.5911,
+          "bandLow": 7.5366,
+          "bandHigh": 7.9834,
+          "band2Low": 7.3132,
+          "band2High": 8.2068,
+          "bear": 7.5493,
+          "base": 7.7732,
+          "bull": 7.997,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2237",
+          "vol1dSub": "±$0.2234",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.5918",
-          "volBandStr": "$7.5463 – $7.9937",
-          "volBand2Str": "$7.3226 – $8.2174",
-          "bearStr": "$7.5655",
-          "baseStr": "$7.7898",
-          "bullStr": "$8.0142",
-          "driftPct": 0.26
+          "vol1wSub": "±$0.5911",
+          "volBandStr": "$7.5366 – $7.9834",
+          "volBand2Str": "$7.3132 – $8.2068",
+          "bearStr": "$7.5493",
+          "baseStr": "$7.7732",
+          "bullStr": "$7.9970",
+          "driftPct": 0.17
         },
         "drivers": [
           {
             "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
             "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December."
+          },
+          {
+            "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+            "summary": "Tether froze more than $3.7 billion in illicit assets this year."
           },
           {
             "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -27744,10 +27748,6 @@
           {
             "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
             "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year."
-          },
-          {
-            "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-            "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data."
           },
           {
             "title": "Bitcoin’s Attention Vacuum",
@@ -27762,9 +27762,9 @@
       "timestamp": "2026-12-24T00:00:00.000Z"
     },
     "global": {
-      "totalMarketCapUsd": 1759866917411,
-      "mcapChangePct": -2.85,
-      "btcDominance": 53.8
+      "totalMarketCapUsd": 1761836851709,
+      "mcapChangePct": -3.04,
+      "btcDominance": 53.7
     }
   },
   "cues": {
@@ -27773,44 +27773,44 @@
       "tnxChangePct": 0.36,
       "yield2y": 4.82,
       "yield2yChangePct": 0,
-      "dxy": 106.22,
-      "dxyChangePct": -0.14,
-      "brent": 88.38,
-      "brentChangePct": -2.5,
-      "gold": 3636.2,
-      "goldChangePct": 0.49,
-      "futuresDelta": 0.03
+      "dxy": 106.23,
+      "dxyChangePct": -0.13,
+      "brent": 88.1,
+      "brentChangePct": -2.81,
+      "gold": 3646.8,
+      "goldChangePct": 0.78,
+      "futuresDelta": 0.09
     },
     "india": {
       "giftNifty": 25526,
       "giftNiftyChangePct": 0.24,
       "usdInr": 92.74,
       "usdInrChangePct": -0.01,
-      "brent": 88.38,
-      "brentChangePct": -2.5,
+      "brent": 88.1,
+      "brentChangePct": -2.81,
       "usSpyClose": 734.44,
       "usSpyChangePct": 0.79,
       "tnx10y": 5.03,
       "tnxChangePct": 0.36,
-      "dxy": 106.22,
-      "dxyChangePct": -0.14,
-      "gold": 3636.2,
-      "goldChangePct": 0.49
+      "dxy": 106.23,
+      "dxyChangePct": -0.13,
+      "gold": 3646.8,
+      "goldChangePct": 0.78
     },
     "crypto": {
       "usdInr": 92.74,
-      "btcInr": 4371300,
-      "btcChangePct": -0.06,
-      "totalMarketCapUsd": 1759866917411,
-      "mcapChangePct": -2.85,
-      "btcDominance": 53.8,
-      "dxy": 106.22,
-      "dxyChangePct": -0.14,
+      "btcInr": 4365736,
+      "btcChangePct": -0.26,
+      "totalMarketCapUsd": 1761836851709,
+      "mcapChangePct": -3.04,
+      "btcDominance": 53.7,
+      "dxy": 106.23,
+      "dxyChangePct": -0.13,
       "tnx10y": 5.03,
       "tnxChangePct": 0.36,
       "qqq": 677.26,
       "qqqChangePct": 1.21,
-      "futuresDelta": 0.03,
+      "futuresDelta": 0.09,
       "fearGreed": {
         "value": 13,
         "classification": "Extreme Fear",
@@ -27818,13 +27818,13 @@
       }
     },
     "commodities": {
-      "dxy": 106.22,
-      "dxyChangePct": -0.14,
-      "futuresDelta": 0.03,
+      "dxy": 106.23,
+      "dxyChangePct": -0.13,
+      "futuresDelta": 0.09,
       "vix": 15.68,
       "vixChangePct": -9.63,
       "eurUsd": 1.07,
-      "eurUsdChangePct": -0.1,
+      "eurUsdChangePct": -0.11,
       "hyg": 76.2,
       "hygChangePct": 0.11,
       "usSpyClose": 734.44,
@@ -27833,6 +27833,12 @@
   },
   "marketDrivers": {
     "india": [
+      {
+        "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+        "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday.",
+        "link": "https://www.livemint.com/market/stock-market-news/indian-shares-may-open-lower-as-us-inflation-data-reinforces-fed-rate-hike-bets-11798080552518.html",
+        "time": "26m ago"
+      },
       {
         "title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
         "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start.",
@@ -27843,25 +27849,19 @@
         "title": "Bosch among 4 stocks hitting 52-week highs; stock rallies up to 33% in a month",
         "summary": "127 NSE 500 stocks gained over 20% in 2026, with earnings growth driving outperformance. What does this mean for investors as Emkay sees Nifty at 29,500 in 2027?",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/bosch-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-33-in-a-month/slideshow/136984236.cms",
-        "time": "14h ago"
+        "time": "15h ago"
       },
       {
         "title": "Sebi approves removal of additional disclosure framework for FPIs. Here the key changes investors should know",
         "summary": "Sebi has approved scrapping additional disclosure requirements for FPIs and eased SME IPO norms, while introducing changes to market infrastructure institutions, AIF...",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms",
-        "time": "11h ago"
+        "time": "12h ago"
       },
       {
         "title": "India retains top rank among EM peers as rupee, equities recover in November",
         "summary": "A return of foreign portfolio inflows, softer crude prices and resilient domestic activity supported the November rebound in the rupee and equities, while strong...",
         "link": "https://www.livemint.com/market/india-retains-top-rank-among-em-peers-as-rupee-equities-recover-in-november-11798016147530.html",
-        "time": "2h ago"
-      },
-      {
-        "title": "Sebi bars 12 entities, orders deposit of ₹47.59 crore over unregistered investment advice",
-        "summary": "The regulator received 55 complaints alleging false profit assurances and promises to recover trading losses; its probe found ₹47.59 crore in credits across 18 bank accounts.",
-        "link": "https://www.livemint.com/market/sebi-bars-12-entities-orders-deposit-of-47-59-crore-over-unregistered-investment-advice-11798031772951.html",
-        "time": "12h ago"
+        "time": "3h ago"
       }
     ],
     "crypto": [
@@ -27869,7 +27869,13 @@
         "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
         "summary": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December.",
         "link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "9h ago"
+        "time": "10h ago"
+      },
+      {
+        "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+        "summary": "Tether froze more than $3.7 billion in illicit assets this year.",
+        "link": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "time": "24m ago"
       },
       {
         "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
@@ -27881,19 +27887,13 @@
         "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
         "summary": "From post-quantum security and crypto regulation to prediction markets, institutional adoption and Bitcoin's future, here are 10 standout interviews from the past year.",
         "link": "https://www.theblock.co/news/business/2026-12-23-cz-to-crypto-mom-10-standout-interviews-from-the-block-2026-456017",
-        "time": "3h ago"
-      },
-      {
-        "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-        "summary": "The platform, which reported more than 750,000 users, gave customers until Jan. 20 to withdraw funds and export their data.",
-        "link": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "8h ago"
+        "time": "4h ago"
       },
       {
         "title": "Bitcoin’s Attention Vacuum",
         "summary": "Predicting 2026 Prediction markets saw really impressive growth in 2026, with combined trading volume across Kalshi, Polymarket and Polymarket US surpassing $600 billion...",
         "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563",
-        "time": "9h ago"
+        "time": "10h ago"
       }
     ],
     "commodities": [
@@ -27936,6 +27936,12 @@
         "time": "12h ago"
       },
       {
+        "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+        "summary": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
+        "link": "https://www.marketwatch.com/story/ai-is-getting-smarter-than-people-sam-altman-warns-as-he-pitches-new-federal-guardrails-7d327936?mod=mw_rss_topstories",
+        "time": "25m ago"
+      },
+      {
         "title": "Why TV prices are beating inflation",
         "summary": "When most things are getting more expensive, televisions have become better value. Why is that?",
         "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
@@ -27945,35 +27951,29 @@
         "title": "Anthropic's internal AI agents could cheat safety controls, report says",
         "summary": "Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.",
         "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
-        "time": "14h ago"
+        "time": "15h ago"
       },
       {
         "title": "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why",
         "summary": "Smaller firms are developing solutions to prevent breaches that target business software instead of just infrastructure, says Threat Point's Zulfikar Ramzan.",
         "link": "https://www.cnbc.com/2026/12/17/ai-cyberattacks-up-and-coming-cybersecurity-firms-may-help-win-fight.html",
         "time": "11h ago"
-      },
-      {
-        "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-        "summary": "With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.",
-        "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
-        "time": "2d ago"
       }
     ]
   },
   "forex": {
     "base": "USD",
     "source": "Yahoo Finance (live)",
-    "updatedUtc": "Thu, 24 Dec 2026 02:47:02 GMT",
+    "updatedUtc": "Thu, 24 Dec 2026 03:17:03 GMT",
     "rates": {
       "INR": 92.74,
-      "EUR": 0.9355,
-      "GBP": 0.7832,
+      "EUR": 0.9356,
+      "GBP": 0.7831,
       "JPY": 161.783,
       "AED": 3.6726,
-      "CHF": 0.8642,
-      "CAD": 1.4355,
-      "AUD": 1.5356
+      "CHF": 0.8644,
+      "CAD": 1.4358,
+      "AUD": 1.5353
     }
   },
   "astro": {
@@ -27982,7 +27982,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.895Z",
+        "fetchedAt": "2026-12-24T03:17:04.507Z",
         "luckyNumber": 4,
         "luckyColor": "Crimson",
         "overall": "Today, you may get to share your ideas and opinions with like-minded people. Ganesha says you may finally have a heart-to-heart chat with your beloved, and express your deep commitment. You may even talk of your long cherished dreams.",
@@ -27995,7 +27995,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.891Z",
+        "fetchedAt": "2026-12-24T03:17:04.512Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "For you, it’s creativity today and logic tomorrow, even where work is concerned. You seem determined to succeed, but Ganesha says this requires steadiness and dedication to work. You may want to spend a quiet evening with your spouse, or your book.",
@@ -28010,7 +28010,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.954Z",
+        "fetchedAt": "2026-12-24T03:17:04.539Z",
         "luckyNumber": 5,
         "luckyColor": "Cream",
         "overall": "Logic may be your forte today, but in the game of life, sometimes the heart wins and sometimes the head. Your analytical skills will help you understand things better, in turn, making you wiser. You may feel an urge to spend on music cassettes, CDs and electronic gadgets.",
@@ -28023,7 +28023,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.958Z",
+        "fetchedAt": "2026-12-24T03:17:04.532Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha predicts that you will work extremely hard to meet your targets today. The dividends may not be what you anticipated, but do not let that bog you down. There will be no cause for anxiety or trouble today, says Ganesha. Partnership matters may end up in a cat and mouse chase.",
@@ -28038,7 +28038,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.974Z",
+        "fetchedAt": "2026-12-24T03:17:04.558Z",
         "luckyNumber": 6,
         "luckyColor": "Yellow",
         "overall": "Your highly competitive nature will push you to perform better and better. You don’t even know what being second best means. Getting in touch with like-minded people will only make your resolve stronger. Your desire to be the best will make you take interest in everything that can help you improve. You may even study new subjects. Your efforts will bear fruits, says Ganesha.",
@@ -28051,7 +28051,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.971Z",
+        "fetchedAt": "2026-12-24T03:17:04.562Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "It will be more or less a hassle-free day, predicts Ganesha. Some of your personal belongings are very dear to you. But you need not be too possessive about them, especially when you have no options but to share them with others. Your ability to keep the mood light during the most morbid of situations will be tested today.",
@@ -28066,7 +28066,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.989Z",
+        "fetchedAt": "2026-12-24T03:17:04.591Z",
         "luckyNumber": 7,
         "luckyColor": "Silver",
         "overall": "Lack of support from family members will disable your efforts. Children also disappoint you. Discord or difference of opinion in family is indicated. Beware of neighbours. Yet, says Ganesha, face circumstances with a smile.",
@@ -28079,7 +28079,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:03.992Z",
+        "fetchedAt": "2026-12-24T03:17:04.598Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "There is a sound prospect that you will work hard to improve the welfare of your children, portends Ganesha. In the afternoon, you may hear good news about their academic success. In the evening, meditation and prayer will take much of your time, hopes Ganesha.",
@@ -28094,7 +28094,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.002Z",
+        "fetchedAt": "2026-12-24T03:17:04.611Z",
         "luckyNumber": 8,
         "luckyColor": "Light Bright Yellow",
         "overall": "Motivating people through your own actions is one way; the other is to let your words do the talking. Both are equally effective, says Ganesha. With a bit of help from the stars, today, it is your words that shall hold more weight than your actions, as you make optimum use of your presentation skills. It seems like a good idea to keep an open mind and learn new things that will go a long way in improving your communication skills. So, reconsider taking another look at the latest that technology has to offer to you. Remember, good communicators make better managers at any given opportunity.",
@@ -28107,7 +28107,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.010Z",
+        "fetchedAt": "2026-12-24T03:17:04.615Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Humanity is something that is missing a lot these days, and you believe it to be your duty to ensure that you reach out to everyone around you, says Ganesha. But don’t expect anything as revolutionary and emphatic in your personal life. At work, you may expect smooth sailing of sorts towards the latter part of the day, says Ganesha.",
@@ -28122,7 +28122,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.028Z",
+        "fetchedAt": "2026-12-24T03:17:04.630Z",
         "luckyNumber": 3,
         "luckyColor": "Light Brown",
         "overall": "It is quite possible that you will love financial challenges that are thrown at you, as they whet your appetite for success. You will come up with innovative ideas and improved methods of problem-solving. Ganesha assures you that your current business ideas will work wonders.",
@@ -28135,7 +28135,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.022Z",
+        "fetchedAt": "2026-12-24T03:17:04.634Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Sunshine time today, says Ganesha. The spotlight is on you, and it’ll be one of those excellent days. Difference of opinions might crop up at work, but stroll over them, says Ganesha. Late in the day, candles and dinner will make you feel blessed. You’ll make quite an impression today.",
@@ -28150,7 +28150,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.043Z",
+        "fetchedAt": "2026-12-24T03:17:04.653Z",
         "luckyNumber": 6,
         "luckyColor": "Light Baby Pink",
         "overall": "Ganesha says the inner artist in you will come to the surface today and you will showcase your imagination powers too. You will be able to focus on topics of interest today. Those of you in the field of interest will find themselves moving ahead. There may be signing of beneficial legal deals today for you. Ganesha says today is going to be a very good and successful day for you.",
@@ -28163,7 +28163,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.040Z",
+        "fetchedAt": "2026-12-24T03:17:04.656Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Some private possessions are close to your heart, and you may want to keep them that way, says Ganesha. Let your mind walk the hidden alleyways of mysticism in the afternoon as you seek peace of mind. Also, do not discount a trip to a sacred place, says Ganesha.",
@@ -28178,7 +28178,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.057Z",
+        "fetchedAt": "2026-12-24T03:17:04.674Z",
         "luckyNumber": 7,
         "luckyColor": "Deep Wine Red",
         "overall": "You will live the day in two dominant shades, feels Ganesha. One part of your day will be tinted in nostalgia and thinking, while the other will be spent in making up for the time you lost while star gazing and ignoring your work. Do not let the ghosts of your past haunt you because some things are best left behind while making a new beginning, says Ganesha.",
@@ -28191,7 +28191,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.063Z",
+        "fetchedAt": "2026-12-24T03:17:04.678Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Health issues are on top of the list today. Spend more time working out those muscles than working, says Ganesha. Those in marketing and advertising shall have a golden day today. The correct dose of marketing mix will help reap maximum profits.",
@@ -28206,7 +28206,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.074Z",
+        "fetchedAt": "2026-12-24T03:17:04.691Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Indigo",
         "overall": "Suddenly, you discover that you are fully dedicated to your family. Kith and kins form the crux of your life, says Ganesha. Showing your love and affection to your kids will give you a feeling of satisfaction. Spend some quality time with your partner!.",
@@ -28219,7 +28219,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.078Z",
+        "fetchedAt": "2026-12-24T03:17:04.695Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Investments for the future, especially for your children, should be made today, advises Ganesha. Work extra hard to clear up tasks you have been putting off for sometime now. Romance is stirring, so take a break from your usual routing to enjoy its sweet smell.",
@@ -28234,7 +28234,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.089Z",
+        "fetchedAt": "2026-12-24T03:17:04.705Z",
         "luckyNumber": 4,
         "luckyColor": "Deep Grey",
         "overall": "It will be one of those mundane days with nothing remarkable happening on any front. But don’t be disheartened, advises Ganesha; planetary movements indicate there may be a change coming soon, most likely a good one. So, perk up and look forward to tomorrow.",
@@ -28247,7 +28247,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.093Z",
+        "fetchedAt": "2026-12-24T03:17:04.708Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "The usually high spirit that you display at work is likely be dampened today by a trivial issue. So, try not to let too many thoughts trouble your mind today, advises Ganesha. Money matters may be pressing, forcing you to take risks. In the circumstances, keeping your cool will be the best thing to do, for a minor slip can cost you all that you may not be prepared to lose. So get back to your usual self and take things as they come; life without troubles is no life at all.",
@@ -28262,7 +28262,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.109Z",
+        "fetchedAt": "2026-12-24T03:17:04.729Z",
         "luckyNumber": 4,
         "luckyColor": "Electric Blue",
         "overall": "Your ideas are bang on target today! Everything you touch turns into gold. You have it in you to make it big, and the time is now. When the going gets tough, the tough get going — you’ve heard this before, now it’s time for some action, says Ganesha.",
@@ -28275,7 +28275,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.112Z",
+        "fetchedAt": "2026-12-24T03:17:04.723Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Mixed fortunes today. At work, demanding schedules may drive you up the wall, and you may struggle to keep pace with others. Don’t be dejected, says Ganesha, these things happen once in a while. It is only after such a busy day that you can bask in the pleasure of a foot massage from your beloved.",
@@ -28290,7 +28290,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-24",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.123Z",
+        "fetchedAt": "2026-12-24T03:17:04.738Z",
         "luckyNumber": 2,
         "luckyColor": "Aqua Blue",
         "overall": "Stabbing with a pen is so much more satisfying than slicing with a sword. With these lofty ideals in mind, you will launch an assault upon your unsuspecting prey with your lethal presentation skills, eliciting cries of sheer ecstasy and tremendous applause. Don’t get carried away though, says Ganesha.",
@@ -28303,7 +28303,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-25",
         "stale": false,
-        "fetchedAt": "2026-12-24T02:47:04.126Z",
+        "fetchedAt": "2026-12-24T03:17:04.742Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "An important day awaits you. Your spirits will be high, and your intuition uncanny. Guided by these, it is likely that you will make several significant decisions today in matters of finance and relationships. Your energy levels will be unflagging and you will find yourself at the peak of your abilities, says Ganesha.",
@@ -28349,7 +28349,7 @@
         "tag": "BBC WORLD",
         "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
         "summary": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
-        "time": "11h ago",
+        "time": "12h ago",
         "link": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -28357,7 +28357,7 @@
         "tag": "AL JAZEERA",
         "title": "US and China extend trade truce by 6 months, Trump administration says",
         "summary": "US Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer say pause will extend to July 10, 2027.",
-        "time": "2h ago",
+        "time": "3h ago",
         "link": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss"
       },
       {
@@ -28365,7 +28365,7 @@
         "tag": "BBC WORLD",
         "title": "US and China agree to extend trade truce by six months",
         "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-        "time": "2h ago",
+        "time": "3h ago",
         "link": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
       }
     ],
@@ -28375,7 +28375,7 @@
         "tag": "CNBC",
         "title": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
         "summary": "Investors were encouraged by the extended truce, which is a small thaw in increasingly chilly conditions in the U.S.-China chip trade.",
-        "time": "2h ago",
+        "time": "3h ago",
         "link": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
       },
       {
@@ -28399,17 +28399,25 @@
         "tag": "NPR US",
         "title": "Volunteers in Georgia help parents with gifts to give",
         "summary": "To help ease the stress of Christmas shopping, dozens of volunteers with one organization in Atlanta get together, every year, to create a version of Santa's Workshop for...",
-        "time": "3h ago",
+        "time": "4h ago",
         "link": "https://www.npr.org/2026/12/23/nx-s1-6077490/volunteers-in-georgia-help-parents-with-gifts-to-give"
       }
     ],
     "india": [
       {
         "cat": "INDIA",
+        "tag": "LIVEMINT",
+        "title": "Indian shares may open lower as US inflation data reinforces Fed rate hike bets",
+        "summary": "The GIFT Nifty futures traded at 25,472.5 points at 7:51 a.m. IST, indicating a negative start for the benchmark Nifty 50, which closed at 25,526 on Wednesday.",
+        "time": "26m ago",
+        "link": "https://www.livemint.com/market/stock-market-news/indian-shares-may-open-lower-as-us-inflation-data-reinforces-fed-rate-hike-bets-11798080552518.html"
+      },
+      {
+        "cat": "INDIA",
         "tag": "ET MARKETS",
         "title": "Oil prices drop as supply fears recede after Trump rules out immediate Iran action",
         "summary": "Oil prices retreated after Trump ruled out action against Iran, easing immediate supply fears: Brent fell 31 cents to $90.34 a barrel and WTI slipped 11 cents to $81.18.",
-        "time": "36m ago",
+        "time": "1h ago",
         "link": "https://economictimes.indiatimes.com/markets/commodities/news/oil-prices-drop-as-supply-fears-recede-after-trump-rules-out-immediate-iran-action/articleshow/137000775.cms"
       },
       {
@@ -28417,7 +28425,7 @@
         "tag": "ET MARKETS",
         "title": "Gold subdued as US inflation data fuels Fed rate hike bets",
         "summary": "Gold edged lower as persistent inflation strengthened expectations that the Federal Reserve may raise interest rates again next year.",
-        "time": "37m ago",
+        "time": "1h ago",
         "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-subdued-as-us-inflation-data-fuels-fed-rate-hike-bets/articleshow/137000720.cms"
       },
       {
@@ -28427,14 +28435,6 @@
         "summary": "Stock market prediction for Thursday, 24 December, 2026: The Indian stock market is likely to open in red as GIFT Nifty hints a negative start.",
         "time": "2h ago",
         "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-dec-24-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-11798072657412.html"
-      },
-      {
-        "cat": "INDIA",
-        "tag": "LIVEMINT",
-        "title": "MUFG Sees US Two-Year Yield at 3.75% in 2027 on Fed Rate Cuts",
-        "summary": "Mitsubishi UFJ Financial Group Inc. predicts the two-year US Treasury yield will fall to 3.75% by the end of next year as the Federal Reserve is forced to cut interest rates.",
-        "time": "6h ago",
-        "link": "https://www.livemint.com/market/mufg-sees-us-two-year-yield-at-3-75-in-2027-on-fed-rate-cuts-11798058818579.html"
       }
     ],
     "stem": [
@@ -28451,7 +28451,7 @@
         "tag": "NASA",
         "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
         "summary": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec.",
-        "time": "4h ago",
+        "time": "5h ago",
         "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/"
       },
       {
@@ -28459,7 +28459,7 @@
         "tag": "MIT RESEARCH",
         "title": "Physicists use light to “see” an atom, without actually illuminating it",
         "summary": "Offering a nondestructive way to measure an atom’s quantum state, the technique could speed up the read-out step in future quantum computers.",
-        "time": "9h ago",
+        "time": "10h ago",
         "link": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223"
       },
       {
