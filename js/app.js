@@ -155,6 +155,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theme toggles (persisted in localStorage, auto-switch by local time unless overridden)
   const savedTheme = (() => { try { return localStorage.getItem('dd_theme'); } catch (e) { return null; } })();
   applyTheme(savedTheme ? savedTheme === 'light' : getAutoLightMode(), true);
+
+  // Accessibility controls: Text size & Letter spacing
+  const sizeBtns = document.querySelectorAll('[data-text-size]');
+  const applyTextSize = (sz) => {
+    document.documentElement.setAttribute('data-text-size', sz);
+    sizeBtns.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-text-size') === sz ? 'true' : 'false'));
+    try { localStorage.setItem('dd_text_size', sz); } catch (e) {}
+  };
+  const savedTextSize = (() => { try { return localStorage.getItem('dd_text_size'); } catch (e) { return null; } })();
+  applyTextSize(savedTextSize || 'md');
+  sizeBtns.forEach((b) => b.addEventListener('click', () => applyTextSize(b.getAttribute('data-text-size'))));
+
+  const trackingLevels = ['normal', 'wide', 'wider'];
+  let trackingIdx = Math.max(0, trackingLevels.indexOf((() => { try { return localStorage.getItem('dd_tracking') || 'normal'; } catch (e) { return 'normal'; } })()));
+  const applyTracking = () => {
+    document.documentElement.setAttribute('data-tracking', trackingLevels[trackingIdx]);
+    try { localStorage.setItem('dd_tracking', trackingLevels[trackingIdx]); } catch (e) {}
+  };
+  applyTracking();
+  document.querySelectorAll('[data-tracking-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      trackingIdx = Math.max(0, Math.min(trackingLevels.length - 1, trackingIdx + Number(btn.getAttribute('data-tracking-step'))));
+      applyTracking();
+    });
+  });
   const toggleTheme = () => {
     const next = !isLightMode;
     try { localStorage.setItem('dd_theme', next ? 'light' : 'dark'); } catch (e) {}
