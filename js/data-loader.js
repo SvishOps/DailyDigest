@@ -201,7 +201,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
           d.regimeProbabilities = computed.regimeProbabilities;
           if (typeof q.marketCap === 'number' && q.marketCap > 0) {
-            d.dominance = `MCap $${(q.marketCap / 1e9).toFixed(1)}B`;
+            d.dominance = `$${(q.marketCap / 1e9).toFixed(1)}B`;
           }
           if (computed.vol) {
             if (typeof computed.vol.vix === 'number') d.dvol = `IV ${computed.vol.vix.toFixed(1)}`;
