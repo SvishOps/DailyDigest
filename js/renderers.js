@@ -80,11 +80,13 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
       dot: 'bg-rose-500',
     },
   };
+  wrap.classList.remove('flex-wrap');
+  wrap.classList.add('flex-nowrap', 'overflow-x-auto', 'no-scrollbar');
   wrap.innerHTML = keys.map((k) => {
     const reg = getChipRegime(assetsObj?.[k]);
     const t = toneMap[reg] || toneMap.FLAT;
     const isActive = k === activeKey;
-    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 ${isActive ? t.active : t.idle} px-3 py-1.5 rounded-xl text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1 shrink-0 ${isActive ? t.active : t.idle} px-2.5 py-1 rounded-lg text-[11.5px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {
     btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));

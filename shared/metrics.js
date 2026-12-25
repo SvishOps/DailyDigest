@@ -396,16 +396,39 @@
       ? Math.max(-1, Math.min(1, opts.macroSignal))
       : (hasMacro ? computeMacroSignal(market, opts.cues) : 0);
 
-    // Weighted sum normalized over active signals so missing inputs never dilute others
+    // Multi-timeframe technical trend & momentum signal (EMA 9/20/50 + RSI14 + MACD)
+    var techSuite = candles ? computeTechnicalSuite(candles) : null;
+    var techSignal = null;
+    if (techSuite) {
+      var alignScore = 0;
+      if (techSuite.trendRegime === 'BULLISH ALIGNED') alignScore = 1.0;
+      else if (techSuite.trendRegime === 'UPWARD BIAS') alignScore = 0.45;
+      else if (techSuite.trendRegime === 'BEARISH ALIGNED') alignScore = -1.0;
+      else if (techSuite.trendRegime === 'DOWNWARD BIAS') alignScore = -0.45;
+      var rsiScore = Math.max(-1, Math.min(1, (techSuite.rsi14 - 50) / 25));
+      var macdScore = techSuite.macdHist > 0 ? 0.45 : (techSuite.macdHist < 0 ? -0.45 : 0);
+      techSignal = Math.max(-1, Math.min(1, alignScore * 0.55 + rsiScore * 0.25 + macdScore * 0.20));
+    }
+
+    // Institutional-importance weighted sum (normalized over active inputs):
+    // 1. Macro & Cross-Asset Policy Cues (10Y UST, DXY, Futures, VIX): 0.24
+    // 2. Multi-Timeframe Technical Trend (EMA 9/20/50, RSI14, MACD): 0.20
+    // 3. Intraday Session Momentum (changePct / vol1dPct):           0.18
+    // 4. Intraday CLV / Range Position:                               0.10
+    // 5. Weekly Range Structure:                                      0.09
+    // 6. News / Policy Headline Sentiment:                            0.08
+    // 7. Candlestick Pattern Structure:                               0.06
+    // 8. Fear & Greed / Retail Sentiment:                             0.05
     var active = [
-      [momSignal, 0.22],
+      [momSignal, 0.18],
       [rangeSignal, 0.10],
-      [fgSignal, 0.08]
+      [fgSignal, 0.05]
     ];
-    if (hasMacro) active.push([macroSignal, 0.22]);
-    if (weekSignal !== null) active.push([weekSignal, 0.12]);
-    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.11]);
-    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.15]);
+    if (hasMacro) active.push([macroSignal, 0.24]);
+    if (techSignal !== null) active.push([techSignal, 0.20]);
+    if (weekSignal !== null) active.push([weekSignal, 0.09]);
+    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.08]);
+    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.06]);
 
     var wSum = 0;
     var totalW = 0;
