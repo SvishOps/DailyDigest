@@ -244,7 +244,7 @@ input.search-input:focus, select.custom-select:focus {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Segmented tab strip — top & bottom blend flush into header dividers */
+/* Segmented tab strip — bubbly rounded pill indicator flush with header dividers */
 .dd-tab-strip {
   position: relative;
   display: grid;
@@ -258,32 +258,32 @@ input.search-input:focus, select.custom-select:focus {
   margin-top: 0;
   margin-bottom: -1px;
   overflow: hidden;
-  padding: 0;
-  gap: 0;
+  padding: 5px 6px;
+  gap: 4px;
 }
 .dd-splash-indicator {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 5px;
+  bottom: 5px;
   left: 0;
-  border-radius: 0;
+  border-radius: 9999px;
   background-color: var(--nav-active-bg);
   pointer-events: none;
   z-index: 0;
   transition:
     transform 0.42s cubic-bezier(0.34, 1.48, 0.5, 1),
     width 0.42s cubic-bezier(0.34, 1.48, 0.5, 1);
-  box-shadow: none;
+  box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.4);
 }
 html.light-beige .dd-splash-indicator {
-  box-shadow: none;
+  box-shadow: 0 3px 10px -3px rgba(28, 25, 23, 0.22);
 }
 .dd-icon-tab {
   position: relative;
   z-index: 1;
   border: 0;
-  border-radius: 0;
-  padding: 7px 10px;
+  border-radius: 9999px;
+  padding: 7px 12px;
   min-height: 38px;
   display: inline-flex;
   flex-direction: row;
