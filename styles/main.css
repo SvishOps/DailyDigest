@@ -244,38 +244,6 @@ input.search-input:focus, select.custom-select:focus {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Accessibility utility strip (Text size & Letter spacing) */
-.a11y-bar {
-  background-color: var(--bg-inner);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.a11y-btn {
-  min-width: 24px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 5px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-}
-.a11y-btn:hover { border-color: #10b981; }
-.a11y-btn[aria-pressed="true"] {
-  background-color: var(--nav-active-bg);
-  color: var(--nav-active-text);
-  border-color: var(--nav-active-bg);
-}
-html[data-text-size="sm"] body { font-size: 13.5px; }
-html[data-text-size="lg"] body { font-size: 16.5px; }
-html[data-tracking="wide"] body { letter-spacing: 0.025em; }
-html[data-tracking="wider"] body { letter-spacing: 0.05em; }
-
 /* Icon-above-label segmented tab strip */
 .dd-tab-strip {
   display: grid;
