@@ -16,7 +16,7 @@ async function tryLoadLiveBrief(forceBust = false) {
     const briefTs = brief.generatedAt || new Date().toISOString();
     window.__digestGeneratedAt = briefTs;
     if (!window.__tabUpdatedAt) window.__tabUpdatedAt = {};
-    ['us', 'india', 'commodities', 'crypto', 'astro', 'intel', 'desk'].forEach((t) => {
+    ['us', 'india', 'commodities', 'crypto', 'astro', 'intel'].forEach((t) => {
       const prevTs = window.__tabUpdatedAt[t];
       if (!prevTs || Date.parse(briefTs) > Date.parse(prevTs)) {
         window.__tabUpdatedAt[t] = briefTs;

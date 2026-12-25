@@ -17,7 +17,7 @@ function setActiveTab(tabKey) {
 
   const fxContainer = document.getElementById('fx-selector-container');
   if (fxContainer) {
-    fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel' || tabKey === 'desk');
+    fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
   }
 
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {
@@ -37,7 +37,6 @@ function setActiveTab(tabKey) {
   else if (tabKey === 'commodities') renderCommoditiesCard(activeTickers.commodities);
   else if (tabKey === 'astro') renderAstroCard();
   else if (tabKey === 'intel') renderNewsCard();
-  else if (tabKey === 'desk' && typeof window.renderWallStreetDesk === 'function') window.renderWallStreetDesk();
 }
 
 function getAutoLightMode() {
@@ -153,17 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-card-tab')));
   });
 
-  // Theme toggles (persisted in localStorage, auto-switch by local time unless overridden)
+  // Theme toggles (defaults to crisp IDFC-style light mode unless user toggles dark)
   const savedTheme = (() => { try { return localStorage.getItem('dd_theme'); } catch (e) { return null; } })();
-  applyTheme(savedTheme ? savedTheme === 'light' : getAutoLightMode(), true);
-  setInterval(() => {
-    let hasSaved = false;
-    try { hasSaved = Boolean(localStorage.getItem('dd_theme')); } catch (e) {}
-    if (!hasSaved) {
-      const shouldLight = getAutoLightMode();
-      if (shouldLight !== isLightMode) applyTheme(shouldLight);
-    }
-  }, 60000);
+  applyTheme(savedTheme ? savedTheme === 'light' : true, true);
   const toggleTheme = () => {
     const next = !isLightMode;
     try { localStorage.setItem('dd_theme', next ? 'light' : 'dark'); } catch (e) {}
@@ -264,10 +255,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Keyboard shortcuts 1–7 (ignored while typing in inputs)
+  // Keyboard shortcuts 1–6 (ignored while typing in inputs)
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    const map = { '1': 'us', '2': 'commodities', '3': 'crypto', '4': 'astro', '5': 'intel', '6': 'india', '7': 'desk' };
+    const map = { '1': 'us', '2': 'commodities', '3': 'crypto', '4': 'astro', '5': 'intel', '6': 'india' };
     if (map[e.key]) setActiveTab(map[e.key]);
   });
 

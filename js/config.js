@@ -28,10 +28,6 @@ const TAB_META = {
   intel: {
     title: 'World News',
     icon: `<span class="text-lg">🌐</span>`
-  },
-  desk: {
-    title: 'Wall St. Desk',
-    icon: `<svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg>`
   }
 };
 
