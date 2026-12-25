@@ -216,7 +216,7 @@
 
     host.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9d1d27] dark:text-[#e0525d]">Institutional Quant &amp; Cross-Asset Telemetry &bull; ${esc(assetKey)}</span>
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Institutional Quant &amp; Cross-Asset Telemetry &bull; ${esc(assetKey)}</span>
         ${tech ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-mono font-semibold border ${trendCls}">${esc(tech.trendRegime)}</span>` : ''}
       </div>
       ${tech ? `

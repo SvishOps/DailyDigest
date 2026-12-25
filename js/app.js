@@ -152,9 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-card-tab')));
   });
 
-  // Theme toggles (defaults to crisp IDFC-style light mode unless user toggles dark)
+  // Theme toggles (persisted in localStorage, auto-switch by local time unless overridden)
   const savedTheme = (() => { try { return localStorage.getItem('dd_theme'); } catch (e) { return null; } })();
-  applyTheme(savedTheme ? savedTheme === 'light' : true, true);
+  applyTheme(savedTheme ? savedTheme === 'light' : getAutoLightMode(), true);
   const toggleTheme = () => {
     const next = !isLightMode;
     try { localStorage.setItem('dd_theme', next ? 'light' : 'dark'); } catch (e) {}
