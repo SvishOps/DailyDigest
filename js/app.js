@@ -17,7 +17,7 @@ function setActiveTab(tabKey) {
 
   const fxContainer = document.getElementById('fx-selector-container');
   if (fxContainer) {
-    fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
+    fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel' || tabKey === 'desk');
   }
 
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {
@@ -37,6 +37,7 @@ function setActiveTab(tabKey) {
   else if (tabKey === 'commodities') renderCommoditiesCard(activeTickers.commodities);
   else if (tabKey === 'astro') renderAstroCard();
   else if (tabKey === 'intel') renderNewsCard();
+  else if (tabKey === 'desk' && typeof window.renderWallStreetDesk === 'function') window.renderWallStreetDesk();
 }
 
 function getAutoLightMode() {
@@ -263,10 +264,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Keyboard shortcuts 1–6 (ignored while typing in inputs)
+  // Keyboard shortcuts 1–7 (ignored while typing in inputs)
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    const map = { '1': 'us', '2': 'commodities', '3': 'crypto', '4': 'astro', '5': 'intel', '6': 'india' };
+    const map = { '1': 'us', '2': 'commodities', '3': 'crypto', '4': 'astro', '5': 'intel', '6': 'india', '7': 'desk' };
     if (map[e.key]) setActiveTab(map[e.key]);
   });
 

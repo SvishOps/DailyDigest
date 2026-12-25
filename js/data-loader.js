@@ -11,11 +11,12 @@ async function tryLoadLiveBrief(forceBust = false) {
     if (!res.ok) res = await fetch(`./data/digest.json${qs}`, { cache: 'no-store' });
     if (!res.ok) return;
     const brief = await res.json();
+    window.__digestData = brief;
 
     const briefTs = brief.generatedAt || new Date().toISOString();
     window.__digestGeneratedAt = briefTs;
     if (!window.__tabUpdatedAt) window.__tabUpdatedAt = {};
-    ['us', 'india', 'commodities', 'crypto', 'astro', 'intel'].forEach((t) => {
+    ['us', 'india', 'commodities', 'crypto', 'astro', 'intel', 'desk'].forEach((t) => {
       const prevTs = window.__tabUpdatedAt[t];
       if (!prevTs || Date.parse(briefTs) > Date.parse(prevTs)) {
         window.__tabUpdatedAt[t] = briefTs;

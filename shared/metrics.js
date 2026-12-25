@@ -1229,6 +1229,242 @@
     return null;
   }
 
+  /**
+   * Compute Wall Street technical & volatility suite from OHLC candles.
+   * Returns EMA 9/20/50, RSI(14), MACD(12,26,9) hist, ATR(14), CLV%,
+   * 20D range expansion ratio, Value Area (POC/VAH/VAL), and trend alignment.
+   */
+  function computeTechnicalSuite(candles) {
+    if (!Array.isArray(candles) || candles.length < 5) {
+      return null;
+    }
+    var valid = candles.filter(function (c) {
+      return c && typeof c.close === 'number' && Number.isFinite(c.close) && c.close > 0;
+    });
+    if (valid.length < 5) return null;
+
+    var closes = valid.map(function (c) { return c.close; });
+    var n = closes.length;
+    var last = valid[n - 1];
+    var prev = valid[n - 2];
+
+    function calcEma(arr, period) {
+      if (!arr.length) return null;
+      var k = 2 / (period + 1);
+      var ema = arr[0];
+      for (var i = 1; i < arr.length; i += 1) {
+        ema = arr[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    function calcEmaSeries(arr, period) {
+      var k = 2 / (period + 1);
+      var out = [arr[0]];
+      for (var i = 1; i < arr.length; i += 1) {
+        out.push(arr[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
+    }
+
+    var ema9 = calcEma(closes, 9);
+    var ema20 = calcEma(closes, 20);
+    var ema50 = calcEma(closes, 50);
+
+    // RSI(14)
+    var rsiPeriod = Math.min(14, n - 1);
+    var gains = 0;
+    var losses = 0;
+    for (var r = n - rsiPeriod; r < n; r += 1) {
+      var diff = closes[r] - closes[r - 1];
+      if (diff >= 0) gains += diff;
+      else losses += Math.abs(diff);
+    }
+    var avgGain = gains / rsiPeriod;
+    var avgLoss = losses / rsiPeriod;
+    var rsi14 = avgLoss === 0 ? (avgGain > 0 ? 100 : 50) : 100 - (100 / (1 + avgGain / avgLoss));
+
+    // MACD(12,26,9)
+    var ema12Arr = calcEmaSeries(closes, 12);
+    var ema26Arr = calcEmaSeries(closes, 26);
+    var macdLine = ema12Arr.map(function (v, idx) { return v - ema26Arr[idx]; });
+    var signalArr = calcEmaSeries(macdLine, 9);
+    var macdHist = macdLine[n - 1] - signalArr[n - 1];
+
+    // ATR(14) & 20D range expansion (RVOL/Range proxy)
+    var trs = [];
+    for (var t = 1; t < n; t += 1) {
+      var hi = typeof valid[t].high === 'number' ? valid[t].high : valid[t].close;
+      var lo = typeof valid[t].low === 'number' ? valid[t].low : valid[t].close;
+      var pc = valid[t - 1].close;
+      trs.push(Math.max(hi - lo, Math.abs(hi - pc), Math.abs(lo - pc)));
+    }
+    var atrSlice = trs.slice(-Math.min(14, trs.length));
+    var atr14 = atrSlice.length ? atrSlice.reduce(function (a, b) { return a + b; }, 0) / atrSlice.length : 0;
+    var atrPct = last.close > 0 ? (atr14 / last.close) * 100 : 0;
+
+    var tr20 = trs.slice(-Math.min(20, trs.length));
+    var avgTr20 = tr20.length ? tr20.reduce(function (a, b) { return a + b; }, 0) / tr20.length : 1;
+    var latestTr = trs.length ? trs[trs.length - 1] : avgTr20;
+    var rangeExpansion = avgTr20 > 0 ? latestTr / avgTr20 : 1;
+
+    // Closing Location Value (CLV): 0% at day low, 100% at day high
+    var dHi = typeof last.high === 'number' ? last.high : last.close;
+    var dLo = typeof last.low === 'number' ? last.low : last.close;
+    var clv = (dHi > dLo) ? ((last.close - dLo) / (dHi - dLo)) * 100 : 50;
+
+    // Price Profile (POC / VAH / VAL) over last 30 sessions
+    var profSlice = valid.slice(-Math.min(30, n));
+    var minP = Infinity;
+    var maxP = -Infinity;
+    profSlice.forEach(function (c) {
+      var lo = typeof c.low === 'number' ? c.low : c.close;
+      var hi = typeof c.high === 'number' ? c.high : c.close;
+      if (lo < minP) minP = lo;
+      if (hi > maxP) maxP = hi;
+    });
+    var poc = last.close;
+    var val = minP;
+    var vah = maxP;
+    if (maxP > minP) {
+      var bins = 12;
+      var step = (maxP - minP) / bins;
+      var counts = new Array(bins).fill(0);
+      profSlice.forEach(function (c) {
+        var idx = Math.min(bins - 1, Math.max(0, Math.floor((c.close - minP) / step)));
+        counts[idx] += 1;
+      });
+      var maxBin = 0;
+      for (var b = 1; b < bins; b += 1) {
+        if (counts[b] > counts[maxBin]) maxBin = b;
+      }
+      poc = minP + (maxBin + 0.5) * step;
+      val = Math.max(minP, poc - 2 * step);
+      vah = Math.min(maxP, poc + 2 * step);
+    }
+
+    var trendRegime = 'MEAN REVERTING';
+    if (last.close > ema9 && ema9 > ema20 && ema20 > ema50) {
+      trendRegime = 'BULLISH ALIGNED';
+    } else if (last.close < ema9 && ema9 < ema20 && ema20 < ema50) {
+      trendRegime = 'BEARISH ALIGNED';
+    } else if (last.close > ema20) {
+      trendRegime = 'UPWARD BIAS';
+    } else if (last.close < ema20) {
+      trendRegime = 'DOWNWARD BIAS';
+    }
+
+    var distToPocAtr = atr14 > 0 ? (last.close - poc) / atr14 : 0;
+
+    return {
+      price: roundNum(last.close, 2),
+      prevClose: roundNum(prev.close, 2),
+      ema9: roundNum(ema9, 2),
+      ema20: roundNum(ema20, 2),
+      ema50: roundNum(ema50, 2),
+      rsi14: roundNum(rsi14, 1),
+      macdHist: roundNum(macdHist, 3),
+      atr14: roundNum(atr14, 2),
+      atrPct: roundNum(atrPct, 2),
+      clv: roundNum(clv, 1),
+      rangeExpansion: roundNum(rangeExpansion, 2),
+      poc: roundNum(poc, 2),
+      vah: roundNum(vah, 2),
+      val: roundNum(val, 2),
+      distToPocAtr: roundNum(distToPocAtr, 2),
+      trendRegime: trendRegime
+    };
+  }
+
+  /**
+   * Compute rolling N-day Pearson correlation matrix from named candle arrays.
+   */
+  function computeCrossAssetCorrelations(seriesMap, windowDays) {
+    var win = typeof windowDays === 'number' && windowDays >= 10 ? windowDays : 30;
+    var keys = Object.keys(seriesMap || {}).filter(function (k) {
+      return Array.isArray(seriesMap[k]) && seriesMap[k].length >= 12;
+    });
+    var returnsByKey = {};
+    keys.forEach(function (k) {
+      var arr = seriesMap[k];
+      var rets = [];
+      for (var i = 1; i < arr.length; i += 1) {
+        var c0 = arr[i - 1] && arr[i - 1].close;
+        var c1 = arr[i] && arr[i].close;
+        if (typeof c0 === 'number' && typeof c1 === 'number' && c0 > 0) {
+          rets.push((c1 - c0) / c0);
+        }
+      }
+      returnsByKey[k] = rets.slice(-win);
+    });
+
+    function pearson(a, b) {
+      var len = Math.min(a.length, b.length);
+      if (len < 8) return null;
+      var ax = a.slice(-len);
+      var bx = b.slice(-len);
+      var ma = ax.reduce(function (s, v) { return s + v; }, 0) / len;
+      var mb = bx.reduce(function (s, v) { return s + v; }, 0) / len;
+      var num = 0;
+      var da = 0;
+      var db = 0;
+      for (var i = 0; i < len; i += 1) {
+        var xa = ax[i] - ma;
+        var xb = bx[i] - mb;
+        num += xa * xb;
+        da += xa * xa;
+        db += xb * xb;
+      }
+      var denom = Math.sqrt(da * db);
+      return denom > 0 ? roundNum(num / denom, 2) : 0;
+    }
+
+    var matrix = {};
+    keys.forEach(function (k1) {
+      matrix[k1] = {};
+      keys.forEach(function (k2) {
+        matrix[k1][k2] = k1 === k2 ? 1.0 : pearson(returnsByKey[k1], returnsByKey[k2]);
+      });
+    });
+
+    return { keys: keys, matrix: matrix, windowDays: win };
+  }
+
+  /**
+   * Compute synodic lunar phase & volatility clustering window.
+   */
+  function computeLunarCycle(dateInput) {
+    var d = dateInput ? new Date(dateInput) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var synodicMonth = 29.53058867;
+    var refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    var daysSince = (d.getTime() - refNewMoon) / 86400000;
+    var age = ((daysSince % synodicMonth) + synodicMonth) % synodicMonth;
+    var phaseRatio = age / synodicMonth;
+    var illumination = roundNum((1 - Math.cos(2 * Math.PI * phaseRatio)) * 50, 1);
+
+    var phaseName = 'Waxing Crescent';
+    if (age < 1.8 || age > 27.7) phaseName = 'New Moon';
+    else if (age < 6.4) phaseName = 'Waxing Crescent';
+    else if (age < 8.4) phaseName = 'First Quarter';
+    else if (age < 13.0) phaseName = 'Waxing Gibbous';
+    else if (age < 16.5) phaseName = 'Full Moon';
+    else if (age < 21.1) phaseName = 'Waning Gibbous';
+    else if (age < 23.1) phaseName = 'Last Quarter';
+    else phaseName = 'Waning Crescent';
+
+    var volWindow = (age < 2.2 || age > 27.3)
+      ? 'New Moon Volatility Cluster'
+      : ((age > 12.8 && age < 16.8) ? 'Full Moon Inflection Window' : 'Mid-Cycle Dispersion');
+
+    return {
+      ageDays: roundNum(age, 1),
+      illuminationPct: illumination,
+      phaseName: phaseName,
+      volWindow: volWindow
+    };
+  }
+
   return {
     escapeHtml: escapeHtml,
     safeHttpUrl: safeHttpUrl,
@@ -1248,6 +1484,9 @@
     computeMacroSignal: computeMacroSignal,
     computeWeeklyRangeSignal: computeWeeklyRangeSignal,
     computePatternSignal: computePatternSignal,
+    computeTechnicalSuite: computeTechnicalSuite,
+    computeCrossAssetCorrelations: computeCrossAssetCorrelations,
+    computeLunarCycle: computeLunarCycle,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

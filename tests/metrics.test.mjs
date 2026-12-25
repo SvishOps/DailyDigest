@@ -291,3 +291,40 @@ test('computeWeeklyRangeSignal and computePatternSignal detect range position an
   assert.ok(bullAsset.vol.bull > bearAsset.vol.bull);
   assert.ok(bullAsset.vol.bear > bearAsset.vol.bear);
 });
+
+test('computeTechnicalSuite, computeCrossAssetCorrelations, and computeLunarCycle work accurately', () => {
+  const candles = [];
+  let p = 100;
+  let invP = 100;
+  for (let i = 0; i < 40; i += 1) {
+    const r = (i % 3 === 0) ? 0.018 : (i % 2 === 0 ? 0.012 : -0.008);
+    p = p * (1 + r);
+    invP = invP * (1 - r);
+    candles.push({ open: p * 0.995, high: p * 1.01, low: p * 0.99, close: p });
+  }
+  const tech = metrics.computeTechnicalSuite(candles);
+  assert.ok(tech);
+  assert.equal(tech.trendRegime, 'BULLISH ALIGNED');
+  assert.ok(tech.ema9 > tech.ema20 && tech.ema20 > tech.ema50);
+  assert.ok(tech.rsi14 > 50 && tech.rsi14 <= 100);
+  assert.ok(tech.clv >= 0 && tech.clv <= 100);
+  assert.ok(tech.val <= tech.poc && tech.poc <= tech.vah);
+
+  const invCandles = [];
+  let q = 100;
+  for (let i = 0; i < 40; i += 1) {
+    const r = (i % 3 === 0) ? 0.018 : (i % 2 === 0 ? 0.012 : -0.008);
+    q = q * (1 - r);
+    invCandles.push({ open: q * 1.005, high: q * 1.01, low: q * 0.99, close: q });
+  }
+  const corr = metrics.computeCrossAssetCorrelations({ A: candles, B: candles, C: invCandles }, 30);
+  assert.deepEqual(corr.keys, ['A', 'B', 'C']);
+  assert.equal(corr.matrix.A.A, 1);
+  assert.ok(corr.matrix.A.B > 0.95);
+  assert.ok(corr.matrix.A.C < -0.95);
+
+  const lunar = metrics.computeLunarCycle('2026-12-25T12:00:00Z');
+  assert.ok(lunar.ageDays >= 0 && lunar.ageDays < 29.6);
+  assert.ok(lunar.illuminationPct >= 0 && lunar.illuminationPct <= 100);
+  assert.ok(lunar.phaseName.length > 0);
+});
