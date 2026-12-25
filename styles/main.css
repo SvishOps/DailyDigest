@@ -249,11 +249,8 @@ input.search-input:focus, select.custom-select:focus {
   position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  background-color: var(--bg-card);
-  border-left: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-top: 0;
-  border-bottom: 0;
+  background-color: transparent;
+  border: 0;
   border-radius: 0;
   margin-top: 0;
   margin-bottom: -1px;
@@ -290,7 +287,7 @@ html.light-beige .dd-splash-indicator {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   background: transparent;

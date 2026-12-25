@@ -86,7 +86,7 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
     const reg = getChipRegime(assetsObj?.[k]);
     const t = toneMap[reg] || toneMap.FLAT;
     const isActive = k === activeKey;
-    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 shrink-0 ${isActive ? t.active : t.idle} px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 shrink-0 ${isActive ? t.active : t.idle} px-3.5 py-1.5 rounded-full text-[13px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {
     btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
