@@ -24,6 +24,9 @@ function setActiveTab(tabKey) {
     const match = btn.getAttribute('data-card-tab') === tabKey;
     btn.classList.toggle('active', match);
     btn.setAttribute('aria-selected', match ? 'true' : 'false');
+    if (match && typeof updateDdSplashIndicator === 'function') {
+      updateDdSplashIndicator(btn);
+    }
   });
 
   document.querySelectorAll('.card-panel').forEach((panel) => {
@@ -147,9 +150,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Main navigation tabs
+  // Main navigation tabs with water-splash sliding pill & ripple
+  const ddStrip = document.querySelector('.dd-tab-strip');
+  let ddIndicator = null;
+  if (ddStrip) {
+    ddIndicator = document.createElement('span');
+    ddIndicator.className = 'dd-splash-indicator';
+    ddIndicator.setAttribute('aria-hidden', 'true');
+    ddStrip.prepend(ddIndicator);
+  }
+  window.updateDdSplashIndicator = (activeBtn) => {
+    if (!ddIndicator || !activeBtn || !ddStrip) return;
+    ddIndicator.style.width = `${activeBtn.offsetWidth}px`;
+    ddIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  };
+  const triggerRipple = (btn, ev) => {
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'water-ripple';
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    const cx = (ev && ev.clientX ? ev.clientX - rect.left : rect.width / 2) - size / 2;
+    const cy = (ev && ev.clientY ? ev.clientY - rect.top : rect.height / 2) - size / 2;
+    ripple.style.left = `${cx}px`;
+    ripple.style.top = `${cy}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+  };
+  window.addEventListener('resize', () => {
+    const cur = document.querySelector('[data-card-tab].active');
+    if (cur) window.updateDdSplashIndicator(cur);
+  });
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-card-tab')));
+    btn.addEventListener('click', (ev) => {
+      triggerRipple(btn, ev);
+      setActiveTab(btn.getAttribute('data-card-tab'));
+    });
   });
 
   // Theme toggles (persisted in localStorage, auto-switch by local time unless overridden)
