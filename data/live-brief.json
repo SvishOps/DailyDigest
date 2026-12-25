@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T22:02:08.654Z",
+  "generatedAt": "2026-12-25T22:17:08.593Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
@@ -17982,7 +17982,7 @@
       "w52Low": 1.07,
       "w52High": 1.2,
       "volume": 0,
-      "marketTime": "2026-12-25T22:01:10.000Z",
+      "marketTime": "2026-12-25T22:16:10.000Z",
       "candles": [
         {
           "time": "2026-09-24",
@@ -21835,10 +21835,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 49778,
-        "changePct": 2.49,
-        "marketCap": 1001760163800.479,
-        "volume24h": 28713786726.65588,
+        "price": 50092,
+        "changePct": 2.35,
+        "marketCap": 1008029005328.6637,
+        "volume24h": 29075426258.737686,
         "candles": [
           {
             "time": "2026-09-27",
@@ -22468,75 +22468,75 @@
             "open": 49192.81,
             "high": 50582.84,
             "low": 49099.43,
-            "close": 49820.65
+            "close": 50137.97
           }
         ],
         "dayLow": 49099.43,
         "dayHigh": 50582.84,
         "w52Low": 40863.93,
         "w52High": 97860.6,
-        "marketTime": "2026-12-25T22:02:03.000Z",
+        "marketTime": "2026-12-25T22:17:01.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 45,
-          "flat": 35,
-          "bearish": 20
+          "bullish": 49,
+          "flat": 33,
+          "bearish": 18
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 45,
-            "flat": 35,
-            "bearish": 20
+            "bullish": 49,
+            "flat": 33,
+            "bearish": 18
           },
           "regimeType": "BULLISH",
-          "bullishProb": 45,
-          "flatProb": 35,
-          "bearishProb": 20,
+          "bullishProb": 49,
+          "flatProb": 33,
+          "bearishProb": 18,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 45,
-          "secondaryText": "Flat: 35% | Bearish: 20%",
-          "driverLine": "Move +2.49% (0.9σ), mid-range, 1W pos 87%, Higher Highs, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 49,
+          "secondaryText": "Flat: 33% | Bearish: 18%",
+          "driverLine": "Move +2.35% (0.8σ), upper-range, 1W pos 92%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
           "patternLabel": "Higher Highs",
-          "weekSignal": 0.74,
-          "dirScore": 0.36
+          "weekSignal": 0.84,
+          "dirScore": 0.42
         },
         "support": [
+          49940.08,
           49099.43,
-          47433.18,
-          46915.13
+          47433.18
         ],
         "resistance": [
-          49834.31,
           50432.04,
-          51023.45
+          51023.45,
+          50843.38
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1433.02,
-          "move1w": 3791.43,
-          "bandLow": 48344.98,
-          "bandHigh": 51211.02,
-          "band2Low": 46911.95,
-          "band2High": 52644.05,
-          "bear": 48569.95,
-          "base": 50010.24,
-          "bull": 51450.54,
+          "move1d": 1442.06,
+          "move1w": 3815.34,
+          "bandLow": 48649.94,
+          "bandHigh": 51534.06,
+          "band2Low": 47207.87,
+          "band2High": 52976.13,
+          "bear": 48914.16,
+          "base": 50364.66,
+          "bull": 51815.16,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,433.02",
+          "vol1dSub": "±$1,442.06",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,791.43",
-          "volBandStr": "$48,344.98 – $51,211.02",
-          "volBand2Str": "$46,911.95 – $52,644.05",
-          "bearStr": "$48,569.95",
-          "baseStr": "$50,010.24",
-          "bullStr": "$51,450.54",
-          "driftPct": 0.47
+          "vol1wSub": "±$3,815.34",
+          "volBandStr": "$48,649.94 – $51,534.06",
+          "volBand2Str": "$47,207.87 – $52,976.13",
+          "bearStr": "$48,914.16",
+          "baseStr": "$50,364.66",
+          "bullStr": "$51,815.16",
+          "driftPct": 0.54
         },
         "drivers": [
           {
@@ -22564,10 +22564,10 @@
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1585.79,
-        "changePct": 2.48,
-        "marketCap": 193951649345.59055,
-        "volume24h": 9045634780.972929,
+        "price": 1600.12,
+        "changePct": 2.56,
+        "marketCap": 195764833853.70044,
+        "volume24h": 9153415252.97449,
         "candles": [
           {
             "time": "2026-09-27",
@@ -23197,75 +23197,75 @@
             "open": 1560.1,
             "high": 1621.78,
             "low": 1555.71,
-            "close": 1586.65
+            "close": 1599.3
           }
         ],
         "dayLow": 1555.71,
         "dayHigh": 1621.78,
         "w52Low": 1245.52,
         "w52High": 3397.9,
-        "marketTime": "2026-12-25T22:02:00.000Z",
+        "marketTime": "2026-12-25T22:17:02.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 45,
-          "flat": 35,
-          "bearish": 20
+          "bullish": 50,
+          "flat": 32,
+          "bearish": 18
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 45,
-            "flat": 35,
-            "bearish": 20
+            "bullish": 50,
+            "flat": 32,
+            "bearish": 18
           },
           "regimeType": "BULLISH",
-          "bullishProb": 45,
-          "flatProb": 35,
-          "bearishProb": 20,
+          "bullishProb": 50,
+          "flatProb": 32,
+          "bearishProb": 18,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 45,
-          "secondaryText": "Flat: 35% | Bearish: 20%",
-          "driverLine": "Move +2.48% (0.9σ), mid-range, 1W pos 80%, Higher Highs, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 50,
+          "secondaryText": "Flat: 32% | Bearish: 18%",
+          "driverLine": "Move +2.56% (0.9σ), upper-range, 1W pos 88%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
           "patternLabel": "Higher Highs",
-          "weekSignal": 0.59,
-          "dirScore": 0.352
+          "weekSignal": 0.75,
+          "dirScore": 0.434
         },
         "support": [
+          1592.26,
           1555.71,
-          1520.37,
-          1513.81
+          1520.37
         ],
         "resistance": [
-          1588.05,
-          1601.17,
-          1621.78
+          1621.78,
+          1624.12,
+          1648.12
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 45.65,
-          "move1w": 120.78,
-          "bandLow": 1540.14,
-          "bandHigh": 1631.44,
-          "band2Low": 1494.49,
-          "band2High": 1677.09,
-          "bear": 1547.15,
-          "base": 1593.02,
-          "bull": 1638.9,
+          "move1d": 46.06,
+          "move1w": 121.88,
+          "bandLow": 1554.06,
+          "bandHigh": 1646.18,
+          "band2Low": 1507.99,
+          "band2High": 1692.25,
+          "bear": 1562.78,
+          "base": 1609.12,
+          "bull": 1655.46,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$45.65",
+          "vol1dSub": "±$46.06",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$120.78",
-          "volBandStr": "$1,540.14 – $1,631.44",
-          "volBand2Str": "$1,494.49 – $1,677.09",
-          "bearStr": "$1,547.15",
-          "baseStr": "$1,593.02",
-          "bullStr": "$1,638.90",
-          "driftPct": 0.46
+          "vol1wSub": "±$121.88",
+          "volBandStr": "$1,554.06 – $1,646.18",
+          "volBand2Str": "$1,507.99 – $1,692.25",
+          "bearStr": "$1,562.78",
+          "baseStr": "$1,609.12",
+          "bullStr": "$1,655.46",
+          "driftPct": 0.56
         },
         "drivers": [
           {
@@ -23293,10 +23293,10 @@
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 61.2,
-        "changePct": 1.48,
-        "marketCap": 36516368674.888985,
-        "volume24h": 2102053992.104889,
+        "price": 61.67,
+        "changePct": 1.27,
+        "marketCap": 36787173384.19993,
+        "volume24h": 2097654915.0745213,
         "candles": [
           {
             "time": "2026-09-27",
@@ -23926,40 +23926,40 @@
             "open": 61.26,
             "high": 62.55,
             "low": 60.79,
-            "close": 61.23
+            "close": 61.8
           }
         ],
         "dayLow": 60.79,
         "dayHigh": 62.55,
         "w52Low": 53,
         "w52High": 148.22,
-        "marketTime": "2026-12-25T22:02:01.000Z",
+        "marketTime": "2026-12-25T22:16:56.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 38,
-          "bearish": 23
+          "bullish": 43,
+          "flat": 36,
+          "bearish": 21
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 39,
-            "flat": 38,
-            "bearish": 23
+            "bullish": 43,
+            "flat": 36,
+            "bearish": 21
           },
           "regimeType": "BULLISH",
-          "bullishProb": 39,
-          "flatProb": 38,
-          "bearishProb": 23,
+          "bullishProb": 43,
+          "flatProb": 36,
+          "bearishProb": 21,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 39,
-          "secondaryText": "Flat: 38% | Bearish: 23%",
-          "driverLine": "Move +1.48% (0.5σ), lower-range, 1W pos 78%, Higher Highs, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bearish: 21%",
+          "driverLine": "Move +1.27% (0.4σ), mid-range, 1W pos 86%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
           "patternLabel": "Higher Highs",
-          "weekSignal": 0.55,
-          "dirScore": 0.229
+          "weekSignal": 0.71,
+          "dirScore": 0.303
         },
         "support": [
           60.79,
@@ -23967,34 +23967,34 @@
           58.81
         ],
         "resistance": [
-          61.34,
           62.04,
-          62.38
+          62.38,
+          62.86
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1.76,
-          "move1w": 4.66,
-          "bandLow": 59.44,
-          "bandHigh": 62.96,
-          "band2Low": 57.68,
-          "band2High": 64.72,
-          "bear": 59.61,
-          "base": 61.38,
-          "bull": 63.15,
+          "move1d": 1.78,
+          "move1w": 4.7,
+          "bandLow": 59.89,
+          "bandHigh": 63.45,
+          "band2Low": 58.12,
+          "band2High": 65.22,
+          "bear": 60.13,
+          "base": 61.91,
+          "bull": 63.7,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1.76",
+          "vol1dSub": "±$1.78",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$4.66",
-          "volBandStr": "$59.44 – $62.96",
-          "volBand2Str": "$57.68 – $64.72",
-          "bearStr": "$59.61",
-          "baseStr": "$61.38",
-          "bullStr": "$63.15",
-          "driftPct": 0.3
+          "vol1wSub": "±$4.70",
+          "volBandStr": "$59.89 – $63.45",
+          "volBand2Str": "$58.12 – $65.22",
+          "bearStr": "$60.13",
+          "baseStr": "$61.91",
+          "bullStr": "$63.70",
+          "driftPct": 0.39
         },
         "drivers": [
           {
@@ -24022,10 +24022,10 @@
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 466.8,
-        "changePct": 1.58,
-        "marketCap": 61396709598.95847,
-        "volume24h": 433061583.19704336,
+        "price": 469,
+        "changePct": 1.42,
+        "marketCap": 61652353131.77699,
+        "volume24h": 421245606.17427075,
         "candles": [
           {
             "time": "2026-09-27",
@@ -24655,75 +24655,75 @@
             "open": 463.37,
             "high": 475.14,
             "low": 462.75,
-            "close": 466.94
+            "close": 469.52
           }
         ],
         "dayLow": 462.75,
         "dayHigh": 475.14,
         "w52Low": 407.59,
         "w52High": 954.86,
-        "marketTime": "2026-12-25T22:01:48.000Z",
-        "regimeType": "FLAT",
+        "marketTime": "2026-12-25T22:16:33.000Z",
+        "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 36,
-          "flat": 40,
-          "bearish": 24
+          "bullish": 43,
+          "flat": 36,
+          "bearish": 21
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 36,
-            "flat": 40,
-            "bearish": 24
+            "bullish": 43,
+            "flat": 36,
+            "bearish": 21
           },
-          "regimeType": "FLAT",
-          "bullishProb": 36,
-          "flatProb": 40,
-          "bearishProb": 24,
-          "primaryRegime": "FLAT",
-          "primaryLabel": "Flat",
-          "primaryProb": 40,
-          "secondaryText": "Bullish: 36% | Bearish: 24%",
-          "driverLine": "Move +1.58% (0.5σ), lower-range, 1W pos 78%, Shooting Star, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "regimeType": "BULLISH",
+          "bullishProb": 43,
+          "flatProb": 36,
+          "bearishProb": 21,
+          "primaryRegime": "BULLISH",
+          "primaryLabel": "Bullish",
+          "primaryProb": 43,
+          "secondaryText": "Flat: 36% | Bearish: 21%",
+          "driverLine": "Move +1.42% (0.5σ), mid-range, 1W pos 85%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
-          "patternLabel": "Shooting Star",
-          "weekSignal": 0.57,
-          "dirScore": 0.182
+          "patternLabel": "Higher Highs",
+          "weekSignal": 0.69,
+          "dirScore": 0.311
         },
         "support": [
           462.75,
           451.89,
-          448.1
+          448.23
         ],
         "resistance": [
-          467.94,
           470.56,
-          475.14
+          475.14,
+          476.04
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 13.44,
-          "move1w": 35.55,
-          "bandLow": 453.36,
-          "bandHigh": 480.24,
-          "band2Low": 439.92,
-          "band2High": 493.68,
-          "bear": 454.43,
-          "base": 467.9,
-          "bull": 481.38,
+          "move1d": 13.5,
+          "move1w": 35.72,
+          "bandLow": 455.5,
+          "bandHigh": 482.5,
+          "band2Low": 442,
+          "band2High": 496,
+          "bear": 457.33,
+          "base": 470.89,
+          "bull": 484.45,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$13.44",
+          "vol1dSub": "±$13.50",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$35.55",
-          "volBandStr": "$453.36 – $480.24",
-          "volBand2Str": "$439.92 – $493.68",
-          "bearStr": "$454.43",
-          "baseStr": "$467.90",
-          "bullStr": "$481.38",
-          "driftPct": 0.24
+          "vol1wSub": "±$35.72",
+          "volBandStr": "$455.50 – $482.50",
+          "volBand2Str": "$442.00 – $496.00",
+          "bearStr": "$457.33",
+          "baseStr": "$470.89",
+          "bullStr": "$484.45",
+          "driftPct": 0.4
         },
         "drivers": [
           {
@@ -24751,10 +24751,10 @@
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.8172,
-        "changePct": 2.55,
-        "marketCap": 52090772523.639984,
-        "volume24h": 1270941965.1999106,
+        "price": 0.8219,
+        "changePct": 2.15,
+        "marketCap": 52392954266.3821,
+        "volume24h": 1255545985.931839,
         "candles": [
           {
             "time": "2026-09-27",
@@ -25384,75 +25384,75 @@
             "open": 0.8122,
             "high": 0.8314,
             "low": 0.8083,
-            "close": 0.8174
+            "close": 0.8232
           }
         ],
         "dayLow": 0.8083,
         "dayHigh": 0.8314,
         "w52Low": 0.6843,
         "w52High": 2.4103,
-        "marketTime": "2026-12-25T22:01:57.000Z",
+        "marketTime": "2026-12-25T22:16:59.000Z",
         "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 45,
-          "flat": 35,
-          "bearish": 20
+          "bullish": 47,
+          "flat": 34,
+          "bearish": 19
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 45,
-            "flat": 35,
-            "bearish": 20
+            "bullish": 47,
+            "flat": 34,
+            "bearish": 19
           },
           "regimeType": "BULLISH",
-          "bullishProb": 45,
-          "flatProb": 35,
-          "bearishProb": 20,
+          "bullishProb": 47,
+          "flatProb": 34,
+          "bearishProb": 19,
           "primaryRegime": "BULLISH",
           "primaryLabel": "Bullish",
-          "primaryProb": 45,
-          "secondaryText": "Flat: 35% | Bearish: 20%",
-          "driverLine": "Move +2.55% (0.9σ), mid-range, 1W pos 85%, Higher Highs, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 47,
+          "secondaryText": "Flat: 34% | Bearish: 19%",
+          "driverLine": "Move +2.15% (0.7σ), mid-range, 1W pos 90%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
           "patternLabel": "Higher Highs",
-          "weekSignal": 0.7,
-          "dirScore": 0.345
+          "weekSignal": 0.8,
+          "dirScore": 0.386
         },
         "support": [
+          0.821,
           0.8083,
-          0.783,
-          0.7772
+          0.783
         ],
         "resistance": [
-          0.819,
           0.8228,
-          0.8313
+          0.8313,
+          0.8342
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.0235,
-          "move1w": 0.0622,
-          "bandLow": 0.7937,
-          "bandHigh": 0.8407,
-          "band2Low": 0.7701,
-          "band2High": 0.8643,
-          "bear": 0.7972,
-          "base": 0.8209,
-          "bull": 0.8445,
+          "move1d": 0.0237,
+          "move1w": 0.0626,
+          "bandLow": 0.7982,
+          "bandHigh": 0.8456,
+          "band2Low": 0.7746,
+          "band2High": 0.8692,
+          "bear": 0.8022,
+          "base": 0.826,
+          "bull": 0.8498,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.0235",
+          "vol1dSub": "±$0.0237",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0622",
-          "volBandStr": "$0.7937 – $0.8407",
-          "volBand2Str": "$0.7701 – $0.8643",
-          "bearStr": "$0.7972",
-          "baseStr": "$0.8209",
-          "bullStr": "$0.8445",
-          "driftPct": 0.45
+          "vol1wSub": "±$0.0626",
+          "volBandStr": "$0.7982 – $0.8456",
+          "volBand2Str": "$0.7746 – $0.8692",
+          "bearStr": "$0.8022",
+          "baseStr": "$0.8260",
+          "bullStr": "$0.8498",
+          "driftPct": 0.5
         },
         "drivers": [
           {
@@ -25480,10 +25480,10 @@
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0501,
-        "changePct": 0.73,
-        "marketCap": 7869908913.914683,
-        "volume24h": 418721326.7202819,
+        "price": 0.0505,
+        "changePct": 0.63,
+        "marketCap": 7932449191.052279,
+        "volume24h": 422015830.12992215,
         "candles": [
           {
             "time": "2026-09-27",
@@ -26113,40 +26113,40 @@
             "open": 0.0502,
             "high": 0.0513,
             "low": 0.0497,
-            "close": 0.0501
+            "close": 0.0505
           }
         ],
         "dayLow": 0.0497,
         "dayHigh": 0.0513,
         "w52Low": 0.0418,
         "w52High": 0.1561,
-        "marketTime": "2026-12-25T22:01:52.000Z",
+        "marketTime": "2026-12-25T22:17:02.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 33,
-          "flat": 41,
-          "bearish": 26
+          "bullish": 37,
+          "flat": 39,
+          "bearish": 24
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 33,
-            "flat": 41,
-            "bearish": 26
+            "bullish": 37,
+            "flat": 39,
+            "bearish": 24
           },
           "regimeType": "FLAT",
-          "bullishProb": 33,
-          "flatProb": 41,
-          "bearishProb": 26,
+          "bullishProb": 37,
+          "flatProb": 39,
+          "bearishProb": 24,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 33% | Bearish: 26%",
-          "driverLine": "Move +0.73% (0.3σ), lower-range, 1W pos 61%, Doji, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 39,
+          "secondaryText": "Bullish: 37% | Bearish: 24%",
+          "driverLine": "Move +0.63% (0.2σ), mid-range, 1W pos 69%, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
-          "patternLabel": "Doji",
-          "weekSignal": 0.22,
-          "dirScore": 0.11
+          "patternLabel": "",
+          "weekSignal": 0.37,
+          "dirScore": 0.192
         },
         "support": [
           0.0497,
@@ -26154,34 +26154,34 @@
           0.0485
         ],
         "resistance": [
-          0.0504,
           0.0507,
-          0.051
+          0.051,
+          0.0513
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.0014,
+          "move1d": 0.0015,
           "move1w": 0.0038,
-          "bandLow": 0.0487,
-          "bandHigh": 0.0515,
-          "band2Low": 0.0472,
-          "band2High": 0.053,
-          "bear": 0.0487,
-          "base": 0.0502,
-          "bull": 0.0516,
+          "bandLow": 0.049,
+          "bandHigh": 0.052,
+          "band2Low": 0.0476,
+          "band2High": 0.0534,
+          "bear": 0.0492,
+          "base": 0.0506,
+          "bull": 0.0521,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.0014",
+          "vol1dSub": "±$0.0015",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0038",
-          "volBandStr": "$0.0487 – $0.0515",
-          "volBand2Str": "$0.0472 – $0.0530",
-          "bearStr": "$0.0487",
-          "baseStr": "$0.0502",
-          "bullStr": "$0.0516",
-          "driftPct": 0.14
+          "volBandStr": "$0.0490 – $0.0520",
+          "volBand2Str": "$0.0476 – $0.0534",
+          "bearStr": "$0.0492",
+          "baseStr": "$0.0506",
+          "bullStr": "$0.0521",
+          "driftPct": 0.25
         },
         "drivers": [
           {
@@ -26209,10 +26209,10 @@
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1296,
-        "changePct": 0.33,
-        "marketCap": 4876388519.213677,
-        "volume24h": 241479490.4942878,
+        "price": 0.1302,
+        "changePct": 0.12,
+        "marketCap": 4900681689.251251,
+        "volume24h": 241810699.41439307,
         "candles": [
           {
             "time": "2026-09-27",
@@ -26842,40 +26842,40 @@
             "open": 0.1312,
             "high": 0.1341,
             "low": 0.1287,
-            "close": 0.1296
+            "close": 0.1306
           }
         ],
         "dayLow": 0.1287,
         "dayHigh": 0.1341,
         "w52Low": 0.1137,
         "w52High": 0.4357,
-        "marketTime": "2026-12-25T22:01:47.000Z",
+        "marketTime": "2026-12-25T22:16:56.000Z",
         "regimeType": "FLAT",
         "regimeProbs": {
-          "bullish": 27,
-          "flat": 44,
-          "bearish": 29
+          "bullish": 33,
+          "flat": 41,
+          "bearish": 26
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 27,
-            "flat": 44,
-            "bearish": 29
+            "bullish": 33,
+            "flat": 41,
+            "bearish": 26
           },
           "regimeType": "FLAT",
-          "bullishProb": 27,
-          "flatProb": 44,
-          "bearishProb": 29,
+          "bullishProb": 33,
+          "flatProb": 41,
+          "bearishProb": 26,
           "primaryRegime": "FLAT",
           "primaryLabel": "Flat",
-          "primaryProb": 44,
-          "secondaryText": "Bullish: 27% | Bearish: 29%",
-          "driverLine": "Move +0.33% (0.1σ), lower-range, 1W pos 55%, Higher Highs, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "primaryProb": 41,
+          "secondaryText": "Bullish: 33% | Bearish: 26%",
+          "driverLine": "Move +0.12% (0.0σ), lower-range, 1W pos 60%, Higher Highs, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
           "patternLabel": "Higher Highs",
-          "weekSignal": 0.1,
-          "dirScore": -0.028
+          "weekSignal": 0.19,
+          "dirScore": 0.113
         },
         "support": [
           0.1287,
@@ -26883,9 +26883,9 @@
           0.127
         ],
         "resistance": [
-          0.1303,
-          0.131,
-          0.1316
+          0.1308,
+          0.1316,
+          0.1324
         ],
         "vol": {
           "vix": 55,
@@ -26894,23 +26894,23 @@
           "vol1wPct": 7.62,
           "move1d": 0.0037,
           "move1w": 0.0099,
-          "bandLow": 0.1259,
-          "bandHigh": 0.1333,
-          "band2Low": 0.1221,
-          "band2High": 0.1371,
-          "bear": 0.1258,
-          "base": 0.1296,
-          "bull": 0.1333,
+          "bandLow": 0.1265,
+          "bandHigh": 0.1339,
+          "band2Low": 0.1227,
+          "band2High": 0.1377,
+          "bear": 0.1266,
+          "base": 0.1304,
+          "bull": 0.1341,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0037",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0099",
-          "volBandStr": "$0.1259 – $0.1333",
-          "volBand2Str": "$0.1221 – $0.1371",
-          "bearStr": "$0.1258",
-          "baseStr": "$0.1296",
-          "bullStr": "$0.1333",
-          "driftPct": -0.04
+          "volBandStr": "$0.1265 – $0.1339",
+          "volBand2Str": "$0.1227 – $0.1377",
+          "bearStr": "$0.1266",
+          "baseStr": "$0.1304",
+          "bullStr": "$0.1341",
+          "driftPct": 0.15
         },
         "drivers": [
           {
@@ -26938,10 +26938,10 @@
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.9,
-        "changePct": 0.5,
-        "marketCap": 6146141896.571576,
-        "volume24h": 139294171.78431243,
+        "price": 7.95,
+        "changePct": 0.41,
+        "marketCap": 6186863438.953152,
+        "volume24h": 139686736.68571314,
         "candles": [
           {
             "time": "2026-09-27",
@@ -27571,75 +27571,75 @@
             "open": 7.94,
             "high": 8.07,
             "low": 7.79,
-            "close": 7.9
+            "close": 7.96
           }
         ],
         "dayLow": 7.79,
         "dayHigh": 8.07,
         "w52Low": 6.71,
         "w52High": 15.74,
-        "marketTime": "2026-12-25T22:01:35.000Z",
-        "regimeType": "FLAT",
+        "marketTime": "2026-12-25T22:16:56.000Z",
+        "regimeType": "BULLISH",
         "regimeProbs": {
-          "bullish": 35,
-          "flat": 41,
-          "bearish": 24
+          "bullish": 39,
+          "flat": 38,
+          "bearish": 23
         },
         "regimeProbabilities": {
           "regimeProbs": {
-            "bullish": 35,
-            "flat": 41,
-            "bearish": 24
+            "bullish": 39,
+            "flat": 38,
+            "bearish": 23
           },
-          "regimeType": "FLAT",
-          "bullishProb": 35,
-          "flatProb": 41,
-          "bearishProb": 24,
-          "primaryRegime": "FLAT",
-          "primaryLabel": "Flat",
-          "primaryProb": 41,
-          "secondaryText": "Bullish: 35% | Bearish: 24%",
-          "driverLine": "Move +0.50% (0.2σ), mid-range, 1W pos 71%, macro +0.13, VIX 55.0, F&G 15/100.",
-          "macroSignal": 0.13,
+          "regimeType": "BULLISH",
+          "bullishProb": 39,
+          "flatProb": 38,
+          "bearishProb": 23,
+          "primaryRegime": "BULLISH",
+          "primaryLabel": "Bullish",
+          "primaryProb": 39,
+          "secondaryText": "Flat: 38% | Bearish: 23%",
+          "driverLine": "Move +0.41% (0.1σ), mid-range, 1W pos 80%, Doji, macro +0.18, VIX 55.0, F&G 15/100.",
+          "macroSignal": 0.18,
           "newsSignal": 0,
-          "patternLabel": "",
-          "weekSignal": 0.42,
-          "dirScore": 0.163
+          "patternLabel": "Doji",
+          "weekSignal": 0.59,
+          "dirScore": 0.232
         },
         "support": [
+          7.94,
           7.83,
-          7.79,
-          7.7
+          7.79
         ],
         "resistance": [
-          7.92,
           8.04,
-          8.0185
+          8.0693,
+          8.1885
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2274,
-          "move1w": 0.6017,
-          "bandLow": 7.6726,
-          "bandHigh": 8.1274,
-          "band2Low": 7.4451,
-          "band2High": 8.3549,
-          "bear": 7.6887,
-          "base": 7.9167,
-          "bull": 8.1447,
+          "move1d": 0.2289,
+          "move1w": 0.6055,
+          "bandLow": 7.7211,
+          "bandHigh": 8.1789,
+          "band2Low": 7.4923,
+          "band2High": 8.4077,
+          "bear": 7.7443,
+          "base": 7.9739,
+          "bull": 8.2036,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2274",
+          "vol1dSub": "±$0.2289",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.6017",
-          "volBandStr": "$7.6726 – $8.1274",
-          "volBand2Str": "$7.4451 – $8.3549",
-          "bearStr": "$7.6887",
-          "baseStr": "$7.9167",
-          "bullStr": "$8.1447",
-          "driftPct": 0.21
+          "vol1wSub": "±$0.6055",
+          "volBandStr": "$7.7211 – $8.1789",
+          "volBand2Str": "$7.4923 – $8.4077",
+          "bearStr": "$7.7443",
+          "baseStr": "$7.9739",
+          "bullStr": "$8.2036",
+          "driftPct": 0.3
         },
         "drivers": [
           {
@@ -27671,9 +27671,9 @@
       "timestamp": "2026-12-25T00:00:00.000Z"
     },
     "global": {
-      "totalMarketCapUsd": 1838022569219,
-      "mcapChangePct": -0.92,
-      "btcDominance": 54.5
+      "totalMarketCapUsd": 1845940480376,
+      "mcapChangePct": -0.34,
+      "btcDominance": 54.6
     }
   },
   "cues": {
@@ -27708,11 +27708,11 @@
     },
     "crypto": {
       "usdInr": 92.93,
-      "btcInr": 4625870,
-      "btcChangePct": 2.49,
-      "totalMarketCapUsd": 1838022569219,
-      "mcapChangePct": -0.92,
-      "btcDominance": 54.5,
+      "btcInr": 4655050,
+      "btcChangePct": 2.35,
+      "totalMarketCapUsd": 1845940480376,
+      "mcapChangePct": -0.34,
+      "btcDominance": 54.6,
       "dxy": 106.06,
       "dxyChangePct": -0.29,
       "tnx10y": 5.03,
@@ -27758,7 +27758,7 @@
         "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
         "summary": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
         "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "11m ago"
+        "time": "26m ago"
       },
       {
         "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
@@ -27790,7 +27790,7 @@
         "title": "Top Nifty stocks of 2026: Eternal, Adani Ports, 8 others defy weakness as Nifty dips almost 4%",
         "summary": "Here are the 10 biggest Nifty gainers of 2026.",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-nifty-stocks-of-2026-eternal-adani-ports-8-others-defy-weakness-as-nifty-dips-almost-4/slideshow/137036594.cms",
-        "time": "13h ago"
+        "time": "14h ago"
       },
       {
         "title": "Banking cyber attack: Bank of Maharashtra, Indian Bank, CSB, Bank of India; stocks to watch when market opens on Monday",
@@ -27802,7 +27802,7 @@
         "title": "Budget 2027: 10 expectations for the Indian economy and capital markets",
         "summary": "India’s growth story needs a broader push. Ahead of the Union Budget, this article outlines ten ideas to unlock capital, strengthen energy security, improve the investment...",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/budget-2027-10-expectations-for-the-indian-economy-and-capital-markets/articleshow/137036117.cms",
-        "time": "13h ago"
+        "time": "14h ago"
       }
     ],
     "commodities": [
@@ -27873,7 +27873,7 @@
   "forex": {
     "base": "USD",
     "source": "Yahoo Finance (live)",
-    "updatedUtc": "Fri, 25 Dec 2026 22:01:10 GMT",
+    "updatedUtc": "Fri, 25 Dec 2026 22:16:10 GMT",
     "rates": {
       "INR": 92.93,
       "EUR": 0.9342,
@@ -27891,7 +27891,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.185Z",
+        "fetchedAt": "2026-12-25T22:17:04.545Z",
         "luckyNumber": 3,
         "luckyColor": "Red",
         "overall": "You’ve finally realised that diet and exercise are a must, and you especially need to take good care. Today, you may wish to eat something different. Tried Mongolian cuisine? Ganesha suggests that you go out with some friends who you’ve not been paying attention to.",
@@ -27904,7 +27904,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.189Z",
+        "fetchedAt": "2026-12-25T22:17:04.542Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Like a true man of words, today you will talk your way into whatever it is that you want! If you’ve been wooing someone, a tête-à-tête will work wonders for you. But make sure you don’t shirk responsibilities and complete your pending projects before your boss comes asking for them.",
@@ -27919,7 +27919,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.210Z",
+        "fetchedAt": "2026-12-25T22:17:04.563Z",
         "luckyNumber": 4,
         "luckyColor": "Pastel Pink",
         "overall": "There is a strong possibility of receptivity and sensitivity in your love life. On the down side, your negativity may lead to mediocre results. You are a fire-fighter when it comes to others’ problems, but can forget digging a well for your own home, says Ganesha.",
@@ -27932,7 +27932,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.203Z",
+        "fetchedAt": "2026-12-25T22:17:04.567Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "There are chances of you embarking on a frivolous shopping spree today, foretells Ganesha. Putting two and two together, you may end up spending a (not so) small fortune in the afternoon. You will be the last person to tolerate if some one tries to dominate you. Your sweetheart will sugar your soul today.",
@@ -27947,7 +27947,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.222Z",
+        "fetchedAt": "2026-12-25T22:17:04.587Z",
         "luckyNumber": 5,
         "luckyColor": "Light Sky Blue",
         "overall": "Some of your personal belongings are very dear to you. You may have to grudgingly share them with someone else. A mild pang of jealousy may kick in. But, you are merely being protective of something very personal, so there is nothing wrong with that, says Ganesha.",
@@ -27960,7 +27960,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.225Z",
+        "fetchedAt": "2026-12-25T22:17:04.590Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may be forced to share your personal belongings with someone else. This may make you a little angry, even jealous perhaps. Spirituality and a visit to a religious place may help you restore your peace of mind, suggests Ganesha.",
@@ -27975,7 +27975,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.261Z",
+        "fetchedAt": "2026-12-25T22:17:04.644Z",
         "luckyNumber": 6,
         "luckyColor": "Light Light Blue",
         "overall": "You will be in high spirits today, foretells Ganesha. It is a favourable day to engage in household activities, like gardening, cooking or even washing laundry. In the evening, work will be eclipsed by the pleasures of love.",
@@ -27988,7 +27988,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.267Z",
+        "fetchedAt": "2026-12-25T22:17:04.648Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will put your family members above everything else. You will plan the entire day keeping them in mind. Your family will respond in kind and will make you feel loved and blessed. Your rivals will acknowledge your accomplishments and abilities.",
@@ -28003,7 +28003,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.304Z",
+        "fetchedAt": "2026-12-25T22:17:04.663Z",
         "luckyNumber": 7,
         "luckyColor": "Light Gold",
         "overall": "Time is one thing that you have in short change today, says Ganesha. There is every possibility that you shall remain extremely busy. The tasks may be small — like writing a letter to revive old contacts — but it is important that you do them. Chances are that you may also end up giving a few interviews over the phone. Just remember that your ability to make things work and do your best make you the prime candidate for organising and conducting urgent meetings. In short, buckle up as Ganesha predicts a busy day.",
@@ -28016,7 +28016,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.308Z",
+        "fetchedAt": "2026-12-25T22:17:04.659Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "With today’s alignment of your planets, Ganesha foresees you heading for a shopping bonanza. Be prepared to come back home weighed down with goodies, as you are likely to squander a considerable amount on them. On the work front, it’s a completely different story as you display your maturity and mellowness. Look forward to the evening, says Ganesha, as you are in for a sweet treat from your heartthrob.",
@@ -28031,7 +28031,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.326Z",
+        "fetchedAt": "2026-12-25T22:17:04.676Z",
         "luckyNumber": 7,
         "luckyColor": "Deep Beige",
         "overall": "Family matters will matter today. They hold more weight in your thoughts than everything else, says Ganesha. Business will be good today. Spend the evening relaxing and chilling out. On the cards is a visit to a place of worship.",
@@ -28044,7 +28044,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.334Z",
+        "fetchedAt": "2026-12-25T22:17:04.682Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "D.E. A.F – Diet, Exercise and All-round Fitness – describes where you are much to incline today. Savour the most exquisite cuisine today, suggests Ganesha. Later in the day perhaps, you may reach a crossroad in life. A rise in the bank balance will cushion the safety of your future.",
@@ -28059,7 +28059,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.356Z",
+        "fetchedAt": "2026-12-25T22:17:04.696Z",
         "luckyNumber": 2,
         "luckyColor": "Deep Light Blue",
         "overall": "Your concern for your family surmounts all else, that much Ganesha knows. Today, you will fulfil your filial duties in all that you undertake. As Ganesha rightly points out: All good things begin at home, including your fortune and good luck.",
@@ -28072,7 +28072,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.359Z",
+        "fetchedAt": "2026-12-25T22:17:04.693Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Rub-a-dub and scrub and scrub: that is your motto today as you pay extra attention to sanitation. Call it the quirky side to you, but today, you may plan to wash your car, rearrange the furniture, and take up cleaning tasks in the afternoon. There is no stopping you as you scrub away stress and strain with your light-hearted approach to things in general, says Ganesha.",
@@ -28087,7 +28087,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.371Z",
+        "fetchedAt": "2026-12-25T22:17:04.706Z",
         "luckyNumber": 9,
         "luckyColor": "Deep Burgundy",
         "overall": "A healthy and hectic day is in store for you today. You are likely to finish your pending tasks with new zeal. But the chaotic day will blossom into a fabulous evening when you hang out with your sweetheart, says Ganesha.",
@@ -28100,7 +28100,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.378Z",
+        "fetchedAt": "2026-12-25T22:17:04.712Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Your day will gravitate to being constructive today, predicts Ganesha. At work, your dedication will keep others on their toes; and you miles ahead. Marital bliss will be at its best. All in all, a colourful day, says Ganesha.",
@@ -28115,7 +28115,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.389Z",
+        "fetchedAt": "2026-12-25T22:17:04.723Z",
         "luckyNumber": 6,
         "luckyColor": "Purple",
         "overall": "Be set to capture the flag and sing the victory song in whatever task you take up today. Your subordinates will be the ones needing your support and motivation. At the end of the day, the icing on the cake would be the smile you take to bed.",
@@ -28128,7 +28128,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.392Z",
+        "fetchedAt": "2026-12-25T22:17:04.726Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Your positive outlook and sense of humour seems to have taken a back seat today, predicts Ganesha. Today, your gloomy side reflects in your decisions-making as well. Spend some time with your partner and chat about anything under the sun. This is likely to cheer you up, feels Ganesha.",
@@ -28143,7 +28143,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.413Z",
+        "fetchedAt": "2026-12-25T22:17:04.736Z",
         "luckyNumber": 1,
         "luckyColor": "Charcoal",
         "overall": "The achievements of the day may make you feel like you were born to succeed in life. Yes, you will be successful in whatever you do today, even if you don’t try too hard for it, says Ganesha. But it’s important that you at least take an initiative and not expect rewards to come for no reason. Make the most of the day for fortune may not be as favourable tomorrow. Your friends and those you socialise with will praise you for your sterling quality and powerful personality.",
@@ -28156,7 +28156,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.416Z",
+        "fetchedAt": "2026-12-25T22:17:04.739Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "It’s all true and not too hard to digest either: your family will be your ladder to success and will bless you with all the luck you need, says Ganesha. You will make a good head-start today, right from your home, and will continue to maintain the same tempo at work too. Only at the fag end of the day will you realise that you are richer, not in terms of the amount of money you have, but by the number of hearts you will have won with your million dollar smile.",
@@ -28171,7 +28171,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.434Z",
+        "fetchedAt": "2026-12-25T22:17:04.758Z",
         "luckyNumber": 4,
         "luckyColor": "Aqua",
         "overall": "You will prove yourself today by staying ahead of your rivals in all ways. You will conquer your frustrations, and will soon be raring to go. Your pleasing demeanour endears you to others and you win admiration from all quarters, says Ganesha.",
@@ -28184,7 +28184,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.431Z",
+        "fetchedAt": "2026-12-25T22:17:04.755Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Cleaning up the clutter, either at your home or office, will be priority number one. Grab this chance to impress your boss or spouse and make your personal space squeaky clean. A dinner by candlelight with your beloved will ease your tired muscles, says Ganesha.",
@@ -28199,7 +28199,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-26",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.448Z",
+        "fetchedAt": "2026-12-25T22:17:04.776Z",
         "luckyNumber": 7,
         "luckyColor": "Teal",
         "overall": "You probably jumped out of bed this morning itching to talk to someone. And why not, since all your latent power of expression will spring out like a jack-in-the-box today. The pearls of wisdom you shower on people who are down-in-the-dumps today will make them feel good about their bluesy, taciturn selves, says Ganesha.",
@@ -28212,7 +28212,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-27",
         "stale": false,
-        "fetchedAt": "2026-12-25T22:02:04.445Z",
+        "fetchedAt": "2026-12-25T22:17:04.779Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may find yourself unable to take critical decisions on a split-second basis today, and will probably keep second-guessing yourself. Your family will be in focus today. Romance is in the air, and the evening should probably see you spend time with your soul mate, says Ganesha.",
@@ -28236,8 +28236,8 @@
     "tomorrow": {
       "iso": "2026-12-27",
       "dayLabel": "Sun, 27 Dec 2026",
-      "transitNakshatra": "Pushya",
-      "transitPada": 4,
+      "transitNakshatra": "Ashlesha",
+      "transitPada": 1,
       "transitRashi": "Karka (Cancer)",
       "tithi": "Krishna Tritiya",
       "vara": "Surya (Sun)"
@@ -28250,7 +28250,7 @@
         "tag": "BBC WORLD",
         "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
         "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
-        "time": "48m ago",
+        "time": "1h ago",
         "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
       },
       {
@@ -28282,6 +28282,14 @@
       {
         "cat": "US",
         "tag": "NPR US",
+        "title": "A small Arizona town resists the expansion of a Border Patrol checkpoint",
+        "summary": "Border Patrol wants to expand a checkpoint near Tubac, Ariz. Locals, including the county sheriff, are resisting.",
+        "time": "11m ago",
+        "link": "https://www.npr.org/2026/12/25/nx-s1-6052470/a-small-arizona-town-resists-the-expansion-of-a-border-patrol-checkpoint"
+      },
+      {
+        "cat": "US",
+        "tag": "NPR US",
         "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
         "summary": "Storms that forced hundreds of flight delays and cancellations and disrupted holiday travel plans for thousands of travelers are continuing into the long weekend.",
         "time": "3h ago",
@@ -28289,18 +28297,10 @@
       },
       {
         "cat": "US",
-        "tag": "NPR US",
-        "title": "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
-        "summary": "New research uncovers spotted lanternflies' innovative solution to expelling its sticky waste.",
-        "time": "4h ago",
-        "link": "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult"
-      },
-      {
-        "cat": "US",
         "tag": "CNBC",
         "title": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
         "summary": "Finland said Friday an object it shot down in its airspace two days ago was highly likely to have been a Russian cruise missile.",
-        "time": "5h ago",
+        "time": "6h ago",
         "link": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html"
       },
       {
@@ -28326,7 +28326,7 @@
         "tag": "LIVEMINT",
         "title": "Upcoming PSU dividend record dates next week, Dec 28-Jan 1 : Indian Oil, IRCON, RVNL and IRCTC - Amount, stock returns",
         "summary": "Indian Oil, IRCON International and RVNL have announced interim dividends, with record dates on December 30 or 31.",
-        "time": "6h ago",
+        "time": "7h ago",
         "link": "https://www.livemint.com/market/stock-market-news/upcoming-psu-dividend-record-dates-next-week-dec-28-jan-1-indian-oil-ircon-rvnl-and-irctc-amount-stock-returns-11798213348877.html"
       },
       {
@@ -28334,7 +28334,7 @@
         "tag": "LIVEMINT",
         "title": "AI skeptic Michael Burry has found a chip stock to love, and it's his wager on what comes after Nvidia's reign",
         "summary": "Big Short investor Michael Burry is buying Broadcom, betting the chipmaker will gain as Nvidia's dominance in the AI market fades.",
-        "time": "6h ago",
+        "time": "7h ago",
         "link": "https://www.livemint.com/market/big-short-investor-michael-burry-is-buying-broadcom-betting-it-will-thrive-as-nvidias-ai-dominance-fades-11798211420574.html"
       },
       {
@@ -28342,7 +28342,7 @@
         "tag": "THE HINDU",
         "title": "India, Nepal committed to taking ties to new heights: Modi",
         "summary": "The Prime Minister holds a phone conversation with his Nepalese counterpart Balendra Shah",
-        "time": "1h ago",
+        "time": "2h ago",
         "link": "https://www.thehindu.com/news/national/india-nepal-committed-to-taking-ties-to-new-heights-modi/article71854352.ece"
       }
     ],
