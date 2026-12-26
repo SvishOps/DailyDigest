@@ -163,10 +163,6 @@ function renderCueStrip(marketKey) {
     const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
-    const vix = cues?.vix ?? window.__usVixLive ?? US_ASSETS.VIX?.price;
-    const vix3m = cues?.vix3m;
-    const vvix = cues?.vvix;
-    const move = cues?.move;
     const parts = [];
     if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
     if (y2 != null) parts.push(tile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Chg));
@@ -174,17 +170,6 @@ function renderCueStrip(marketKey) {
     if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
     if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
     if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
-    if (typeof DailyDigestMetrics.computeVolRegimeForecast === 'function' && (vix != null || vix3m != null || vvix != null)) {
-      const vr = DailyDigestMetrics.computeVolRegimeForecast({ vix, vix3m, vvix, move });
-      const vrCls = vr.label === 'EXPANDING VOL'
-        ? 'text-rose-700 dark:text-rose-400'
-        : vr.label === 'CALM / COMPRESSED'
-          ? 'text-emerald-700 dark:text-emerald-400'
-          : 'text-amber-700 dark:text-amber-400';
-      const vrVal = vr.vixTermRatio != null ? `${vr.vixTermRatio.toFixed(2)}x` : `${vr.probHighVolPct}%`;
-      const vrShort = vr.label === 'EXPANDING VOL' ? 'EXP VOL' : vr.label === 'CALM / COMPRESSED' ? 'CALM VOL' : 'NORM VOL';
-      parts.push(`<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 sm:col-span-3" title="5D volatility regime from VIX/VIX3M, VVIX, and MOVE (out-of-sample Brier 0.2159, 68% acc)"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">5D Vol Regime (VIX/VIX3M)</span><span class="flex items-center gap-2 shrink-0"><span class="text-[11px] font-mono font-bold ${vrCls}">${vrShort} (${vr.probHighVolPct}%)</span><span class="text-xs font-bold txt-primary tabular-nums">${vrVal}</span></span></div>`);
-    }
     el.innerHTML = parts.join('');
   } else if (marketKey === 'india') {
     const inr = cues?.usdInr ?? USD_FX.INR?.value;
