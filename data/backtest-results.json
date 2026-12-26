@@ -1,96 +1,215 @@
 {
-  "generatedAt": "2026-12-26T04:39:33.002Z",
-  "universe": {
-    "SPY": {
-      "candles": 501,
-      "samples": 445
-    },
-    "QQQ": {
-      "candles": 501,
-      "samples": 445
-    },
-    "DIA": {
-      "candles": 501,
-      "samples": 445
-    },
-    "IWM": {
-      "candles": 501,
-      "samples": 445
-    },
-    "NIFTY50": {
-      "candles": 495,
-      "samples": 439
-    },
-    "GOLD": {
-      "candles": 503,
-      "samples": 447
-    },
-    "BRENT": {
-      "candles": 503,
-      "samples": 447
-    },
-    "BTC": {
-      "candles": 730,
-      "samples": 674
-    }
+  "generatedAt": "2026-12-26T04:53:27.570Z",
+  "cueAvailability": {
+    "TNX": 502,
+    "VVIX": 501,
+    "MOVE": 497,
+    "INDIAVIX": 492,
+    "GOLD": 503,
+    "COPPER": 503,
+    "IRX": 502,
+    "DXY": 503,
+    "VIX": 504,
+    "VIX3M": 501,
+    "USDJPY": 517,
+    "USDINR": 518,
+    "BRENT": 503,
+    "RSP": 501,
+    "HYG": 501,
+    "IEF": 501,
+    "QQQ": 501,
+    "SPY": 501
   },
   "dateRange": {
     "start": "2025-02-19",
-    "splitDate": "2026-03-30",
-    "end": "2026-12-24"
+    "splitDate": "2026-03-28",
+    "end": "2026-12-20"
   },
   "samples": {
-    "total": 3787,
-    "train": 2213,
-    "test": 1574
+    "total": 3755,
+    "train": 2211,
+    "test": 1544
   },
-  "trainClassPriors": {
-    "bullish": 0.4184,
-    "flat": 0.2259,
-    "bearish": 0.3556
-  },
-  "outOfSample": {
+  "horizon1d": {
     "naivePrior": {
-      "n": 1574,
-      "brier": 0.645,
-      "logLoss": 1.0641,
-      "acc3Pct": 41.68,
-      "dirAccPct": 53.16
+      "n": 1544,
+      "brier": 0.6453,
+      "logLoss": 1.0645,
+      "acc3Pct": 41.52,
+      "dirAccPct": 52.98
     },
-    "heuristic": {
-      "n": 1574,
-      "brier": 0.7277,
-      "logLoss": 1.2077,
-      "acc3Pct": 32.27,
-      "dirAccPct": 50.24
-    },
-    "fittedSoftmax": {
-      "n": 1574,
+    "globalV1": {
+      "n": 1544,
       "brier": 0.6481,
       "logLoss": 1.0682,
-      "acc3Pct": 41.36,
-      "dirAccPct": 52.76
+      "acc3Pct": 41,
+      "dirAccPct": 52.31
+    },
+    "globalV2": {
+      "n": 1544,
+      "brier": 0.6586,
+      "logLoss": 1.0824,
+      "acc3Pct": 39.12,
+      "dirAccPct": 49.92
+    },
+    "perAssetClassV2": {
+      "n": 1544,
+      "brier": 0.6626,
+      "logLoss": 1.0879,
+      "acc3Pct": 39.05,
+      "dirAccPct": 49.83
+    },
+    "globalV2Weights": {
+      "macro": 0.1127,
+      "tech": 0.008,
+      "mom": 0.0145,
+      "clv": 0.02,
+      "week": -0.0915,
+      "pattern": -0.0106,
+      "vixTerm": 0.2684,
+      "vvix": -0.2564,
+      "move": -0.0577,
+      "creditRatio": -0.1011,
+      "curveSlope": -0.0686,
+      "breadthRatio": 0.0599,
+      "yenCarry": 0.0567,
+      "copperGold": 0.0784,
+      "turnOfMonth": -0.0819
+    },
+    "globalV2Bias": {
+      "flatBias": -0.5237,
+      "dirBias": 0.2125,
+      "vixCoef": -0.0819
+    },
+    "perAssetClassWeights": {
+      "us": {
+        "macro": 0.1537,
+        "tech": 0.0183,
+        "mom": -0.0072,
+        "clv": 0.1081,
+        "week": -0.1612,
+        "pattern": -0.0437,
+        "vixTerm": 0.2799,
+        "vvix": -0.3055,
+        "move": -0.0503,
+        "creditRatio": -0.1475,
+        "curveSlope": -0.1337,
+        "breadthRatio": 0.0413,
+        "yenCarry": 0.0377,
+        "copperGold": 0.0799,
+        "turnOfMonth": -0.0684
+      },
+      "india": {
+        "macro": 0.2155,
+        "tech": -0.139,
+        "mom": 0.0812,
+        "clv": 0.0577,
+        "week": -0.0923,
+        "pattern": -0.0785,
+        "vixTerm": 0.0814,
+        "vvix": -0.047,
+        "move": 0.0944,
+        "creditRatio": 0.0358,
+        "curveSlope": -0.0789,
+        "breadthRatio": 0.0315,
+        "yenCarry": 0.0722,
+        "copperGold": 0.1364,
+        "turnOfMonth": -0.0376
+      },
+      "commodities": {
+        "macro": 0.039,
+        "tech": -0.0065,
+        "mom": 0.0428,
+        "clv": -0.2467,
+        "week": 0.1151,
+        "pattern": -0.0944,
+        "vixTerm": 0.1317,
+        "vvix": -0.1852,
+        "move": -0.1339,
+        "creditRatio": -0.0006,
+        "curveSlope": 0.1191,
+        "breadthRatio": 0.0783,
+        "yenCarry": 0.1131,
+        "copperGold": -0.0168,
+        "turnOfMonth": -0.2058
+      },
+      "crypto": {
+        "macro": -0.136,
+        "tech": -0.0645,
+        "mom": 0.0144,
+        "clv": -0.05,
+        "week": -0.1,
+        "pattern": 0.1266,
+        "vixTerm": 0.0983,
+        "vvix": -0.1476,
+        "move": 0.1027,
+        "creditRatio": -0.0988,
+        "curveSlope": -0.077,
+        "breadthRatio": 0.0892,
+        "yenCarry": 0.004,
+        "copperGold": 0.1491,
+        "turnOfMonth": 0.0459
+      }
     }
   },
-  "fittedParams": {
-    "rawLogitWeights": {
-      "macro": 0.1733,
-      "tech": 0.0068,
-      "mom": 0.0045,
-      "clv": 0.0135,
-      "week": -0.0723,
-      "pattern": -0.015
+  "horizon5d": {
+    "naivePrior": {
+      "n": 1544,
+      "brier": 0.6419,
+      "logLoss": 1.0557,
+      "acc3Pct": 40.41,
+      "dirAccPct": 49.76
     },
-    "normalizedWeights": {
-      "macro": 0.6071,
-      "tech": 0.0238,
-      "mom": 0.0157,
-      "clv": 0.0473,
-      "week": -0.2535,
-      "pattern": -0.0526
+    "globalV2": {
+      "n": 1544,
+      "brier": 0.6569,
+      "logLoss": 1.076,
+      "acc3Pct": 38.47,
+      "dirAccPct": 47.37
     },
-    "flatBias": -0.5314,
-    "dirBias": 0.0915,
-    "vixCoef": -0.0422
+    "perAssetClassV2": {
+      "n": 1544,
+      "brier": 0.6793,
+      "logLoss": 1.1098,
+      "acc3Pct": 38.73,
+      "dirAccPct": 47.69
+    },
+    "globalV2Weights": {
+      "macro": 0.0686,
+      "tech": 0.0702,
+      "mom": 0.048,
+      "clv": -0.0618,
+      "week": -0.2234,
+      "pattern": -0.0746,
+      "vixTerm": 0.0054,
+      "vvix": -0.1792,
+      "move": 0.1839,
+      "creditRatio": 0.0062,
+      "curveSlope": -0.2058,
+      "breadthRatio": 0.0969,
+      "yenCarry": -0.0099,
+      "copperGold": 0.037,
+      "turnOfMonth": -0.048
+    }
+  },
+  "volRegime5d": {
+    "naivePriorRate": 0.3329,
+    "naivePrior": {
+      "n": 1544,
+      "brier": 0.2173,
+      "accPct": 68.13
+    },
+    "model": {
+      "n": 1544,
+      "brier": 0.2159,
+      "accPct": 68.01
+    },
+    "weights": {
+      "vixRatio": 0.0177,
+      "vixTerm": 0.1543,
+      "vvix": 0.3457,
+      "move": -0.0988,
+      "absMom": 0.1417
+    }
   }
 }

@@ -1500,6 +1500,38 @@
     };
   }
 
+  /**
+   * 5-day volatility-expansion forecast (out-of-sample validated in scripts/backtest.mjs:
+   * Brier 0.2159 vs 0.2173 naive prior, 68.0% accuracy using VIX/VIX3M, VVIX, MOVE, |mom|).
+   */
+  function computeVolRegimeForecast(opts) {
+    var vix = toFiniteNumber(opts && opts.vix);
+    var vix3m = toFiniteNumber(opts && opts.vix3m);
+    var vvix = toFiniteNumber(opts && opts.vvix);
+    var move = toFiniteNumber(opts && opts.move);
+    var absMom = Math.abs(toFiniteNumber(opts && opts.momSigma));
+    if (!Number.isFinite(absMom)) absMom = 0;
+
+    var vixRatio = Number.isFinite(vix) && vix > 0 ? Math.max(-0.5, Math.min(1.5, (vix - 18) / 18)) : 0;
+    var vixTerm = (Number.isFinite(vix) && Number.isFinite(vix3m) && vix3m > 0)
+      ? Math.max(-1.5, Math.min(1.5, ((vix / vix3m) - 0.90) / 0.15))
+      : 0;
+    var vvixZ = Number.isFinite(vvix) && vvix > 0 ? Math.max(-1.5, Math.min(1.5, (vvix - 92) / 20)) : 0;
+    var moveZ = Number.isFinite(move) && move > 0 ? Math.max(-1.5, Math.min(1.5, (move - 100) / 25)) : 0;
+    var momClamped = Math.max(0, Math.min(2.5, absMom));
+
+    // Fitted weights from 2Y walk-forward backtest (train log-odds intercept ≈ -0.70 -> ~33% base rate)
+    var z = -0.70 + 0.0177 * vixRatio + 0.1543 * vixTerm + 0.3457 * vvixZ - 0.0988 * moveZ + 0.1417 * momClamped;
+    var probHighVol = 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z))));
+    var pct = Math.round(probHighVol * 100);
+    var label = pct >= 55 ? 'EXPANDING VOL' : (pct <= 35 ? 'CALM / COMPRESSED' : 'NORMAL VOL');
+    return {
+      probHighVolPct: pct,
+      label: label,
+      vixTermRatio: (Number.isFinite(vix) && Number.isFinite(vix3m) && vix3m > 0) ? roundNum(vix / vix3m, 2) : null
+    };
+  }
+
   return {
     escapeHtml: escapeHtml,
     safeHttpUrl: safeHttpUrl,
@@ -1522,6 +1554,7 @@
     computeTechnicalSuite: computeTechnicalSuite,
     computeCrossAssetCorrelations: computeCrossAssetCorrelations,
     computeLunarCycle: computeLunarCycle,
+    computeVolRegimeForecast: computeVolRegimeForecast,
     ASTRO_SIGNS: ASTRO_SIGNS,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,

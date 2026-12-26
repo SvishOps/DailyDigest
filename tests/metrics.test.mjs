@@ -339,3 +339,14 @@ test('computeRegimeProbabilities incorporates extended-hours (Pre-Mkt / After-Hr
   assert.ok(preBull.extSignal > 0 && preBull.driverLine.includes('Pre-Mkt +1.80%'));
   assert.ok(preBear.extSignal < 0 && preBear.driverLine.includes('After-Hrs -1.80%'));
 });
+
+test('computeVolRegimeForecast scores expanding vs calm 5-day volatility regimes', () => {
+  const calm = metrics.computeVolRegimeForecast({ vix: 13, vix3m: 16, vvix: 78, move: 85, momSigma: 0.2 });
+  const stress = metrics.computeVolRegimeForecast({ vix: 28, vix3m: 24, vvix: 125, move: 115, momSigma: 2.0 });
+  assert.ok(stress.probHighVolPct > calm.probHighVolPct);
+  assert.ok(calm.probHighVolPct >= 0 && calm.probHighVolPct <= 100);
+  assert.ok(stress.probHighVolPct >= 0 && stress.probHighVolPct <= 100);
+  assert.equal(stress.label, 'EXPANDING VOL');
+  assert.ok(stress.vixTermRatio > 1);
+  assert.ok(calm.vixTermRatio < 1);
+});
