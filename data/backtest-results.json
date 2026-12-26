@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-26T04:39:33.002Z",
+  "universe": {
+    "SPY": {
+      "candles": 501,
+      "samples": 445
+    },
+    "QQQ": {
+      "candles": 501,
+      "samples": 445
+    },
+    "DIA": {
+      "candles": 501,
+      "samples": 445
+    },
+    "IWM": {
+      "candles": 501,
+      "samples": 445
+    },
+    "NIFTY50": {
+      "candles": 495,
+      "samples": 439
+    },
+    "GOLD": {
+      "candles": 503,
+      "samples": 447
+    },
+    "BRENT": {
+      "candles": 503,
+      "samples": 447
+    },
+    "BTC": {
+      "candles": 730,
+      "samples": 674
+    }
+  },
+  "dateRange": {
+    "start": "2025-02-19",
+    "splitDate": "2026-03-30",
+    "end": "2026-12-24"
+  },
+  "samples": {
+    "total": 3787,
+    "train": 2213,
+    "test": 1574
+  },
+  "trainClassPriors": {
+    "bullish": 0.4184,
+    "flat": 0.2259,
+    "bearish": 0.3556
+  },
+  "outOfSample": {
+    "naivePrior": {
+      "n": 1574,
+      "brier": 0.645,
+      "logLoss": 1.0641,
+      "acc3Pct": 41.68,
+      "dirAccPct": 53.16
+    },
+    "heuristic": {
+      "n": 1574,
+      "brier": 0.7277,
+      "logLoss": 1.2077,
+      "acc3Pct": 32.27,
+      "dirAccPct": 50.24
+    },
+    "fittedSoftmax": {
+      "n": 1574,
+      "brier": 0.6481,
+      "logLoss": 1.0682,
+      "acc3Pct": 41.36,
+      "dirAccPct": 52.76
+    }
+  },
+  "fittedParams": {
+    "rawLogitWeights": {
+      "macro": 0.1733,
+      "tech": 0.0068,
+      "mom": 0.0045,
+      "clv": 0.0135,
+      "week": -0.0723,
+      "pattern": -0.015
+    },
+    "normalizedWeights": {
+      "macro": 0.6071,
+      "tech": 0.0238,
+      "mom": 0.0157,
+      "clv": 0.0473,
+      "week": -0.2535,
+      "pattern": -0.0526
+    },
+    "flatBias": -0.5314,
+    "dirBias": 0.0915,
+    "vixCoef": -0.0422
+  }
+}

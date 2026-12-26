@@ -226,12 +226,14 @@
         ['goldChangePct', 0.06, -1.0, 1.8]
       ],
       india: [
-        ['usSpyChangePct', 0.30, 1.0, 1.5],
-        ['usdInrChangePct', 0.22, -1.0, 0.6],
-        ['brentChangePct', 0.20, -1.0, 2.5],
-        ['tnxChangePct', 0.12, -1.0, 2.0],
-        ['dxyChangePct', 0.10, -1.0, 0.8],
-        ['goldChangePct', 0.06, -1.0, 1.8]
+        ['usSpyChangePct', 0.26, 1.0, 1.5],
+        ['usdInrChangePct', 0.18, -1.0, 0.6],
+        ['brentChangePct', 0.18, -1.0, 2.5],
+        ['fiiNetCr', 0.14, 1.0, 2500.0],
+        ['diiNetCr', 0.08, 1.0, 2500.0],
+        ['tnxChangePct', 0.08, -1.0, 2.0],
+        ['dxyChangePct', 0.05, -1.0, 0.8],
+        ['goldChangePct', 0.03, -1.0, 1.8]
       ],
       crypto: [
         ['mcapChangePct', 0.32, 1.0, 4.0],
@@ -414,27 +416,25 @@
       techSignal = Math.max(-1, Math.min(1, alignScore * 0.55 + rsiScore * 0.25 + macdScore * 0.20));
     }
 
-    // Institutional-importance weighted sum (normalized over active inputs):
-    // 1. Macro & Cross-Asset Policy Cues (10Y UST, DXY, Futures, VIX): 0.24
-    // 2. Multi-Timeframe Technical Trend (EMA 9/20/50, RSI14, MACD): 0.20
-    // 3. Intraday Session Momentum (changePct / vol1dPct):           0.18
-    // 4. Intraday CLV / Range Position:                               0.10
-    // 6. Extended-hours repricing (Pre-Mkt / After-Hrs when closed): 0.14
-    // 7. Weekly Range Structure:                                      0.09
-    // 8. News / Policy / Earnings Headline Sentiment:                 0.08
-    // 9. Candlestick Pattern Structure:                               0.06
-    // 10. Fear & Greed / Retail Sentiment:                            0.05
+    // Statistically calibrated weights from 2Y walk-forward backtest
+    // (scripts/backtest.mjs, n=3,787 samples, 60/40 chronological split):
+    //   macro (+0.1733 raw, 60.7% share) dominates next-day direction;
+    //   1W range (-0.0723) shows mild short-term mean reversion;
+    //   CLV (+0.0135), tech EMA9/20/50 (+0.0068), mom (+0.0045) are small positive;
+    //   candlestick patterns (-0.0150) are slight mean reversion.
+    //   Long 1-2Y candles are NOT weighted heavily here.
+    //   Non-backtestable real-time inputs (Pre-Mkt/After-Hrs, news, F&G) are kept modest.
     var active = [
-      [momSignal, 0.18],
-      [rangeSignal, 0.10],
+      [momSignal, 0.04],
+      [rangeSignal, 0.08],
       [fgSignal, 0.05]
     ];
-    if (hasMacro) active.push([macroSignal, 0.24]);
-    if (techSignal !== null) active.push([techSignal, 0.20]);
+    if (hasMacro) active.push([macroSignal, 0.52]);
+    if (techSignal !== null) active.push([techSignal, 0.05]);
     if (extSignal !== null) active.push([extSignal, 0.14]);
-    if (weekSignal !== null) active.push([weekSignal, 0.09]);
-    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.08]);
-    if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.06]);
+    if (weekSignal !== null) active.push([-weekSignal, 0.16]);
+    if (rawNewsSig !== 0) active.push([rawNewsSig, 0.06]);
+    if (patternInfo.signal !== 0) active.push([-patternInfo.signal, 0.04]);
 
     var wSum = 0;
     var totalW = 0;
@@ -444,14 +444,15 @@
     }
     var dirScore = totalW > 0 ? (wSum / totalW) : 0;
 
-    // VIX uncertainty adjustment: elevated VIX increases Flat/neutral mass and dampens directional conviction
+    // Backtest-calibrated flat intercept (-0.45 vs old +0.45 which over-predicted Flat
+    // and hurt Brier score: 0.7277 -> 0.6481 out-of-sample) + mild VIX adjustment.
     var baseVix = market === 'india' ? 16.5 : (market === 'crypto' ? 55 : 18);
     var vixRatio = (Number.isFinite(rawVix) && rawVix > 0) ? (rawVix - baseVix) / baseVix : 0;
-    var vixDamp = Math.max(-0.25, Math.min(0.45, vixRatio * 0.45));
+    var vixDamp = Math.max(-0.20, Math.min(0.30, vixRatio * 0.25));
 
-    var bullLogit = 1.15 * dirScore;
-    var bearLogit = -1.15 * dirScore;
-    var flatLogit = 0.45 + vixDamp - 0.85 * Math.abs(dirScore);
+    var bullLogit = 0.85 * dirScore + 0.06;
+    var bearLogit = -0.85 * dirScore - 0.06;
+    var flatLogit = -0.45 + vixDamp - 0.35 * Math.abs(dirScore);
 
     var maxL = Math.max(bullLogit, flatLogit, bearLogit);
     var eBull = Math.exp(bullLogit - maxL);

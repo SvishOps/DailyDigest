@@ -30,7 +30,8 @@ function getTradingViewTimeframe(tf, isClosed) {
     '1W': { range: '5D', label: '1W (5D)' },
     '1M': { range: '1M', label: '1M' },
     '3M': { range: '3M', label: '3M' },
-    '1Y': { range: '12M', label: '1Y' }
+    '1Y': { range: '12M', label: '1Y' },
+    '2Y': { range: '24M', label: '2Y' }
   };
   return map[tf] || map['1M'];
 }

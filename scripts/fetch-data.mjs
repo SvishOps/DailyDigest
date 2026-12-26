@@ -1163,15 +1163,50 @@ function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () 
   return out;
 }
 
-async function main() {
-  console.log('Fetching live markets, crypto, forex, news, astro, and panchang...');
+async function fetchNseFiiDii() {
+  try {
+    const res = await fetch('https://www.nseindia.com/api/fiidiiTradeReact', {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        Accept: 'application/json',
+        Referer: 'https://www.nseindia.com/',
+      },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || !rows.length) return null;
+    const fii = rows.find((r) => /fii|fpi/i.test(String(r?.category || '')));
+    const dii = rows.find((r) => /dii/i.test(String(r?.category || '')));
+    const parseNum = (v) => {
+      const n = Number(String(v ?? '').replace(/,/g, ''));
+      return Number.isFinite(n) ? n : null;
+    };
+    return {
+      date: fii?.date || dii?.date || null,
+      fiiNetCr: parseNum(fii?.netValue),
+      fiiBuyCr: parseNum(fii?.buyValue),
+      fiiSellCr: parseNum(fii?.sellValue),
+      diiNetCr: parseNum(dii?.netValue),
+      diiBuyCr: parseNum(dii?.buyValue),
+      diiSellCr: parseNum(dii?.sellValue),
+    };
+  } catch (err) {
+    console.warn(`[warn] NSE FII/DII fetch failed: ${err.message}`);
+    return null;
+  }
+}
 
-  const [indiaSource, usSource, commSource, cryptoSource, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
+async function main() {
+  console.log('Fetching live markets, crypto, forex, FII/DII, news, astro, and panchang...');
+
+  const [indiaSource, usSource, commSource, cryptoSource, forex, fiiDii, newsBuckets, marketDrivers, astro] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
     fetchYahooBatch(US_SYMBOLS, () => 2, true),
     fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2), true),
     fetchCrypto(),
     fetchForex(),
+    fetchNseFiiDii(),
     fetchNews(),
     fetchMarketDrivers(),
     fetchAllAstro(),
@@ -1212,6 +1247,9 @@ async function main() {
       dxyChangePct: usSource?.DXY?.changePct ?? null,
       gold: commSource?.GOLD?.price ?? null,
       goldChangePct: commSource?.GOLD?.changePct ?? null,
+      fiiNetCr: fiiDii?.fiiNetCr ?? null,
+      diiNetCr: fiiDii?.diiNetCr ?? null,
+      fiiDiiDate: fiiDii?.date ?? null,
     },
     crypto: {
       usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
