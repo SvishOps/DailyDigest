@@ -163,6 +163,10 @@ function renderCueStrip(marketKey) {
     const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
+    const vix = cues?.vix ?? window.__usVixLive ?? US_ASSETS.VIX?.price;
+    const vix3m = cues?.vix3m;
+    const vvix = cues?.vvix;
+    const move = cues?.move;
     const parts = [];
     if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
     if (y2 != null) parts.push(tile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Chg));
@@ -170,6 +174,17 @@ function renderCueStrip(marketKey) {
     if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
     if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
     if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (typeof DailyDigestMetrics.computeVolRegimeForecast === 'function' && (vix != null || vix3m != null || vvix != null)) {
+      const vr = DailyDigestMetrics.computeVolRegimeForecast({ vix, vix3m, vvix, move });
+      const vrCls = vr.label === 'EXPANDING VOL'
+        ? 'text-rose-700 dark:text-rose-400'
+        : vr.label === 'CALM / COMPRESSED'
+          ? 'text-emerald-700 dark:text-emerald-400'
+          : 'text-amber-700 dark:text-amber-400';
+      const vrVal = vr.vixTermRatio != null ? `${vr.vixTermRatio.toFixed(2)}x` : `${vr.probHighVolPct}%`;
+      const vrShort = vr.label === 'EXPANDING VOL' ? 'EXP VOL' : vr.label === 'CALM / COMPRESSED' ? 'CALM VOL' : 'NORM VOL';
+      parts.push(`<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 sm:col-span-3" title="5D volatility regime from VIX/VIX3M, VVIX, and MOVE (out-of-sample Brier 0.2159, 68% acc)"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">5D Vol Regime (VIX/VIX3M)</span><span class="flex items-center gap-2 shrink-0"><span class="text-[11px] font-mono font-bold ${vrCls}">${vrShort} (${vr.probHighVolPct}%)</span><span class="text-xs font-bold txt-primary tabular-nums">${vrVal}</span></span></div>`);
+    }
     el.innerHTML = parts.join('');
   } else if (marketKey === 'india') {
     const inr = cues?.usdInr ?? USD_FX.INR?.value;
@@ -184,6 +199,10 @@ function renderCueStrip(marketKey) {
     const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
     const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
+    const fiiNet = cues?.fiiNetCr;
+    const diiNet = cues?.diiNetCr;
+    const fiiDate = cues?.fiiDiiDate ? ` (${cues.fiiDiiDate})` : '';
+    const fmtCr = (n) => `${n >= 0 ? '+' : '-'}₹${Math.abs(Math.round(Number(n))).toLocaleString('en-IN')}Cr`;
     const parts = [];
     if (inr != null) parts.push(tile('USD/INR', `₹${Number(inr).toFixed(2)}`, inrChg));
     if (brent != null) parts.push(tile('Brent', `$${Number(brent).toFixed(2)}`, brentChg));
@@ -191,6 +210,12 @@ function renderCueStrip(marketKey) {
     if (tnx != null) parts.push(tile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxChg));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (gold != null) parts.push(tile('Gold', `$${Number(gold).toFixed(0)}`, goldChg));
+    if (fiiNet != null || diiNet != null) {
+      const flowCls = (n) => Number(n) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400';
+      const fiiTxt = fiiNet != null ? `<span class="font-bold tabular-nums ${flowCls(fiiNet)}">FII ${fmtCr(fiiNet)}</span>` : '';
+      const diiTxt = diiNet != null ? `<span class="font-bold tabular-nums ${flowCls(diiNet)}">DII ${fmtCr(diiNet)}</span>` : '';
+      parts.push(`<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-2 sm:col-span-3" title="NSE Provisional Cash Market Institutional Flows${fiiDate}"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">FII / DII Cash${fiiDate}</span><span class="flex items-center gap-3 shrink-0 text-xs font-mono">${fiiTxt}${diiTxt}</span></div>`);
+    }
     el.innerHTML = parts.join('');
   } else if (marketKey === 'crypto') {
     const mcap = cues?.totalMarketCapUsd;
