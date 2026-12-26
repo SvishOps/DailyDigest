@@ -111,7 +111,8 @@ async function tryLoadLiveBrief(forceBust = false) {
         const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
         const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
         const computed = DailyDigestMetrics.computeAssetMetrics({
-              market: 'us', symbol: q.symbol || k, spotPrice: displayPrice, changePct: displayChgPct,
+              market: 'us', symbol: q.symbol || k, spotPrice: displayPrice, changePct: q.changePct ?? displayChgPct,
+              extChangePct: useExt ? q.extChangePct : null, extLabel: useExt ? q.extLabel : null,
               sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
               cues: brief.cues?.us, drivers: q.drivers, news: brief.news?.us,
               tradingDays: 252, currency: '$', decimals: 2
@@ -138,7 +139,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
         if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
         else if (typeof computed.vol?.vix === 'number') d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-        const usItemFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
+        const usItemFg = DailyDigestMetrics.computeMarketSentiment(vixVal, displayChgPct, 18.0);
         d.fgScore = usItemFg;
         d.fgLabel = DailyDigestMetrics.getSentimentLabel(usItemFg);
         if (computed.vol) {
@@ -517,7 +518,8 @@ function applyLiveQuoteToMarket(market, key, q) {
     const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
     const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
     const computed = DailyDigestMetrics.computeAssetMetrics({
-      market: 'us', symbol: d.symbol || key, spotPrice: displayPrice, changePct: displayChgPct,
+      market: 'us', symbol: d.symbol || key, spotPrice: displayPrice, changePct: q.changePct ?? displayChgPct,
+      extChangePct: useExt ? q.extChangePct : null, extLabel: useExt ? q.extLabel : null,
       sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
       cues: window.__cues?.us, drivers: d.catalysts, news: window.__newsBuckets?.us, tradingDays: 252, currency: '$', decimals: 2
     });

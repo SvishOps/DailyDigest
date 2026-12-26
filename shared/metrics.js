@@ -372,6 +372,10 @@
     var rawFg = (opts && opts.fgScore !== undefined) ? opts.fgScore : (opts && opts.fearGreed);
     var fearGreed = toFiniteNumber(rawFg);
     var rawVix = toFiniteNumber(opts && opts.vix);
+    var rawExtChg = toFiniteNumber(opts && opts.extChangePct);
+    var extLabel = (opts && typeof opts.extLabel === 'string' && opts.extLabel.trim()) ? opts.extLabel.trim() : null;
+    var hasExt = Number.isFinite(rawExtChg);
+    var extSignal = hasExt ? Math.max(-2.5, Math.min(2.5, rawExtChg / vol1dPct)) : null;
     var candles = opts && Array.isArray(opts.candles) ? opts.candles : null;
 
     var momRaw = changePct / vol1dPct;
@@ -415,10 +419,11 @@
     // 2. Multi-Timeframe Technical Trend (EMA 9/20/50, RSI14, MACD): 0.20
     // 3. Intraday Session Momentum (changePct / vol1dPct):           0.18
     // 4. Intraday CLV / Range Position:                               0.10
-    // 5. Weekly Range Structure:                                      0.09
-    // 6. News / Policy Headline Sentiment:                            0.08
-    // 7. Candlestick Pattern Structure:                               0.06
-    // 8. Fear & Greed / Retail Sentiment:                             0.05
+    // 6. Extended-hours repricing (Pre-Mkt / After-Hrs when closed): 0.14
+    // 7. Weekly Range Structure:                                      0.09
+    // 8. News / Policy / Earnings Headline Sentiment:                 0.08
+    // 9. Candlestick Pattern Structure:                               0.06
+    // 10. Fear & Greed / Retail Sentiment:                            0.05
     var active = [
       [momSignal, 0.18],
       [rangeSignal, 0.10],
@@ -426,6 +431,7 @@
     ];
     if (hasMacro) active.push([macroSignal, 0.24]);
     if (techSignal !== null) active.push([techSignal, 0.20]);
+    if (extSignal !== null) active.push([extSignal, 0.14]);
     if (weekSignal !== null) active.push([weekSignal, 0.09]);
     if (rawNewsSig !== 0) active.push([rawNewsSig, 0.08]);
     if (patternInfo.signal !== 0) active.push([patternInfo.signal, 0.06]);
@@ -531,9 +537,10 @@
     var macroNote = hasMacro ? ', macro ' + (macroSignal >= 0 ? '+' : '') + macroSignal.toFixed(2) : '';
     var newsNote = rawNewsSig !== 0 ? ', drivers ' + (rawNewsSig >= 0 ? '+' : '') + rawNewsSig.toFixed(2) : '';
     var vixNote = (Number.isFinite(rawVix) && rawVix > 0) ? ', VIX ' + rawVix.toFixed(1) : '';
+    var extNote = hasExt ? ', ' + (extLabel || 'Ext') + ' ' + (rawExtChg >= 0 ? '+' : '') + rawExtChg.toFixed(2) + '%' : '';
     var fgNote = Number.isFinite(fearGreed) ? ', F&G ' + Math.round(fearGreed) + '/100' : '';
     var rangeNote = rangeSignal > 0.25 ? 'upper-range' : rangeSignal < -0.25 ? 'lower-range' : 'mid-range';
-    var driverLine = 'Move ' + chgLabel + ' (' + momRaw.toFixed(1) + 'σ), ' + rangeNote + wkNote + patNote + macroNote + newsNote + vixNote + fgNote + '.';
+    var driverLine = 'Move ' + chgLabel + ' (' + momRaw.toFixed(1) + 'σ)' + extNote + ', ' + rangeNote + wkNote + patNote + macroNote + newsNote + vixNote + fgNote + '.';
 
     return {
       regimeProbs: {
@@ -551,6 +558,8 @@
       secondaryText: secondaryText,
       driverLine: driverLine,
       macroSignal: roundNum(macroSignal, 2),
+      extSignal: hasExt ? roundNum(extSignal, 2) : null,
+      extLabel: hasExt ? (extLabel || 'Ext') : null,
       newsSignal: roundNum(rawNewsSig, 2),
       patternLabel: patternInfo.label,
       weekSignal: weekSignal,
@@ -648,6 +657,8 @@
       candles: opts && opts.candles,
       fearGreed: opts && opts.fearGreed,
       cues: opts && opts.cues,
+      extChangePct: opts && opts.extChangePct,
+      extLabel: opts && opts.extLabel,
       newsSignal: opts && opts.newsSignal,
       news: opts && opts.news,
       drivers: opts && opts.drivers

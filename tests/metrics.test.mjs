@@ -328,3 +328,14 @@ test('computeTechnicalSuite, computeCrossAssetCorrelations, and computeLunarCycl
   assert.ok(lunar.illuminationPct >= 0 && lunar.illuminationPct <= 100);
   assert.ok(lunar.phaseName.length > 0);
 });
+
+test('computeRegimeProbabilities incorporates extended-hours (Pre-Mkt / After-Hrs) repricing', () => {
+  const base = { market: 'us', spotPrice: 500, changePct: 0.1, vol1dPct: 1.0, sessionLow: 498, sessionHigh: 502, fearGreed: 50 };
+  const preBull = metrics.computeRegimeProbabilities({ ...base, extChangePct: 1.8, extLabel: 'Pre-Mkt' });
+  const preBear = metrics.computeRegimeProbabilities({ ...base, extChangePct: -1.8, extLabel: 'After-Hrs' });
+  assert.equal(preBull.bullishProb + preBull.flatProb + preBull.bearishProb, 100);
+  assert.equal(preBear.bullishProb + preBear.flatProb + preBear.bearishProb, 100);
+  assert.ok(preBull.bullishProb > preBear.bullishProb);
+  assert.ok(preBull.extSignal > 0 && preBull.driverLine.includes('Pre-Mkt +1.80%'));
+  assert.ok(preBear.extSignal < 0 && preBear.driverLine.includes('After-Hrs -1.80%'));
+});

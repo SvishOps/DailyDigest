@@ -641,24 +641,24 @@ function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
 
 const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|space|orbit|telescope|vaccine|crispr|gene|cancer|battery|semiconductor|chip|robot|physics|climate|solar|launch|moon|mars|neural|superconduct)\b/gi;
 const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
-const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|s&p 500|wall street|nasdaq|dow jones|nyse|recession|etf|sec|dollar|stimulus|earnings|ai|semiconductor|tech|bank|volatility|vix|bond)\b/gi;
+const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|sanction|rate cut|rate hike|interest rate|s&p 500|wall street|nasdaq|dow jones|nyse|recession|etf|sec|dollar|stimulus|earnings call|earnings|eps|revenue|guidance|outlook|forecast|buyback|dividend|merger|acquisition|m&a|capex|ai|semiconductor|tech|bank|volatility|vix|bond|credit)\b/gi;
 const US_EXCLUDE_RE = /\b(india|indian|rbi|mpc|repo rate|nifty|sensex|sebi|rupee|inr|mumbai|new delhi|bengaluru|lok sabha|adani|reliance|infosys)\b/i;
 const CRYPTO_CATALYST_RE = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|etf|sec|stablecoin|fed|fomc|liquidity|defi|binance|coinbase|xrp|ripple|halving|whale|inflow|outflow|volatility)\b/gi;
 const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
 const INDIA_ANCHOR_RE = /\b(india|indian|rbi|mpc|nifty|sensex|gift nifty|rupee|inr|sebi|nse|bse|fii|dii|dalal street|mumbai|new delhi)\b/i;
-const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|nse|bse|india.*gdp|india.*inflation|india.*cpi|indian.*market|indian.*economy)\b/gi;
+const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|nse|bse|earnings|q[1-4]|results|profit|revenue|guidance|dividend|buyback|acquisition|merger|capex|india.*gdp|india.*inflation|india.*cpi|indian.*market|indian.*economy)\b/gi;
 const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
 const COMMODITY_EXCLUDE_RE = /\b(prediction market|cftc|kalshi|polymarket)\b/i;
 
-const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|etf|flow|inflow|outflow|liquidity|fii|dii|pmi|deficit|recession)\b/i;
-const DRIVER_POLICY_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|rbi|mpc|central bank|rate cut|rate hike|repo rate|tariff|policy|sec|sebi|regulation|stimulus|opec|congress|senate|white house)\b/i;
-const DRIVER_RISK_RE = /\b(sector|tech|ai|semiconductor|chip|bank|financial|energy|oil|gold|silver|crypto|bitcoin|eth|volatility|vix|risk|selloff|rally|earnings|guidance|stock|equit|nasdaq|s&p|nifty|sensex|default|credit)\b/i;
-const DRIVER_RATES_RE = /\b(yield|treasury|bond|dollar|dxy|rupee|inr|yen|euro|fx|currency|10-year|2-year|curve|spread|bps|basis points)\b/i;
-const DRIVER_GLOBAL_RE = /\b(china|japan|boj|europe|ecb|uk|boe|iran|israel|middle east|hormuz|russia|ukraine|global|trade|tariff|export|import|sanction|geopolitic|world)\b/i;
+const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|pmi|deficit|recession|fed|federal reserve|fomc|powell|rbi|mpc|central bank|rate cut|rate hike|repo rate|interest rate|basis points|bps)\b/i;
+const DRIVER_POLICY_RE = /\b(tariff|sanction|geopolitic|iran|israel|middle east|hormuz|russia|ukraine|china|japan|boj|ecb|boe|europe|trade deal|trade pact|trade war|export control|white house|congress|senate|sec|sebi|regulation|stimulus|opec|fiscal)\b/i;
+const DRIVER_EARNINGS_RE = /\b(earnings call|earnings|eps|revenue|guidance|forward guidance|outlook|forecast|beats? estimates|misses? estimates|profit|margin|free cash flow|fcf|buyback|dividend|merger|acquisition|m&a|capex|q[1-4]\s+(?:results|earnings|profit)|conference call)\b/i;
+const DRIVER_RATES_RE = /\b(yield|treasury|bond|dollar|dxy|rupee|inr|yen|euro|fx|currency|10-year|2-year|30-year|curve|spread|oas|credit|default|debt ceiling|auction|bid-to-cover)\b/i;
+const DRIVER_RISK_RE = /\b(etf|flow|inflow|outflow|liquidity|fii|dii|vix|volatility|oil|brent|wti|crude|gold|silver|copper|bitcoin|btc|eth|crypto|funding|open interest|selloff|rally|risk-off|risk-on)\b/i;
 
 function routeDriversToSlots(candidates, count = 5) {
   if (!Array.isArray(candidates) || !candidates.length) return [];
-  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_RISK_RE, DRIVER_RATES_RE, DRIVER_GLOBAL_RE].slice(0, count);
+  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_EARNINGS_RE, DRIVER_RATES_RE, DRIVER_RISK_RE].slice(0, count);
   const used = new Set();
   const routed = new Array(count).fill(null);
 
@@ -685,7 +685,7 @@ function routeDriversToSlots(candidates, count = 5) {
 const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy|here['’]s what happened in crypto today|what happened in crypto today|daily market roundup)\b/i;
 const STEM_NOISE_RE = /\b(apod|astronomy picture of the day|photo of the day|q&a|interview with|meet the|profile:|appointed|named dean|wins award|honored|obituary|remembering|in memoriam|fellowship|podcast|video:|watch:|slideshow|archive submissions|solstice:)\b/i;
 
-const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|raises? rates?|cuts? rates?|holds? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|2-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|senate confirms|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|european central bank|bear market|bull market|trade pact|trade deal|sanction|exploit|hack)\b/gi;
+const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|raises? rates?|cuts? rates?|holds? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|2-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|senate confirms|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|european central bank|bear market|bull market|trade pact|trade deal|sanction|earnings call|earnings|eps|guidance|buyback|dividend|merger|acquisition|m&a|capex|q[1-4] results|geopolitic|exploit|hack)\b/gi;
 const DRIVER_ACTION_RE = /\b(raises? rates?|cuts? rates?|hikes?|plunges?|surges?|soars?|tumbles?|rallies|slumps?|jumps?|gains? (?:more than )?\d|drops? \d|falls? \d|loses? over \$|confirms|approves|seals \d+ trade|minutes show|record losing streak|record high|record low|most hikes since|31-year high)\b/gi;
 const DRIVER_LOW_VALUE_RE = /\b(what could replace|what to know|here['’]s why|how to|opinion|column|analysis:|podcast|watch:|slideshow|newsletter|explainer|dot plot|told cnbc in a live interview|could .* replace|in 2027\?|should be .* in 2027|can .* outperform|experts weigh in)\b/i;
 const DRIVER_JUNK_RE = /\b(keeps me awake|life savings|empty my bank|rogue ai|serial liar|buy or sell\?|in focus on (?:mon|tue|wed|thu|fri)|helping criminals|fight against financial crime|what['’]s in focus|personal finance|credit card|mortgage tips|retirement|how much money|millionaire|told senators|i asked an ai|here['’]s what happened|make my phone calls|in three charts|weekly winners|concurrent gainers|these \d+ .* stocks)\b/i;
@@ -829,6 +829,8 @@ async function fetchMarketDrivers() {
     us: [
       { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
       { cat: 'US', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
+      { cat: 'US', tag: 'CNBC EARNINGS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135' },
+      { cat: 'US', tag: 'CNBC WORLD', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362' },
       { cat: 'US', tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
       { cat: 'US', tag: 'MARKETWATCH', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories' },
     ],
@@ -881,7 +883,8 @@ async function fetchMarketDrivers() {
     const cleanPool = noJunk.length >= 5 ? noJunk : deduped;
     const relevant = cleanPool.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
     const candidatePool = relevant.length >= 5 ? relevant : cleanPool;
-    const picked = scoreAndPickNews(candidatePool, scoreRe, 5, 96, scoreHighImpactDriver);
+    const ranked = scoreAndPickNews(candidatePool, scoreRe, 20, 96, scoreHighImpactDriver);
+    const picked = routeDriversToSlots(ranked, 5);
     out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
   }));
   return out;
@@ -1166,7 +1169,7 @@ async function main() {
   const [indiaSource, usSource, commSource, cryptoSource, forex, newsBuckets, marketDrivers, astro] = await Promise.all([
     fetchYahooBatch(INDIA_SYMBOLS, () => 2),
     fetchYahooBatch(US_SYMBOLS, () => 2, true),
-    fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2)),
+    fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2), true),
     fetchCrypto(),
     fetchForex(),
     fetchNews(),
