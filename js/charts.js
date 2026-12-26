@@ -33,7 +33,7 @@ function getTradingViewTimeframe(tf, isClosed) {
     '1Y': { range: '12M', label: '1Y' },
     '2Y': { range: '24M', label: '2Y' }
   };
-  return map[tf] || map['1M'];
+  return map[tf] || map['1Y'];
 }
 
 function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
@@ -57,10 +57,11 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     width: '100%',
     height: '100%',
     symbol: tvSymbol,
+    interval: 'D',
     range: spec.range,
     timezone: 'Asia/Kolkata',
     theme,
-    style: '1',
+    style: '8',
     locale: 'en',
     backgroundColor: bg,
     gridColor: isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',

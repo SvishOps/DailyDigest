@@ -55,10 +55,10 @@ const activeTickers = {
 };
 
 const activeTimeframes = {
-  india: '1M',
-  us: '1M',
-  crypto: '1M',
-  commodities: '1M'
+  india: '1Y',
+  us: '1Y',
+  crypto: '1Y',
+  commodities: '1Y'
 };
 
 function getTargetFx() {
