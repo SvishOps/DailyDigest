@@ -1,0 +1,16 @@
+{
+  "name": "dailydigest",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Zero-dependency institutional-grade market analytics, volatility, risk, options, news & panchang dashboard.",
+  "scripts": {
+    "test": "node --test tests/metrics.test.mjs tests/options.test.mjs",
+    "backtest": "node scripts/backtest.mjs",
+    "fetch": "node scripts/fetch-data.mjs",
+    "options": "node scripts/fetch-options.mjs",
+    "refresh": "node scripts/fetch-data.mjs && node scripts/fetch-options.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
