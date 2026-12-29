@@ -1,9 +1,17 @@
 #!/usr/bin/env node
 /**
- * Daily Live Data Engine for Markets Daily Brief
+ * DailyDigest Live Data & Quantitative Engine Pipeline v2.0.0 (scripts/fetch-data.mjs)
  * Zero paid API keys. Runs on Node.js 20+ (and Bun).
- * Fetches quotes, 90-day OHLC candles, Forex, Crypto F&G, and World News RSS,
- * and writes data/digest.json and data/live-brief.json.
+ *   - 5Y daily OHLCV with adjClose, volume, availableAtUtc, dataQualityFlag, rollAdjusted
+ *   - Strict regular-session vs extended-hours separation (never clamps regLow/regHigh with extSpot)
+ *   - Asset-specific IV mapping (^VIX, ^VXN, ^INDIAVIX, ^GVZ, ^OVX, Deribit DVOL)
+ *   - Factor-decomposed vol for single stocks (US & India), realized YZ/EWMA blend for altcoins/other futures
+ *   - FRED rates in basis points (never % change on yields) + credit/breadth/carry spreads
+ *   - Deribit live perpetual fundingRate / openInterest / perpBasis
+ *   - Ledoit-Wolf shrinkage correlation matrix + systemic absorption ratio + deltaRho
+ *   - Skill-gated directional probabilities & HAR-RV vol forecasts from data/backtest-results.json
+ *   - Rolling live Prediction Scorecard written to data/forecast-log.json
+ *   - World/US/India/STEM RSS news (TF-IDF dedup) + GaneshaSpeaks Astro + Meeus ELP2000/82 Panchang
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -15,451 +23,412 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_FILE = path.join(ROOT_DIR, 'data', 'digest.json');
 const LEGACY_FILE = path.join(ROOT_DIR, 'data', 'live-brief.json');
+const BACKTEST_FILE = path.join(ROOT_DIR, 'data', 'backtest-results.json');
+const FORECAST_LOG_FILE = path.join(ROOT_DIR, 'data', 'forecast-log.json');
 
-const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 const INDIA_SYMBOLS = [
-  { key: 'NIFTYBEES', symbol: 'NIFTYBEES.NS' },
-  { key: 'SENSEXIETF', symbol: 'SENSEXIETF.BO' },
-  { key: 'BANKBEES', symbol: 'BANKBEES.NS' },
-  { key: 'GOLDBEES', symbol: 'GOLDBEES.NS' },
-  { key: 'RELIANCE', symbol: 'RELIANCE.NS' },
-  { key: 'HDFCBANK', symbol: 'HDFCBANK.NS' },
-  { key: 'TCS', symbol: 'TCS.NS' },
-  { key: 'INFY', symbol: 'INFY.NS' },
-  { key: 'ICICIBANK', symbol: 'ICICIBANK.NS' },
-  { key: 'SBIN', symbol: 'SBIN.NS' },
-  { key: 'ITC', symbol: 'ITC.NS' },
-  { key: 'NIFTY50', symbol: '^NSEI', isIndex: true },
-  { key: 'SENSEX', symbol: '^BSESN', isIndex: true },
-  { key: 'INDIAVIX', symbol: '^INDIAVIX', isIndex: true },
-  { key: 'USDINR', symbol: 'INR=X', isIndex: true },
+  { key: 'NIFTYBEES', symbol: 'NIFTYBEES.NS', assetClass: 'india_etf', bench: 'NIFTY50', directIvKey: 'INDIAVIX' },
+  { key: 'SENSEXIETF', symbol: 'SENSEXIETF.BO', assetClass: 'india_etf', bench: 'NIFTY50', directIvKey: 'INDIAVIX' },
+  { key: 'BANKBEES', symbol: 'BANKBEES.NS', assetClass: 'india_etf', bench: 'NIFTY50', directIvKey: null },
+  { key: 'GOLDBEES', symbol: 'GOLDBEES.NS', assetClass: 'india_etf', bench: 'GOLD', directIvKey: 'GVZ' },
+  { key: 'RELIANCE', symbol: 'RELIANCE.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'HDFCBANK', symbol: 'HDFCBANK.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'TCS', symbol: 'TCS.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'INFY', symbol: 'INFY.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'ICICIBANK', symbol: 'ICICIBANK.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'SBIN', symbol: 'SBIN.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'ITC', symbol: 'ITC.NS', assetClass: 'india_equity', bench: 'NIFTY50', directIvKey: null },
+  { key: 'NIFTY50', symbol: '^NSEI', assetClass: 'index', isIndex: true, directIvKey: 'INDIAVIX' },
+  { key: 'SENSEX', symbol: '^BSESN', assetClass: 'index', isIndex: true, directIvKey: 'INDIAVIX' },
+  { key: 'INDIAVIX', symbol: '^INDIAVIX', assetClass: 'index', isIndex: true },
+  { key: 'USDINR', symbol: 'INR=X', assetClass: 'fx', isIndex: true }
 ];
 
 const US_SYMBOLS = [
-  { key: 'SPY', symbol: 'SPY' },
-  { key: 'QQQ', symbol: 'QQQ' },
-  { key: 'DIA', symbol: 'DIA' },
-  { key: 'IWM', symbol: 'IWM' },
-  { key: 'NVDA', symbol: 'NVDA' },
-  { key: 'AAPL', symbol: 'AAPL' },
-  { key: 'MSFT', symbol: 'MSFT' },
-  { key: 'GOOGL', symbol: 'GOOGL' },
-  { key: 'AMZN', symbol: 'AMZN' },
-  { key: 'META', symbol: 'META' },
-  { key: 'TSLA', symbol: 'TSLA' },
-  { key: 'SP500', symbol: '^GSPC', isIndex: true },
-  { key: 'VIX', symbol: '^VIX', isIndex: true },
-  { key: 'VIX3M', symbol: '^VIX3M', isIndex: true },
-  { key: 'VVIX', symbol: '^VVIX', isIndex: true },
-  { key: 'MOVE', symbol: '^MOVE', isIndex: true },
-  { key: 'TNX10Y', symbol: '^TNX', isIndex: true },
-  { key: 'YIELD2Y', symbol: '2YY=F', isIndex: true },
-  { key: 'ES_FUT', symbol: 'ES=F', isIndex: true },
-  { key: 'DXY', symbol: 'DX-Y.NYB', isIndex: true },
-  { key: 'HYG', symbol: 'HYG' },
-  { key: 'EURUSD', symbol: 'EURUSD=X', isIndex: true },
+  { key: 'SPY', symbol: 'SPY', assetClass: 'us_etf', bench: 'SPY', directIvKey: 'VIX' },
+  { key: 'QQQ', symbol: 'QQQ', assetClass: 'us_etf', bench: 'SPY', directIvKey: 'VXN' },
+  { key: 'DIA', symbol: 'DIA', assetClass: 'us_etf', bench: 'SPY', directIvKey: null },
+  { key: 'IWM', symbol: 'IWM', assetClass: 'us_etf', bench: 'SPY', directIvKey: 'RVX' },
+  { key: 'NVDA', symbol: 'NVDA', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'AAPL', symbol: 'AAPL', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'MSFT', symbol: 'MSFT', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'GOOGL', symbol: 'GOOGL', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'AMZN', symbol: 'AMZN', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'META', symbol: 'META', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'TSLA', symbol: 'TSLA', assetClass: 'us_equity', bench: 'SPY', directIvKey: null },
+  { key: 'SP500', symbol: '^GSPC', assetClass: 'index', isIndex: true, directIvKey: 'VIX' },
+  { key: 'VIX', symbol: '^VIX', assetClass: 'index', isIndex: true },
+  { key: 'VIX9D', symbol: '^VIX9D', assetClass: 'index', isIndex: true },
+  { key: 'VIX3M', symbol: '^VIX3M', assetClass: 'index', isIndex: true },
+  { key: 'VIX6M', symbol: '^VIX6M', assetClass: 'index', isIndex: true },
+  { key: 'VVIX', symbol: '^VVIX', assetClass: 'index', isIndex: true },
+  { key: 'VXN', symbol: '^VXN', assetClass: 'index', isIndex: true },
+  { key: 'GVZ', symbol: '^GVZ', assetClass: 'index', isIndex: true },
+  { key: 'OVX', symbol: '^OVX', assetClass: 'index', isIndex: true },
+  { key: 'MOVE', symbol: '^MOVE', assetClass: 'index', isIndex: true },
+  { key: 'TNX10Y', symbol: '^TNX', assetClass: 'rate', isIndex: true },
+  { key: 'IRX3M', symbol: '^IRX', assetClass: 'rate', isIndex: true },
+  { key: 'YIELD2Y', symbol: '2YY=F', assetClass: 'rate', isIndex: true },
+  { key: 'ES_FUT', symbol: 'ES=F', assetClass: 'commodity_future', isIndex: true },
+  { key: 'DXY', symbol: 'DX-Y.NYB', assetClass: 'fx', isIndex: true },
+  { key: 'USDJPY', symbol: 'USDJPY=X', assetClass: 'fx', isIndex: true },
+  { key: 'EURUSD', symbol: 'EURUSD=X', assetClass: 'fx', isIndex: true },
+  { key: 'HYG', symbol: 'HYG', assetClass: 'us_etf', bench: 'SPY' },
+  { key: 'IEF', symbol: 'IEF', assetClass: 'us_etf', bench: 'SPY' },
+  { key: 'LQD', symbol: 'LQD', assetClass: 'us_etf', bench: 'SPY' },
+  { key: 'RSP', symbol: 'RSP', assetClass: 'us_etf', bench: 'SPY' }
 ];
 
 const COMMODITY_SYMBOLS = [
-  { key: 'GOLD', symbol: 'GC=F' },
-  { key: 'BRENT', symbol: 'BZ=F' },
-  { key: 'WTI', symbol: 'CL=F' },
-  { key: 'SILVER', symbol: 'SI=F' },
-  { key: 'NATGAS', symbol: 'NG=F' },
-  { key: 'COPPER', symbol: 'HG=F' },
+  { key: 'GOLD', symbol: 'GC=F', assetClass: 'commodity_future', directIvKey: 'GVZ' },
+  { key: 'BRENT', symbol: 'BZ=F', assetClass: 'commodity_future', directIvKey: 'OVX' },
+  { key: 'WTI', symbol: 'CL=F', assetClass: 'commodity_future', directIvKey: 'OVX' },
+  { key: 'SILVER', symbol: 'SI=F', assetClass: 'commodity_future', directIvKey: null },
+  { key: 'NATGAS', symbol: 'NG=F', assetClass: 'commodity_future', directIvKey: null },
+  { key: 'COPPER', symbol: 'HG=F', assetClass: 'commodity_future', directIvKey: null }
 ];
 
 const CRYPTO_COINS = [
-  { key: 'BTC', id: 'bitcoin', yahoo: 'BTC-USD' },
-  { key: 'ETH', id: 'ethereum', yahoo: 'ETH-USD' },
-  { key: 'SOL', id: 'solana', yahoo: 'SOL-USD' },
-  { key: 'BNB', id: 'binancecoin', yahoo: 'BNB-USD' },
-  { key: 'XRP', id: 'ripple', yahoo: 'XRP-USD' },
-  { key: 'DOGE', id: 'dogecoin', yahoo: 'DOGE-USD' },
-  { key: 'ADA', id: 'cardano', yahoo: 'ADA-USD' },
-  { key: 'LINK', id: 'chainlink', yahoo: 'LINK-USD' },
+  { key: 'BTC', id: 'bitcoin', yahoo: 'BTC-USD', dvol: true },
+  { key: 'ETH', id: 'ethereum', yahoo: 'ETH-USD', dvol: true },
+  { key: 'SOL', id: 'solana', yahoo: 'SOL-USD', dvol: false },
+  { key: 'BNB', id: 'binancecoin', yahoo: 'BNB-USD', dvol: false },
+  { key: 'XRP', id: 'ripple', yahoo: 'XRP-USD', dvol: false },
+  { key: 'DOGE', id: 'dogecoin', yahoo: 'DOGE-USD', dvol: false },
+  { key: 'ADA', id: 'cardano', yahoo: 'ADA-USD', dvol: false },
+  { key: 'LINK', id: 'chainlink', yahoo: 'LINK-USD', dvol: false }
 ];
 
 const FX_CODES = ['INR', 'EUR', 'GBP', 'JPY', 'AED', 'CHF', 'CAD', 'AUD'];
 
-async function fetchJson(url, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': USER_AGENT,
-        Accept: 'application/json, text/plain, */*',
-      },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+const CLOSE_HOUR_UTC = { XNYS: '21:00:00Z', XNSE: '10:00:00Z', XCME: '22:00:00Z', '24x7': '23:59:59Z' };
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/json, text/plain, */*' }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.json();
 }
 
 async function fetchTextWithMeta(url, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const headers = {
-      'User-Agent': USER_AGENT,
-      'Accept-Language': 'en-US,en;q=0.9',
-      Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,*/*',
-    };
-    if (url.includes('ganeshaspeaks.com')) {
-      headers.Referer = 'https://www.ganeshaspeaks.com/';
-      headers['Cache-Control'] = 'no-cache';
-      headers.Pragma = 'no-cache';
-    }
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return { status: res.status, text: await res.text() };
-  } finally {
-    clearTimeout(timer);
+  const headers = {
+    'User-Agent': USER_AGENT,
+    'Accept-Language': 'en-US,en;q=0.9',
+    Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,*/*'
+  };
+  if (url.includes('ganeshaspeaks.com')) {
+    headers.Referer = 'https://www.ganeshaspeaks.com/';
+    headers['Cache-Control'] = 'no-cache';
   }
+  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return { status: res.status, text: await res.text() };
 }
 
 async function fetchText(url, timeoutMs = 12000) {
-  const { text } = await fetchTextWithMeta(url, timeoutMs);
-  return text;
+  return (await fetchTextWithMeta(url, timeoutMs)).text;
 }
 
 async function fetchTextWithRetry(url, maxAttempts = 3, timeoutMs = 12000) {
-  const delays = [2000, 5000];
   let lastErr;
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    try {
-      return await fetchTextWithMeta(url, timeoutMs);
-    } catch (err) {
+  for (let i = 1; i <= maxAttempts; i += 1) {
+    try { return await fetchTextWithMeta(url, timeoutMs); }
+    catch (err) {
       lastErr = err;
-      if (attempt < maxAttempts) {
-        const waitMs = delays[attempt - 1] ?? 5000;
-        await new Promise((r) => setTimeout(r, waitMs));
-      }
+      if (i < maxAttempts) await new Promise((r) => setTimeout(r, 2000 * i));
     }
   }
   throw lastErr;
 }
 
-function roundNum(n, decimals = 2) {
-  if (typeof n !== 'number' || !Number.isFinite(n)) return null;
-  const factor = 10 ** decimals;
-  return Math.round(n * factor) / factor;
-}
+const roundNum = metrics.roundNum;
+const formatDateYmd = (sec) => new Date(sec * 1000).toISOString().slice(0, 10);
 
-function formatDateYmd(unixSeconds) {
-  const d = new Date(unixSeconds * 1000);
-  return d.toISOString().slice(0, 10);
-}
-
-/**
- * Fetch Yahoo Finance 90-day daily chart + quote metadata.
- */
-async function fetchYahooChart(symbol, decimals = 2) {
-  const encoded = encodeURIComponent(symbol);
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?range=3mo&interval=1d&includePrePost=false`;
+async function fetchYahooChart5Y(symbol, calendar = 'XNYS', decimals = 2) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5y&interval=1d&includePrePost=false`;
   const data = await fetchJson(url);
   const result = data?.chart?.result?.[0];
-  if (!result) throw new Error(`Empty Yahoo chart result for ${symbol}`);
+  if (!result) throw new Error(`Empty Yahoo chart for ${symbol}`);
 
   const meta = result.meta || {};
-  const timestamps = result.timestamp || [];
-  const quote = result.indicators?.quote?.[0] || {};
-  const opens = quote.open || [];
-  const highs = quote.high || [];
-  const lows = quote.low || [];
-  const closes = quote.close || [];
-  const volumes = quote.volume || [];
+  const ts = result.timestamp || [];
+  const q = result.indicators?.quote?.[0] || {};
+  const adjArr = result.indicators?.adjclose?.[0]?.adjclose || [];
+  const closeHr = CLOSE_HOUR_UTC[calendar] || '21:00:00Z';
 
-  const candlesMap = new Map();
-  for (let i = 0; i < timestamps.length; i += 1) {
-    const o = opens[i];
-    const h = highs[i];
-    const l = lows[i];
-    const c = closes[i];
-    if (
-      typeof o !== 'number' ||
-      typeof h !== 'number' ||
-      typeof l !== 'number' ||
-      typeof c !== 'number'
-    ) {
-      continue;
-    }
-    const time = formatDateYmd(timestamps[i]);
-    candlesMap.set(time, {
-      time,
+  const map = new Map();
+  for (let i = 0; i < ts.length; i += 1) {
+    const o = q.open?.[i], h = q.high?.[i], l = q.low?.[i], c = q.close?.[i];
+    if (![o, h, l, c].every((v) => typeof v === 'number' && Number.isFinite(v) && v > 0)) continue;
+    const adj = typeof adjArr[i] === 'number' && Number.isFinite(adjArr[i]) && adjArr[i] > 0 ? adjArr[i] : c;
+    const vol = typeof q.volume?.[i] === 'number' && Number.isFinite(q.volume[i]) && q.volume[i] >= 0 ? q.volume[i] : null;
+    const date = formatDateYmd(ts[i]);
+    map.set(date, {
+      date,
+      time: date,
+      tsUtc: `${date}T${closeHr}`,
+      availableAtUtc: `${date}T${closeHr}`,
       open: roundNum(o, decimals),
       high: roundNum(h, decimals),
       low: roundNum(l, decimals),
       close: roundNum(c, decimals),
+      adjClose: roundNum(adj, decimals),
+      volume: vol,
+      dataQualityFlag: 'ok'
     });
   }
 
-  const candles = Array.from(candlesMap.values()).slice(-90);
-  const lastCandle = candles[candles.length - 1];
-  const prevCandle = candles[candles.length - 2];
+  const fullCandles = metrics.validateAndRepairOhlc(
+    Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date))
+  );
+  const last = fullCandles[fullCandles.length - 1];
+  const prev = fullCandles[fullCandles.length - 2];
 
-  const price =
-    typeof meta.regularMarketPrice === 'number'
-      ? meta.regularMarketPrice
-      : lastCandle?.close ?? null;
-  const prevClose =
-    typeof meta.chartPreviousClose === 'number' && candles.length <= 1
-      ? meta.chartPreviousClose
-      : typeof meta.regularMarketPreviousClose === 'number'
-        ? meta.regularMarketPreviousClose
-        : typeof meta.previousClose === 'number'
-          ? meta.previousClose
-          : prevCandle?.close ?? price;
-
+  const price = typeof meta.regularMarketPrice === 'number' && meta.regularMarketPrice > 0 ? meta.regularMarketPrice : last?.close ?? null;
+  const prevClose = typeof meta.regularMarketPreviousClose === 'number' && meta.regularMarketPreviousClose > 0
+    ? meta.regularMarketPreviousClose
+    : (typeof meta.previousClose === 'number' && meta.previousClose > 0 ? meta.previousClose : prev?.close ?? price);
   const change = price !== null && prevClose !== null ? price - prevClose : 0;
-  const changePct =
-    prevClose && prevClose !== 0 ? (change / prevClose) * 100 : 0;
+  const changePct = prevClose && prevClose !== 0 ? (change / prevClose) * 100 : 0;
 
-  const rawDayLow =
-    typeof meta.regularMarketDayLow === 'number'
-      ? meta.regularMarketDayLow
-      : lastCandle?.low ?? price;
-  const rawDayHigh =
-    typeof meta.regularMarketDayHigh === 'number'
-      ? meta.regularMarketDayHigh
-      : lastCandle?.high ?? price;
+  // Regular-session clamp ONLY (never involves extended hours)
+  const rawLow = typeof meta.regularMarketDayLow === 'number' && meta.regularMarketDayLow > 0 ? meta.regularMarketDayLow : last?.low ?? price;
+  const rawHigh = typeof meta.regularMarketDayHigh === 'number' && meta.regularMarketDayHigh > 0 ? meta.regularMarketDayHigh : last?.high ?? price;
+  const regClamped = metrics.clampSessionRange(price, rawLow, rawHigh);
 
-  const clamped = metrics.clampSessionRange(price, rawDayLow, rawDayHigh);
-  const dayLow = clamped.low;
-  const dayHigh = clamped.high;
-
-  const w52Low =
-    typeof meta.fiftyTwoWeekLow === 'number'
-      ? meta.fiftyTwoWeekLow
-      : candles.length
-        ? Math.min(...candles.map((c) => c.low))
-        : price;
-  const w52High =
-    typeof meta.fiftyTwoWeekHigh === 'number'
-      ? meta.fiftyTwoWeekHigh
-      : candles.length
-        ? Math.max(...candles.map((c) => c.high))
-        : price;
-
-  const lastVol = volumes.filter((v) => typeof v === 'number').slice(-1)[0] ?? null;
+  const w52Slice = fullCandles.slice(-252);
+  const w52Low = typeof meta.fiftyTwoWeekLow === 'number' ? meta.fiftyTwoWeekLow : (w52Slice.length ? Math.min(...w52Slice.map((c) => c.low)) : price);
+  const w52High = typeof meta.fiftyTwoWeekHigh === 'number' ? meta.fiftyTwoWeekHigh : (w52Slice.length ? Math.max(...w52Slice.map((c) => c.high)) : price);
+  const marketTime = meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000).toISOString() : (last?.tsUtc || null);
+  const isFuture = symbol.endsWith('=F');
 
   return {
     symbol,
+    calendar,
     currency: meta.currency || 'USD',
+    rollAdjusted: isFuture ? false : null,
     price: roundNum(price, decimals),
     prevClose: roundNum(prevClose, decimals),
     change: roundNum(change, decimals),
     changePct: roundNum(changePct, 2),
-    dayLow: roundNum(dayLow, decimals),
-    dayHigh: roundNum(dayHigh, decimals),
+    changeBps: prevClose !== null && price !== null ? roundNum((price - prevClose) * 100, 1) : null,
+    dayLow: roundNum(regClamped.low, decimals),
+    dayHigh: roundNum(regClamped.high, decimals),
     w52Low: roundNum(w52Low, decimals),
     w52High: roundNum(w52High, decimals),
-    volume: lastVol,
-    marketTime: meta.regularMarketTime
-      ? new Date(meta.regularMarketTime * 1000).toISOString()
-      : null,
-    candles,
+    volume: last?.volume ?? null,
+    marketTime,
+    regQuote: {
+      price: roundNum(price, decimals),
+      prevClose: roundNum(prevClose, decimals),
+      open: last?.open ?? null,
+      high: roundNum(regClamped.high, decimals),
+      low: roundNum(regClamped.low, decimals),
+      volume: last?.volume ?? null,
+      marketTimeUtc: marketTime,
+      availableAtUtc: marketTime
+    },
+    extQuote: null,
+    fullCandles
   };
 }
 
 async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIso, decimals = 2) {
-  if (!regularMarketTimeIso) return null;
+  if (!regularMarketTimeIso || !(regularPrice > 0)) return null;
   const regSec = Math.floor(Date.parse(regularMarketTimeIso) / 1000);
   if (!Number.isFinite(regSec) || regSec <= 0) return null;
   try {
-    const encoded = encodeURIComponent(symbol);
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?range=2d&interval=5m&includePrePost=true`;
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=2d&interval=5m&includePrePost=true`;
     const data = await fetchJson(url, 7000);
     const result = data?.chart?.result?.[0];
     const ts = result?.timestamp || [];
     const closes = result?.indicators?.quote?.[0]?.close || [];
-
-    let lastExtPrice = null;
-    let lastExtTs = 0;
+    let lastExtPrice = null, lastExtTs = 0;
     for (let i = ts.length - 1; i >= 0; i -= 1) {
-      if (typeof closes[i] === 'number' && Number.isFinite(closes[i]) && ts[i] > regSec + 60) {
-        lastExtPrice = closes[i];
-        lastExtTs = ts[i];
-        break;
+      if (typeof closes[i] === 'number' && Number.isFinite(closes[i]) && closes[i] > 0 && ts[i] > regSec + 60) {
+        lastExtPrice = closes[i]; lastExtTs = ts[i]; break;
       }
     }
-    if (lastExtPrice === null || !regularPrice) return null;
-
+    if (lastExtPrice === null) return null;
     const extPrice = roundNum(lastExtPrice, decimals);
     const extChange = roundNum(extPrice - regularPrice, decimals);
     const extChangePct = roundNum(((extPrice - regularPrice) / regularPrice) * 100, 2);
-    const etParts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/New_York',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date(lastExtTs * 1000));
-    const etHour = Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24;
-    const etMin = Number(etParts.find((p) => p.type === 'minute')?.value || 0);
-    const etMins = etHour * 60 + etMin;
-    const extLabel = etMins >= 4 * 60 && etMins < 9 * 60 + 30 ? 'Pre-Mkt' : 'After-Hrs';
-
+    const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(lastExtTs * 1000));
+    const etMins = (Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24) * 60 + Number(etParts.find((p) => p.type === 'minute')?.value || 0);
+    const extLabel = etMins >= 240 && etMins < 570 ? 'Pre-Mkt' : 'After-Hrs';
+    const timeUtc = new Date(lastExtTs * 1000).toISOString();
     return {
-      extPrice,
-      extChange,
-      extChangePct,
-      extLabel,
-      extTime: new Date(lastExtTs * 1000).toISOString(),
+      extPrice, extChange, extChangePct, extLabel, extTime: timeUtc,
+      extQuote: { price: extPrice, change: extChange, changePct: extChangePct, label: extLabel, timeUtc }
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
-async function fetchYahooBatch(items, decimalsFn = () => 2, includeExtended = false) {
+async function fetchYahooBatch(items, calendar, decimalsFn = () => 2, includeExtended = false) {
   const out = {};
   const results = await Promise.allSettled(
     items.map(async (item) => {
       const dec = decimalsFn(item.key);
-      const quote = await fetchYahooChart(item.symbol, dec);
+      const q = await fetchYahooChart5Y(item.symbol, calendar, dec);
       let ext = null;
-      if (includeExtended && !item.isIndex && quote?.price != null) {
-        ext = await fetchYahooExtendedQuote(item.symbol, quote.price, quote.marketTime, dec);
+      if (includeExtended && !item.isIndex && q?.price != null && item.assetClass !== 'rate') {
+        ext = await fetchYahooExtendedQuote(item.symbol, q.price, q.marketTime, dec);
       }
-      return { item, quote: ext ? { ...quote, ...ext } : quote };
+      return { item, quote: ext ? { ...q, ...ext } : q };
     })
   );
-
   for (const r of results) {
     if (r.status === 'fulfilled') {
-      out[r.value.item.key] = {
-        ...r.value.quote,
-        isIndex: Boolean(r.value.item.isIndex),
-      };
+      out[r.value.item.key] = { ...r.value.quote, metaCfg: r.value.item, isIndex: Boolean(r.value.item.isIndex) };
     } else {
       console.warn(`[warn] Yahoo fetch failed: ${r.reason?.message || r.reason}`);
     }
   }
-
-  // If SENSEXIETF.BO has sparse candles (< 10), scale ^BSESN candles to SENSEXIETF price
-  if (out.SENSEXIETF && out.SENSEXIETF.candles.length < 10 && out.SENSEX && out.SENSEX.candles.length >= 10 && out.SENSEX.price) {
+  if (out.SENSEXIETF && out.SENSEXIETF.fullCandles.length < 30 && out.SENSEX?.fullCandles?.length >= 30 && out.SENSEX.price) {
     const ratio = out.SENSEXIETF.price / out.SENSEX.price;
-    out.SENSEXIETF.candles = out.SENSEX.candles.map((c) => ({
-      time: c.time,
-      open: roundNum(c.open * ratio, 2),
-      high: roundNum(c.high * ratio, 2),
-      low: roundNum(c.low * ratio, 2),
-      close: roundNum(c.close * ratio, 2),
+    out.SENSEXIETF.fullCandles = out.SENSEX.fullCandles.map((c) => ({
+      ...c, open: roundNum(c.open * ratio, 2), high: roundNum(c.high * ratio, 2), low: roundNum(c.low * ratio, 2), close: roundNum(c.close * ratio, 2), adjClose: roundNum(c.adjClose * ratio, 2)
     }));
   }
   return out;
 }
 
-async function fetchCrypto() {
-  const result = {
-    assets: {},
-    fearGreed: null,
-  };
+async function fetchFredSeriesLatest(id) {
+  try {
+    const txt = await fetchText(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(id)}`, 10000);
+    const lines = txt.split(/\r?\n/).filter((l) => l && !l.startsWith('observation_date'));
+    const valid = [];
+    for (let i = lines.length - 1; i >= 0 && valid.length < 260; i -= 1) {
+      const [date, valStr] = lines[i].split(',');
+      if (!valStr || valStr === '.') continue;
+      const v = Number(valStr);
+      if (Number.isFinite(v)) valid.push({ date, value: v });
+    }
+    if (!valid.length) return null;
+    const latest = valid[0];
+    const prev = valid[1] || null;
+    return {
+      id,
+      date: latest.date,
+      value: roundNum(latest.value, 3),
+      prevValue: prev ? roundNum(prev.value, 3) : null,
+      changeBps: prev ? roundNum((latest.value - prev.value) * 100, 1) : null,
+      history: valid.reverse()
+    };
+  } catch (e) {
+    console.warn(`[warn] FRED ${id} failed: ${e.message}`);
+    return null;
+  }
+}
 
-  // 1. CoinGecko spot prices
+async function fetchDeribitDvol(currency) {
+  try {
+    const end = Date.now();
+    const start = end - 370 * 86400000;
+    const url = `https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=${currency}&resolution=86400&start_timestamp=${start}&end_timestamp=${end}`;
+    const j = await fetchJson(url, 10000);
+    const rows = Array.isArray(j?.result?.data) ? j.result.data : [];
+    if (!rows.length) return null;
+    const histDec = rows.map((r) => r[4] / 100).filter((v) => Number.isFinite(v) && v > 0);
+    return {
+      latestPct: roundNum(rows[rows.length - 1][4], 2),
+      latestDec: rows[rows.length - 1][4] / 100,
+      historyDec: histDec.slice(-252)
+    };
+  } catch (e) {
+    console.warn(`[warn] Deribit DVOL ${currency} failed: ${e.message}`);
+    return null;
+  }
+}
+
+async function fetchDeribitPerp(currency) {
+  try {
+    const j = await fetchJson(`https://www.deribit.com/api/v2/public/ticker?instrument_name=${currency}-PERPETUAL`, 7000);
+    const r = j?.result;
+    if (!r) return null;
+    return {
+      fundingRate: Number.isFinite(r.current_funding) ? r.current_funding : null,
+      openInterestUsd: Number.isFinite(r.open_interest) ? r.open_interest : null,
+      markPrice: Number.isFinite(r.mark_price) ? r.mark_price : null,
+      indexPrice: Number.isFinite(r.index_price) ? r.index_price : null,
+      perpBasis: (Number.isFinite(r.mark_price) && Number.isFinite(r.index_price) && r.index_price > 0)
+        ? roundNum((r.mark_price - r.index_price) / r.index_price, 6)
+        : null
+    };
+  } catch { return null; }
+}
+
+async function fetchCrypto() {
+  const result = { assets: {}, fearGreed: null, dvol: {}, perp: {}, global: null };
   try {
     const ids = CRYPTO_COINS.map((c) => c.id).join(',');
-    const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true&include_market_cap=true`;
-    const cg = await fetchJson(url);
+    const cg = await fetchJson(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true&include_market_cap=true`);
     for (const coin of CRYPTO_COINS) {
       const row = cg[coin.id];
       if (row && typeof row.usd === 'number') {
         const decimals = row.usd >= 100 ? 2 : row.usd >= 1 ? 3 : 4;
         result.assets[coin.key] = {
-          id: coin.id,
-          symbol: coin.yahoo,
-          price: roundNum(row.usd, decimals),
+          id: coin.id, symbol: coin.yahoo, price: roundNum(row.usd, decimals),
           changePct: roundNum(row.usd_24h_change ?? 0, 2),
-          marketCap: row.usd_market_cap ?? null,
-          volume24h: row.usd_24h_vol ?? null,
-          candles: [],
+          marketCap: row.usd_market_cap ?? null, volume24h: row.usd_24h_vol ?? null, fullCandles: []
         };
       }
     }
-  } catch (err) {
-    console.warn(`[warn] CoinGecko spot failed: ${err.message}`);
-  }
+  } catch (e) { console.warn(`[warn] CoinGecko spot failed: ${e.message}`); }
 
-  // 2. 90-day OHLC candles from Yahoo Finance (*-USD) so we don't hit CoinGecko rate limits
-  const candleResults = await Promise.allSettled(
-    CRYPTO_COINS.map(async (coin) => {
+  const [candleSettled, btcDvol, ethDvol, btcPerp, ethPerp] = await Promise.all([
+    Promise.allSettled(CRYPTO_COINS.map(async (coin) => {
       const dec = ['DOGE', 'ADA', 'XRP'].includes(coin.key) ? 4 : 2;
-      const q = await fetchYahooChart(coin.yahoo, dec);
-      return { coin, q };
-    })
-  );
+      return { coin, q: await fetchYahooChart5Y(coin.yahoo, '24x7', dec) };
+    })),
+    fetchDeribitDvol('BTC'),
+    fetchDeribitDvol('ETH'),
+    fetchDeribitPerp('BTC'),
+    fetchDeribitPerp('ETH')
+  ]);
+  if (btcDvol) result.dvol.BTC = btcDvol;
+  if (ethDvol) result.dvol.ETH = ethDvol;
+  if (btcPerp) result.perp.BTC = btcPerp;
+  if (ethPerp) result.perp.ETH = ethPerp;
 
-  for (const r of candleResults) {
-    if (r.status === 'fulfilled') {
-      const { coin, q } = r.value;
-      if (!result.assets[coin.key]) {
-        const clamped = metrics.clampSessionRange(q.price, q.dayLow, q.dayHigh);
-        result.assets[coin.key] = {
-          id: coin.id,
-          symbol: coin.yahoo,
-          price: q.price,
-          changePct: q.changePct,
-          dayLow: clamped.low,
-          dayHigh: clamped.high,
-          w52Low: q.w52Low ?? null,
-          w52High: q.w52High ?? null,
-          marketTime: q.marketTime ?? null,
-          candles: q.candles,
-        };
-      } else {
-        const clamped = metrics.clampSessionRange(result.assets[coin.key].price, q.dayLow, q.dayHigh);
-        result.assets[coin.key].candles = q.candles;
-        result.assets[coin.key].dayLow = clamped.low;
-        result.assets[coin.key].dayHigh = clamped.high;
-        result.assets[coin.key].w52Low = q.w52Low ?? null;
-        result.assets[coin.key].w52High = q.w52High ?? null;
-        result.assets[coin.key].marketTime = q.marketTime ?? null;
-      }
-    }
-  }
-
-  // 3. Crypto Fear & Greed Index
-  try {
-    const fng = await fetchJson('https://api.alternative.me/fng/?limit=1');
-    const row = fng?.data?.[0];
-    if (row) {
-      result.fearGreed = {
-        value: parseInt(row.value, 10),
-        classification: row.value_classification,
-        timestamp: row.timestamp ? new Date(Number(row.timestamp) * 1000).toISOString() : null,
+  for (const r of candleSettled) {
+    if (r.status !== 'fulfilled') continue;
+    const { coin, q } = r.value;
+    if (!result.assets[coin.key]) {
+      result.assets[coin.key] = {
+        id: coin.id, symbol: coin.yahoo, price: q.price, changePct: q.changePct,
+        dayLow: q.dayLow, dayHigh: q.dayHigh, w52Low: q.w52Low, w52High: q.w52High,
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles
       };
+    } else {
+      const cl = metrics.clampSessionRange(result.assets[coin.key].price, q.dayLow, q.dayHigh);
+      Object.assign(result.assets[coin.key], {
+        dayLow: roundNum(cl.low, 4), dayHigh: roundNum(cl.high, 4), w52Low: q.w52Low, w52High: q.w52High,
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles
+      });
     }
-  } catch (err) {
-    console.warn(`[warn] Fear & Greed fetch failed: ${err.message}`);
   }
 
-  // 4. CoinGecko Global Market Cap & BTC Dominance
   try {
-    const cg = await fetchJson('https://api.coingecko.com/api/v3/global', 9000);
-    const g = cg?.data;
-    if (g && g.total_market_cap?.usd) {
+    const fng = await fetchJson('https://api.alternative.me/fng/?limit=1', 8000);
+    const row = fng?.data?.[0];
+    if (row) result.fearGreed = { value: parseInt(row.value, 10), classification: row.value_classification, timestamp: row.timestamp ? new Date(Number(row.timestamp) * 1000).toISOString() : null };
+  } catch (e) { console.warn(`[warn] Crypto F&G failed: ${e.message}`); }
+
+  try {
+    const g = (await fetchJson('https://api.coingecko.com/api/v3/global', 9000))?.data;
+    if (g?.total_market_cap?.usd) {
       result.global = {
         totalMarketCapUsd: Math.round(g.total_market_cap.usd),
-        mcapChangePct: typeof g.market_cap_change_percentage_24h_usd === 'number'
-          ? metrics.roundNum(g.market_cap_change_percentage_24h_usd, 2)
-          : null,
-        btcDominance: typeof g.market_cap_percentage?.btc === 'number'
-          ? metrics.roundNum(g.market_cap_percentage.btc, 1)
-          : null,
+        mcapChangePct: typeof g.market_cap_change_percentage_24h_usd === 'number' ? roundNum(g.market_cap_change_percentage_24h_usd, 2) : null,
+        btcDominance: typeof g.market_cap_percentage?.btc === 'number' ? roundNum(g.market_cap_percentage.btc, 1) : null
       };
     }
-  } catch (err) {
-    console.warn(`[warn] CoinGecko global fetch failed: ${err.message}`);
-  }
+  } catch (e) { console.warn(`[warn] CoinGecko global failed: ${e.message}`); }
 
   return result;
 }
@@ -467,926 +436,636 @@ async function fetchCrypto() {
 async function fetchForex() {
   const rates = {};
   let latestMs = 0;
-  try {
-    const settled = await Promise.allSettled(
-      FX_CODES.map(async (code) => {
-        const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(code + '=X')}?range=1d&interval=5m`;
-        const data = await fetchJson(url, 8000);
-        const meta = data?.chart?.result?.[0]?.meta;
-        const price = meta?.regularMarketPrice;
-        if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) {
-          throw new Error(`Invalid FX price for ${code}`);
-        }
-        const tsMs = typeof meta?.regularMarketTime === 'number' ? meta.regularMarketTime * 1000 : 0;
-        return { code, price, tsMs };
-      })
-    );
-    for (const r of settled) {
-      if (r.status === 'fulfilled') {
-        rates[r.value.code] = metrics.roundNum(r.value.price, r.value.code === 'JPY' ? 3 : 4);
-        if (r.value.tsMs > latestMs) latestMs = r.value.tsMs;
-      }
-    }
-    if (Object.keys(rates).length === FX_CODES.length) {
-      return {
-        base: 'USD',
-        source: 'Yahoo Finance (live)',
-        updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : new Date().toUTCString(),
-        rates,
-      };
-    }
-  } catch (err) {
-    console.warn(`[warn] Forex live Yahoo fetch failed: ${err.message}`);
-  }
-  try {
-    const data = await fetchJson('https://open.er-api.com/v6/latest/USD');
-    if (data?.rates) {
-      for (const code of FX_CODES) {
-        if (rates[code] === undefined && typeof data.rates[code] === 'number') {
-          rates[code] = data.rates[code];
-        }
-      }
-      if (Object.keys(rates).length > 0) {
-        return {
-          base: 'USD',
-          source: latestMs > 0 ? 'Yahoo Finance + open.er-api.com' : 'open.er-api.com',
-          updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : (data.time_last_update_utc || new Date().toUTCString()),
-          rates,
-        };
-      }
-    }
-  } catch (err) {
-    console.warn(`[warn] Forex primary fallback failed: ${err.message}`);
-  }
-  try {
-    const data2 = await fetchJson('https://api.frankfurter.app/latest?from=USD');
-    if (data2?.rates) {
-      for (const code of FX_CODES) {
-        if (rates[code] === undefined && typeof data2.rates[code] === 'number') {
-          rates[code] = data2.rates[code];
-        }
-      }
-      if (Object.keys(rates).length > 0) {
-        return {
-          base: 'USD',
-          source: latestMs > 0 ? 'Yahoo Finance + Frankfurter' : 'Frankfurter',
-          updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : (data2.date || new Date().toUTCString()),
-          rates,
-        };
-      }
-    }
-  } catch (err) {
-    console.warn(`[warn] Forex Frankfurter fallback failed: ${err.message}`);
-  }
-  return Object.keys(rates).length > 0
-    ? { base: 'USD', source: 'Yahoo Finance (partial)', updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : new Date().toUTCString(), rates }
-    : null;
-}
-
-function decodeXmlEntities(str = '') {
-  return str
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&ndash;/gi, '–')
-    .replace(/&mdash;/gi, '—')
-    .replace(/&rsquo;/gi, '’')
-    .replace(/&lsquo;/gi, '‘')
-    .replace(/&rdquo;/gi, '”')
-    .replace(/&ldquo;/gi, '“')
-    .replace(/&hellip;/gi, '...')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
-      const cp = parseInt(hex, 16);
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
-    })
-    .replace(/&#(\d+);/g, (_, dec) => {
-      const cp = parseInt(dec, 10);
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
-    })
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function relativeTimeLabel(pubDateStr) {
-  if (!pubDateStr) return 'Today';
-  const ts = Date.parse(pubDateStr);
-  if (Number.isNaN(ts)) return 'Today';
-  const diffMin = Math.max(1, Math.round((Date.now() - ts) / 60000));
-  if (diffMin < 60) return `${diffMin}m ago`;
-  const diffHr = Math.round(diffMin / 60);
-  if (diffHr < 24) return `${diffHr}h ago`;
-  const diffDays = Math.round(diffHr / 24);
-  return `${diffDays}d ago`;
-}
-
-function isEnglishText(str = '') {
-  // Reject strings containing non-Latin scripts (Devanagari, Arabic, CJK, Cyrillic, Tamil, etc.)
-  return !/[\u0400-\u04FF\u0600-\u06FF\u0900-\u0D7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(str);
-}
-
-function parseRssItems(xmlText, cat, defaultTag, limit = 4) {
-  const items = [];
-  const itemMatches = xmlText.match(/<item\b[\s\S]*?<\/item>/gi) || [];
-  for (const raw of itemMatches) {
-    if (items.length >= limit) break;
-    const titleRaw = raw.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
-    const descRaw = raw.match(/<description\b[^>]*>([\s\S]*?)<\/description>/i)?.[1] || '';
-    const linkRaw = raw.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i)?.[1]
-      || raw.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]
-      || '';
-    const pubRaw = raw.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] || '';
-    const sourceRaw = raw.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i)?.[1] || '';
-
-    let title = decodeXmlEntities(titleRaw);
-    if (!title || !isEnglishText(title)) continue;
-    const tag = decodeXmlEntities(sourceRaw).toUpperCase() || defaultTag;
-    const pubDecoded = decodeXmlEntities(pubRaw);
-    const pubTs = Date.parse(pubDecoded) || 0;
-    const relTime = relativeTimeLabel(pubDecoded);
-
-    let summary = decodeXmlEntities(descRaw);
-    const titlePrefix = title.slice(0, 35).toLowerCase();
-    const hasRealSummary = Boolean(summary && summary !== title && !(titlePrefix.length >= 15 && summary.toLowerCase().startsWith(titlePrefix)) && isEnglishText(summary));
-    if (!hasRealSummary) {
-      summary = `${tag} • ${relTime}`;
-    } else if (summary.length > 175) {
-      const firstSentenceEnd = summary.search(/[.!?]\s+[A-Z0-9"']/);
-      if (firstSentenceEnd >= 45 && firstSentenceEnd <= 175) {
-        summary = summary.slice(0, firstSentenceEnd + 1).trim();
-      } else {
-        const cut = summary.slice(0, 172);
-        const lastPeriod = cut.lastIndexOf('. ');
-        const lastSpace = cut.lastIndexOf(' ');
-        summary = lastPeriod >= 60
-          ? cut.slice(0, lastPeriod + 1).trim()
-          : `${(lastSpace >= 60 ? cut.slice(0, lastSpace) : cut).trim()}...`;
-      }
-    }
-
-    items.push({
-      cat,
-      tag: tag.slice(0, 22),
-      title,
-      summary,
-      hasRealSummary,
-      time: relTime,
-      link: decodeXmlEntities(linkRaw),
-      pubTs,
-    });
-  }
-  return items;
-}
-
-const BREAKTHROUGH_RE = /\b(breakthrough|discover|quantum|fusion|ai|model|nasa|space|orbit|telescope|vaccine|crispr|gene|cancer|battery|semiconductor|chip|robot|physics|climate|solar|launch|moon|mars|neural|superconduct)\b/gi;
-const MACRO_GEO_RE = /\b(tariff|inflation|fed|federal reserve|fomc|rbi|central bank|interest rate|rate cut|rate hike|gdp|cpi|pce|sanction|treaty|summit|election|parliament|budget|fiscal|oil|opec|brent|wti|trade war|trade deal|war|ceasefire|nato|eu|european union|china|ukraine|russia|iran|israel|gaza|middle east|diplomat|treasury|yield|bond|econom|export|import|defense|defence|nuclear|energy|bank|imf|world bank|policy|minister|president|prime minister|semiconductor|currency|rupee|dollar|recession|deficit|geopolitic|stock|market|wall street|nifty|sensex)\b/gi;
-const US_CATALYST_RE = /\b(fed|federal reserve|fomc|powell|warsh|waller|goolsbee|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|sanction|rate cut|rate hike|interest rate|s&p 500|wall street|nasdaq|dow jones|nyse|recession|etf|sec|dollar|stimulus|earnings call|earnings|eps|revenue|guidance|outlook|forecast|buyback|dividend|merger|acquisition|m&a|capex|ai|semiconductor|tech|bank|volatility|vix|bond|credit)\b/gi;
-const US_EXCLUDE_RE = /\b(india|indian|rbi|mpc|repo rate|nifty|sensex|sebi|rupee|inr|mumbai|new delhi|bengaluru|lok sabha|adani|reliance|infosys)\b/i;
-const CRYPTO_CATALYST_RE = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|etf|sec|stablecoin|fed|fomc|liquidity|defi|binance|coinbase|xrp|ripple|halving|whale|inflow|outflow|volatility)\b/gi;
-const ECON_CATALYST_RE = /\b(fed|fomc|powell|nonfarm|payroll|jobs report|adp|unemployment|inflation|cpi|pce|ppi|gdp|treasury|yield|tariff|rate cut|rate hike|interest rate|central bank|rbi|mpc|repo rate|s&p 500|wall street|nasdaq|nifty|sensex|recession|oil|brent|opec|bitcoin|etf|sec|dollar|rupee|fii|dii|stimulus)\b/gi;
-const INDIA_ANCHOR_RE = /\b(india|indian|rbi|mpc|nifty|sensex|gift nifty|rupee|inr|sebi|nse|bse|fii|dii|dalal street|mumbai|new delhi)\b/i;
-const INDIA_CATALYST_RE = /\b(rbi|mpc|repo rate|basis points|bps|rate hike|rate cut|monetary policy|sanjay malhotra|nifty|sensex|gift nifty|fii|dii|rupee|sebi|pmi|nse|bse|earnings|q[1-4]|results|profit|revenue|guidance|dividend|buyback|acquisition|merger|capex|india.*gdp|india.*inflation|india.*cpi|indian.*market|indian.*economy)\b/gi;
-const COMMODITY_CATALYST_RE = /\b(gold|silver|bullion|oil|brent|wti|crude|opec|natural gas|lng|copper|metals|energy|refinery|pipeline|hormuz|tariff|dollar)\b/gi;
-const COMMODITY_EXCLUDE_RE = /\b(prediction market|cftc|kalshi|polymarket)\b/i;
-
-const DRIVER_MACRO_RE = /\b(macro|inflation|cpi|pce|ppi|gdp|payroll|nonfarm|jobs|unemployment|pmi|deficit|recession|fed|federal reserve|fomc|powell|rbi|mpc|central bank|rate cut|rate hike|repo rate|interest rate|basis points|bps)\b/i;
-const DRIVER_POLICY_RE = /\b(tariff|sanction|geopolitic|iran|israel|middle east|hormuz|russia|ukraine|china|japan|boj|ecb|boe|europe|trade deal|trade pact|trade war|export control|white house|congress|senate|sec|sebi|regulation|stimulus|opec|fiscal)\b/i;
-const DRIVER_EARNINGS_RE = /\b(earnings call|earnings|eps|revenue|guidance|forward guidance|outlook|forecast|beats? estimates|misses? estimates|profit|margin|free cash flow|fcf|buyback|dividend|merger|acquisition|m&a|capex|q[1-4]\s+(?:results|earnings|profit)|conference call)\b/i;
-const DRIVER_RATES_RE = /\b(yield|treasury|bond|dollar|dxy|rupee|inr|yen|euro|fx|currency|10-year|2-year|30-year|curve|spread|oas|credit|default|debt ceiling|auction|bid-to-cover)\b/i;
-const DRIVER_RISK_RE = /\b(etf|flow|inflow|outflow|liquidity|fii|dii|vix|volatility|oil|brent|wti|crude|gold|silver|copper|bitcoin|btc|eth|crypto|funding|open interest|selloff|rally|risk-off|risk-on)\b/i;
-
-function routeDriversToSlots(candidates, count = 5) {
-  if (!Array.isArray(candidates) || !candidates.length) return [];
-  const slotRegexes = [DRIVER_MACRO_RE, DRIVER_POLICY_RE, DRIVER_EARNINGS_RE, DRIVER_RATES_RE, DRIVER_RISK_RE].slice(0, count);
-  const used = new Set();
-  const routed = new Array(count).fill(null);
-
-  // First pass: assign best unused candidate matching each slot's topic
-  for (let slot = 0; slot < count; slot += 1) {
-    const idx = candidates.findIndex((c, i) => !used.has(i) && slotRegexes[slot].test(`${c.title} ${c.summary}`));
-    if (idx !== -1) {
-      routed[slot] = candidates[idx];
-      used.add(idx);
-    }
-  }
-  // Second pass: fill any remaining empty slot with next highest-ranked candidate
-  for (let slot = 0; slot < count; slot += 1) {
-    if (!routed[slot]) {
-      const idx = candidates.findIndex((_, i) => !used.has(i));
-      if (idx !== -1) {
-        routed[slot] = candidates[idx];
-        used.add(idx);
-      }
-    }
-  }
-  return routed.filter(Boolean);
-}
-const NOISE_NEWS_RE = /\b(poison seller|apologises|tamasha|celebrity|kardashian|wedding|divorce|horoscope|movie|box office|netflix|spotify|murder|serial killer|rapist|slapped|bystander|football|soccer|cricket|nba|nfl|taylor swift|shoppers|black friday|macy's|dj their art|budget airline|best growth stocks|stocks to buy|motley fool|insider monkey|rsi trending|white marubozu|black marubozu|closed above vwap|above their 200 dma|golden cross|death cross|top stocks to watch|stocks to watch today|stocks in focus|stock recommendations|which .* stock to buy|here['’]s what happened in crypto today|what happened in crypto today|daily market roundup)\b/i;
-const STEM_NOISE_RE = /\b(apod|astronomy picture of the day|photo of the day|q&a|interview with|meet the|profile:|appointed|named dean|wins award|honored|obituary|remembering|in memoriam|fellowship|podcast|video:|watch:|slideshow|archive submissions|solstice:)\b/i;
-
-const DRIVER_TIER1_RE = /\b(fomc|rate cut|rate hike|raises? rates?|cuts? rates?|holds? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury yield|10-year|2-year|bond yield|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude oil|strait of hormuz|etf inflow|etf outflow|sec approv|senate confirms|basis points|bps|default|debt ceiling|boj|ecb|bank of japan|european central bank|bear market|bull market|trade pact|trade deal|sanction|earnings call|earnings|eps|guidance|buyback|dividend|merger|acquisition|m&a|capex|q[1-4] results|geopolitic|exploit|hack)\b/gi;
-const DRIVER_ACTION_RE = /\b(raises? rates?|cuts? rates?|hikes?|plunges?|surges?|soars?|tumbles?|rallies|slumps?|jumps?|gains? (?:more than )?\d|drops? \d|falls? \d|loses? over \$|confirms|approves|seals \d+ trade|minutes show|record losing streak|record high|record low|most hikes since|31-year high)\b/gi;
-const DRIVER_LOW_VALUE_RE = /\b(what could replace|what to know|here['’]s why|how to|opinion|column|analysis:|podcast|watch:|slideshow|newsletter|explainer|dot plot|told cnbc in a live interview|could .* replace|in 2027\?|should be .* in 2027|can .* outperform|experts weigh in)\b/i;
-const DRIVER_JUNK_RE = /\b(keeps me awake|life savings|empty my bank|rogue ai|serial liar|buy or sell\?|in focus on (?:mon|tue|wed|thu|fri)|helping criminals|fight against financial crime|what['’]s in focus|personal finance|credit card|mortgage tips|retirement|how much money|millionaire|told senators|i asked an ai|here['’]s what happened|make my phone calls|in three charts|weekly winners|concurrent gainers|these \d+ .* stocks)\b/i;
-const DRIVER_HARD_NUM_RE = /(\d+(?:\.\d+)?\s*%|\b\d{1,3}\s*(?:bps|basis points)\b|\$\d+(?:\.\d+)?\s*(?:billion|trillion|b|t|million|m)?\b)/i;
-
-function scoreHighImpactDriver(text, baseRe) {
-  const tier1 = text.match(DRIVER_TIER1_RE);
-  const tier1Score = tier1 ? new Set(tier1.map((m) => m.toLowerCase())).size * 5 : 0;
-  const actions = text.match(DRIVER_ACTION_RE);
-  const actionScore = actions ? new Set(actions.map((m) => m.toLowerCase())).size * 4 : 0;
-  const baseScore = scoreNewsText(text, baseRe) * 1.5;
-  const numBonus = DRIVER_HARD_NUM_RE.test(text) ? 3 : 0;
-  const fluffPenalty = DRIVER_LOW_VALUE_RE.test(text) ? -6 : 0;
-  return tier1Score + actionScore + baseScore + numBonus + fluffPenalty;
-}
-
-function scoreNewsText(text, re) {
-  const matches = text.match(re);
-  return matches ? new Set(matches.map((m) => m.toLowerCase())).size : 0;
-}
-
-function scoreAndPickNews(pool, scoreRe, limit = 4, maxAgeHrs = 36, scorer = null) {
-  const clean = pool.filter((item) => !NOISE_NEWS_RE.test(`${item.title} ${item.summary}`));
-  const base = clean.length >= limit ? clean : pool;
-  const now = Date.now();
-  const recent = base.filter((item) => item.pubTs && (now - item.pubTs) <= maxAgeHrs * 3600 * 1000);
-  const source = recent.length >= limit ? recent : [...base];
-
-  source.sort((a, b) => {
-    const ageHrsA = a.pubTs ? Math.max(0, (now - a.pubTs) / 3600000) : 72;
-    const ageHrsB = b.pubTs ? Math.max(0, (now - b.pubTs) / 3600000) : 72;
-    const txtA = `${a.title} ${a.summary}`;
-    const txtB = `${b.title} ${b.summary}`;
-    const contentA = scorer ? scorer(txtA, scoreRe) : scoreNewsText(txtA, scoreRe) * 2;
-    const contentB = scorer ? scorer(txtB, scoreRe) : scoreNewsText(txtB, scoreRe) * 2;
-    const rankA = (a.hasRealSummary === false ? -10 : 0) + contentA - ageHrsA * 0.35;
-    const rankB = (b.hasRealSummary === false ? -10 : 0) + contentB - ageHrsB * 0.35;
-    if (rankB !== rankA) return rankB - rankA;
-    return (b.pubTs || 0) - (a.pubTs || 0);
-  });
-  const seen = new Set();
-  const tagCounts = new Map();
-  const out = [];
-  for (const item of source) {
-    if (out.length >= limit) break;
-    if (seen.has(item.title)) continue;
-    const count = tagCounts.get(item.tag) || 0;
-    if (count >= 2) continue;
-    seen.add(item.title);
-    tagCounts.set(item.tag, count + 1);
-    const { pubTs, hasRealSummary, ...rest } = item;
-    out.push(rest);
-  }
-  if (out.length < limit) {
-    for (const item of source) {
-      if (out.length >= limit) break;
-      if (seen.has(item.title)) continue;
-      seen.add(item.title);
-      const { pubTs, hasRealSummary, ...rest } = item;
-      out.push(rest);
-    }
-  }
-  return out;
-}
-
-async function fetchNews() {
-  const categoryFeeds = [
-    {
-      bucket: 'world',
-      cat: 'WORLD',
-      sources: [
-        { tag: 'BBC WORLD', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
-        { tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
-        { tag: 'AL JAZEERA', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
-        { tag: 'NPR WORLD', url: 'https://feeds.npr.org/1004/rss.xml' },
-      ],
-    },
-    {
-      bucket: 'us',
-      cat: 'US',
-      sources: [
-        { tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
-        { tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
-        { tag: 'NPR US', url: 'https://feeds.npr.org/1003/rss.xml' },
-        { tag: 'CNBC', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114' },
-      ],
-    },
-    {
-      bucket: 'india',
-      cat: 'INDIA',
-      sources: [
-        { tag: 'ECON TIMES', url: 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms' },
-        { tag: 'ET MARKETS', url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
-        { tag: 'THE HINDU', url: 'https://www.thehindu.com/news/national/feeder/default.rss' },
-        { tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
-      ],
-    },
-  ];
-
-  const buckets = { world: [], us: [], india: [], stem: [] };
-
-  for (const group of categoryFeeds) {
-    const pool = [];
-    for (const src of group.sources) {
-      try {
-        const xml = await fetchText(src.url);
-        pool.push(...parseRssItems(xml, group.cat, src.tag, 12));
-      } catch (err) {
-        console.warn(`[warn] RSS fetch failed (${src.url}): ${err.message}`);
-      }
-    }
-    buckets[group.bucket] = scoreAndPickNews(metrics.deduplicateNews(pool, 0.42), MACRO_GEO_RE, 4);
-  }
-
-  // STEM: MIT News Research, NASA Breaking News, Ars Technica Science, ScienceDaily
-  const stemFeeds = [
-    { tag: 'MIT RESEARCH', url: 'https://news.mit.edu/rss/research' },
-    { tag: 'NASA', url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss' },
-    { tag: 'ARS SCIENCE', url: 'https://feeds.arstechnica.com/arstechnica/science' },
-    { tag: 'SCIENCEDAILY', url: 'https://www.sciencedaily.com/rss/top/technology.xml' },
-  ];
-  const stemPool = [];
-  for (const sf of stemFeeds) {
-    try {
-      const xml = await fetchText(sf.url);
-      stemPool.push(...parseRssItems(xml, 'STEM', sf.tag, 6));
-    } catch (err) {
-      console.warn(`[warn] STEM RSS fetch failed (${sf.url}): ${err.message}`);
-    }
-  }
-  const stemClean = stemPool.filter((item) => !STEM_NOISE_RE.test(`${item.title} ${item.summary}`));
-  const stemBase = stemClean.length >= 4 ? stemClean : stemPool;
-  const stemDedup = metrics.deduplicateNews(stemBase, 0.30);
-  const stemCandidates = stemDedup.length >= 4 ? stemDedup : metrics.deduplicateNews(stemBase, 0.42);
-  buckets.stem = scoreAndPickNews(stemCandidates, BREAKTHROUGH_RE, 4);
-  return buckets;
-}
-
-async function fetchMarketDrivers() {
-  const sources = {
-    us: [
-      { cat: 'US', tag: 'CNBC ECONOMY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258' },
-      { cat: 'US', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
-      { cat: 'US', tag: 'CNBC EARNINGS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135' },
-      { cat: 'US', tag: 'CNBC WORLD', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362' },
-      { cat: 'US', tag: 'BBC BUSINESS', url: 'https://feeds.bbci.co.uk/news/business/rss.xml' },
-      { cat: 'US', tag: 'MARKETWATCH', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories' },
-    ],
-    india: [
-      { cat: 'INDIA', tag: 'LIVEMINT', url: 'https://www.livemint.com/rss/markets' },
-      { cat: 'INDIA', tag: 'LIVEMINT ECONOMY', url: 'https://www.livemint.com/rss/economy' },
-      { cat: 'INDIA', tag: 'ECONOMIC TIMES', url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
-    ],
-    crypto: [
-      { cat: 'CRYPTO', tag: 'THE BLOCK', url: 'https://www.theblock.co/rss.xml' },
-      { cat: 'CRYPTO', tag: 'COINTELEGRAPH', url: 'https://cointelegraph.com/rss' },
-    ],
-    commodities: [
-      { cat: 'COMMODITIES', tag: 'CNBC ENERGY', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768' },
-      { cat: 'COMMODITIES', tag: 'CNBC MARKETS', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664' },
-    ],
-  };
-  const out = {};
-  await Promise.all(Object.entries(sources).map(async ([k, feeds]) => {
-    const pool = [];
-    for (const cfg of feeds) {
-      try {
-        const xml = await fetchText(cfg.url, 10000);
-        pool.push(...parseRssItems(xml, cfg.cat, cfg.tag, 15));
-      } catch (err) {
-        console.warn(`[warn] Market drivers RSS failed (${k}/${cfg.tag}): ${err.message}`);
-      }
-    }
-    const scoreRe = k === 'us'
-      ? US_CATALYST_RE
-      : k === 'india'
-        ? INDIA_CATALYST_RE
-        : k === 'commodities'
-          ? COMMODITY_CATALYST_RE
-          : k === 'crypto'
-            ? CRYPTO_CATALYST_RE
-            : ECON_CATALYST_RE;
-    let marketFiltered = pool;
-    if (k === 'us') {
-      marketFiltered = pool.filter((item) => !US_EXCLUDE_RE.test(`${item.title} ${item.summary}`));
-    } else if (k === 'india') {
-      const anchored = pool.filter((item) => INDIA_ANCHOR_RE.test(`${item.title} ${item.summary}`));
-      if (anchored.length >= 3) marketFiltered = anchored;
-    } else if (k === 'commodities') {
-      const cleanComm = pool.filter((item) => !COMMODITY_EXCLUDE_RE.test(`${item.title} ${item.summary}`));
-      if (cleanComm.length >= 3) marketFiltered = cleanComm;
-    }
-    const deduped = metrics.deduplicateNews(marketFiltered.length >= 3 ? marketFiltered : pool, 0.42);
-    const noJunk = deduped.filter((item) => !DRIVER_JUNK_RE.test(`${item.title} ${item.summary}`));
-    const cleanPool = noJunk.length >= 5 ? noJunk : deduped;
-    const relevant = cleanPool.filter((item) => scoreNewsText(`${item.title} ${item.summary}`, scoreRe) > 0);
-    const candidatePool = relevant.length >= 5 ? relevant : cleanPool;
-    const ranked = scoreAndPickNews(candidatePool, scoreRe, 20, 96, scoreHighImpactDriver);
-    const picked = routeDriversToSlots(ranked, 5);
-    out[k] = picked.map((p) => ({ title: p.title, summary: p.summary, link: p.link, time: p.time }));
+  const settled = await Promise.allSettled(FX_CODES.map(async (code) => {
+    const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(code + '=X')}?range=1d&interval=5m`, 8000);
+    const meta = data?.chart?.result?.[0]?.meta;
+    const price = meta?.regularMarketPrice;
+    if (!(typeof price === 'number' && Number.isFinite(price) && price > 0)) throw new Error('Invalid');
+    return { code, price, tsMs: typeof meta.regularMarketTime === 'number' ? meta.regularMarketTime * 1000 : 0 };
   }));
-  return out;
-}
-
-const ASTRO_SIGN_SLUGS = [
-  { key: 'aries', upper: 'ARIES', slug: 'aries' },
-  { key: 'taurus', upper: 'TAURUS', slug: 'taurus' },
-  { key: 'gemini', upper: 'GEMINI', slug: 'gemini' },
-  { key: 'cancer', upper: 'CANCER', slug: 'cancer' },
-  { key: 'leo', upper: 'LEO', slug: 'leo' },
-  { key: 'virgo', upper: 'VIRGO', slug: 'virgo' },
-  { key: 'libra', upper: 'LIBRA', slug: 'libra' },
-  { key: 'scorpio', upper: 'SCORPIO', slug: 'scorpio' },
-  { key: 'sagittarius', upper: 'SAGITTARIUS', slug: 'sagittarius' },
-  { key: 'capricorn', upper: 'CAPRICORN', slug: 'capricorn' },
-  { key: 'aquarius', upper: 'AQUARIUS', slug: 'aquarius' },
-  { key: 'pisces', upper: 'PISCES', slug: 'pisces' },
-];
-
-function getIstDateYmd(offsetDays = 0) {
-  const dt = new Date(Date.now() + offsetDays * 86400000);
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(dt);
-}
-
-function stripHtmlClean(raw = '') {
-  return decodeXmlEntities(
-    raw
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-  );
-}
-
-function parseGaneshaSpeaksHtml(html, targetDate) {
-  const cleanHtml = html
-    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
-
-  const text = stripHtmlClean(cleanHtml);
-  const luckyNumDom = cleanHtml.match(/Lucky\s*Number[\s\S]{0,120}?<span[^>]*>\s*(\d{1,2})\s*<\/span>/i);
-  const luckyColDom = cleanHtml.match(/Lucky\s*Colou?r[\s\S]{0,120}?<span[^>]*>\s*([^<]{1,32}?)\s*<\/span>/i);
-  const luckyNumMatch = luckyNumDom || text.match(/Lucky\s*Number\s*[:\-]?\s*(\d{1,2})/i);
-  const luckyColMatch = luckyColDom || text.match(/Lucky\s*Colou?r\s*[:\-]?\s*([A-Za-z][A-Za-z\s,&/-]{1,28}?)(?=\s+(?:Lucky|Remedy|Today|Tomorrow|Love|Career|Finance|Health|Overall|Taurus|Aries|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|$))/i);
-
-  // Primary GaneshaSpeaks DOM: .horoscope-content main block + .area-list-content cards
-  let domOverall = null;
-  const mainBlockMatch = cleanHtml.match(/<div[^>]*class="[^"]*horoscope-description[^"]*"[^>]*>[\s\S]*?<\/div>\s*([\s\S]*?)(?=<div[^>]*class="[^"]*(?:horoscope-strip|lucky-color-number|daily-horoscopes-by-areas-of-life-block)[^"]*")/i);
-  if (mainBlockMatch && mainBlockMatch[1]) {
-    const cleaned = stripHtmlClean(mainBlockMatch[1]);
-    if (cleaned.length >= 25) domOverall = cleaned;
-  }
-
-  const areaMap = {};
-  for (const m of cleanHtml.matchAll(/<div[^>]*class="[^"]*area-list-heading[^"]*"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>\s*<\/div>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const heading = stripHtmlClean(m[1]).toLowerCase();
-    const body = stripHtmlClean(m[2]);
-    if (body.length < 20) continue;
-    if (/love|relationship/.test(heading)) areaMap.relationships = body;
-    else if (/health|well-being|wellness/.test(heading)) areaMap.health = body;
-    else if (/money|finance/.test(heading)) areaMap.finance = body;
-    else if (/career|business|work|profession/.test(heading)) areaMap.career = body;
-  }
-
-  const extractSection = (patterns) => {
-    for (const pat of patterns) {
-      const m = cleanHtml.match(pat);
-      if (m && m[1]) {
-        const cleaned = stripHtmlClean(m[1]);
-        if (cleaned.length >= 25) return cleaned;
-      }
+  for (const r of settled) {
+    if (r.status === 'fulfilled') {
+      rates[r.value.code] = roundNum(r.value.price, r.value.code === 'JPY' ? 3 : 4);
+      if (r.value.tsMs > latestMs) latestMs = r.value.tsMs;
     }
-    return null;
-  };
-
-  const overall = domOverall || extractSection([
-    /<p[^>]*class="[^"]*horoscope[^"]*"[^>]*>([\s\S]*?)<\/p>/i,
-    /(?:General|Daily|Overall)\s*(?:Horoscope|Prediction|Outlook)?\s*<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
-    /<div[^>]*id="[^"]*horoscope[^"]*"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i,
-  ]);
-  const career = areaMap.career || extractSection([
-    /(?:Career|Profession|Work|Business)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
-    /<strong[^>]*>\s*(?:Career|Work)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
-  ]);
-  const finance = areaMap.finance || extractSection([
-    /(?:Finance|Money|Wealth)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
-    /<strong[^>]*>\s*(?:Finance|Money)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
-  ]);
-  const relationships = areaMap.relationships || extractSection([
-    /(?:Love|Relationship|Relationships|Romance)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
-    /<strong[^>]*>\s*(?:Love|Relationship)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
-  ]);
-  const health = areaMap.health || extractSection([
-    /(?:Health|Wellness|Fitness)[^<]{0,30}<\/h[1-6]>\s*(?:<[^>]+>\s*)*<p[^>]*>([\s\S]*?)<\/p>/i,
-    /<strong[^>]*>\s*(?:Health|Wellness)[^<]*<\/strong>\s*[:\-]?\s*([\s\S]{25,600}?)(?:<\/p>|<br|<\/div>)/i,
-  ]);
-
-  // Fallback paragraph scan if structured headings vary
-  let fallbackPara = overall;
-  if (!fallbackPara) {
-    const paras = [...cleanHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
-      .map((m) => stripHtmlClean(m[1]))
-      .filter((p) => p.length >= 60 && !/cookie|privacy|subscribe|ganeshaspeaks|copyright/i.test(p));
-    fallbackPara = paras[0] || null;
   }
-
-  if (!fallbackPara && !career && !finance) {
-    return null;
+  if (Object.keys(rates).length === FX_CODES.length) {
+    return { base: 'USD', source: 'Yahoo Finance (live)', updatedUtc: latestMs > 0 ? new Date(latestMs).toUTCString() : new Date().toUTCString(), rates };
   }
-
-  return {
-    source: 'GaneshaSpeaks',
-    date: targetDate,
-    stale: false,
-    fetchedAt: new Date().toISOString(),
-    luckyNumber: luckyNumMatch ? parseInt(luckyNumMatch[1], 10) : null,
-    luckyColor: luckyColMatch ? stripHtmlClean(luckyColMatch[1]) || null : null,
-    overall: fallbackPara || career || finance,
-    career: career || fallbackPara,
-    finance: finance || fallbackPara,
-    relationships: relationships || fallbackPara,
-    health: health || fallbackPara,
-  };
-}
-
-async function fetchGaneshaSignDay(signObj, dayKey) {
-  const isToday = dayKey === 'today';
-  const targetDate = getIstDateYmd(isToday ? 0 : 1);
-  const pathSeg = isToday ? 'daily-horoscope' : 'tomorrow-horoscope';
-  const url = `https://www.ganeshaspeaks.com/horoscopes/${pathSeg}/${signObj.slug}/`;
-
   try {
-    const { status, text: html } = await fetchTextWithRetry(url, 3, 12000);
-    const parsed = parseGaneshaSpeaksHtml(html, targetDate);
-    if (parsed) {
-      if (signObj.key === 'taurus') {
-        console.log(`[astro] taurus/${dayKey}: HTTP ${status}, source=${parsed.source}, luckyNumber=${parsed.luckyNumber}, luckyColor=${parsed.luckyColor}`);
-      }
-      return parsed;
-    }
-    throw new Error(`HTTP ${status} but unable to parse GaneshaSpeaks blocks`);
-  } catch (err) {
-    console.warn(`[warn] GaneshaSpeaks fetch failed (${signObj.slug}/${dayKey}): ${err.message}`);
-    return null;
-  }
-}
-
-async function fetchAllAstro() {
-  const astro = {};
-  for (const s of ASTRO_SIGN_SLUGS) {
-    const [todayData, tomorrowData] = await Promise.all([
-      fetchGaneshaSignDay(s, 'today'),
-      fetchGaneshaSignDay(s, 'tomorrow'),
-    ]);
-    astro[s.key] = {
-      today: todayData,
-      tomorrow: tomorrowData,
-    };
-  }
-  return astro;
-}
-
-function computeSupportResistance(candles, spotPrice, decimals = 2) {
-  const round = (v) => metrics.roundNum(v, decimals);
-  if (!Array.isArray(candles) || candles.length < 3 || !Number.isFinite(spotPrice)) {
-    return {
-      support: [round(spotPrice * 0.985), round(spotPrice * 0.97), round(spotPrice * 0.95)],
-      resistance: [round(spotPrice * 1.015), round(spotPrice * 1.03), round(spotPrice * 1.05)],
-    };
-  }
-  const recent = candles.slice(-20);
-  const sma20 = recent.reduce((acc, c) => acc + c.close, 0) / recent.length;
-  const last = recent[recent.length - 1];
-  const pivot = (last.high + last.low + last.close) / 3;
-
-  const below = [pivot, sma20, ...recent.map((c) => c.low)]
-    .filter((v) => Number.isFinite(v) && v < spotPrice * 0.999)
-    .sort((a, b) => b - a);
-  const above = [pivot, sma20, ...recent.map((c) => c.high)]
-    .filter((v) => Number.isFinite(v) && v > spotPrice * 1.001)
-    .sort((a, b) => a - b);
-
-  const pickDistinct = (arr, fallbacks) => {
-    const out = [];
-    for (const v of arr) {
-      if (out.every((existing) => Math.abs(existing - v) / Math.max(1e-6, spotPrice) >= 0.004)) {
-        out.push(round(v));
-      }
-      if (out.length === 3) break;
-    }
-    let idx = 0;
-    while (out.length < 3 && idx < fallbacks.length) {
-      out.push(round(fallbacks[idx]));
-      idx += 1;
-    }
-    return out;
-  };
-
-  return {
-    support: pickDistinct(below, [spotPrice * 0.985, spotPrice * 0.97, spotPrice * 0.95]),
-    resistance: pickDistinct(above, [spotPrice * 1.015, spotPrice * 1.03, spotPrice * 1.05]),
-  };
-}
-
-function computeRegimeProbabilities({ changePct, fgScore, vol1dPct }) {
-  const res = metrics.computeRegimeProbabilities({ changePct, fgScore, vol1dPct });
-  return {
-    regimeProbs: res.regimeProbs,
-    regimeType: res.regimeType,
-  };
-}
-
-function enrichAssetMap(assetMap, market, vixVal, fearGreedVal, decimalsFn = () => 2, marketDriversList = null, cuesObj = null) {
-  if (!assetMap || typeof assetMap !== 'object') return {};
-  const currency = market === 'india' ? '₹' : '$';
-  const isCrypto = market === 'crypto';
-  const out = {};
-  for (const [key, q] of Object.entries(assetMap)) {
-    if (!q || typeof q.price !== 'number') {
-      out[key] = q;
-      continue;
-    }
-    const dec = decimalsFn(key, q);
-    const computed = metrics.computeAssetMetrics({
-      market,
-      key,
-      symbol: q.symbol || key,
-      spotPrice: q.price,
-      changePct: q.changePct || 0,
-      sessionLow: q.dayLow,
-      sessionHigh: q.dayHigh,
-      candles: q.candles,
-      vix: vixVal,
-      fearGreed: fearGreedVal,
-      cues: cuesObj,
-      drivers: marketDriversList,
-      tradingDays: isCrypto ? 365 : 252,
-      currency,
-      decimals: dec,
-      isCrypto,
-    });
-    const regime = {
-      regimeProbs: computed.regimeProbabilities.regimeProbs,
-      regimeType: computed.regimeType,
-    };
-    const sr = computeSupportResistance(q.candles, q.price, dec);
-    const fallbackDrivers = computed.drivers.map((txt, idx) => ({
-      title: ['Macro & Flows', 'Catalyst & Policy', 'Risk & Volatility'][idx] || 'Market Driver',
-      summary: txt,
-    }));
-    const newsDrivers = Array.isArray(marketDriversList) ? marketDriversList.slice(0, 5).map((d) => ({ title: d.title, summary: d.summary })) : [];
-    const structuredDrivers = newsDrivers.length >= 3
-      ? newsDrivers
-      : [
-          newsDrivers[0] || fallbackDrivers[0],
-          newsDrivers[1] || fallbackDrivers[1],
-          newsDrivers[2] || fallbackDrivers[2],
-        ].filter(Boolean);
-    out[key] = {
-      ...q,
-      dayLow: computed.sessionLow,
-      dayHigh: computed.sessionHigh,
-      regimeType: regime.regimeType,
-      regimeProbs: regime.regimeProbs,
-      regimeProbabilities: computed.regimeProbabilities,
-      support: sr.support,
-      resistance: sr.resistance,
-      vol: computed.vol,
-      drivers: structuredDrivers,
-    };
-  }
-  return out;
+    const data = await fetchJson('https://open.er-api.com/v6/latest/USD', 8000);
+    for (const c of FX_CODES) if (rates[c] === undefined && typeof data?.rates?.[c] === 'number') rates[c] = data.rates[c];
+    if (Object.keys(rates).length) return { base: 'USD', source: 'Yahoo + open.er-api.com', updatedUtc: data?.time_last_update_utc || new Date().toUTCString(), rates };
+  } catch { /* ignore */ }
+  return Object.keys(rates).length ? { base: 'USD', source: 'Yahoo (partial)', updatedUtc: new Date().toUTCString(), rates } : null;
 }
 
 async function fetchNseFiiDii() {
   try {
     const res = await fetch('https://www.nseindia.com/api/fiidiiTradeReact', {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        Accept: 'application/json',
-        Referer: 'https://www.nseindia.com/',
-      },
-      signal: AbortSignal.timeout(8000),
+      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', Referer: 'https://www.nseindia.com/' },
+      signal: AbortSignal.timeout(7000)
     });
     if (!res.ok) return null;
     const rows = await res.json();
     if (!Array.isArray(rows) || !rows.length) return null;
+    const parseNum = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
     const fii = rows.find((r) => /fii|fpi/i.test(String(r?.category || '')));
     const dii = rows.find((r) => /dii/i.test(String(r?.category || '')));
-    const parseNum = (v) => {
-      const n = Number(String(v ?? '').replace(/,/g, ''));
-      return Number.isFinite(n) ? n : null;
-    };
-    return {
-      date: fii?.date || dii?.date || null,
-      fiiNetCr: parseNum(fii?.netValue),
-      fiiBuyCr: parseNum(fii?.buyValue),
-      fiiSellCr: parseNum(fii?.sellValue),
-      diiNetCr: parseNum(dii?.netValue),
-      diiBuyCr: parseNum(dii?.buyValue),
-      diiSellCr: parseNum(dii?.sellValue),
-    };
-  } catch (err) {
-    console.warn(`[warn] NSE FII/DII fetch failed: ${err.message}`);
-    return null;
+    return { date: fii?.date || dii?.date || null, fiiNetCr: parseNum(fii?.netValue), diiNetCr: parseNum(dii?.netValue) };
+  } catch { return null; }
+}
+
+// ---------- RSS NEWS & ASTRO HELPERS (preserved from v1) ----------
+function decodeXmlEntities(str = '') {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&').replace(/&nbsp;/gi, ' ').replace(/&ndash;/gi, '–').replace(/&mdash;/gi, '—')
+    .replace(/&rsquo;/gi, '’').replace(/&lsquo;/gi, '‘').replace(/&rdquo;/gi, '”').replace(/&ldquo;/gi, '“')
+    .replace(/&hellip;/gi, '...').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function isEnglishText(str = '') { return !/[\u0400-\u04FF\u0600-\u06FF\u0900-\u0D7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(str); }
+function relativeTimeLabel(pubDateStr) {
+  const ts = Date.parse(pubDateStr || '');
+  if (Number.isNaN(ts)) return 'Today';
+  const dm = Math.max(1, Math.round((Date.now() - ts) / 60000));
+  if (dm < 60) return `${dm}m ago`;
+  const dh = Math.round(dm / 60);
+  return dh < 24 ? `${dh}h ago` : `${Math.round(dh / 24)}d ago`;
+}
+function parseRssItems(xmlText, cat, defaultTag, limit = 8) {
+  const items = [];
+  for (const raw of (xmlText.match(/<item\b[\s\S]*?<\/item>/gi) || [])) {
+    if (items.length >= limit) break;
+    const title = decodeXmlEntities(raw.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+    if (!title || !isEnglishText(title)) continue;
+    const tag = (decodeXmlEntities(raw.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i)?.[1] || '').toUpperCase() || defaultTag).slice(0, 22);
+    const pubDecoded = decodeXmlEntities(raw.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] || '');
+    const pubTs = Date.parse(pubDecoded) || 0;
+    const relTime = relativeTimeLabel(pubDecoded);
+    let summary = decodeXmlEntities(raw.match(/<description\b[^>]*>([\s\S]*?)<\/description>/i)?.[1] || '');
+    const hasRealSummary = Boolean(summary && summary !== title && isEnglishText(summary));
+    if (!hasRealSummary) summary = `${tag} • ${relTime}`;
+    else if (summary.length > 175) summary = `${summary.slice(0, 172).trim()}...`;
+    const link = decodeXmlEntities(raw.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i)?.[1] || raw.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1] || '');
+    items.push({ cat, tag, title, summary, hasRealSummary, time: relTime, link, pubTs });
   }
+  return items;
+}
+
+async function fetchNews() {
+  const groups = {
+    world: { cat: 'WORLD', feeds: [['BBC WORLD', 'https://feeds.bbci.co.uk/news/world/rss.xml'], ['NPR WORLD', 'https://feeds.npr.org/1004/rss.xml'], ['AL JAZEERA', 'https://www.aljazeera.com/xml/rss/all.xml']] },
+    us: { cat: 'US', feeds: [['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664'], ['CNBC ECONOMY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258'], ['NPR US', 'https://feeds.npr.org/1003/rss.xml']] },
+    india: { cat: 'INDIA', feeds: [['ET MARKETS', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms'], ['LIVEMINT', 'https://www.livemint.com/rss/markets'], ['THE HINDU', 'https://www.thehindu.com/news/national/feeder/default.rss']] },
+    stem: { cat: 'STEM', feeds: [['MIT RESEARCH', 'https://news.mit.edu/rss/research'], ['NASA', 'https://www.nasa.gov/rss/dyn/breaking_news.rss'], ['ARS SCIENCE', 'https://feeds.arstechnica.com/arstechnica/science']] }
+  };
+  const buckets = { world: [], us: [], india: [], stem: [] };
+  await Promise.all(Object.entries(groups).map(async ([k, g]) => {
+    const pool = [];
+    for (const [tag, url] of g.feeds) {
+      try { pool.push(...parseRssItems(await fetchText(url, 9000), g.cat, tag, 10)); }
+      catch (e) { console.warn(`[warn] RSS failed (${tag}): ${e.message}`); }
+    }
+    const dedup = metrics.deduplicateNews(pool.sort((a, b) => (b.pubTs || 0) - (a.pubTs || 0)), 0.45);
+    buckets[k] = dedup.slice(0, 4).map(({ pubTs, hasRealSummary, ...rest }) => rest);
+  }));
+  return buckets;
+}
+
+async function fetchMarketDrivers() {
+  const sources = {
+    us: [['CNBC ECONOMY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258'], ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664'], ['MARKETWATCH', 'https://feeds.content.dowjones.io/public/rss/mw_topstories']],
+    india: [['LIVEMINT', 'https://www.livemint.com/rss/markets'], ['ET MARKETS', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms']],
+    crypto: [['THE BLOCK', 'https://www.theblock.co/rss.xml'], ['COINTELEGRAPH', 'https://cointelegraph.com/rss']],
+    commodities: [['CNBC ENERGY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768'], ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664']]
+  };
+  const out = {};
+  await Promise.all(Object.entries(sources).map(async ([k, feeds]) => {
+    const pool = [];
+    for (const [tag, url] of feeds) {
+      try { pool.push(...parseRssItems(await fetchText(url, 9000), k.toUpperCase(), tag, 10)); }
+      catch (e) { console.warn(`[warn] Driver RSS failed (${k}/${tag}): ${e.message}`); }
+    }
+    const dedup = metrics.deduplicateNews(pool.sort((a, b) => (b.pubTs || 0) - (a.pubTs || 0)), 0.45);
+    out[k] = dedup.slice(0, 5).map((p) => {
+      const delta = metrics.extractDriverDelta(`${p.title} ${p.summary}`);
+      return { title: p.title, summary: p.summary, link: p.link, time: p.time, pubTs: p.pubTs, delta };
+    });
+  }));
+  return out;
+}
+
+const ASTRO_SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+const getIstYmd = (off = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 86400000));
+const stripClean = (raw = '') => decodeXmlEntities(raw.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' '));
+function parseGaneshaHtml(html, targetDate) {
+  const clean = html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
+  const text = stripClean(clean);
+  const luckyNumM = clean.match(/Lucky\s*Number[\s\S]{0,120}?<span[^>]*>\s*(\d{1,2})\s*<\/span>/i) || text.match(/Lucky\s*Number\s*[:\-]?\s*(\d{1,2})/i);
+  const luckyColM = clean.match(/Lucky\s*Colou?r[\s\S]{0,120}?<span[^>]*>\s*([^<]{1,32}?)\s*<\/span>/i);
+  const mainM = clean.match(/<div[^>]*class="[^"]*horoscope-description[^"]*"[^>]*>[\s\S]*?<\/div>\s*([\s\S]*?)(?=<div[^>]*class="[^"]*(?:horoscope-strip|lucky-color-number|daily-horoscopes-by-areas-of-life-block)[^"]*")/i);
+  const overall = mainM ? stripClean(mainM[1]) : null;
+  const area = {};
+  for (const m of clean.matchAll(/<div[^>]*class="[^"]*area-list-heading[^"]*"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>\s*<\/div>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const h = stripClean(m[1]).toLowerCase(), b = stripClean(m[2]);
+    if (b.length < 20) continue;
+    if (/love|relationship/.test(h)) area.relationships = b;
+    else if (/health|well/.test(h)) area.health = b;
+    else if (/money|finance/.test(h)) area.finance = b;
+    else if (/career|work|business/.test(h)) area.career = b;
+  }
+  if (!overall && !area.career && !area.finance) return null;
+  const base = overall || area.career || area.finance;
+  return {
+    source: 'GaneshaSpeaks', date: targetDate, stale: false, fetchedAt: new Date().toISOString(),
+    luckyNumber: luckyNumM ? parseInt(luckyNumM[1], 10) : null,
+    luckyColor: luckyColM ? stripClean(luckyColM[1]) || null : null,
+    overall: base, career: area.career || base, finance: area.finance || base, relationships: area.relationships || base, health: area.health || base
+  };
+}
+async function fetchAllAstro() {
+  const astro = {};
+  for (const slug of ASTRO_SIGNS) {
+    const fetchDay = async (isToday) => {
+      try {
+        const { text } = await fetchTextWithRetry(`https://www.ganeshaspeaks.com/horoscopes/${isToday ? 'daily-horoscope' : 'tomorrow-horoscope'}/${slug}/`, 2, 10000);
+        return parseGaneshaHtml(text, getIstYmd(isToday ? 0 : 1));
+      } catch { return null; }
+    };
+    const [today, tomorrow] = await Promise.all([fetchDay(true), fetchDay(false)]);
+    astro[slug] = { today, tomorrow };
+  }
+  return astro;
+}
+
+// ---------- ENRICH ASSET MAP WITH FULL V2 QUANT METRICS ----------
+function enrichAssetMap(assetMap, market, opts) {
+  const {
+    ivLookup = {}, ivHistoryLookup = {}, benchLookup = {}, harModels = {},
+    rfAnnual = 0, baseRate1d = [1 / 3, 1 / 3, 1 / 3], dir1dSkillActive = false,
+    marketDriversList = [], newsSentiment = 0, decimalsFn = () => 2
+  } = opts || {};
+
+  const currency = market === 'india' ? '₹' : '$';
+  const isCrypto = market === 'crypto';
+  const out = {};
+
+  for (const [key, q] of Object.entries(assetMap || {})) {
+    if (!q || !Number.isFinite(q.price)) { out[key] = q; continue; }
+    const dec = decimalsFn(key, q);
+    const full = Array.isArray(q.fullCandles) ? q.fullCandles : [];
+    const cfg = q.metaCfg || {};
+    const assetClass = cfg.assetClass || (isCrypto ? 'crypto_spot' : (market === 'india' ? 'india_equity' : (market === 'commodities' ? 'commodity_future' : 'us_equity')));
+    const A = metrics.annualizationForClass(assetClass);
+
+    // Direct IV ONLY when asset has its own mapped IV source (never copy ^VIX to single stocks!)
+    const directIvKey = isCrypto ? (['BTC', 'ETH'].includes(key) ? `DVOL_${key}` : null) : cfg.directIvKey;
+    const directIvDec = directIvKey && Number.isFinite(ivLookup[directIvKey]) ? ivLookup[directIvKey] : null;
+    const ivHist = directIvKey && Array.isArray(ivHistoryLookup[directIvKey]) ? ivHistoryLookup[directIvKey] : [];
+
+    // Factor beta vs benchmark (for single stocks / ETFs without direct IV)
+    const benchKey = isCrypto ? (key === 'BTC' ? null : 'BTC') : cfg.bench;
+    const benchCandles = benchKey ? benchLookup[benchKey] : null;
+    const factorBeta = benchCandles ? metrics.computeFactorBeta(full, benchCandles, { windowDays: 63, annualizationDays: A }) : null;
+    const benchIvKey = market === 'india' ? 'INDIAVIX' : (market === 'us' ? 'VIX' : (benchKey === 'BTC' ? 'DVOL_BTC' : null));
+    const benchmarkIvDec = (!directIvDec && benchIvKey && Number.isFinite(ivLookup[benchIvKey])) ? ivLookup[benchIvKey] : null;
+
+    const computed = metrics.computeAssetMetrics({
+      market,
+      assetClass,
+      symbol: q.symbol || key,
+      regSpot: q.price,
+      sessionLow: q.dayLow,
+      sessionHigh: q.dayHigh,
+      candles: full,
+      directIv: directIvDec,
+      harModel: key === 'SPY' ? harModels.harRv5Spy : null,
+      benchmarkIv: benchmarkIvDec,
+      beta: factorBeta ? factorBeta.beta : null,
+      sigmaIdio: factorBeta ? factorBeta.sigmaIdio : null,
+      rfAnnual,
+      baseRate: baseRate1d,
+      dirModel: { skillActive: dir1dSkillActive, baseRate: baseRate1d },
+      currency,
+      decimals: dec,
+      isCrypto
+    });
+
+    // Volatility diagnostics (VRP, Term Structure, IV Rank / Pct / robust z)
+    const yz20 = metrics.realizedVolYangZhang(full, 20, A);
+    const rv20Hist = [];
+    if (full.length >= 45) {
+      for (let i = Math.max(21, full.length - 252); i < full.length; i += 1) {
+        const rv = metrics.realizedVolYangZhang(full.slice(Math.max(0, i - 21), i + 1), 20, A);
+        if (rv) rv20Hist.push(rv);
+      }
+    }
+    const volDiag = metrics.computeVolDiagnostics({
+      iv: directIvDec ?? (computed.vol ? computed.vol.sigmaAnn : null),
+      rv20: yz20,
+      rvForecast: computed.vol ? computed.vol.sigmaAnn : null,
+      ivHistory: ivHist.length >= 20 ? ivHist : rv20Hist,
+      vix9d: market === 'us' && key === 'SPY' ? ivLookup.VIX9D : null,
+      vix: market === 'us' && key === 'SPY' ? ivLookup.VIX : null,
+      vix3m: market === 'us' && key === 'SPY' ? ivLookup.VIX3M : null
+    });
+
+    const compactCandles = full.slice(-180).map((c) => ({
+      date: c.date, time: c.date, open: c.open, high: c.high, low: c.low, close: c.close, adjClose: c.adjClose, volume: c.volume, dataQualityFlag: c.dataQualityFlag
+    }));
+
+    // Compact summary of tech & bands (avoid sending giant histogram arrays)
+    const techSummary = computed.tech ? { ...computed.tech } : null;
+    if (techSummary && techSummary.profile) {
+      techSummary.profile = { mode: techSummary.profile.mode, coverage: roundNum(techSummary.profile.coverage, 3), bins: techSummary.profile.bins, distToPocAtr: roundNum(techSummary.profile.distToPocAtr, 2) };
+    }
+    const roundBand = (b) => b ? {
+      horizonDays: b.horizonDays, method: b.method, sigmaH: roundNum(b.sigmaH, 5), muH: roundNum(b.muH, 5),
+      low95: roundNum(b.low95, dec), low68: roundNum(b.low68, dec), low50: roundNum(b.low50, dec),
+      mid50: roundNum(b.mid50, dec), high50: roundNum(b.high50, dec), high68: roundNum(b.high68, dec), high95: roundNum(b.high95, dec),
+      var95: roundNum(b.var95, dec), var99: roundNum(b.var99, dec),
+      var95Pct: roundNum(b.var95Pct, 5), var99Pct: roundNum(b.var99Pct, 5),
+      es95Pct: roundNum(b.es95Pct, 5), es99Pct: roundNum(b.es99Pct, 5),
+      nu: Number.isFinite(b.nu) ? roundNum(b.nu, 2) : null
+    } : null;
+
+    const newsDrivers = Array.isArray(marketDriversList) && marketDriversList.length
+      ? marketDriversList.slice(0, 5).map(({ pubTs, ...d }) => d)
+      : computed.drivers.map((txt, i) => ({ title: ['Volatility & Pricing', 'Dispersion & Risk', 'Regime Skill Gate'][i] || 'Metric', summary: txt }));
+
+    const { fullCandles, metaCfg, ...rest } = q;
+    out[key] = {
+      ...rest,
+      assetClass,
+      dayLow: computed.sessionLow,
+      dayHigh: computed.sessionHigh,
+      regimeType: computed.regimeType,
+      regimeProbs: computed.regimeProbabilities.regimeProbs,
+      regimeProbabilities: computed.regimeProbabilities,
+      support: computed.support,
+      resistance: computed.resistance,
+      vol: computed.vol,
+      volDiagnostics: {
+        vrp: roundNum(volDiag.vrp, 6),
+        volSpread: roundNum(volDiag.volSpread, 5),
+        ts1: roundNum(volDiag.ts1, 3),
+        ts2: roundNum(volDiag.ts2, 3),
+        backwardation: volDiag.backwardation,
+        ivPctRank252: roundNum(volDiag.ivPctRank252, 4),
+        ivRank252: roundNum(volDiag.ivRank252, 4),
+        ivRobustZ252: roundNum(volDiag.ivRobustZ252, 3)
+      },
+      bands: computed.bands ? { d1: roundBand(computed.bands.d1), w1: roundBand(computed.bands.w1), m1: roundBand(computed.bands.m1), q1: roundBand(computed.bands.q1) } : null,
+      tech: techSummary,
+      factorBeta: factorBeta ? {
+        benchmark: benchKey, beta: roundNum(factorBeta.beta, 3), olsBeta: roundNum(factorBeta.olsBeta, 3),
+        downBeta: roundNum(factorBeta.downBeta, 3), upBeta: roundNum(factorBeta.upBeta, 3),
+        r2: roundNum(factorBeta.r2, 3), sigmaIdio: roundNum(factorBeta.sigmaIdio, 4), zIdio: roundNum(factorBeta.zIdio, 2), nEff: factorBeta.nEff
+      } : null,
+      newsSentiment: roundNum(newsSentiment, 3),
+      ivHistory: ivHist.slice(-60),
+      candles: compactCandles,
+      drivers: newsDrivers
+    };
+  }
+  return out;
+}
+
+async function updateForecastLog(payload) {
+  let log = { version: '2.0.0', entries: [], scorecard: null };
+  try {
+    const existing = JSON.parse(await readFile(FORECAST_LOG_FILE, 'utf8'));
+    if (Array.isArray(existing?.entries)) log = existing;
+  } catch { /* first run */ }
+
+  const todayYmd = payload.generatedAt.slice(0, 10);
+  const tracked = [
+    ['us', 'SPY'], ['us', 'QQQ'], ['us', 'NVDA'],
+    ['india', 'NIFTYBEES'], ['india', 'RELIANCE'],
+    ['commodities', 'GOLD'], ['commodities', 'BRENT'],
+    ['crypto', 'BTC'], ['crypto', 'ETH']
+  ];
+
+  // Grade matured entries
+  for (const e of log.entries) {
+    if (e.graded) continue;
+    const asset = e.market === 'crypto' ? payload.crypto?.assets?.[e.key] : payload[e.market]?.[e.key];
+    if (!asset?.candles?.length) continue;
+    const futureBars = asset.candles.filter((c) => c.date > e.asOfDate);
+    if (futureBars.length >= e.horizonBars) {
+      const targetBar = futureBars[e.horizonBars - 1];
+      const realized = targetBar.close;
+      e.realizedPrice = realized;
+      e.realizedDate = targetBar.date;
+      e.in68 = realized >= e.low68 && realized <= e.high68;
+      e.in95 = realized >= e.low95 && realized <= e.high95;
+      e.graded = true;
+    }
+  }
+
+  // Append today's forecasts if not already logged for this date
+  for (const [market, key] of tracked) {
+    const asset = market === 'crypto' ? payload.crypto?.assets?.[key] : payload[market]?.[key];
+    const b1 = asset?.bands?.d1;
+    if (!asset || !b1 || !Number.isFinite(asset.price)) continue;
+    const exists = log.entries.some((e) => e.asOfDate === todayYmd && e.market === market && e.key === key && e.horizonBars === 1);
+    if (!exists) {
+      log.entries.push({
+        asOfDate: todayYmd, market, key, horizonBars: 1,
+        spotAtForecast: asset.price,
+        volSource: asset.vol?.source || null,
+        low68: b1.low68, high68: b1.high68, low95: b1.low95, high95: b1.high95,
+        var95Pct: b1.var95Pct,
+        dirProbs: asset.regimeProbs,
+        skillActive: Boolean(asset.regimeProbabilities?.skillActive),
+        graded: false
+      });
+    }
+  }
+
+  log.entries = log.entries.slice(-500);
+  const graded = log.entries.filter((e) => e.graded);
+  log.scorecard = {
+    totalLogged: log.entries.length,
+    totalGraded: graded.length,
+    hit68Pct: graded.length ? roundNum((graded.filter((e) => e.in68).length / graded.length) * 100, 1) : null,
+    hit95Pct: graded.length ? roundNum((graded.filter((e) => e.in95).length / graded.length) * 100, 1) : null,
+    nominal68Pct: 68.3,
+    nominal95Pct: 95.0,
+    updatedAt: payload.generatedAt
+  };
+  await writeFile(FORECAST_LOG_FILE, JSON.stringify(log, null, 2) + '\n', 'utf8');
+  return log.scorecard;
 }
 
 async function main() {
-  console.log('Fetching live markets, crypto, forex, FII/DII, news, astro, and panchang...');
+  console.log('[fetch-data v2.0.0] Fetching 5Y OHLCV, FRED rates, Deribit DVOL/perp, FX, FII/DII, RSS, Astro...');
+  let backtest = null;
+  try { backtest = JSON.parse(await readFile(BACKTEST_FILE, 'utf8')); } catch { /* ok */ }
 
-  const [indiaSource, usSource, commSource, cryptoSource, forex, fiiDii, newsBuckets, marketDrivers, astro] = await Promise.all([
-    fetchYahooBatch(INDIA_SYMBOLS, () => 2),
-    fetchYahooBatch(US_SYMBOLS, () => 2, true),
-    fetchYahooBatch(COMMODITY_SYMBOLS, (k) => (k === 'NATGAS' ? 3 : 2), true),
+  const [indiaSrc, usSrc, commSrc, cryptoSrc, forex, fiiDii, newsBuckets, marketDrivers, astro,
+         dgs10, dgs2, dgs3m, dfii10, t10yie, hyOas] = await Promise.all([
+    fetchYahooBatch(INDIA_SYMBOLS, 'XNSE', () => 2, false),
+    fetchYahooBatch(US_SYMBOLS, 'XNYS', () => 2, true),
+    fetchYahooBatch(COMMODITY_SYMBOLS, 'XCME', (k) => (k === 'NATGAS' ? 3 : 2), true),
     fetchCrypto(),
     fetchForex(),
     fetchNseFiiDii(),
     fetchNews(),
     fetchMarketDrivers(),
     fetchAllAstro(),
+    fetchFredSeriesLatest('DGS10'),
+    fetchFredSeriesLatest('DGS2'),
+    fetchFredSeriesLatest('DGS3MO'),
+    fetchFredSeriesLatest('DFII10'),
+    fetchFredSeriesLatest('T10YIE'),
+    fetchFredSeriesLatest('BAMLH0A0HYM2')
   ]);
 
-  const indiaVix = indiaSource?.INDIAVIX?.price ?? null;
-  const usVix = usSource?.VIX?.price ?? null;
-  const cryptoFg = cryptoSource?.fearGreed?.value ?? null;
-  const usdInr = indiaSource?.USDINR?.price ?? forex?.rates?.INR ?? null;
-  const btcUsd = cryptoSource?.assets?.BTC?.price ?? null;
+  // Build asset-specific IV decimal lookup + histories
+  const ivLookup = {
+    VIX: usSrc.VIX?.price ? usSrc.VIX.price / 100 : null,
+    VIX9D: usSrc.VIX9D?.price ? usSrc.VIX9D.price / 100 : null,
+    VIX3M: usSrc.VIX3M?.price ? usSrc.VIX3M.price / 100 : null,
+    VIX6M: usSrc.VIX6M?.price ? usSrc.VIX6M.price / 100 : null,
+    VVIX: usSrc.VVIX?.price ? usSrc.VVIX.price / 100 : null,
+    VXN: usSrc.VXN?.price ? usSrc.VXN.price / 100 : null,
+    GVZ: usSrc.GVZ?.price ? usSrc.GVZ.price / 100 : null,
+    OVX: usSrc.OVX?.price ? usSrc.OVX.price / 100 : null,
+    MOVE: usSrc.MOVE?.price ? usSrc.MOVE.price / 100 : null,
+    INDIAVIX: indiaSrc.INDIAVIX?.price ? indiaSrc.INDIAVIX.price / 100 : null,
+    DVOL_BTC: cryptoSrc.dvol?.BTC?.latestDec ?? null,
+    DVOL_ETH: cryptoSrc.dvol?.ETH?.latestDec ?? null
+  };
+  const ivHistoryLookup = {
+    VIX: (usSrc.VIX?.fullCandles || []).slice(-252).map((c) => c.close / 100),
+    VXN: (usSrc.VXN?.fullCandles || []).slice(-252).map((c) => c.close / 100),
+    GVZ: (usSrc.GVZ?.fullCandles || []).slice(-252).map((c) => c.close / 100),
+    OVX: (usSrc.OVX?.fullCandles || []).slice(-252).map((c) => c.close / 100),
+    INDIAVIX: (indiaSrc.INDIAVIX?.fullCandles || []).slice(-252).map((c) => c.close / 100),
+    DVOL_BTC: cryptoSrc.dvol?.BTC?.historyDec || [],
+    DVOL_ETH: cryptoSrc.dvol?.ETH?.historyDec || []
+  };
+  const benchLookup = {
+    SPY: usSrc.SPY?.fullCandles || [],
+    NIFTY50: indiaSrc.NIFTY50?.fullCandles || [],
+    GOLD: commSrc.GOLD?.fullCandles || [],
+    BTC: cryptoSrc.assets?.BTC?.fullCandles || []
+  };
+
+  // Canonical rates in bps (prefer FRED over Yahoo ticker quirks)
+  const us10yVal = dgs10?.value ?? usSrc.TNX10Y?.price ?? null;
+  const us10yBps = dgs10?.changeBps ?? usSrc.TNX10Y?.changeBps ?? null;
+  const us2yVal = dgs2?.value ?? usSrc.YIELD2Y?.price ?? null;
+  const us2yBps = dgs2?.changeBps ?? usSrc.YIELD2Y?.changeBps ?? null;
+  const us3mVal = dgs3m?.value ?? usSrc.IRX3M?.price ?? null;
+  const rfAnnual = Number.isFinite(us3mVal) ? us3mVal / 100 : 0;
+  const curve2s10sBps = (us10yVal !== null && us2yVal !== null) ? roundNum((us10yVal - us2yVal) * 100, 1) : null;
+  const curve3m10yBps = (us10yVal !== null && us3mVal !== null) ? roundNum((us10yVal - us3mVal) * 100, 1) : null;
+
+  // Orthogonal composite U.S. Fear/Greed from 252D percentile ranks
+  const vixHist = ivHistoryLookup.VIX;
+  const vixCur = ivLookup.VIX;
+  const spyFull = usSrc.SPY?.fullCandles || [];
+  const hygIefJoined = metrics.innerJoinByDate({ HYG: usSrc.HYG?.fullCandles || [], IEF: usSrc.IEF?.fullCandles || [] });
+  const rspSpyJoined = metrics.innerJoinByDate({ RSP: usSrc.RSP?.fullCandles || [], SPY: spyFull });
+  const pctRanks = [];
+  if (vixCur && vixHist.length >= 20) pctRanks.push(1 - metrics.rollingPercentileRank(vixCur, vixHist));
+  if (usSrc.VIX?.price && usSrc.VIX3M?.price) {
+    const tsJoined = metrics.innerJoinByDate({ VIX: usSrc.VIX.fullCandles || [], VIX3M: usSrc.VIX3M.fullCandles || [] });
+    if (tsJoined.dates.length >= 20) {
+      const ratios = tsJoined.dates.slice(-252).map((_, idx) => {
+        const i = tsJoined.dates.length - Math.min(252, tsJoined.dates.length) + idx;
+        return tsJoined.series.VIX[i] / tsJoined.series.VIX3M[i];
+      });
+      pctRanks.push(1 - metrics.rollingPercentileRank(usSrc.VIX.price / usSrc.VIX3M.price, ratios));
+    }
+  }
+  if (hygIefJoined.dates.length >= 25) {
+    const spreads = [];
+    for (let i = Math.max(1, hygIefJoined.dates.length - 252); i < hygIefJoined.dates.length; i += 1) {
+      spreads.push(Math.log(hygIefJoined.series.HYG[i] / hygIefJoined.series.HYG[i - 1]) - 0.47 * Math.log(hygIefJoined.series.IEF[i] / hygIefJoined.series.IEF[i - 1]));
+    }
+    pctRanks.push(metrics.rollingPercentileRank(spreads[spreads.length - 1], spreads));
+  }
+  if (rspSpyJoined.dates.length >= 25) {
+    const bSpreads = [];
+    for (let i = Math.max(1, rspSpyJoined.dates.length - 252); i < rspSpyJoined.dates.length; i += 1) {
+      bSpreads.push(Math.log(rspSpyJoined.series.RSP[i] / rspSpyJoined.series.RSP[i - 1]) - Math.log(rspSpyJoined.series.SPY[i] / rspSpyJoined.series.SPY[i - 1]));
+    }
+    pctRanks.push(metrics.rollingPercentileRank(bSpreads[bSpreads.length - 1], bSpreads));
+  }
+  if (spyFull.length >= 252) {
+    const dp = metrics.donchianPosition(spyFull, 252);
+    if (dp !== null) pctRanks.push(dp);
+  }
+  const compositeUsFg = metrics.computeCompositeFearGreed(pctRanks);
+  const indVixHist = ivHistoryLookup.INDIAVIX;
+  const indVixCur = ivLookup.INDIAVIX;
+  const indRanks = [];
+  if (indVixCur && indVixHist.length >= 20) indRanks.push(1 - metrics.rollingPercentileRank(indVixCur, indVixHist));
+  if ((indiaSrc.NIFTY50?.fullCandles || []).length >= 252) indRanks.push(metrics.donchianPosition(indiaSrc.NIFTY50.fullCandles, 252));
+  const compositeIndiaFg = metrics.computeCompositeFearGreed(indRanks);
+
+  const baseRate1d = backtest?.baselines?.baseRate1d_bearFlatBull || [1 / 3, 1 / 3, 1 / 3];
+  const dir1dSkillActive = Boolean(backtest?.trainedModels?.dir1dSkillActive);
+  const harModels = backtest?.trainedModels || {};
+
+  const sentUs = metrics.computeNewsSentiment(marketDrivers.us, { market: 'us' });
+  const sentIn = metrics.computeNewsSentiment(marketDrivers.india, { market: 'india' });
+  const sentCr = metrics.computeNewsSentiment(marketDrivers.crypto, { market: 'crypto' });
+  const sentCm = metrics.computeNewsSentiment(marketDrivers.commodities, { market: 'commodities' });
+
+  const usdInr = indiaSrc.USDINR?.price ?? forex?.rates?.INR ?? null;
+  const btcUsd = cryptoSrc.assets?.BTC?.price ?? null;
 
   const cues = {
     us: {
-      tnx10y: usSource?.TNX10Y?.price ?? null,
-      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
-      yield2y: usSource?.YIELD2Y?.price ?? null,
-      yield2yChangePct: usSource?.YIELD2Y?.changePct ?? null,
-      dxy: usSource?.DXY?.price ?? null,
-      dxyChangePct: usSource?.DXY?.changePct ?? null,
-      brent: commSource?.BRENT?.price ?? null,
-      brentChangePct: commSource?.BRENT?.changePct ?? null,
-      gold: commSource?.GOLD?.price ?? null,
-      goldChangePct: commSource?.GOLD?.changePct ?? null,
-      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
-      vix3m: usSource?.VIX3M?.price ?? null,
-      vvix: usSource?.VVIX?.price ?? null,
-      move: usSource?.MOVE?.price ?? null,
+      tnx10y: us10yVal, tnxChangeBps: us10yBps,
+      yield2y: us2yVal, yield2yChangeBps: us2yBps,
+      us3m: us3mVal, curve2s10sBps, curve3m10yBps,
+      real10y: dfii10?.value ?? null, real10yChangeBps: dfii10?.changeBps ?? null,
+      breakeven10y: t10yie?.value ?? null, breakeven10yChangeBps: t10yie?.changeBps ?? null,
+      hyOas: hyOas?.value ?? null, hyOasChangeBps: hyOas?.changeBps ?? null,
+      dxy: usSrc.DXY?.price ?? null, dxyChangePct: usSrc.DXY?.changePct ?? null,
+      brent: commSrc.BRENT?.price ?? null, brentChangePct: commSrc.BRENT?.changePct ?? null,
+      gold: commSrc.GOLD?.price ?? null, goldChangePct: commSrc.GOLD?.changePct ?? null,
+      futuresDelta: usSrc.ES_FUT?.changePct ?? usSrc.SPY?.changePct ?? null,
+      vix9d: usSrc.VIX9D?.price ?? null, vix: usSrc.VIX?.price ?? null,
+      vix3m: usSrc.VIX3M?.price ?? null, vix6m: usSrc.VIX6M?.price ?? null,
+      vvix: usSrc.VVIX?.price ?? null, vxn: usSrc.VXN?.price ?? null,
+      move: usSrc.MOVE?.price ?? null,
+      compositeFg: compositeUsFg
     },
     india: {
-      giftNifty: indiaSource?.NIFTY50?.price ?? null,
-      giftNiftyChangePct: indiaSource?.NIFTY50?.changePct ?? null,
-      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
-      usdInrChangePct: indiaSource?.USDINR?.changePct ?? null,
-      brent: commSource?.BRENT?.price ?? null,
-      brentChangePct: commSource?.BRENT?.changePct ?? null,
-      usSpyClose: usSource?.SPY?.price ?? null,
-      usSpyChangePct: usSource?.SPY?.changePct ?? null,
-      tnx10y: usSource?.TNX10Y?.price ?? null,
-      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
-      dxy: usSource?.DXY?.price ?? null,
-      dxyChangePct: usSource?.DXY?.changePct ?? null,
-      gold: commSource?.GOLD?.price ?? null,
-      goldChangePct: commSource?.GOLD?.changePct ?? null,
-      fiiNetCr: fiiDii?.fiiNetCr ?? null,
-      diiNetCr: fiiDii?.diiNetCr ?? null,
-      fiiDiiDate: fiiDii?.date ?? null,
+      niftySpot: indiaSrc.NIFTY50?.price ?? null, niftyChangePct: indiaSrc.NIFTY50?.changePct ?? null,
+      indiaVix: indiaSrc.INDIAVIX?.price ?? null,
+      usdInr: usdInr != null ? roundNum(usdInr, 2) : null, usdInrChangePct: indiaSrc.USDINR?.changePct ?? null,
+      brent: commSrc.BRENT?.price ?? null, brentChangePct: commSrc.BRENT?.changePct ?? null,
+      usSpyClose: usSrc.SPY?.price ?? null, usSpyChangePct: usSrc.SPY?.changePct ?? null,
+      tnx10y: us10yVal, tnxChangeBps: us10yBps,
+      dxy: usSrc.DXY?.price ?? null, dxyChangePct: usSrc.DXY?.changePct ?? null,
+      gold: commSrc.GOLD?.price ?? null, goldChangePct: commSrc.GOLD?.changePct ?? null,
+      fiiNetCr: fiiDii?.fiiNetCr ?? null, diiNetCr: fiiDii?.diiNetCr ?? null, fiiDiiDate: fiiDii?.date ?? null,
+      compositeFg: compositeIndiaFg
     },
     crypto: {
-      usdInr: usdInr != null ? metrics.roundNum(usdInr, 2) : null,
-      btcInr: btcUsd != null && usdInr != null ? metrics.roundNum(btcUsd * usdInr, 0) : null,
-      btcChangePct: cryptoSource?.assets?.BTC?.changePct ?? null,
-      totalMarketCapUsd: cryptoSource?.global?.totalMarketCapUsd ?? null,
-      mcapChangePct: cryptoSource?.global?.mcapChangePct ?? null,
-      btcDominance: cryptoSource?.global?.btcDominance ?? null,
-      dxy: usSource?.DXY?.price ?? null,
-      dxyChangePct: usSource?.DXY?.changePct ?? null,
-      tnx10y: usSource?.TNX10Y?.price ?? null,
-      tnxChangePct: usSource?.TNX10Y?.changePct ?? null,
-      qqq: usSource?.QQQ?.price ?? null,
-      qqqChangePct: usSource?.QQQ?.changePct ?? null,
-      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
-      fearGreed: cryptoSource?.fearGreed ?? null,
+      usdInr: usdInr != null ? roundNum(usdInr, 2) : null,
+      btcInr: btcUsd != null && usdInr != null ? roundNum(btcUsd * usdInr, 0) : null,
+      btcChangePct: cryptoSrc.assets?.BTC?.changePct ?? null,
+      totalMarketCapUsd: cryptoSrc.global?.totalMarketCapUsd ?? null,
+      mcapChangePct: cryptoSrc.global?.mcapChangePct ?? null,
+      btcDominance: cryptoSrc.global?.btcDominance ?? null,
+      dvolBtc: cryptoSrc.dvol?.BTC?.latestPct ?? null,
+      dvolEth: cryptoSrc.dvol?.ETH?.latestPct ?? null,
+      fundingRate: cryptoSrc.perp?.BTC?.fundingRate ?? null,
+      openInterestUsd: cryptoSrc.perp?.BTC?.openInterestUsd ?? null,
+      perpBasis: cryptoSrc.perp?.BTC?.perpBasis ?? null,
+      dxy: usSrc.DXY?.price ?? null, dxyChangePct: usSrc.DXY?.changePct ?? null,
+      tnx10y: us10yVal, tnxChangeBps: us10yBps,
+      qqq: usSrc.QQQ?.price ?? null, qqqChangePct: usSrc.QQQ?.changePct ?? null,
+      futuresDelta: usSrc.ES_FUT?.changePct ?? usSrc.SPY?.changePct ?? null,
+      fearGreed: cryptoSrc.fearGreed ?? null
     },
     commodities: {
-      dxy: usSource?.DXY?.price ?? null,
-      dxyChangePct: usSource?.DXY?.changePct ?? null,
-      futuresDelta: usSource?.ES_FUT?.changePct ?? usSource?.SPY?.changePct ?? null,
-      vix: usSource?.VIX?.price ?? null,
-      vixChangePct: usSource?.VIX?.changePct ?? null,
-      eurUsd: usSource?.EURUSD?.price ?? null,
-      eurUsdChangePct: usSource?.EURUSD?.changePct ?? null,
-      hyg: usSource?.HYG?.price ?? null,
-      hygChangePct: usSource?.HYG?.changePct ?? null,
-      usSpyClose: usSource?.SPY?.price ?? null,
-      usSpyChangePct: usSource?.SPY?.changePct ?? null,
-    },
+      dxy: usSrc.DXY?.price ?? null, dxyChangePct: usSrc.DXY?.changePct ?? null,
+      futuresDelta: usSrc.ES_FUT?.changePct ?? usSrc.SPY?.changePct ?? null,
+      gvz: usSrc.GVZ?.price ?? null, ovx: usSrc.OVX?.price ?? null,
+      vix: usSrc.VIX?.price ?? null, vixChangePct: usSrc.VIX?.changePct ?? null,
+      eurUsd: usSrc.EURUSD?.price ?? null, eurUsdChangePct: usSrc.EURUSD?.changePct ?? null,
+      hyg: usSrc.HYG?.price ?? null, hygChangePct: usSrc.HYG?.changePct ?? null,
+      usSpyClose: usSrc.SPY?.price ?? null, usSpyChangePct: usSrc.SPY?.changePct ?? null,
+      goldSilverRatio: (commSrc.GOLD?.price && commSrc.SILVER?.price) ? roundNum(commSrc.GOLD.price / commSrc.SILVER.price, 2) : null,
+      brentWtiSpread: (commSrc.BRENT?.price && commSrc.WTI?.price) ? roundNum(commSrc.BRENT.price - commSrc.WTI.price, 2) : null,
+      copperGoldRatio: (commSrc.COPPER?.price && commSrc.GOLD?.price) ? roundNum((commSrc.COPPER.price * 1000) / commSrc.GOLD.price, 3) : null
+    }
   };
 
-  const india = enrichAssetMap(
-    indiaSource,
-    'india',
-    indiaVix,
-    indiaVix != null ? metrics.computeMarketSentiment(indiaVix, indiaSource?.NIFTY50?.changePct ?? 0, 16.5) : null,
-    () => 2,
-    marketDrivers.india,
-    cues.india
-  );
-  const us = enrichAssetMap(
-    usSource,
-    'us',
-    usVix,
-    usVix != null ? metrics.computeMarketSentiment(usVix, usSource?.SP500?.changePct ?? 0, 18.0) : null,
-    () => 2,
-    marketDrivers.us,
-    cues.us
-  );
-  const commodities = enrichAssetMap(
-    commSource,
-    'commodities',
-    usVix,
-    usVix != null ? metrics.computeMarketSentiment(usVix, 0, 18.0) : null,
-    (k) => (k === 'NATGAS' ? 3 : 2),
-    marketDrivers.commodities,
-    cues.commodities
-  );
+  // Ledoit-Wolf shrinkage correlation matrix (63D, strictly UTC-date inner-joined log returns)
+  const corrSeries = {
+    SPY: usSrc.SPY?.fullCandles || [],
+    QQQ: usSrc.QQQ?.fullCandles || [],
+    NIFTY: indiaSrc.NIFTY50?.fullCandles || [],
+    GOLD: commSrc.GOLD?.fullCandles || [],
+    BRENT: commSrc.BRENT?.fullCandles || [],
+    DXY: usSrc.DXY?.fullCandles || [],
+    IEF: usSrc.IEF?.fullCandles || [],
+    BTC: cryptoSrc.assets?.BTC?.fullCandles || []
+  };
+  const correlations = metrics.computeCrossAssetCorrelations(corrSeries, 63);
+
+  const commonOpts = { ivLookup, ivHistoryLookup, benchLookup, harModels, rfAnnual, baseRate1d, dir1dSkillActive };
+  const india = enrichAssetMap(indiaSrc, 'india', { ...commonOpts, marketDriversList: marketDrivers.india, newsSentiment: sentIn });
+  const us = enrichAssetMap(usSrc, 'us', { ...commonOpts, marketDriversList: marketDrivers.us, newsSentiment: sentUs });
+  const commodities = enrichAssetMap(commSrc, 'commodities', { ...commonOpts, marketDriversList: marketDrivers.commodities, newsSentiment: sentCm, decimalsFn: (k) => (k === 'NATGAS' ? 3 : 2) });
   const crypto = {
-    ...cryptoSource,
-    assets: enrichAssetMap(
-      cryptoSource.assets,
-      'crypto',
-      55,
-      cryptoFg,
-      (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || (q.price && q.price < 10) ? 4 : 2),
-      marketDrivers.crypto,
-      cues.crypto
-    ),
+    fearGreed: cryptoSrc.fearGreed,
+    global: cryptoSrc.global,
+    dvol: { BTC: cryptoSrc.dvol?.BTC?.latestPct ?? null, ETH: cryptoSrc.dvol?.ETH?.latestPct ?? null },
+    perp: cryptoSrc.perp,
+    assets: enrichAssetMap(cryptoSrc.assets, 'crypto', { ...commonOpts, marketDriversList: marketDrivers.crypto, newsSentiment: sentCr, decimalsFn: (k, q) => (['DOGE', 'ADA', 'XRP'].includes(k) || q.price < 10 ? 4 : 2) })
   };
 
   const panchang = {
     today: metrics.computePanchang(new Date()),
-    tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000)),
+    tomorrow: metrics.computePanchang(new Date(Date.now() + 86400000))
   };
 
   let prevPayload = null;
-  try {
-    prevPayload = JSON.parse(await readFile(OUT_FILE, 'utf8'));
-  } catch {
-    // No prior digest.json to fall back on
-  }
-
-  const finalIndia = Object.keys(india).length ? india : (prevPayload?.india || india);
-  const finalUs = Object.keys(us).length ? us : (prevPayload?.us || us);
-  const finalCommodities = Object.keys(commodities).length ? commodities : (prevPayload?.commodities || commodities);
-  const finalCryptoAssets = Object.keys(crypto.assets).length ? crypto.assets : (prevPayload?.crypto?.assets || crypto.assets);
-  const finalCrypto = {
-    ...crypto,
-    assets: finalCryptoAssets,
-    fearGreed: crypto.fearGreed || prevPayload?.crypto?.fearGreed || null,
-  };
-  const finalForex = forex || prevPayload?.forex || null;
-  const hasAnyNews = newsBuckets && (newsBuckets.world?.length || newsBuckets.us?.length || newsBuckets.india?.length || newsBuckets.stem?.length);
-  const finalNews = hasAnyNews ? newsBuckets : (prevPayload?.news || { world: [], us: [], india: [], stem: [] });
-  const hasAnyAstro = astro && Object.values(astro).some((s) => s && (s.today || s.tomorrow));
-  const finalAstro = hasAnyAstro ? astro : (prevPayload?.astro || astro);
-
-  if (!Object.keys(finalIndia).length && !Object.keys(finalUs).length && !Object.keys(finalCommodities).length && !Object.keys(finalCryptoAssets).length) {
-    throw new Error('All upstream market fetches failed and no cached digest.json was available');
-  }
+  try { prevPayload = JSON.parse(await readFile(OUT_FILE, 'utf8')); } catch { /* ignore */ }
+  const finalAstro = Object.values(astro).some((s) => s && (s.today || s.tomorrow)) ? astro : (prevPayload?.astro || astro);
+  const finalNews = (newsBuckets.world.length || newsBuckets.us.length || newsBuckets.india.length || newsBuckets.stem.length) ? newsBuckets : (prevPayload?.news || newsBuckets);
 
   const payload = {
+    version: '2.0.0',
     generatedAt: new Date().toISOString(),
-    india: finalIndia,
-    us: finalUs,
-    commodities: finalCommodities,
-    crypto: finalCrypto,
+    india: Object.keys(india).length ? india : (prevPayload?.india || india),
+    us: Object.keys(us).length ? us : (prevPayload?.us || us),
+    commodities: Object.keys(commodities).length ? commodities : (prevPayload?.commodities || commodities),
+    crypto: Object.keys(crypto.assets).length ? crypto : (prevPayload?.crypto || crypto),
     cues,
-    marketDrivers,
-    forex: finalForex,
+    correlations: {
+      windowDays: correlations.windowDays,
+      nEff: correlations.nEff,
+      lowSample: correlations.lowSample,
+      shrinkageDelta: roundNum(correlations.delta, 4),
+      absorptionRatio1: roundNum(correlations.absorptionRatio1, 4),
+      absorptionRatio2: roundNum(correlations.absorptionRatio2, 4),
+      keys: correlations.keys,
+      matrix: Object.fromEntries(correlations.keys.map((k1) => [k1, Object.fromEntries(correlations.keys.map((k2) => [k2, roundNum(correlations.matrix[k1][k2], 3)]))])),
+      deltaRho: Object.fromEntries(correlations.keys.map((k1) => [k1, Object.fromEntries(correlations.keys.map((k2) => [k2, roundNum(correlations.deltaRho[k1][k2], 3)]))]))
+    },
+    backtestSummary: backtest ? {
+      version: backtest.version,
+      configHash: backtest.configHash,
+      dateRange: backtest.dateRange,
+      directional1d: backtest.directional1d,
+      directional5d: backtest.directional5d,
+      volRegime5d: backtest.volRegime5d,
+      coverageSpy1d: backtest.coverageSpy1d
+    } : null,
+    marketDrivers: Object.fromEntries(Object.entries(marketDrivers).map(([k, arr]) => [k, arr.map(({ pubTs, ...d }) => d)])),
+    forex: forex || prevPayload?.forex || null,
     astro: finalAstro,
     panchang,
-    news: finalNews,
+    news: finalNews
   };
+
+  payload.scorecard = await updateForecastLog(payload);
 
   const jsonOut = JSON.stringify(payload, null, 2) + '\n';
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
   await writeFile(OUT_FILE, jsonOut, 'utf8');
   await writeFile(LEGACY_FILE, jsonOut, 'utf8');
 
-  const newsCount = Array.isArray(payload.news)
-    ? payload.news.length
-    : (payload.news.world.length + payload.news.us.length + payload.news.india.length + payload.news.stem.length);
-  console.log(
-    `Wrote ${OUT_FILE} — India: ${Object.keys(payload.india).length}, US: ${Object.keys(payload.us).length}, Commodities: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, Astro: ${Object.keys(payload.astro).length}, News: ${newsCount}`
-  );
+  console.log(`[fetch-data v2.0.0] Wrote ${OUT_FILE} — US: ${Object.keys(payload.us).length}, India: ${Object.keys(payload.india).length}, Comm: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, Corr nEff: ${payload.correlations.nEff}, AR1: ${payload.correlations.absorptionRatio1}`);
 }
 
 main().catch((err) => {
-  console.error('Fatal error in fetch-data.mjs:', err);
+  console.error('[fetch-data v2.0.0] fatal:', err);
   process.exit(1);
 });
