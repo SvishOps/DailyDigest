@@ -13,8 +13,11 @@ function renderFearGreedDial(containerId, score) {
   if (clamped <= 35) scoreColor = '#f43f5e';
   else if (clamped >= 60) scoreColor = '#10b981';
 
+  const rad = ((180 - (clamped / 100) * 180) * Math.PI) / 180;
+  const dotX = (100 + 80 * Math.cos(rad)).toFixed(2);
+  const dotY = (100 - 80 * Math.sin(rad)).toFixed(2);
   container.innerHTML = `
-    <svg viewBox="0 0 200 118" class="w-full h-auto overflow-visible" aria-label="Sentiment score ${clamped} out of 100">
+    <svg viewBox="0 0 200 116" class="w-full h-auto overflow-visible" aria-label="Sentiment score ${clamped} out of 100">
       <defs>
         <linearGradient id="fgGrad-${containerId}" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#f43f5e" />
@@ -24,13 +27,10 @@ function renderFearGreedDial(containerId, score) {
       </defs>
       <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" />
       <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
-      <g transform="translate(100,100) rotate(${angle})">
-        <line x1="0" y1="0" x2="0" y2="-66" stroke="${scoreColor}" stroke-width="3.5" stroke-linecap="round" />
-        <circle cx="0" cy="0" r="6" fill="${scoreColor}" />
-      </g>
-      <text x="100" y="84" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
-      <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">FEAR</text>
-      <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11.5">GREED</text>
+      <circle cx="${dotX}" cy="${dotY}" r="9" fill="var(--bg-inner)" stroke="${scoreColor}" stroke-width="3.5" />
+      <text x="100" y="88" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28">${clamped}</text>
+      <text x="18" y="113" text-anchor="start" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">FEAR</text>
+      <text x="182" y="113" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">GREED</text>
     </svg>
   `;
 }
@@ -51,19 +51,22 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
   if (!wrap) return;
   const toneMap = {
     BULLISH: {
-      active: 'bg-emerald-500/25 border border-emerald-500/70 text-emerald-800 dark:text-emerald-200 font-bold ring-1 ring-emerald-500/50',
-      idle: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50',
+      active: 'bg-emerald-600 border border-emerald-600 text-white font-bold shadow-sm',
+      idle: 'bg-transparent border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10',
       dot: 'bg-emerald-500',
+      dotActive: 'bg-white',
     },
     FLAT: {
-      active: 'bg-amber-500/25 border border-amber-500/70 text-amber-800 dark:text-amber-200 font-bold ring-1 ring-amber-500/50',
-      idle: 'bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/50',
-      dot: 'bg-amber-500',
+      active: 'bg-slate-900 border border-slate-900 text-white dark:bg-slate-100 dark:border-slate-100 dark:text-slate-950 font-bold shadow-sm',
+      idle: 'bg-transparent border divider-line txt-secondary hover:bg-slate-500/10',
+      dot: 'bg-slate-400',
+      dotActive: 'bg-emerald-400 dark:bg-emerald-600',
     },
     BEARISH: {
-      active: 'bg-rose-500/25 border border-rose-500/70 text-rose-800 dark:text-rose-200 font-bold ring-1 ring-rose-500/50',
-      idle: 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/50',
+      active: 'bg-rose-600 border border-rose-600 text-white font-bold shadow-sm',
+      idle: 'bg-transparent border border-rose-500/25 text-rose-700 dark:text-rose-300 hover:bg-rose-500/10',
       dot: 'bg-rose-500',
+      dotActive: 'bg-white',
     },
   };
   wrap.classList.remove('flex-wrap');
@@ -72,7 +75,7 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
     const reg = getChipRegime(assetsObj?.[k]);
     const t = toneMap[reg] || toneMap.FLAT;
     const isActive = k === activeKey;
-    return `<button type="button" data-chip="${k}" title="${k} (${reg})" class="inline-flex items-center gap-1.5 shrink-0 ${isActive ? t.active : t.idle} px-3 py-1 rounded-full text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${t.dot} shrink-0"></span>${k}</button>`;
+    return `<button type="button" data-chip="${k}" title="${k}" class="inline-flex items-center gap-1.5 shrink-0 ${isActive ? t.active : t.idle} px-3 py-1 rounded-full text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${isActive ? t.dotActive : t.dot} shrink-0"></span>${k}</button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {
     btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
@@ -109,16 +112,83 @@ function renderDriversHtml(catalysts) {
     const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
     const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
     return `
-      <li class="p-3.5 rounded-xl inner-panel space-y-2 flex flex-col min-w-0 overflow-hidden break-words">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${hdr.cls}">${hdr.label}</span>
-          <span class="text-[11px] font-mono txt-muted">0${idx + 1}</span>
+      <li class="p-4 rounded-xl inner-panel flex flex-col gap-2 h-full min-w-0 overflow-hidden break-words">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">${hdr.label}</span>
+          <span class="text-[10.5px] font-mono txt-muted tabular-nums">0${idx + 1}</span>
         </div>
-        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-bold txt-primary leading-snug break-words">${esc(title)}</div>` : ''}
-        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted break-words">${esc(metaSub)}</p>` : '') : `<p class="text-[12.5px] txt-secondary leading-relaxed line-clamp-4 break-words">${esc(body)}</p>`}
+        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-semibold txt-primary leading-snug line-clamp-2 break-words">${esc(title)}</div>` : ''}
+        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted mt-auto">${esc(metaSub)}</p>` : '') : `<p class="text-xs txt-secondary leading-relaxed line-clamp-3 break-words">${esc(body)}</p>`}
       </li>
     `;
   }).join('');
+}
+
+function renderOptionsStrip(marketKey, assetKey) {
+  const el = document.getElementById(`${marketKey}-options-strip`);
+  if (!el) return;
+  const esc = DailyDigestMetrics.escapeHtml;
+  const opt = window.__optionsData?.[marketKey]?.[assetKey] || null;
+  const digest = window.__digestData || {};
+  const q = marketKey === 'crypto' ? digest.crypto?.assets?.[assetKey] : digest[marketKey]?.[assetKey];
+  const cur = opt?.currency || (marketKey === 'india' ? '₹' : '$');
+
+  const fmtPct = (v, d = 1, sgn = false) => (v == null || !Number.isFinite(Number(v))) ? '—' : `${sgn && v > 0 ? '+' : ''}${(Number(v) * 100).toFixed(d)}%`;
+  const fmtPx = (v, d = 0) => (v == null || !Number.isFinite(Number(v))) ? '—' : `${cur}${Number(v).toLocaleString(cur === '₹' ? 'en-IN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+  const fmtBig = (v) => {
+    if (v == null || !Number.isFinite(Number(v))) return '—';
+    const a = Math.abs(v), s = v < 0 ? '-' : '+';
+    if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`;
+    if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(1)}M`;
+    return `${s}$${Math.round(a).toLocaleString('en-US')}`;
+  };
+  const cell = (label, val, sub = '', cls = 'txt-primary') => `
+    <div class="stat-cell">
+      <span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span>
+      <div class="flex items-baseline justify-between gap-1.5 flex-wrap">
+        <strong class="text-sm font-mono font-bold tabular-nums ${cls}">${val}</strong>
+        ${sub ? `<span class="text-[10.5px] font-mono txt-muted tabular-nums">${sub}</span>` : ''}
+      </div>
+    </div>`;
+
+  if (opt && opt.chainAvailable) {
+    const expSub = opt.dte != null ? `${Math.round(opt.dte)}d` : '';
+    const gexTxt = Number.isFinite(opt.netGex) ? `Net GEX ${fmtBig(opt.netGex)}` : '';
+    const skewCls = opt.skew25Delta > 0.02 ? 'text-rose-600 dark:text-rose-400' : (opt.skew25Delta < -0.02 ? 'text-emerald-600 dark:text-emerald-400' : 'txt-primary');
+    const vrpSub = Number.isFinite(opt.vrp) ? `VRP ${opt.vrp >= 0 ? '+' : ''}${Math.round(opt.vrp * 10000)} var-bps` : '';
+    el.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <span class="uppercase tracking-wider txt-muted font-bold">Options Snapshot <span class="font-normal opacity-75">· ${esc(opt.source)}</span></span>
+        <span class="txt-muted" title="Variance Risk Premium = IV² − RV² in variance bps (100 var-bps = 0.01 variance)">${esc([opt.primaryExpiry ? `Exp ${opt.primaryExpiry}` : '', vrpSub, gexTxt].filter(Boolean).join(' · '))}</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums">
+        ${cell('ATM IV', fmtPct(opt.atmIv, 1), expSub)}
+        ${cell('Straddle Move', opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—', '', 'text-amber-700 dark:text-amber-300')}
+        ${cell('25Δ Skew', fmtPct(opt.skew25Delta, 1, true), '', skewCls)}
+        ${cell('P/C OI Ratio', opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—')}
+        ${cell('Max Pain', fmtPx(opt.maxPain, 0))}
+        ${cell('Call / Put Wall', `${fmtPx(opt.callWall, 0)} / ${fmtPx(opt.putWall, 0)}`)}
+      </div>`;
+    return;
+  }
+
+  const ivAnn = opt?.atmIv ?? q?.vol?.sigmaAnn ?? null;
+  const ivRank = q?.volDiagnostics?.ivRank252 ?? null;
+  const vrp = opt?.vrp ?? q?.volDiagnostics?.vrp ?? null;
+  const b1 = q?.bands?.d1;
+  const srcNote = opt?.source || (q?.vol?.source === 'factor_decomposed' ? 'Factor-Decomposed Vol' : 'Realized Vol');
+  const reasonNote = marketKey === 'india' ? 'Live NSE chain unavailable from host IP — showing IV/factor vol' : (marketKey === 'commodities' ? 'IV index only (no free strike chain)' : 'Strike chain unavailable');
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+      <span class="uppercase tracking-wider txt-muted font-bold">Options &amp; Implied Vol <span class="font-normal opacity-75">· ${esc(srcNote)}</span></span>
+      <span class="txt-muted">${esc(reasonNote)}</span>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
+      ${cell('Est. Ann Vol / IV', fmtPct(ivAnn, 1))}
+      ${cell('IV Rank (252D)', fmtPct(ivRank, 0))}
+      ${cell('VRP (IV² − RV²)', vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—')}
+      ${cell('1D 68% Band', b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—', '', 'text-amber-700 dark:text-amber-300')}
+    </div>`;
 }
 
 function renderCueStrip(marketKey) {
@@ -128,27 +198,17 @@ function renderCueStrip(marketKey) {
   const fmtChg = (pct) => {
     if (pct == null || !Number.isFinite(Number(pct))) return '';
     const n = Number(pct);
-    const cls = n > 0
-      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
-      : n < 0
-        ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
-        : 'txt-muted bg-slate-500/10 border-slate-500/25';
-    const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
-    return `<span class="inline-flex items-center justify-center min-w-[4.9rem] px-1.5 py-0.5 rounded text-[11px] font-mono font-bold tabular-nums border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+    const cls = n > 0 ? 'text-emerald-600 dark:text-emerald-400' : n < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted';
+    return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
   };
   const fmtBps = (bps) => {
     if (bps == null || !Number.isFinite(Number(bps))) return '';
     const n = Number(bps);
-    const cls = n > 0
-      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
-      : n < 0
-        ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
-        : 'txt-muted bg-slate-500/10 border-slate-500/25';
-    const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
-    return `<span class="inline-flex items-center justify-center min-w-[4.9rem] px-1.5 py-0.5 rounded text-[11px] font-mono font-bold tabular-nums border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
+    const cls = n > 0 ? 'text-emerald-600 dark:text-emerald-400' : n < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted';
+    return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
   };
-  const bpsTile = (label, val, deltaBps = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 flex-wrap"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtBps(deltaBps)}${val ? `<span class="text-xs font-bold ${valCls} w-[4.25rem] text-right tabular-nums">${val}</span>` : ''}</span></div>`;
-  const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 flex-wrap"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls} w-[4.25rem] text-right tabular-nums">${val}</span>` : ''}</span></div>`;
+  const bpsTile = (label, val, deltaBps = null) => `<div class="stat-cell"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span><div class="flex items-baseline justify-between gap-1.5 flex-wrap"><strong class="text-sm font-mono font-bold tabular-nums txt-primary">${val || fmtBps(deltaBps)}</strong>${val ? fmtBps(deltaBps) : ''}</div></div>`;
+  const tile = (label, val, chgPct = null) => `<div class="stat-cell"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span><div class="flex items-baseline justify-between gap-1.5 flex-wrap"><strong class="text-sm font-mono font-bold tabular-nums txt-primary">${val || fmtChg(chgPct)}</strong>${val ? fmtChg(chgPct) : ''}</div></div>`;
   if (marketKey === 'us') {
     const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
     const tnxBps = cues?.tnxChangeBps ?? null;
@@ -192,12 +252,12 @@ function renderCueStrip(marketKey) {
     if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
     if (tnx != null) parts.push(bpsTile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (gold != null) parts.push(tile('Gold', `$${Number(gold).toFixed(0)}`, goldChg));
+    if (gold != null) parts.push(tile('Gold', `$${Number(gold).toLocaleString('en-US', { maximumFractionDigits: 0 })}`, goldChg));
     if (fiiNet != null || diiNet != null) {
       const flowCls = (n) => Number(n) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400';
       const fiiTxt = fiiNet != null ? `<span class="font-bold tabular-nums ${flowCls(fiiNet)}">FII ${fmtCr(fiiNet)}</span>` : '';
       const diiTxt = diiNet != null ? `<span class="font-bold tabular-nums ${flowCls(diiNet)}">DII ${fmtCr(diiNet)}</span>` : '';
-      parts.push(`<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-2 sm:col-span-3" title="NSE Provisional Cash Market Institutional Flows${fiiDate}"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">FII / DII Cash${fiiDate}</span><span class="flex items-center gap-3 shrink-0 text-xs font-mono">${fiiTxt}${diiTxt}</span></div>`);
+      parts.push(`<div class="inner-panel rounded-xl px-3.5 py-2.5 min-w-0 overflow-hidden flex items-center justify-between gap-3 col-span-2 sm:col-span-3 lg:col-span-6" title="NSE Provisional Cash Market Institutional Flows${fiiDate}"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">FII / DII Cash${fiiDate}</span><span class="flex items-center gap-4 shrink-0 text-xs sm:text-sm font-mono">${fiiTxt}${diiTxt}</span></div>`);
     }
     el.innerHTML = parts.join('');
   } else if (marketKey === 'crypto') {
@@ -239,6 +299,11 @@ function renderCueStrip(marketKey) {
     if (eur != null) parts.push(tile('EUR/USD', Number(eur).toFixed(4), eurChg));
     if (hyg != null) parts.push(tile('HYG', `$${Number(hyg).toFixed(2)}`, hygChg));
     if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(0)}`, spyChg));
+    el.className = parts.length <= 3
+      ? 'grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums'
+      : parts.length === 4
+        ? 'grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums'
+        : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums';
     el.innerHTML = parts.join('');
   }
 }
@@ -273,7 +338,8 @@ function renderExpectedPct(prefix, currentPrice, bearVal, baseVal, bullVal) {
     const t = parseNumericLevel(target);
     if (!el || t === null) return;
     const pct = ((t - cur) / cur) * 100;
-    el.textContent = `Exp ${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+    const disp = Math.abs(pct) < 0.005 ? 0 : pct;
+    el.textContent = `Exp ${disp > 0 ? '+' : ''}${disp.toFixed(2)}%`;
   };
   set(`${prefix}-bear-pct`, bearVal);
   set(`${prefix}-base-pct`, baseVal);
@@ -346,6 +412,7 @@ function renderIndiaCard(key) {
 
   document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('india');
+  renderOptionsStrip('india', key);
 
   const indiaFg = window.__indiaFgScore;
   const indiaFgLbl = document.getElementById('india-fg-label');
@@ -411,6 +478,7 @@ function renderUSCard(key) {
 
   document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('us');
+  renderOptionsStrip('us', key);
 
   const usFg = window.__usFgScore;
   const usFgLbl = document.getElementById('us-fg-label');
@@ -464,6 +532,7 @@ function renderCryptoCard(key) {
 
   document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('crypto');
+  renderOptionsStrip('crypto', key);
 
   const cryptoFg = window.__cryptoFgScore;
   const cryptoFgLbl = document.getElementById('crypto-fg-label');
@@ -523,6 +592,7 @@ function renderCommoditiesCard(key) {
 
   document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('comm');
+  renderOptionsStrip('commodities', key);
 
   if (Number.isFinite(d.fgScore)) renderFearGreedDial('comm-fg-dial', d.fgScore);
   renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);

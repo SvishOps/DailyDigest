@@ -1,39 +1,39 @@
 :root {
   --bg-page: #070b14;
   --bg-header: rgba(7, 11, 20, 0.96);
-  --bg-card: #131c2e;
-  --bg-inner: #0d1525;
-  --bg-pill: #09101d;
+  --bg-card: #101827;
+  --bg-inner: #0b1220;
+  --bg-pill: #080e1a;
   --bg-dropdown: #131c2e;
-  --border-subtle: #2b3950;
-  --border-hover: #475569;
-  --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-muted: #cbd5e1;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(148, 163, 184, 0.34);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --seg-active-bg: #1e293b;
   --seg-active-text: #ffffff;
   --nav-active-bg: #10b981;
   --nav-active-text: #04130d;
-  --card-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
 html.light-beige {
-  --bg-page: #f4efe6;
-  --bg-header: rgba(244, 239, 230, 0.96);
-  --bg-card: #fcf9f2;
-  --bg-inner: #f0e9db;
-  --bg-pill: #e7decb;
-  --bg-dropdown: #fcf9f2;
-  --border-subtle: #d6cbb8;
-  --border-hover: #b8aa95;
+  --bg-page: #f5f0e8;
+  --bg-header: rgba(245, 240, 232, 0.96);
+  --bg-card: #fdfaf4;
+  --bg-inner: #f2ece1;
+  --bg-pill: #e9e0d0;
+  --bg-dropdown: #fdfaf4;
+  --border-subtle: rgba(68, 56, 38, 0.14);
+  --border-hover: rgba(68, 56, 38, 0.28);
   --text-primary: #1c1917;
-  --text-secondary: #3d3832;
-  --text-muted: #696055;
+  --text-secondary: #44403c;
+  --text-muted: #78716c;
   --seg-active-bg: #1c1917;
-  --seg-active-text: #fcf9f2;
+  --seg-active-text: #fdfaf4;
   --nav-active-bg: #1c1917;
-  --nav-active-text: #fcf9f2;
-  --card-shadow: 0 18px 38px -18px rgba(68, 56, 38, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --nav-active-text: #fdfaf4;
+  --card-shadow: 0 16px 34px -20px rgba(68, 56, 38, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 body {
@@ -135,6 +135,17 @@ html.light-beige body {
 .inner-panel {
   background-color: var(--bg-inner);
   border: 1px solid var(--border-subtle);
+}
+.stat-cell {
+  background-color: var(--bg-inner);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-width: 0;
 }
 .pill-track {
   background-color: var(--bg-pill);

@@ -100,7 +100,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
   if (activeTab !== marketKey) return;
   const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
   const spec = getTradingViewTimeframe(tf, !mStatus.open);
-  if (ohlcEl) ohlcEl.textContent = `${tvSym} • ${spec.label}`;
+  if (ohlcEl) ohlcEl.textContent = spec.label;
 
   const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
   if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {

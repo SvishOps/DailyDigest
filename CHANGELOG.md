@@ -2,6 +2,17 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.1-math] - 2026-12-29 (branch: `feat/v2-math-only`)
+
+### Changed
+- **Unified layout grid & calmer visual hierarchy**: Locked header, nav, `<main>`, market cards, drivers, charts, Astro, and World News to `max-w-7xl mx-auto px-4 sm:px-6` with uniform `p-5 sm:p-6`, `space-y-5`, and `gap-4`. Softened borders/surfaces in both Dark and Light Beige modes and replaced boxed indicator strips with clean 2-line `.stat-cell` tiles (Commodities adapts dynamically to a full-width 3-column cue row; India `FII / DII Cash` spans edge-to-edge below the 6 macro tiles).
+- **Inline Options Snapshot (no dropdown, no extra tab)**: Added visible inline Options strips across all 4 market tabs (`#us-options-strip`, `#crypto-options-strip`, `#india-options-strip`, `#commodities-options-strip`). Live chains (CBOE U.S., Deribit BTC/ETH) display a 6-cell row (`ATM IV`, `Straddle Move`, `25Δ Skew`, `P/C OI Ratio`, `Max Pain`, `Call / Put Wall`) plus `Exp`, `VRP (var-bps)`, and `Net GEX`. IV-only/fallback markets (India, Commodities) display a 4-cell row (`Est. Ann Vol / IV`, `IV Rank (252D)`, `VRP (IV² − RV²)`, `1D 68% Band`).
+- **Sentiment dial & chip contrast**: Replaced the straight gauge needle (which crossed the score digits) with an arc marker dot, raised active ticker chip contrast across both themes, and kept lowercase `±1σ` rendering inside uppercase headers.
+
+### Fixed
+- Conviction-margin + `NO EDGE (BASE)` rule and restored 5Y purged walk-forward `data/backtest-results.json` base rate (see commit `2c05e14`).
+- Eliminated `-0.00%` display in `renderExpectedPct`, standardized `var-bps` labeling with tooltip, added comma formatting to India's `Gold` macro tile, removed duplicate `AMEX:SPY` chart label, and scrubbed static placeholder values in `index.html`.
+
 ## [2.0.0] - 2026-12-29 (branch: `feat/v2-quant-engine`)
 
 ### Added
