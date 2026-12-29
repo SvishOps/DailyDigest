@@ -23,21 +23,24 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run metrics & probability calibration tests
-        run: node --test tests/metrics.test.mjs
+      - name: Run v2.0.0 quant & options test suite
+        run: node --test tests/metrics.test.mjs tests/options.test.mjs
 
-      - name: Fetch markets, crypto, FX, RSS news, and Panchang
+      - name: Fetch 5Y markets, FRED rates, Deribit, FX, RSS news, and Meeus Panchang
         run: node scripts/fetch-data.mjs
 
-      - name: Commit and push updated data/digest.json and data/live-brief.json
+      - name: Fetch U.S. (CBOE), Crypto (Deribit), India (NSE best-effort) & Commodity options
+        run: node scripts/fetch-options.mjs
+
+      - name: Commit and push updated data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet data/digest.json data/live-brief.json; then
+          if git diff --quiet data/digest.json data/live-brief.json data/options.json data/forecast-log.json; then
             echo "No changes in data files"
           else
-            git add data/digest.json data/live-brief.json
-            git commit -m "chore(data): refresh daily digest"
+            git add data/digest.json data/live-brief.json data/options.json data/forecast-log.json
+            git commit -m "chore(data): refresh daily digest & options (v2)"
             git pull --rebase
             git push
           fi

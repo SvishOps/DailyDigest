@@ -1,0 +1,194 @@
+{
+  "version": "2.0.0",
+  "entries": [
+    {
+      "asOfDate": "2026-12-29",
+      "market": "us",
+      "key": "SPY",
+      "horizonBars": 1,
+      "spotAtForecast": 735.92,
+      "volSource": "direct_iv",
+      "low68": 729.45,
+      "high68": 742.37,
+      "low95": 721.49,
+      "high95": 750.57,
+      "var95Pct": 0.0156,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "us",
+      "key": "QQQ",
+      "horizonBars": 1,
+      "spotAtForecast": 675.96,
+      "volSource": "direct_iv",
+      "low68": 667.76,
+      "high68": 684.13,
+      "low95": 657.93,
+      "high95": 694.36,
+      "var95Pct": 0.02133,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "us",
+      "key": "NVDA",
+      "horizonBars": 1,
+      "spotAtForecast": 140.15,
+      "volSource": "factor_decomposed",
+      "low68": 135.92,
+      "high68": 144.34,
+      "low95": 130.74,
+      "high95": 150.06,
+      "var95Pct": 0.05336,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "india",
+      "key": "NIFTYBEES",
+      "horizonBars": 1,
+      "spotAtForecast": 287.34,
+      "volSource": "direct_iv",
+      "low68": 285.21,
+      "high68": 289.47,
+      "low95": 282.55,
+      "high95": 292.24,
+      "var95Pct": 0.01326,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "india",
+      "key": "RELIANCE",
+      "horizonBars": 1,
+      "spotAtForecast": 1221,
+      "volSource": "factor_decomposed",
+      "low68": 1206.86,
+      "high68": 1235.09,
+      "low95": 1188.64,
+      "high95": 1254.01,
+      "var95Pct": 0.02085,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "commodities",
+      "key": "GOLD",
+      "horizonBars": 1,
+      "spotAtForecast": 3563,
+      "volSource": "direct_iv",
+      "low68": 3511.12,
+      "high68": 3614.61,
+      "low95": 3444.68,
+      "high95": 3684.33,
+      "var95Pct": 0.02616,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "commodities",
+      "key": "BRENT",
+      "horizonBars": 1,
+      "spotAtForecast": 87.5,
+      "volSource": "direct_iv",
+      "low68": 85.66,
+      "high68": 89.33,
+      "low95": 83.41,
+      "high95": 91.74,
+      "var95Pct": 0.0372,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "crypto",
+      "key": "BTC",
+      "horizonBars": 1,
+      "spotAtForecast": 48008,
+      "volSource": "direct_iv",
+      "low68": 46688.23,
+      "high68": 49315.87,
+      "low95": 45056.79,
+      "high95": 51101.53,
+      "var95Pct": 0.04876,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2026-12-29",
+      "market": "crypto",
+      "key": "ETH",
+      "horizonBars": 1,
+      "spotAtForecast": 1532.56,
+      "volSource": "direct_iv",
+      "low68": 1485.58,
+      "high68": 1579.03,
+      "low95": 1427.16,
+      "high95": 1643.67,
+      "var95Pct": 0.05445,
+      "dirProbs": {
+        "bullish": 34,
+        "flat": 33,
+        "bearish": 33
+      },
+      "skillActive": false,
+      "graded": false
+    }
+  ],
+  "scorecard": {
+    "totalLogged": 9,
+    "totalGraded": 0,
+    "hit68Pct": null,
+    "hit95Pct": null,
+    "nominal68Pct": 68.3,
+    "nominal95Pct": 95,
+    "updatedAt": "2026-12-29T18:12:03.829Z"
+  }
+}

@@ -238,9 +238,9 @@ document.addEventListener('DOMContentLoaded', () => {
       indexReadout: 'Exchange: <strong class="txt-primary">NSE India</strong>',
       subprice: 'On-Demand Lookup • Fetching Quote / Live Chart Below',
       dayRange: 'See Chart', w52Range: 'See Chart',
-      vixBadge: 'INDIA VIX 16.66', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
+      vixBadge: '—', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
       bear: '—', base: '—', bull: '—',
-      catalysts: ['Custom NSE symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart.', 'Ask to pin this ticker if you want full GitHub Actions analytics.']
+      catalysts: ['Custom NSE symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart.']
     };
     fetchCustomEquityQuote('india', sym, INDIA_ASSETS, renderIndiaCard);
   });
@@ -252,9 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
       indexReadout: 'Exchange: <strong class="txt-primary">NYSE / Nasdaq</strong>',
       subprice: 'On-Demand Lookup • Live TradingView Chart Below',
       range: 'See Chart',
-      vixBadge: 'CBOE VIX', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
+      vixBadge: '—', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: 'See Chart',
       bear: '—', base: '—', bull: '—',
-      catalysts: ['Custom U.S. symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart below.', 'Ask to pin this ticker if you want full GitHub Actions analytics.']
+      catalysts: ['Custom U.S. symbol loaded on demand.', 'Live price & candles stream inside the TradingView chart below.']
     };
     fetchCustomEquityQuote('us', sym, US_ASSETS, renderUSCard);
   });
@@ -263,25 +263,25 @@ document.addEventListener('DOMContentLoaded', () => {
     CRYPTO_ASSETS[sym] = {
       id: cgId || sym.toLowerCase(), symbol: `${sym} / USD`, name: labelName || `${sym} (Crypto)`,
       iconSvg: `<span class="font-mono font-bold text-amber-400 text-xs">${sym.slice(0, 4)}</span>`,
-      usdPrice: 10.00, changePct: 1.50, novPerf: 'Custom Spot Pair',
-      band: '$9.65 – $10.35', dominance: 'Global Spot',
-      dvol: 'IV 70.0', vol1d: '±3.65%', vol1dSub: '±$0.37', vol7d: '±9.50%', vol7dSub: '24/7 Spot',
-      bear: 9.20, base: 10.05, bull: 11.10, decimals: 2,
-      catalysts: ['Custom crypto pair loaded on demand.', 'Supports live CoinGecko USD pricing when matched to CoinGecko ID.', 'Use timeframe controls to inspect trend structure.']
+      usdPrice: null, changePct: 0, novPerf: 'On-Demand Crypto Lookup',
+      band: '—', dominance: 'Global Spot',
+      dvol: '—', vol1d: '—', vol1dSub: 'On-Demand', vol7d: '—', vol7dSub: 'On-Demand',
+      bear: null, base: null, bull: null, decimals: 2,
+      catalysts: ['Custom crypto pair loaded on demand.', 'Awaiting live spot pricing.']
     };
   });
 
   setupSearchDropdown('comm', COMMODITIES_ASSETS, renderCommoditiesCard, (sym, labelName) => {
     COMMODITIES_ASSETS[sym] = {
       symbol: `FUT:${sym}`, icon: '📦', name: labelName || `${sym} (Commodity)`,
-      price: 100.00, changeStr: '+$0.85 (+0.86%)', isPositive: true, regimeType: 'NEUTRAL',
+      price: null, changeStr: '—', isPositive: true, regimeType: 'FLAT',
       unitReadout: 'Unit: <strong class="txt-primary">USD Benchmark</strong>',
-      subprice: 'Custom Commodity Futures',
-      dayRange: '$98.50 – $101.20', w52Range: '$82.00 – $116.00',
-      fgScore: 55, fgLabel: 'Neutral (55/100)',
-      ivBadge: 'IV 22.0', vol1d: '±1.38%', vol1dSub: '±$1.38', vol1w: '±3.10%', vol1wSub: 'Futures', volBand: '$98.60 – $101.40',
-      bear: '$96.50', base: '$100.00', bull: '$104.50', decimals: 2,
-      catalysts: ['Custom commodity symbol loaded on demand.', 'Wire Yahoo Finance futures tickers in GitHub Actions for daily updates.', 'Inspect candles using the timeframe selector above.']
+      subprice: 'On-Demand Commodity Lookup',
+      dayRange: '—', w52Range: '—',
+      fgScore: null, fgLabel: 'Unavailable',
+      ivBadge: '—', vol1d: '—', vol1dSub: 'On-Demand', vol1w: '—', vol1wSub: 'On-Demand', volBand: '—',
+      bear: '—', base: '—', bull: '—', decimals: 2,
+      catalysts: ['Custom commodity symbol loaded on demand.', 'Awaiting live futures feed.']
     };
   });
 
