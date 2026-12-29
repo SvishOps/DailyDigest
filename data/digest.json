@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:02:07.632Z",
+  "generatedAt": "2026-12-29T12:17:08.066Z",
   "india": {
     "NIFTYBEES": {
       "symbol": "NIFTYBEES.NS",
@@ -439,32 +439,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 41,
+        "bullish": 42,
         "flat": 23,
-        "bearish": 36
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 41,
+          "bullish": 42,
           "flat": 23,
-          "bearish": 36
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 41,
+        "bullishProb": 42,
         "flatProb": 23,
-        "bearishProb": 36,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 23% | Bearish: 36%",
-        "driverLine": "Move -0.55% (-0.7σ), lower-range, 1W pos 7%, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 42,
+        "secondaryText": "Flat: 23% | Bearish: 35%",
+        "driverLine": "Move -0.55% (-0.7σ), lower-range, 1W pos 7%, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "",
         "weekSignal": -0.87,
-        "dirScore": 0.017
+        "dirScore": 0.035
       },
       "support": [
         286.95,
@@ -487,18 +487,18 @@
         "bandHigh": 289.71,
         "band2Low": 282.6,
         "band2High": 292.08,
-        "bear": 284.97,
-        "base": 287.36,
-        "bull": 289.74,
+        "bear": 284.99,
+        "base": 287.38,
+        "bull": 289.76,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹2.37",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹5.30",
         "volBandStr": "₹284.97 – ₹289.71",
         "volBand2Str": "₹282.60 – ₹292.08",
-        "bearStr": "₹284.97",
-        "baseStr": "₹287.36",
-        "bullStr": "₹289.74",
+        "bearStr": "₹284.99",
+        "baseStr": "₹287.38",
+        "bullStr": "₹289.76",
         "driftPct": 0.01
       },
       "drivers": [
@@ -987,14 +987,14 @@
         "primaryLabel": "Bullish",
         "primaryProb": 42,
         "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move -0.44% (-0.5σ), lower-range, 1W pos 7%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move -0.44% (-0.5σ), lower-range, 1W pos 7%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.86,
-        "dirScore": 0.031
+        "dirScore": 0.048
       },
       "support": [
         942.63,
@@ -1017,19 +1017,19 @@
         "bandHigh": 951.7,
         "band2Low": 928.33,
         "band2High": 959.49,
-        "bear": 936.18,
-        "base": 944.02,
-        "bull": 951.85,
+        "bear": 936.24,
+        "base": 944.08,
+        "bull": 951.92,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹7.79",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹17.42",
         "volBandStr": "₹936.12 – ₹951.70",
         "volBand2Str": "₹928.33 – ₹959.49",
-        "bearStr": "₹936.18",
-        "baseStr": "₹944.02",
-        "bullStr": "₹951.85",
-        "driftPct": 0.01
+        "bearStr": "₹936.24",
+        "baseStr": "₹944.08",
+        "bullStr": "₹951.92",
+        "driftPct": 0.02
       },
       "drivers": [
         {
@@ -1510,14 +1510,14 @@
         "primaryLabel": "Bearish",
         "primaryProb": 39,
         "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move -0.96% (-1.2σ), lower-range, 1W pos 46%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move -0.96% (-1.2σ), lower-range, 1W pos 46%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.08,
-        "dirScore": -0.106
+        "dirScore": -0.089
       },
       "support": [
         648.26,
@@ -1540,19 +1540,19 @@
         "bandHigh": 654.6,
         "band2Low": 638.52,
         "band2High": 659.96,
-        "bear": 643.6,
-        "base": 648.98,
-        "bull": 654.37,
+        "bear": 643.64,
+        "base": 649.02,
+        "bull": 654.41,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹5.36",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹11.98",
         "volBandStr": "₹643.88 – ₹654.60",
         "volBand2Str": "₹638.52 – ₹659.96",
-        "bearStr": "₹643.60",
-        "baseStr": "₹648.98",
-        "bullStr": "₹654.37",
-        "driftPct": -0.04
+        "bearStr": "₹643.64",
+        "baseStr": "₹649.02",
+        "bullStr": "₹654.41",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -2015,32 +2015,32 @@
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 37,
+        "bullish": 38,
         "flat": 23,
-        "bearish": 40
+        "bearish": 39
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 37,
+          "bullish": 38,
           "flat": 23,
-          "bearish": 40
+          "bearish": 39
         },
         "regimeType": "BEARISH",
-        "bullishProb": 37,
+        "bullishProb": 38,
         "flatProb": 23,
-        "bearishProb": 40,
+        "bearishProb": 39,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bullish: 37%",
-        "driverLine": "Move +0.40% (0.5σ), mid-range, 1W pos 68%, 3-Day Uptrend, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bullish: 38%",
+        "driverLine": "Move +0.40% (0.5σ), mid-range, 1W pos 68%, 3-Day Uptrend, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.35,
-        "dirScore": -0.117
+        "dirScore": -0.1
       },
       "support": [
         102.4,
@@ -2063,7 +2063,7 @@
         "bandHigh": 103.37,
         "band2Low": 100.83,
         "band2High": 104.21,
-        "bear": 101.62,
+        "bear": 101.63,
         "base": 102.48,
         "bull": 103.33,
         "vol1dStr": "±0.83%",
@@ -2072,7 +2072,7 @@
         "vol1wSub": "±₹1.89",
         "volBandStr": "₹101.67 – ₹103.37",
         "volBand2Str": "₹100.83 – ₹104.21",
-        "bearStr": "₹101.62",
+        "bearStr": "₹101.63",
         "baseStr": "₹102.48",
         "bullStr": "₹103.33",
         "driftPct": -0.04
@@ -2545,32 +2545,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 40,
+        "bullish": 41,
         "flat": 23,
-        "bearish": 37
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
+          "bullish": 41,
           "flat": 23,
-          "bearish": 37
+          "bearish": 36
         },
         "regimeType": "BULLISH",
-        "bullishProb": 40,
+        "bullishProb": 41,
         "flatProb": 23,
-        "bearishProb": 37,
+        "bearishProb": 36,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bearish: 37%",
-        "driverLine": "Move -0.76% (-0.9σ), mid-range, 1W pos 33%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 41,
+        "secondaryText": "Flat: 23% | Bearish: 36%",
+        "driverLine": "Move -0.76% (-0.9σ), mid-range, 1W pos 33%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.34,
-        "dirScore": -0.014
+        "dirScore": 0.002
       },
       "support": [
         1219.2,
@@ -2593,19 +2593,19 @@
         "bandHigh": 1231.08,
         "band2Low": 1200.85,
         "band2High": 1241.15,
-        "bear": 1210.8,
-        "base": 1220.94,
-        "bull": 1231.07,
+        "bear": 1210.87,
+        "base": 1221.01,
+        "bull": 1231.14,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹10.08",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹22.53",
         "volBandStr": "₹1,210.92 – ₹1,231.08",
         "volBand2Str": "₹1,200.85 – ₹1,241.15",
-        "bearStr": "₹1,210.80",
-        "baseStr": "₹1,220.94",
-        "bullStr": "₹1,231.07",
-        "driftPct": -0.01
+        "bearStr": "₹1,210.87",
+        "baseStr": "₹1,221.01",
+        "bullStr": "₹1,231.14",
+        "driftPct": 0
       },
       "drivers": [
         {
@@ -3075,32 +3075,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 41,
+        "bullish": 42,
         "flat": 23,
-        "bearish": 36
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 41,
+          "bullish": 42,
           "flat": 23,
-          "bearish": 36
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 41,
+        "bullishProb": 42,
         "flatProb": 23,
-        "bearishProb": 36,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 23% | Bearish: 36%",
-        "driverLine": "Move -0.79% (-1.0σ), lower-range, 1W pos 20%, 3-Day Downtrend, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 42,
+        "secondaryText": "Flat: 23% | Bearish: 35%",
+        "driverLine": "Move -0.79% (-1.0σ), lower-range, 1W pos 20%, 3-Day Downtrend, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -0.6,
-        "dirScore": 0.013
+        "dirScore": 0.029
       },
       "support": [
         848,
@@ -3123,19 +3123,19 @@
         "bandHigh": 857.77,
         "band2Low": 836.71,
         "band2High": 864.79,
-        "bear": 843.73,
-        "base": 850.79,
-        "bull": 857.85,
+        "bear": 843.78,
+        "base": 850.84,
+        "bull": 857.9,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹7.02",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹15.70",
         "volBandStr": "₹843.73 – ₹857.77",
         "volBand2Str": "₹836.71 – ₹864.79",
-        "bearStr": "₹843.73",
-        "baseStr": "₹850.79",
-        "bullStr": "₹857.85",
-        "driftPct": 0
+        "bearStr": "₹843.78",
+        "baseStr": "₹850.84",
+        "bullStr": "₹857.90",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -3605,32 +3605,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 41,
+        "bullish": 42,
         "flat": 23,
-        "bearish": 36
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 41,
+          "bullish": 42,
           "flat": 23,
-          "bearish": 36
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 41,
+        "bullishProb": 42,
         "flatProb": 23,
-        "bearishProb": 36,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 23% | Bearish: 36%",
-        "driverLine": "Move -0.87% (-1.0σ), mid-range, 1W pos 24%, Doji, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 42,
+        "secondaryText": "Flat: 23% | Bearish: 35%",
+        "driverLine": "Move -0.87% (-1.0σ), mid-range, 1W pos 24%, Doji, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Doji",
         "weekSignal": -0.52,
-        "dirScore": 0.004
+        "dirScore": 0.021
       },
       "support": [
         2456.9,
@@ -3653,19 +3653,19 @@
         "bandHigh": 2491.09,
         "band2Low": 2429.92,
         "band2High": 2511.48,
-        "bear": 2450.23,
-        "base": 2470.74,
-        "bull": 2491.24,
+        "bear": 2450.39,
+        "base": 2470.89,
+        "bull": 2491.4,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹20.39",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹45.59",
         "volBandStr": "₹2,450.31 – ₹2,491.09",
         "volBand2Str": "₹2,429.92 – ₹2,511.48",
-        "bearStr": "₹2,450.23",
-        "baseStr": "₹2,470.74",
-        "bullStr": "₹2,491.24",
-        "driftPct": 0
+        "bearStr": "₹2,450.39",
+        "baseStr": "₹2,470.89",
+        "bullStr": "₹2,491.40",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -4135,32 +4135,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 42,
+        "bullish": 43,
         "flat": 23,
-        "bearish": 35
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 42,
+          "bullish": 43,
           "flat": 23,
-          "bearish": 35
+          "bearish": 34
         },
         "regimeType": "BULLISH",
-        "bullishProb": 42,
+        "bullishProb": 43,
         "flatProb": 23,
-        "bearishProb": 35,
+        "bearishProb": 34,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 42,
-        "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move -0.44% (-0.5σ), upper-range, 1W pos 21%, Hammer, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 43,
+        "secondaryText": "Flat: 23% | Bearish: 34%",
+        "driverLine": "Move -0.44% (-0.5σ), upper-range, 1W pos 21%, Hammer, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Hammer",
         "weekSignal": -0.59,
-        "dirScore": 0.053
+        "dirScore": 0.069
       },
       "support": [
         1086.03,
@@ -4183,19 +4183,19 @@
         "bandHigh": 1097.48,
         "band2Low": 1070.53,
         "band2High": 1106.47,
-        "bear": 1079.68,
-        "base": 1088.72,
-        "bull": 1097.75,
+        "bear": 1079.74,
+        "base": 1088.78,
+        "bull": 1097.82,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹8.98",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹20.09",
         "volBandStr": "₹1,079.52 – ₹1,097.48",
         "volBand2Str": "₹1,070.53 – ₹1,106.47",
-        "bearStr": "₹1,079.68",
-        "baseStr": "₹1,088.72",
-        "bullStr": "₹1,097.75",
-        "driftPct": 0.02
+        "bearStr": "₹1,079.74",
+        "baseStr": "₹1,088.78",
+        "bullStr": "₹1,097.82",
+        "driftPct": 0.03
       },
       "drivers": [
         {
@@ -4665,32 +4665,32 @@
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 37,
+        "bullish": 38,
         "flat": 23,
-        "bearish": 40
+        "bearish": 39
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 37,
+          "bullish": 38,
           "flat": 23,
-          "bearish": 40
+          "bearish": 39
         },
         "regimeType": "BEARISH",
-        "bullishProb": 37,
+        "bullishProb": 38,
         "flatProb": 23,
-        "bearishProb": 40,
+        "bearishProb": 39,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bullish: 37%",
-        "driverLine": "Move -0.24% (-0.3σ), lower-range, 1W pos 67%, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bullish: 38%",
+        "driverLine": "Move -0.24% (-0.3σ), lower-range, 1W pos 67%, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "",
         "weekSignal": 0.33,
-        "dirScore": -0.11
+        "dirScore": -0.093
       },
       "support": [
         1639.8,
@@ -4713,19 +4713,19 @@
         "bandHigh": 1655.65,
         "band2Low": 1615,
         "band2High": 1669.2,
-        "bear": 1627.8,
-        "base": 1641.43,
-        "bull": 1655.05,
+        "bear": 1627.9,
+        "base": 1641.53,
+        "bull": 1655.15,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹13.55",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹30.30",
         "volBandStr": "₹1,628.55 – ₹1,655.65",
         "volBand2Str": "₹1,615.00 – ₹1,669.20",
-        "bearStr": "₹1,627.80",
-        "baseStr": "₹1,641.43",
-        "bullStr": "₹1,655.05",
-        "driftPct": -0.04
+        "bearStr": "₹1,627.90",
+        "baseStr": "₹1,641.53",
+        "bullStr": "₹1,655.15",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -5213,14 +5213,14 @@
         "primaryLabel": "Bearish",
         "primaryProb": 41,
         "secondaryText": "Flat: 22% | Bullish: 37%",
-        "driverLine": "Move -1.52% (-1.8σ), lower-range, 1W pos 57%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move -1.52% (-1.8σ), lower-range, 1W pos 57%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": 0.15,
-        "dirScore": -0.14
+        "dirScore": -0.123
       },
       "support": [
         1083,
@@ -5243,18 +5243,18 @@
         "bandHigh": 1094.05,
         "band2Low": 1067.19,
         "band2High": 1103.01,
-        "bear": 1075.53,
-        "base": 1084.53,
-        "bull": 1093.53,
+        "bear": 1075.6,
+        "base": 1084.6,
+        "bull": 1093.6,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹8.95",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹20.02",
         "volBandStr": "₹1,076.15 – ₹1,094.05",
         "volBand2Str": "₹1,067.19 – ₹1,103.01",
-        "bearStr": "₹1,075.53",
-        "baseStr": "₹1,084.53",
-        "bullStr": "₹1,093.53",
+        "bearStr": "₹1,075.60",
+        "baseStr": "₹1,084.60",
+        "bullStr": "₹1,093.60",
         "driftPct": -0.05
       },
       "drivers": [
@@ -5725,32 +5725,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 23,
-        "bearish": 34
+        "bullish": 45,
+        "flat": 22,
+        "bearish": 33
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 23,
-          "bearish": 34
+          "bullish": 45,
+          "flat": 22,
+          "bearish": 33
         },
         "regimeType": "BULLISH",
-        "bullishProb": 43,
-        "flatProb": 23,
-        "bearishProb": 34,
+        "bullishProb": 45,
+        "flatProb": 22,
+        "bearishProb": 33,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 23% | Bearish: 34%",
-        "driverLine": "Move +0.29% (0.3σ), upper-range, 1W pos 36%, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "primaryProb": 45,
+        "secondaryText": "Flat: 22% | Bearish: 33%",
+        "driverLine": "Move +0.29% (0.3σ), upper-range, 1W pos 36%, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "",
         "weekSignal": -0.29,
-        "dirScore": 0.088
+        "dirScore": 0.105
       },
       "support": [
         297.17,
@@ -5773,19 +5773,19 @@
         "bandHigh": 300.51,
         "band2Low": 293.13,
         "band2High": 302.97,
-        "bear": 295.67,
-        "base": 298.15,
-        "bull": 300.62,
+        "bear": 295.69,
+        "base": 298.17,
+        "bull": 300.64,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹2.46",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹5.50",
         "volBandStr": "₹295.59 – ₹300.51",
         "volBand2Str": "₹293.13 – ₹302.97",
-        "bearStr": "₹295.67",
-        "baseStr": "₹298.15",
-        "bullStr": "₹300.62",
-        "driftPct": 0.03
+        "bearStr": "₹295.69",
+        "baseStr": "₹298.17",
+        "bullStr": "₹300.64",
+        "driftPct": 0.04
       },
       "drivers": [
         {
@@ -6273,14 +6273,14 @@
         "primaryLabel": "Bullish",
         "primaryProb": 42,
         "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move -0.46% (-0.6σ), mid-range, 1W pos 29%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move -0.46% (-0.6σ), mid-range, 1W pos 29%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.43,
-        "dirScore": 0.037
+        "dirScore": 0.054
       },
       "support": [
         25247.85,
@@ -6303,19 +6303,19 @@
         "bandHigh": 25483.42,
         "band2Low": 24857.7,
         "band2High": 25692,
-        "bear": 25068.53,
-        "base": 25278.34,
-        "bull": 25488.15,
+        "bear": 25070.12,
+        "base": 25279.95,
+        "bull": 25489.77,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹208.57",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹466.39",
         "volBandStr": "₹25,066.28 – ₹25,483.42",
         "volBand2Str": "₹24,857.70 – ₹25,692.00",
-        "bearStr": "₹25,068.53",
-        "baseStr": "₹25,278.34",
-        "bullStr": "₹25,488.15",
-        "driftPct": 0.01
+        "bearStr": "₹25,070.12",
+        "baseStr": "₹25,279.95",
+        "bullStr": "₹25,489.77",
+        "driftPct": 0.02
       },
       "drivers": [
         {
@@ -6803,14 +6803,14 @@
         "primaryLabel": "Bullish",
         "primaryProb": 42,
         "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move -0.74% (-0.9σ), lower-range, 1W pos 7%, Bearish Engulfing, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move -0.74% (-0.9σ), lower-range, 1W pos 7%, Bearish Engulfing, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Bearish Engulfing",
         "weekSignal": -0.86,
-        "dirScore": 0.035
+        "dirScore": 0.052
       },
       "support": [
         81795.52,
@@ -6833,19 +6833,19 @@
         "bandHigh": 82582.13,
         "band2Low": 80554.4,
         "band2High": 83258.04,
-        "bear": 81237.02,
-        "base": 81916.93,
-        "bull": 82596.84,
+        "bear": 81242.17,
+        "base": 81922.13,
+        "bull": 82602.08,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹675.91",
         "vol1wStr": "±1.85%",
         "vol1wSub": "±₹1,511.38",
         "volBandStr": "₹81,230.31 – ₹82,582.13",
         "volBand2Str": "₹80,554.40 – ₹83,258.04",
-        "bearStr": "₹81,237.02",
-        "baseStr": "₹81,916.93",
-        "bullStr": "₹82,596.84",
-        "driftPct": 0.01
+        "bearStr": "₹81,242.17",
+        "baseStr": "₹81,922.13",
+        "bullStr": "₹82,602.08",
+        "driftPct": 0.02
       },
       "drivers": [
         {
@@ -7333,14 +7333,14 @@
         "primaryLabel": "Bullish",
         "primaryProb": 43,
         "secondaryText": "Flat: 23% | Bearish: 34%",
-        "driverLine": "Move +1.14% (1.4σ), upper-range, 1W pos 44%, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move +1.14% (1.4σ), upper-range, 1W pos 44%, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "",
         "weekSignal": -0.12,
-        "dirScore": 0.061
+        "dirScore": 0.078
       },
       "support": [
         13.03,
@@ -7363,7 +7363,7 @@
         "bandHigh": 13.21,
         "band2Low": 12.88,
         "band2High": 13.32,
-        "bear": 12.99,
+        "bear": 13,
         "base": 13.1,
         "bull": 13.21,
         "vol1dStr": "±0.83%",
@@ -7372,10 +7372,10 @@
         "vol1wSub": "±₹0.24",
         "volBandStr": "₹12.99 – ₹13.21",
         "volBand2Str": "₹12.88 – ₹13.32",
-        "bearStr": "₹12.99",
+        "bearStr": "₹13.00",
         "baseStr": "₹13.10",
         "bullStr": "₹13.21",
-        "driftPct": 0.02
+        "driftPct": 0.03
       },
       "drivers": [
         {
@@ -7891,14 +7891,14 @@
         "primaryLabel": "Bearish",
         "primaryProb": 39,
         "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move +0.79% (1.0σ), mid-range, 1W pos 86%, Higher Highs, macro -0.03, VIX 13.1, F&G 53/100.",
-        "macroSignal": -0.03,
+        "driverLine": "Move +0.79% (1.0σ), mid-range, 1W pos 86%, Higher Highs, macro +0.00, VIX 13.1, F&G 53/100.",
+        "macroSignal": 0,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0,
         "patternLabel": "Higher Highs",
         "weekSignal": 0.71,
-        "dirScore": -0.106
+        "dirScore": -0.089
       },
       "support": [
         93.42,
@@ -7922,8 +7922,8 @@
         "band2Low": 92.03,
         "band2High": 95.11,
         "bear": 92.76,
-        "base": 93.53,
-        "bull": 94.31,
+        "base": 93.54,
+        "bull": 94.32,
         "vol1dStr": "±0.83%",
         "vol1dSub": "±₹0.77",
         "vol1wStr": "±1.85%",
@@ -7931,9 +7931,9 @@
         "volBandStr": "₹92.80 – ₹94.34",
         "volBand2Str": "₹92.03 – ₹95.11",
         "bearStr": "₹92.76",
-        "baseStr": "₹93.53",
-        "bullStr": "₹94.31",
-        "driftPct": -0.04
+        "baseStr": "₹93.54",
+        "bullStr": "₹94.32",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -8416,40 +8416,40 @@
           "close": 738.58
         }
       ],
-      "extPrice": 737.5,
-      "extChange": -1.08,
-      "extChangePct": -0.15,
+      "extPrice": 737.65,
+      "extChange": -0.93,
+      "extChangePct": -0.13,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:56.000Z",
+      "extTime": "2026-12-29T12:16:54.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
         "bullish": 39,
-        "flat": 23,
-        "bearish": 38
+        "flat": 24,
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 39,
-          "flat": 23,
-          "bearish": 38
+          "flat": 24,
+          "bearish": 37
         },
         "regimeType": "BULLISH",
         "bullishProb": 39,
-        "flatProb": 23,
-        "bearishProb": 38,
+        "flatProb": 24,
+        "bearishProb": 37,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
         "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bearish: 38%",
-        "driverLine": "Move -0.22% (-0.2σ), upper-range, 1W pos 88%, 3-Day Uptrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 24% | Bearish: 37%",
+        "driverLine": "Move -0.22% (-0.2σ), upper-range, 1W pos 88%, 3-Day Uptrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.76,
-        "dirScore": -0.051
+        "dirScore": -0.021
       },
       "support": [
         737.49,
@@ -8462,29 +8462,29 @@
         760.74
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 7.45,
-        "move1w": 16.66,
-        "bandLow": 731.13,
-        "bandHigh": 746.03,
-        "band2Low": 723.68,
-        "band2High": 753.48,
-        "bear": 730.95,
-        "base": 738.41,
-        "bull": 745.87,
+        "move1d": 7.47,
+        "move1w": 16.7,
+        "bandLow": 731.11,
+        "bandHigh": 746.05,
+        "band2Low": 723.65,
+        "band2High": 753.51,
+        "bear": 731.05,
+        "base": 738.51,
+        "bull": 745.97,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$7.45",
+        "vol1dSub": "±$7.47",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$16.66",
-        "volBandStr": "$731.13 – $746.03",
-        "volBand2Str": "$723.68 – $753.48",
-        "bearStr": "$730.95",
-        "baseStr": "$738.41",
-        "bullStr": "$745.87",
-        "driftPct": -0.02
+        "vol1wSub": "±$16.70",
+        "volBandStr": "$731.11 – $746.05",
+        "volBand2Str": "$723.65 – $753.51",
+        "bearStr": "$731.05",
+        "baseStr": "$738.51",
+        "bullStr": "$745.97",
+        "driftPct": -0.01
       },
       "drivers": [
         {
@@ -8496,8 +8496,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -8965,40 +8965,40 @@
           "close": 678.67
         }
       ],
-      "extPrice": 675.9,
-      "extChange": -2.77,
-      "extChangePct": -0.41,
+      "extPrice": 676.19,
+      "extChange": -2.48,
+      "extChangePct": -0.37,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:02:01.000Z",
+      "extTime": "2026-12-29T12:16:23.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 40,
-        "flat": 24,
-        "bearish": 36
+        "bullish": 42,
+        "flat": 23,
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
-          "flat": 24,
-          "bearish": 36
+          "bullish": 42,
+          "flat": 23,
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 40,
-        "flatProb": 24,
-        "bearishProb": 36,
+        "bullishProb": 42,
+        "flatProb": 23,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 24% | Bearish: 36%",
-        "driverLine": "Move -0.32% (-0.3σ), upper-range, 1W pos 76%, 3-Day Uptrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 42,
+        "secondaryText": "Flat: 23% | Bearish: 35%",
+        "driverLine": "Move -0.32% (-0.3σ), upper-range, 1W pos 76%, 3-Day Uptrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.52,
-        "dirScore": -0.01
+        "dirScore": 0.021
       },
       "support": [
         676.75,
@@ -9011,29 +9011,29 @@
         688.85
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 6.84,
-        "move1w": 15.31,
-        "bandLow": 671.83,
-        "bandHigh": 685.51,
-        "band2Low": 664.98,
-        "band2High": 692.36,
-        "bear": 671.78,
-        "base": 678.64,
-        "bull": 685.49,
+        "move1d": 6.86,
+        "move1w": 15.34,
+        "bandLow": 671.81,
+        "bandHigh": 685.53,
+        "band2Low": 664.95,
+        "band2High": 692.39,
+        "bear": 671.88,
+        "base": 678.73,
+        "bull": 685.59,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$6.84",
+        "vol1dSub": "±$6.86",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$15.31",
-        "volBandStr": "$671.83 – $685.51",
-        "volBand2Str": "$664.98 – $692.36",
-        "bearStr": "$671.78",
-        "baseStr": "$678.64",
-        "bullStr": "$685.49",
-        "driftPct": 0
+        "vol1wSub": "±$15.34",
+        "volBandStr": "$671.81 – $685.53",
+        "volBand2Str": "$664.95 – $692.39",
+        "bearStr": "$671.88",
+        "baseStr": "$678.73",
+        "bullStr": "$685.59",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -9045,8 +9045,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -9514,40 +9514,40 @@
           "close": 504.08
         }
       ],
-      "extPrice": 503.13,
-      "extChange": -0.95,
-      "extChangePct": -0.19,
+      "extPrice": 503.09,
+      "extChange": -0.99,
+      "extChangePct": -0.2,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T11:09:45.000Z",
+      "extTime": "2026-12-29T11:55:11.000Z",
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 38,
+        "bullish": 39,
         "flat": 23,
-        "bearish": 39
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
+          "bullish": 39,
           "flat": 23,
-          "bearish": 39
+          "bearish": 38
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 38,
+        "regimeType": "BULLISH",
+        "bullishProb": 39,
         "flatProb": 23,
-        "bearishProb": 39,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
+        "bearishProb": 38,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
         "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move -0.09% (-0.1σ), upper-range, 1W pos 93%, 3-Day Uptrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 23% | Bearish: 38%",
+        "driverLine": "Move -0.09% (-0.1σ), upper-range, 1W pos 93%, 3-Day Uptrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.85,
-        "dirScore": -0.089
+        "dirScore": -0.059
       },
       "support": [
         503.44,
@@ -9560,29 +9560,29 @@
         509.99
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 5.08,
-        "move1w": 11.37,
-        "bandLow": 499,
-        "bandHigh": 509.16,
-        "band2Low": 493.91,
-        "band2High": 514.25,
-        "bear": 498.79,
-        "base": 503.88,
-        "bull": 508.97,
+        "move1d": 5.1,
+        "move1w": 11.4,
+        "bandLow": 498.98,
+        "bandHigh": 509.18,
+        "band2Low": 493.89,
+        "band2High": 514.27,
+        "bear": 498.85,
+        "base": 503.94,
+        "bull": 509.03,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$5.08",
+        "vol1dSub": "±$5.10",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$11.37",
-        "volBandStr": "$499.00 – $509.16",
-        "volBand2Str": "$493.91 – $514.25",
-        "bearStr": "$498.79",
-        "baseStr": "$503.88",
-        "bullStr": "$508.97",
-        "driftPct": -0.04
+        "vol1wSub": "±$11.40",
+        "volBandStr": "$498.98 – $509.18",
+        "volBand2Str": "$493.89 – $514.27",
+        "bearStr": "$498.85",
+        "baseStr": "$503.94",
+        "bullStr": "$509.03",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -9594,8 +9594,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -10063,40 +10063,40 @@
           "close": 267.21
         }
       ],
-      "extPrice": 266.05,
-      "extChange": -1.16,
-      "extChangePct": -0.43,
+      "extPrice": 266.13,
+      "extChange": -1.08,
+      "extChangePct": -0.4,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:16.000Z",
+      "extTime": "2026-12-29T12:14:15.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 39,
+        "bullish": 40,
         "flat": 23,
-        "bearish": 38
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 39,
+          "bullish": 40,
           "flat": 23,
-          "bearish": 38
+          "bearish": 37
         },
         "regimeType": "BULLISH",
-        "bullishProb": 39,
+        "bullishProb": 40,
         "flatProb": 23,
-        "bearishProb": 38,
+        "bearishProb": 37,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bearish: 38%",
-        "driverLine": "Move -0.32% (-0.3σ), lower-range, 1W pos 62%, Doji, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 40,
+        "secondaryText": "Flat: 23% | Bearish: 37%",
+        "driverLine": "Move -0.32% (-0.3σ), lower-range, 1W pos 62%, Doji, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "Doji",
         "weekSignal": 0.23,
-        "dirScore": -0.068
+        "dirScore": -0.036
       },
       "support": [
         266.73,
@@ -10109,29 +10109,29 @@
         272.08
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 2.69,
-        "move1w": 6.03,
-        "bandLow": 264.52,
-        "bandHigh": 269.9,
-        "band2Low": 261.82,
-        "band2High": 272.6,
-        "bear": 264.43,
-        "base": 267.13,
-        "bull": 269.83,
+        "move1d": 2.7,
+        "move1w": 6.04,
+        "bandLow": 264.51,
+        "bandHigh": 269.91,
+        "band2Low": 261.81,
+        "band2High": 272.61,
+        "bear": 264.47,
+        "base": 267.17,
+        "bull": 269.86,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$2.69",
+        "vol1dSub": "±$2.70",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$6.03",
-        "volBandStr": "$264.52 – $269.90",
-        "volBand2Str": "$261.82 – $272.60",
-        "bearStr": "$264.43",
-        "baseStr": "$267.13",
-        "bullStr": "$269.83",
-        "driftPct": -0.03
+        "vol1wSub": "±$6.04",
+        "volBandStr": "$264.51 – $269.91",
+        "volBand2Str": "$261.81 – $272.61",
+        "bearStr": "$264.47",
+        "baseStr": "$267.17",
+        "bullStr": "$269.86",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -10143,8 +10143,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -10612,40 +10612,40 @@
           "close": 141.85
         }
       ],
-      "extPrice": 141.1,
-      "extChange": -0.75,
-      "extChangePct": -0.53,
+      "extPrice": 141.2,
+      "extChange": -0.65,
+      "extChangePct": -0.46,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:02:01.000Z",
+      "extTime": "2026-12-29T12:16:59.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 42,
+        "bullish": 43,
         "flat": 23,
-        "bearish": 35
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 42,
+          "bullish": 43,
           "flat": 23,
-          "bearish": 35
+          "bearish": 34
         },
         "regimeType": "BULLISH",
-        "bullishProb": 42,
+        "bullishProb": 43,
         "flatProb": 23,
-        "bearishProb": 35,
+        "bearishProb": 34,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 42,
-        "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move +0.01% (0.0σ), upper-range, 1W pos 67%, 3-Day Uptrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 43,
+        "secondaryText": "Flat: 23% | Bearish: 34%",
+        "driverLine": "Move +0.01% (0.0σ), upper-range, 1W pos 67%, 3-Day Uptrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.34,
-        "dirScore": 0.03
+        "dirScore": 0.061
       },
       "support": [
         140.62,
@@ -10658,29 +10658,29 @@
         145.93
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 1.43,
-        "move1w": 3.2,
+        "move1w": 3.21,
         "bandLow": 140.42,
         "bandHigh": 143.28,
-        "band2Low": 138.99,
-        "band2High": 144.71,
-        "bear": 140.44,
-        "base": 141.87,
-        "bull": 143.3,
+        "band2Low": 138.98,
+        "band2High": 144.72,
+        "bear": 140.46,
+        "base": 141.89,
+        "bull": 143.32,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$1.43",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$3.20",
+        "vol1wSub": "±$3.21",
         "volBandStr": "$140.42 – $143.28",
-        "volBand2Str": "$138.99 – $144.71",
-        "bearStr": "$140.44",
-        "baseStr": "$141.87",
-        "bullStr": "$143.30",
-        "driftPct": 0.01
+        "volBand2Str": "$138.98 – $144.72",
+        "bearStr": "$140.46",
+        "baseStr": "$141.89",
+        "bullStr": "$143.32",
+        "driftPct": 0.03
       },
       "drivers": [
         {
@@ -10692,8 +10692,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -11161,40 +11161,40 @@
           "close": 343.76
         }
       ],
-      "extPrice": 343.84,
-      "extChange": 0.08,
-      "extChangePct": 0.02,
+      "extPrice": 343.73,
+      "extChange": -0.03,
+      "extChangePct": -0.01,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:15.000Z",
+      "extTime": "2026-12-29T12:15:47.000Z",
       "isIndex": false,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 37,
+        "bullish": 38,
         "flat": 23,
-        "bearish": 40
+        "bearish": 39
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 37,
+          "bullish": 38,
           "flat": 23,
-          "bearish": 40
+          "bearish": 39
         },
         "regimeType": "BEARISH",
-        "bullishProb": 37,
+        "bullishProb": 38,
         "flatProb": 23,
-        "bearishProb": 40,
+        "bearishProb": 39,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bullish: 37%",
-        "driverLine": "Move -0.55% (-0.5σ), lower-range, 1W pos 65%, Higher Highs, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bullish: 38%",
+        "driverLine": "Move -0.55% (-0.5σ), lower-range, 1W pos 65%, Higher Highs, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "Higher Highs",
         "weekSignal": 0.29,
-        "dirScore": -0.11
+        "dirScore": -0.08
       },
       "support": [
         342.7,
@@ -11207,29 +11207,29 @@
         349.49
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 3.47,
-        "move1w": 7.75,
-        "bandLow": 340.29,
-        "bandHigh": 347.23,
-        "band2Low": 336.83,
-        "band2High": 350.69,
-        "bear": 340.12,
-        "base": 343.59,
-        "bull": 347.06,
+        "move1d": 3.48,
+        "move1w": 7.77,
+        "bandLow": 340.28,
+        "bandHigh": 347.24,
+        "band2Low": 336.81,
+        "band2High": 350.71,
+        "bear": 340.16,
+        "base": 343.64,
+        "bull": 347.11,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$3.47",
+        "vol1dSub": "±$3.48",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$7.75",
-        "volBandStr": "$340.29 – $347.23",
-        "volBand2Str": "$336.83 – $350.69",
-        "bearStr": "$340.12",
-        "baseStr": "$343.59",
-        "bullStr": "$347.06",
-        "driftPct": -0.05
+        "vol1wSub": "±$7.77",
+        "volBandStr": "$340.28 – $347.24",
+        "volBand2Str": "$336.81 – $350.71",
+        "bearStr": "$340.16",
+        "baseStr": "$343.64",
+        "bullStr": "$347.11",
+        "driftPct": -0.04
       },
       "drivers": [
         {
@@ -11241,8 +11241,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -11710,40 +11710,40 @@
           "close": 463.73
         }
       ],
-      "extPrice": 464.6,
-      "extChange": 0.87,
-      "extChangePct": 0.19,
+      "extPrice": 465.09,
+      "extChange": 1.36,
+      "extChangePct": 0.29,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:29.000Z",
+      "extTime": "2026-12-29T12:16:51.000Z",
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 38,
+        "bullish": 39,
         "flat": 23,
-        "bearish": 39
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
+          "bullish": 39,
           "flat": 23,
-          "bearish": 39
+          "bearish": 38
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 38,
+        "regimeType": "BULLISH",
+        "bullishProb": 39,
         "flatProb": 23,
-        "bearishProb": 39,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
+        "bearishProb": 38,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
         "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move -0.62% (-0.6σ), mid-range, 1W pos 73%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 23% | Bearish: 38%",
+        "driverLine": "Move -0.62% (-0.6σ), mid-range, 1W pos 73%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": 0.46,
-        "dirScore": -0.086
+        "dirScore": -0.054
       },
       "support": [
         462.58,
@@ -11756,29 +11756,29 @@
         477.83
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 4.68,
-        "move1w": 10.46,
-        "bandLow": 459.05,
-        "bandHigh": 468.41,
-        "band2Low": 454.38,
-        "band2High": 473.08,
-        "bear": 458.87,
-        "base": 463.55,
-        "bull": 468.23,
+        "move1d": 4.69,
+        "move1w": 10.48,
+        "bandLow": 459.04,
+        "bandHigh": 468.42,
+        "band2Low": 454.35,
+        "band2High": 473.11,
+        "bear": 458.93,
+        "base": 463.62,
+        "bull": 468.3,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$4.68",
+        "vol1dSub": "±$4.69",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$10.46",
-        "volBandStr": "$459.05 – $468.41",
-        "volBand2Str": "$454.38 – $473.08",
-        "bearStr": "$458.87",
-        "baseStr": "$463.55",
-        "bullStr": "$468.23",
-        "driftPct": -0.04
+        "vol1wSub": "±$10.48",
+        "volBandStr": "$459.04 – $468.42",
+        "volBand2Str": "$454.35 – $473.11",
+        "bearStr": "$458.93",
+        "baseStr": "$463.62",
+        "bullStr": "$468.30",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -11790,8 +11790,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -12259,40 +12259,40 @@
           "close": 290.16
         }
       ],
-      "extPrice": 289.14,
-      "extChange": -1.02,
-      "extChangePct": -0.35,
+      "extPrice": 289.54,
+      "extChange": -0.62,
+      "extChangePct": -0.21,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:51.000Z",
+      "extTime": "2026-12-29T12:16:18.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 44,
+        "bullish": 45,
         "flat": 23,
-        "bearish": 33
+        "bearish": 32
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 44,
+          "bullish": 45,
           "flat": 23,
-          "bearish": 33
+          "bearish": 32
         },
         "regimeType": "BULLISH",
-        "bullishProb": 44,
+        "bullishProb": 45,
         "flatProb": 23,
-        "bearishProb": 33,
+        "bearishProb": 32,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 44,
-        "secondaryText": "Flat: 23% | Bearish: 33%",
-        "driverLine": "Move -0.94% (-0.9σ), upper-range, 1W pos 35%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 45,
+        "secondaryText": "Flat: 23% | Bearish: 32%",
+        "driverLine": "Move -0.94% (-0.9σ), upper-range, 1W pos 35%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": -0.31,
-        "dirScore": 0.091
+        "dirScore": 0.123
       },
       "support": [
         289.47,
@@ -12305,29 +12305,29 @@
         296
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 2.93,
-        "move1w": 6.54,
+        "move1w": 6.56,
         "bandLow": 287.23,
         "bandHigh": 293.09,
-        "band2Low": 284.31,
-        "band2High": 296.01,
-        "bear": 287.35,
-        "base": 290.28,
-        "bull": 293.21,
+        "band2Low": 284.29,
+        "band2High": 296.03,
+        "bear": 287.39,
+        "base": 290.32,
+        "bull": 293.25,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$2.93",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$6.54",
+        "vol1wSub": "±$6.56",
         "volBandStr": "$287.23 – $293.09",
-        "volBand2Str": "$284.31 – $296.01",
-        "bearStr": "$287.35",
-        "baseStr": "$290.28",
-        "bullStr": "$293.21",
-        "driftPct": 0.04
+        "volBand2Str": "$284.29 – $296.03",
+        "bearStr": "$287.39",
+        "baseStr": "$290.32",
+        "bullStr": "$293.25",
+        "driftPct": 0.06
       },
       "drivers": [
         {
@@ -12339,8 +12339,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -12808,40 +12808,40 @@
           "close": 274.04
         }
       ],
-      "extPrice": 272.73,
-      "extChange": -1.31,
-      "extChangePct": -0.48,
+      "extPrice": 272.86,
+      "extChange": -1.18,
+      "extChangePct": -0.43,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:00:36.000Z",
+      "extTime": "2026-12-29T12:17:00.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 40,
+        "bullish": 41,
         "flat": 24,
-        "bearish": 36
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
+          "bullish": 41,
           "flat": 24,
-          "bearish": 36
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 40,
+        "bullishProb": 41,
         "flatProb": 24,
-        "bearishProb": 36,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 24% | Bearish: 36%",
-        "driverLine": "Move -0.06% (-0.1σ), upper-range, 1W pos 82%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 41,
+        "secondaryText": "Flat: 24% | Bearish: 35%",
+        "driverLine": "Move -0.06% (-0.1σ), upper-range, 1W pos 82%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": 0.64,
-        "dirScore": -0.014
+        "dirScore": 0.017
       },
       "support": [
         273.63,
@@ -12854,29 +12854,29 @@
         282.26
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 2.76,
-        "move1w": 6.18,
-        "bandLow": 271.28,
-        "bandHigh": 276.8,
-        "band2Low": 268.51,
-        "band2High": 279.57,
-        "bear": 271.25,
-        "base": 274.02,
-        "bull": 276.79,
+        "move1d": 2.77,
+        "move1w": 6.2,
+        "bandLow": 271.27,
+        "bandHigh": 276.81,
+        "band2Low": 268.5,
+        "band2High": 279.58,
+        "bear": 271.29,
+        "base": 274.06,
+        "bull": 276.83,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$2.76",
+        "vol1dSub": "±$2.77",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$6.18",
-        "volBandStr": "$271.28 – $276.80",
-        "volBand2Str": "$268.51 – $279.57",
-        "bearStr": "$271.25",
-        "baseStr": "$274.02",
-        "bullStr": "$276.79",
-        "driftPct": -0.01
+        "vol1wSub": "±$6.20",
+        "volBandStr": "$271.27 – $276.81",
+        "volBand2Str": "$268.50 – $279.58",
+        "bearStr": "$271.29",
+        "baseStr": "$274.06",
+        "bullStr": "$276.83",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -12888,8 +12888,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -13357,40 +13357,40 @@
           "close": 729.11
         }
       ],
-      "extPrice": 725,
-      "extChange": -4.11,
-      "extChangePct": -0.56,
+      "extPrice": 727.6,
+      "extChange": -1.51,
+      "extChangePct": -0.21,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:00:52.000Z",
+      "extTime": "2026-12-29T12:13:07.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 44,
+        "bullish": 45,
         "flat": 23,
-        "bearish": 33
+        "bearish": 32
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 44,
+          "bullish": 45,
           "flat": 23,
-          "bearish": 33
+          "bearish": 32
         },
         "regimeType": "BULLISH",
-        "bullishProb": 44,
+        "bullishProb": 45,
         "flatProb": 23,
-        "bearishProb": 33,
+        "bearishProb": 32,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 44,
-        "secondaryText": "Flat: 23% | Bearish: 33%",
-        "driverLine": "Move -1.06% (-1.0σ), upper-range, 1W pos 33%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 45,
+        "secondaryText": "Flat: 23% | Bearish: 32%",
+        "driverLine": "Move -1.06% (-1.0σ), upper-range, 1W pos 33%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": -0.34,
-        "dirScore": 0.099
+        "dirScore": 0.131
       },
       "support": [
         728.04,
@@ -13403,29 +13403,29 @@
         744.64
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 7.35,
-        "move1w": 16.44,
-        "bandLow": 721.76,
-        "bandHigh": 736.46,
-        "band2Low": 714.4,
-        "band2High": 743.82,
-        "bear": 722.07,
-        "base": 729.44,
-        "bull": 736.81,
+        "move1d": 7.37,
+        "move1w": 16.48,
+        "bandLow": 721.74,
+        "bandHigh": 736.48,
+        "band2Low": 714.37,
+        "band2High": 743.85,
+        "bear": 722.18,
+        "base": 729.54,
+        "bull": 736.91,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$7.35",
+        "vol1dSub": "±$7.37",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$16.44",
-        "volBandStr": "$721.76 – $736.46",
-        "volBand2Str": "$714.40 – $743.82",
-        "bearStr": "$722.07",
-        "baseStr": "$729.44",
-        "bullStr": "$736.81",
-        "driftPct": 0.04
+        "vol1wSub": "±$16.48",
+        "volBandStr": "$721.74 – $736.48",
+        "volBand2Str": "$714.37 – $743.85",
+        "bearStr": "$722.18",
+        "baseStr": "$729.54",
+        "bullStr": "$736.91",
+        "driftPct": 0.06
       },
       "drivers": [
         {
@@ -13437,8 +13437,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -13906,40 +13906,40 @@
           "close": 385.83
         }
       ],
-      "extPrice": 384.12,
-      "extChange": -1.71,
-      "extChangePct": -0.44,
+      "extPrice": 384.73,
+      "extChange": -1.1,
+      "extChangePct": -0.29,
       "extLabel": "Pre-Mkt",
-      "extTime": "2026-12-29T12:01:54.000Z",
+      "extTime": "2026-12-29T12:16:32.000Z",
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
+        "bullish": 44,
         "flat": 23,
-        "bearish": 34
+        "bearish": 33
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
+          "bullish": 44,
           "flat": 23,
-          "bearish": 34
+          "bearish": 33
         },
         "regimeType": "BULLISH",
-        "bullishProb": 43,
+        "bullishProb": 44,
         "flatProb": 23,
-        "bearishProb": 34,
+        "bearishProb": 33,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 23% | Bearish: 34%",
-        "driverLine": "Move -1.95% (-1.9σ), mid-range, 1W pos 23%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 44,
+        "secondaryText": "Flat: 23% | Bearish: 33%",
+        "driverLine": "Move -1.95% (-1.9σ), mid-range, 1W pos 23%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": -0.54,
-        "dirScore": 0.07
+        "dirScore": 0.101
       },
       "support": [
         385.16,
@@ -13952,29 +13952,29 @@
         394.99
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 3.89,
-        "move1w": 8.7,
-        "bandLow": 381.94,
-        "bandHigh": 389.72,
-        "band2Low": 378.05,
-        "band2High": 393.61,
-        "bear": 382.05,
-        "base": 385.95,
-        "bull": 389.85,
+        "move1d": 3.9,
+        "move1w": 8.72,
+        "bandLow": 381.93,
+        "bandHigh": 389.73,
+        "band2Low": 378.03,
+        "band2High": 393.63,
+        "bear": 382.11,
+        "base": 386.01,
+        "bull": 389.91,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$3.89",
+        "vol1dSub": "±$3.90",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$8.70",
-        "volBandStr": "$381.94 – $389.72",
-        "volBand2Str": "$378.05 – $393.61",
-        "bearStr": "$382.05",
-        "baseStr": "$385.95",
-        "bullStr": "$389.85",
-        "driftPct": 0.03
+        "vol1wSub": "±$8.72",
+        "volBandStr": "$381.93 – $389.73",
+        "volBand2Str": "$378.03 – $393.63",
+        "bearStr": "$382.11",
+        "baseStr": "$386.01",
+        "bullStr": "$389.91",
+        "driftPct": 0.05
       },
       "drivers": [
         {
@@ -13986,8 +13986,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -14459,31 +14459,31 @@
       "regimeType": "BULLISH",
       "regimeProbs": {
         "bullish": 40,
-        "flat": 23,
-        "bearish": 37
+        "flat": 24,
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 40,
-          "flat": 23,
-          "bearish": 37
+          "flat": 24,
+          "bearish": 36
         },
         "regimeType": "BULLISH",
         "bullishProb": 40,
-        "flatProb": 23,
-        "bearishProb": 37,
+        "flatProb": 24,
+        "bearishProb": 36,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
         "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bearish: 37%",
-        "driverLine": "Move -0.16% (-0.2σ), upper-range, 1W pos 89%, 3-Day Uptrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 24% | Bearish: 36%",
+        "driverLine": "Move -0.16% (-0.2σ), upper-range, 1W pos 89%, 3-Day Uptrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Uptrend",
         "weekSignal": 0.78,
-        "dirScore": -0.045
+        "dirScore": -0.014
       },
       "support": [
         7406.87,
@@ -14496,29 +14496,29 @@
         7641.54
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 74.82,
-        "move1w": 167.31,
-        "bandLow": 7344.15,
-        "bandHigh": 7493.79,
-        "band2Low": 7269.32,
-        "band2High": 7568.62,
-        "bear": 7342.54,
-        "base": 7417.45,
-        "bull": 7492.37,
+        "move1d": 75.01,
+        "move1w": 167.73,
+        "bandLow": 7343.96,
+        "bandHigh": 7493.98,
+        "band2Low": 7268.95,
+        "band2High": 7568.99,
+        "bear": 7343.57,
+        "base": 7418.5,
+        "bull": 7493.42,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$74.82",
+        "vol1dSub": "±$75.01",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$167.31",
-        "volBandStr": "$7,344.15 – $7,493.79",
-        "volBand2Str": "$7,269.32 – $7,568.62",
-        "bearStr": "$7,342.54",
-        "baseStr": "$7,417.45",
-        "bullStr": "$7,492.37",
-        "driftPct": -0.02
+        "vol1wSub": "±$167.73",
+        "volBandStr": "$7,343.96 – $7,493.98",
+        "volBand2Str": "$7,268.95 – $7,568.99",
+        "bearStr": "$7,343.57",
+        "baseStr": "$7,418.50",
+        "bullStr": "$7,493.42",
+        "driftPct": -0.01
       },
       "drivers": [
         {
@@ -14530,8 +14530,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -14546,16 +14546,16 @@
     "VIX": {
       "symbol": "^VIX",
       "currency": "USD",
-      "price": 16.01,
+      "price": 16.05,
       "prevClose": 15.43,
-      "change": 0.58,
-      "changePct": 3.76,
+      "change": 0.62,
+      "changePct": 4.02,
       "dayLow": 15.5,
       "dayHigh": 16.05,
       "w52Low": 13.8,
       "w52High": 40.03,
       "volume": 0,
-      "marketTime": "2026-12-29T11:47:01.000Z",
+      "marketTime": "2026-12-29T12:02:01.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -15010,73 +15010,73 @@
           "open": 15.55,
           "high": 16.05,
           "low": 15.5,
-          "close": 16.01
+          "close": 16.05
         }
       ],
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 48,
+        "bullish": 49,
         "flat": 22,
-        "bearish": 30
+        "bearish": 29
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 48,
+          "bullish": 49,
           "flat": 22,
-          "bearish": 30
+          "bearish": 29
         },
         "regimeType": "BULLISH",
-        "bullishProb": 48,
+        "bullishProb": 49,
         "flatProb": 22,
-        "bearishProb": 30,
+        "bearishProb": 29,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 48,
-        "secondaryText": "Flat: 22% | Bearish: 30%",
-        "driverLine": "Move +3.76% (3.7σ), upper-range, 1W pos 38%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 49,
+        "secondaryText": "Flat: 22% | Bearish: 29%",
+        "driverLine": "Move +4.02% (4.0σ), upper-range, 1W pos 39%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
-        "weekSignal": -0.25,
-        "dirScore": 0.194
+        "weekSignal": -0.23,
+        "dirScore": 0.235
       },
       "support": [
-        15.85,
+        15.87,
         15.68,
         15.5
       ],
       "resistance": [
-        16.05,
         17.29,
-        17.5
+        17.5,
+        17.94
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.16,
         "move1w": 0.36,
-        "bandLow": 15.85,
-        "bandHigh": 16.17,
-        "band2Low": 15.69,
-        "band2High": 16.33,
-        "bear": 15.86,
-        "base": 16.02,
-        "bull": 16.19,
+        "bandLow": 15.89,
+        "bandHigh": 16.21,
+        "band2Low": 15.73,
+        "band2High": 16.37,
+        "bear": 15.9,
+        "base": 16.07,
+        "bull": 16.23,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.16",
         "vol1wStr": "±2.26%",
         "vol1wSub": "±$0.36",
-        "volBandStr": "$15.85 – $16.17",
-        "volBand2Str": "$15.69 – $16.33",
-        "bearStr": "$15.86",
-        "baseStr": "$16.02",
-        "bullStr": "$16.19",
-        "driftPct": 0.09
+        "volBandStr": "$15.89 – $16.21",
+        "volBand2Str": "$15.73 – $16.37",
+        "bearStr": "$15.90",
+        "baseStr": "$16.07",
+        "bullStr": "$16.23",
+        "driftPct": 0.11
       },
       "drivers": [
         {
@@ -15088,8 +15088,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -15560,32 +15560,32 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 46,
+        "bullish": 47,
         "flat": 22,
-        "bearish": 32
+        "bearish": 31
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 46,
+          "bullish": 47,
           "flat": 22,
-          "bearish": 32
+          "bearish": 31
         },
         "regimeType": "BULLISH",
-        "bullishProb": 46,
+        "bullishProb": 47,
         "flatProb": 22,
-        "bearishProb": 32,
+        "bearishProb": 31,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 46,
-        "secondaryText": "Flat: 22% | Bearish: 32%",
-        "driverLine": "Move -2.46% (-2.4σ), upper-range, 1W pos 0%, 3-Day Downtrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 47,
+        "secondaryText": "Flat: 22% | Bearish: 31%",
+        "driverLine": "Move -2.46% (-2.4σ), upper-range, 1W pos 0%, 3-Day Downtrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -1,
-        "dirScore": 0.152
+        "dirScore": 0.182
       },
       "support": [
         17.98,
@@ -15598,7 +15598,7 @@
         19.49
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -15609,7 +15609,7 @@
         "band2Low": 17.88,
         "band2High": 18.62,
         "bear": 18.08,
-        "base": 18.26,
+        "base": 18.27,
         "bull": 18.45,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.18",
@@ -15618,9 +15618,9 @@
         "volBandStr": "$18.07 – $18.43",
         "volBand2Str": "$17.88 – $18.62",
         "bearStr": "$18.08",
-        "baseStr": "$18.26",
+        "baseStr": "$18.27",
         "bullStr": "$18.45",
-        "driftPct": 0.07
+        "driftPct": 0.08
       },
       "drivers": [
         {
@@ -15632,8 +15632,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -16122,14 +16122,14 @@
         "primaryLabel": "Bullish",
         "primaryProb": 47,
         "secondaryText": "Flat: 22% | Bearish: 31%",
-        "driverLine": "Move -0.64% (-0.6σ), upper-range, 1W pos 16%, 3-Day Downtrend, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "driverLine": "Move -0.64% (-0.6σ), upper-range, 1W pos 16%, 3-Day Downtrend, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "3-Day Downtrend",
         "weekSignal": -0.68,
-        "dirScore": 0.154
+        "dirScore": 0.185
       },
       "support": [
         78.52,
@@ -16142,29 +16142,29 @@
         86.76
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.79,
-        "move1w": 1.77,
+        "move1w": 1.78,
         "bandLow": 77.82,
         "bandHigh": 79.4,
         "band2Low": 77.02,
         "band2High": 80.2,
-        "bear": 77.87,
-        "base": 78.67,
-        "bull": 79.46,
+        "bear": 77.88,
+        "base": 78.68,
+        "bull": 79.47,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.79",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$1.77",
+        "vol1wSub": "±$1.78",
         "volBandStr": "$77.82 – $79.40",
         "volBand2Str": "$77.02 – $80.20",
-        "bearStr": "$77.87",
-        "baseStr": "$78.67",
-        "bullStr": "$79.46",
-        "driftPct": 0.07
+        "bearStr": "$77.88",
+        "baseStr": "$78.68",
+        "bullStr": "$79.47",
+        "driftPct": 0.08
       },
       "drivers": [
         {
@@ -16176,8 +16176,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -16634,32 +16634,32 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 44,
+        "bullish": 45,
         "flat": 23,
-        "bearish": 33
+        "bearish": 32
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 44,
+          "bullish": 45,
           "flat": 23,
-          "bearish": 33
+          "bearish": 32
         },
         "regimeType": "BULLISH",
-        "bullishProb": 44,
+        "bullishProb": 45,
         "flatProb": 23,
-        "bearishProb": 33,
+        "bearishProb": 32,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 44,
-        "secondaryText": "Flat: 23% | Bearish: 33%",
-        "driverLine": "Move +7.20% (7.1σ), upper-range, 1W pos 78%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 45,
+        "secondaryText": "Flat: 23% | Bearish: 32%",
+        "driverLine": "Move +7.20% (7.1σ), upper-range, 1W pos 78%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": 0.57,
-        "dirScore": 0.087
+        "dirScore": 0.119
       },
       "support": [
         88.52,
@@ -16672,29 +16672,29 @@
         90.31
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 0.89,
-        "move1w": 2,
-        "bandLow": 87.8,
-        "bandHigh": 89.58,
+        "move1d": 0.9,
+        "move1w": 2.01,
+        "bandLow": 87.79,
+        "bandHigh": 89.59,
         "band2Low": 86.9,
         "band2High": 90.48,
-        "bear": 87.83,
-        "base": 88.73,
-        "bull": 89.62,
+        "bear": 87.84,
+        "base": 88.74,
+        "bull": 89.63,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$0.89",
+        "vol1dSub": "±$0.90",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$2.00",
-        "volBandStr": "$87.80 – $89.58",
+        "vol1wSub": "±$2.01",
+        "volBandStr": "$87.79 – $89.59",
         "volBand2Str": "$86.90 – $90.48",
-        "bearStr": "$87.83",
-        "baseStr": "$88.73",
-        "bullStr": "$89.62",
-        "driftPct": 0.04
+        "bearStr": "$87.84",
+        "baseStr": "$88.74",
+        "bullStr": "$89.63",
+        "driftPct": 0.05
       },
       "drivers": [
         {
@@ -16706,8 +16706,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -17185,32 +17185,32 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 42,
+        "bullish": 43,
         "flat": 23,
-        "bearish": 35
+        "bearish": 34
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 42,
+          "bullish": 43,
           "flat": 23,
-          "bearish": 35
+          "bearish": 34
         },
         "regimeType": "BULLISH",
-        "bullishProb": 42,
+        "bullishProb": 43,
         "flatProb": 23,
-        "bearishProb": 35,
+        "bearishProb": 34,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 42,
-        "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move +0.12% (0.1σ), upper-range, 1W pos 80%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 43,
+        "secondaryText": "Flat: 23% | Bearish: 34%",
+        "driverLine": "Move +0.12% (0.1σ), upper-range, 1W pos 80%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": 0.6,
-        "dirScore": 0.026
+        "dirScore": 0.057
       },
       "support": [
         5.03,
@@ -17223,7 +17223,7 @@
         5.12
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -17245,7 +17245,7 @@
         "bearStr": "$4.99",
         "baseStr": "$5.04",
         "bullStr": "$5.09",
-        "driftPct": 0.01
+        "driftPct": 0.03
       },
       "drivers": [
         {
@@ -17257,8 +17257,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -17729,32 +17729,32 @@
       "isIndex": true,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 42,
+        "bullish": 44,
         "flat": 23,
-        "bearish": 35
+        "bearish": 33
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 42,
+          "bullish": 44,
           "flat": 23,
-          "bearish": 35
+          "bearish": 33
         },
         "regimeType": "BULLISH",
-        "bullishProb": 42,
+        "bullishProb": 44,
         "flatProb": 23,
-        "bearishProb": 35,
+        "bearishProb": 33,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 42,
-        "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move +0.00% (0.0σ), mid-range, Doji, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 44,
+        "secondaryText": "Flat: 23% | Bearish: 33%",
+        "driverLine": "Move +0.00% (0.0σ), mid-range, Doji, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "Doji",
         "weekSignal": null,
-        "dirScore": 0.046
+        "dirScore": 0.084
       },
       "support": [
         4.8,
@@ -17767,7 +17767,7 @@
         4.89
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -17789,7 +17789,7 @@
         "bearStr": "$4.77",
         "baseStr": "$4.82",
         "bullStr": "$4.87",
-        "driftPct": 0.02
+        "driftPct": 0.04
       },
       "drivers": [
         {
@@ -17801,8 +17801,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -17817,16 +17817,16 @@
     "ES_FUT": {
       "symbol": "ES=F",
       "currency": "USD",
-      "price": 7468.5,
+      "price": 7470,
       "prevClose": 7480.25,
-      "change": -11.75,
-      "changePct": -0.16,
+      "change": -10.25,
+      "changePct": -0.14,
       "dayLow": 7467,
       "dayHigh": 7488,
       "w52Low": 6353.25,
       "w52High": 7897.5,
-      "volume": 80720,
-      "marketTime": "2026-12-29T11:52:00.000Z",
+      "volume": 83328,
+      "marketTime": "2026-12-29T12:07:03.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -18274,38 +18274,38 @@
           "open": 7483,
           "high": 7488,
           "low": 7467,
-          "close": 7468.5
+          "close": 7470
         }
       ],
       "isIndex": true,
       "regimeType": "BEARISH",
       "regimeProbs": {
-        "bullish": 36,
+        "bullish": 38,
         "flat": 23,
-        "bearish": 41
+        "bearish": 39
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 36,
+          "bullish": 38,
           "flat": 23,
-          "bearish": 41
+          "bearish": 39
         },
         "regimeType": "BEARISH",
-        "bullishProb": 36,
+        "bullishProb": 38,
         "flatProb": 23,
-        "bearishProb": 41,
+        "bearishProb": 39,
         "primaryRegime": "BEARISH",
         "primaryLabel": "Bearish",
-        "primaryProb": 41,
-        "secondaryText": "Flat: 23% | Bullish: 36%",
-        "driverLine": "Move -0.16% (-0.2σ), lower-range, 1W pos 80%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bullish: 38%",
+        "driverLine": "Move -0.14% (-0.1σ), lower-range, 1W pos 81%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
-        "weekSignal": 0.6,
-        "dirScore": -0.139
+        "weekSignal": 0.62,
+        "dirScore": -0.098
       },
       "support": [
         7441,
@@ -18314,33 +18314,33 @@
       ],
       "resistance": [
         7488,
-        7580.53,
-        7692.56
+        7582.05,
+        7694.1
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 75.32,
-        "move1w": 168.43,
-        "bandLow": 7393.18,
-        "bandHigh": 7543.82,
-        "band2Low": 7317.86,
-        "band2High": 7619.14,
-        "bear": 7388.4,
-        "base": 7463.78,
-        "bull": 7539.17,
+        "move1d": 75.53,
+        "move1w": 168.88,
+        "bandLow": 7394.47,
+        "bandHigh": 7545.53,
+        "band2Low": 7318.95,
+        "band2High": 7621.05,
+        "bear": 7391.26,
+        "base": 7466.67,
+        "bull": 7542.09,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$75.32",
+        "vol1dSub": "±$75.53",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$168.43",
-        "volBandStr": "$7,393.18 – $7,543.82",
-        "volBand2Str": "$7,317.86 – $7,619.14",
-        "bearStr": "$7,388.40",
-        "baseStr": "$7,463.78",
-        "bullStr": "$7,539.17",
-        "driftPct": -0.06
+        "vol1wSub": "±$168.88",
+        "volBandStr": "$7,394.47 – $7,545.53",
+        "volBand2Str": "$7,318.95 – $7,621.05",
+        "bearStr": "$7,391.26",
+        "baseStr": "$7,466.67",
+        "bullStr": "$7,542.09",
+        "driftPct": -0.04
       },
       "drivers": [
         {
@@ -18352,8 +18352,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -18368,16 +18368,16 @@
     "DXY": {
       "symbol": "DX-Y.NYB",
       "currency": "USD",
-      "price": 106.33,
+      "price": 106.38,
       "prevClose": 106.4,
-      "change": -0.07,
-      "changePct": -0.06,
+      "change": -0.02,
+      "changePct": -0.02,
       "dayLow": 106.27,
       "dayHigh": 106.5,
       "w52Low": 95.55,
       "w52High": 106.65,
       "volume": 0,
-      "marketTime": "2026-12-29T11:52:02.000Z",
+      "marketTime": "2026-12-29T12:07:01.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -18825,73 +18825,73 @@
           "open": 106.36,
           "high": 106.5,
           "low": 106.27,
-          "close": 106.33
+          "close": 106.38
         }
       ],
       "isIndex": true,
-      "regimeType": "BEARISH",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 38,
+        "bullish": 40,
         "flat": 23,
-        "bearish": 39
+        "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
+          "bullish": 40,
           "flat": 23,
-          "bearish": 39
+          "bearish": 37
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 38,
+        "regimeType": "BULLISH",
+        "bullishProb": 40,
         "flatProb": 23,
-        "bearishProb": 39,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move -0.06% (-0.1σ), lower-range, 1W pos 68%, Higher Highs, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "bearishProb": 37,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
+        "primaryProb": 40,
+        "secondaryText": "Flat: 23% | Bearish: 37%",
+        "driverLine": "Move -0.02% (-0.0σ), mid-range, 1W pos 78%, Higher Highs, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "Higher Highs",
-        "weekSignal": 0.36,
-        "dirScore": -0.075
+        "weekSignal": 0.55,
+        "dirScore": -0.038
       },
       "support": [
-        106.06,
-        105.45,
+        106.27,
+        105.81,
         104.95
       ],
       "resistance": [
-        106.47,
-        107.92,
-        109.52
+        106.5,
+        107.98,
+        109.57
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 1.07,
-        "move1w": 2.4,
-        "bandLow": 105.26,
-        "bandHigh": 107.4,
-        "band2Low": 104.19,
-        "band2High": 108.47,
-        "bear": 105.22,
-        "base": 106.29,
-        "bull": 107.37,
+        "move1d": 1.08,
+        "move1w": 2.41,
+        "bandLow": 105.3,
+        "bandHigh": 107.46,
+        "band2Low": 104.23,
+        "band2High": 108.53,
+        "bear": 105.29,
+        "base": 106.36,
+        "bull": 107.44,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$1.07",
+        "vol1dSub": "±$1.08",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$2.40",
-        "volBandStr": "$105.26 – $107.40",
-        "volBand2Str": "$104.19 – $108.47",
-        "bearStr": "$105.22",
-        "baseStr": "$106.29",
-        "bullStr": "$107.37",
-        "driftPct": -0.03
+        "vol1wSub": "±$2.41",
+        "volBandStr": "$105.30 – $107.46",
+        "volBand2Str": "$104.23 – $108.53",
+        "bearStr": "$105.29",
+        "baseStr": "$106.36",
+        "bullStr": "$107.44",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -18903,8 +18903,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -19378,34 +19378,34 @@
       "extLabel": "Pre-Mkt",
       "extTime": "2026-12-29T09:50:46.000Z",
       "isIndex": false,
-      "regimeType": "BEARISH",
+      "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 38,
+        "bullish": 39,
         "flat": 23,
-        "bearish": 39
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 38,
+          "bullish": 39,
           "flat": 23,
-          "bearish": 39
+          "bearish": 38
         },
-        "regimeType": "BEARISH",
-        "bullishProb": 38,
+        "regimeType": "BULLISH",
+        "bullishProb": 39,
         "flatProb": 23,
-        "bearishProb": 39,
-        "primaryRegime": "BEARISH",
-        "primaryLabel": "Bearish",
+        "bearishProb": 38,
+        "primaryRegime": "BULLISH",
+        "primaryLabel": "Bullish",
         "primaryProb": 39,
-        "secondaryText": "Flat: 23% | Bullish: 38%",
-        "driverLine": "Move -0.10% (-0.1σ), lower-range, 1W pos 77%, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 23% | Bearish: 38%",
+        "driverLine": "Move -0.10% (-0.1σ), lower-range, 1W pos 77%, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "",
         "weekSignal": 0.53,
-        "dirScore": -0.094
+        "dirScore": -0.062
       },
       "support": [
         76.2,
@@ -19418,7 +19418,7 @@
         77.43
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -19428,19 +19428,19 @@
         "bandHigh": 77.06,
         "band2Low": 74.75,
         "band2High": 77.83,
-        "bear": 75.49,
-        "base": 76.26,
-        "bull": 77.03,
+        "bear": 75.5,
+        "base": 76.27,
+        "bull": 77.04,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.77",
         "vol1wStr": "±2.26%",
         "vol1wSub": "±$1.72",
         "volBandStr": "$75.52 – $77.06",
         "volBand2Str": "$74.75 – $77.83",
-        "bearStr": "$75.49",
-        "baseStr": "$76.26",
-        "bullStr": "$77.03",
-        "driftPct": -0.04
+        "bearStr": "$75.50",
+        "baseStr": "$76.27",
+        "bullStr": "$77.04",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -19452,8 +19452,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -19471,13 +19471,13 @@
       "price": 1.07,
       "prevClose": 1.07,
       "change": 0,
-      "changePct": -0.18,
+      "changePct": -0.21,
       "dayLow": 1.07,
       "dayHigh": 1.07,
       "w52Low": 1.07,
       "w52High": 1.2,
       "volume": 0,
-      "marketTime": "2026-12-29T12:01:43.000Z",
+      "marketTime": "2026-12-29T12:16:43.000Z",
       "candles": [
         {
           "time": "2026-09-28",
@@ -19939,31 +19939,31 @@
       "regimeType": "BULLISH",
       "regimeProbs": {
         "bullish": 40,
-        "flat": 23,
-        "bearish": 37
+        "flat": 24,
+        "bearish": 36
       },
       "regimeProbabilities": {
         "regimeProbs": {
           "bullish": 40,
-          "flat": 23,
-          "bearish": 37
+          "flat": 24,
+          "bearish": 36
         },
         "regimeType": "BULLISH",
         "bullishProb": 40,
-        "flatProb": 23,
-        "bearishProb": 37,
+        "flatProb": 24,
+        "bearishProb": 36,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
         "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bearish: 37%",
-        "driverLine": "Move -0.18% (-0.2σ), mid-range, Doji, macro +0.05, drivers -0.25, VIX 16.0, F&G 53/100.",
-        "macroSignal": 0.05,
+        "secondaryText": "Flat: 24% | Bearish: 36%",
+        "driverLine": "Move -0.21% (-0.2σ), mid-range, Doji, macro +0.07, drivers +0.08, VIX 16.1, F&G 53/100.",
+        "macroSignal": 0.07,
         "extSignal": null,
         "extLabel": null,
-        "newsSignal": -0.25,
+        "newsSignal": 0.08,
         "patternLabel": "Doji",
         "weekSignal": null,
-        "dirScore": -0.039
+        "dirScore": -0.002
       },
       "support": [
         1.05,
@@ -19976,7 +19976,7 @@
         1.09
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -19998,7 +19998,7 @@
         "bearStr": "$1.06",
         "baseStr": "$1.07",
         "bullStr": "$1.08",
-        "driftPct": -0.02
+        "driftPct": 0
       },
       "drivers": [
         {
@@ -20010,8 +20010,8 @@
           "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026."
         },
         {
-          "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-          "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut"
+          "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+          "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory."
         },
         {
           "title": "Treasury yields rise as investors await Fed Minutes",
@@ -20028,16 +20028,16 @@
     "GOLD": {
       "symbol": "GC=F",
       "currency": "USD",
-      "price": 3604.1,
+      "price": 3602.1,
       "prevClose": 3603.1,
-      "change": 1,
-      "changePct": 0.03,
+      "change": -1,
+      "changePct": -0.03,
       "dayLow": 3597.6,
       "dayHigh": 3637.7,
       "w52Low": 3425.2,
       "w52High": 5586.2,
-      "volume": 41574,
-      "marketTime": "2026-12-29T11:52:00.000Z",
+      "volume": 43035,
+      "marketTime": "2026-12-29T12:07:00.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -20485,7 +20485,7 @@
           "open": 3609.2,
           "high": 3637.7,
           "low": 3597.6,
-          "close": 3604.1
+          "close": 3602.1
         }
       ],
       "isIndex": false,
@@ -20509,49 +20509,49 @@
         "primaryLabel": "Bullish",
         "primaryProb": 39,
         "secondaryText": "Flat: 23% | Bearish: 38%",
-        "driverLine": "Move +0.03% (0.0σ), lower-range, 1W pos 24%, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "driverLine": "Move -0.03% (-0.0σ), lower-range, 1W pos 22%, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": -0.53,
-        "dirScore": -0.046
+        "weekSignal": -0.57,
+        "dirScore": -0.062
       },
       "support": [
         3597.6,
         3581.6,
-        3550.04
+        3548.07
       ],
       "resistance": [
-        3613.13,
+        3612.47,
         3637.7,
         3659.9
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
-        "move1d": 36.35,
-        "move1w": 81.28,
-        "bandLow": 3567.75,
-        "bandHigh": 3640.45,
-        "band2Low": 3531.4,
-        "band2High": 3676.8,
-        "bear": 3566.95,
-        "base": 3603.35,
-        "bull": 3639.74,
+        "move1d": 36.42,
+        "move1w": 81.44,
+        "bandLow": 3565.68,
+        "bandHigh": 3638.52,
+        "band2Low": 3529.26,
+        "band2High": 3674.94,
+        "bear": 3564.71,
+        "base": 3601.08,
+        "bull": 3637.46,
         "vol1dStr": "±1.01%",
-        "vol1dSub": "±$36.35",
+        "vol1dSub": "±$36.42",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$81.28",
-        "volBandStr": "$3,567.75 – $3,640.45",
-        "volBand2Str": "$3,531.40 – $3,676.80",
-        "bearStr": "$3,566.95",
-        "baseStr": "$3,603.35",
-        "bullStr": "$3,639.74",
-        "driftPct": -0.02
+        "vol1wSub": "±$81.44",
+        "volBandStr": "$3,565.68 – $3,638.52",
+        "volBand2Str": "$3,529.26 – $3,674.94",
+        "bearStr": "$3,564.71",
+        "baseStr": "$3,601.08",
+        "bullStr": "$3,637.46",
+        "driftPct": -0.03
       },
       "drivers": [
         {
@@ -20579,16 +20579,16 @@
     "BRENT": {
       "symbol": "BZ=F",
       "currency": "USD",
-      "price": 88.46,
+      "price": 88.07,
       "prevClose": 90.15,
-      "change": -1.69,
-      "changePct": -1.87,
+      "change": -2.08,
+      "changePct": -2.31,
       "dayLow": 87.94,
       "dayHigh": 89.13,
       "w52Low": 59.45,
       "w52High": 126.1,
-      "volume": 8009,
-      "marketTime": "2026-12-29T11:51:14.000Z",
+      "volume": 8145,
+      "marketTime": "2026-12-29T12:06:59.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -21036,38 +21036,38 @@
           "open": 87.97,
           "high": 89.13,
           "low": 87.94,
-          "close": 88.46
+          "close": 88.07
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 40,
-        "flat": 24,
-        "bearish": 36
+        "bullish": 39,
+        "flat": 23,
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
-          "flat": 24,
-          "bearish": 36
+          "bullish": 39,
+          "flat": 23,
+          "bearish": 38
         },
         "regimeType": "BULLISH",
-        "bullishProb": 40,
-        "flatProb": 24,
-        "bearishProb": 36,
+        "bullishProb": 39,
+        "flatProb": 23,
+        "bearishProb": 38,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 24% | Bearish: 36%",
-        "driverLine": "Move -1.87% (-1.9σ), mid-range, 1W pos 9%, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bearish: 38%",
+        "driverLine": "Move -2.31% (-2.3σ), lower-range, 1W pos 2%, Shooting Star, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
-        "patternLabel": "",
-        "weekSignal": -0.83,
-        "dirScore": -0.013
+        "patternLabel": "Shooting Star",
+        "weekSignal": -0.96,
+        "dirScore": -0.051
       },
       "support": [
         87.94,
@@ -21075,34 +21075,34 @@
         84.44
       ],
       "resistance": [
+        88.38,
         89.13,
-        89.53,
-        89.92
+        89.53
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.89,
         "move1w": 1.99,
-        "bandLow": 87.57,
-        "bandHigh": 89.35,
-        "band2Low": 86.68,
-        "band2High": 90.24,
-        "bear": 87.56,
-        "base": 88.45,
-        "bull": 89.35,
+        "bandLow": 87.18,
+        "bandHigh": 88.96,
+        "band2Low": 86.29,
+        "band2High": 89.85,
+        "bear": 87.16,
+        "base": 88.05,
+        "bull": 88.94,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.89",
         "vol1wStr": "±2.26%",
         "vol1wSub": "±$1.99",
-        "volBandStr": "$87.57 – $89.35",
-        "volBand2Str": "$86.68 – $90.24",
-        "bearStr": "$87.56",
-        "baseStr": "$88.45",
-        "bullStr": "$89.35",
-        "driftPct": -0.01
+        "volBandStr": "$87.18 – $88.96",
+        "volBand2Str": "$86.29 – $89.85",
+        "bearStr": "$87.16",
+        "baseStr": "$88.05",
+        "bullStr": "$88.94",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -21130,16 +21130,16 @@
     "WTI": {
       "symbol": "CL=F",
       "currency": "USD",
-      "price": 80.37,
+      "price": 80.02,
       "prevClose": 79.89,
-      "change": 0.48,
-      "changePct": 0.6,
+      "change": 0.13,
+      "changePct": 0.16,
       "dayLow": 79.84,
       "dayHigh": 81.18,
       "w52Low": 55.76,
       "w52High": 119.48,
-      "volume": 37746,
-      "marketTime": "2026-12-29T11:51:59.000Z",
+      "volume": 39263,
+      "marketTime": "2026-12-29T12:06:57.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -21587,73 +21587,73 @@
           "open": 80.12,
           "high": 81.18,
           "low": 79.84,
-          "close": 80.37
+          "close": 80.02
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 43,
-        "flat": 23,
-        "bearish": 34
+        "bullish": 41,
+        "flat": 24,
+        "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 43,
-          "flat": 23,
-          "bearish": 34
+          "bullish": 41,
+          "flat": 24,
+          "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 43,
-        "flatProb": 23,
-        "bearishProb": 34,
+        "bullishProb": 41,
+        "flatProb": 24,
+        "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 43,
-        "secondaryText": "Flat: 23% | Bearish: 34%",
-        "driverLine": "Move +0.60% (0.6σ), mid-range, 1W pos 18%, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "primaryProb": 41,
+        "secondaryText": "Flat: 24% | Bearish: 35%",
+        "driverLine": "Move +0.16% (0.2σ), lower-range, 1W pos 12%, 3-Day Downtrend, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
-        "patternLabel": "",
-        "weekSignal": -0.64,
-        "dirScore": 0.05
+        "patternLabel": "3-Day Downtrend",
+        "weekSignal": -0.77,
+        "dirScore": 0.017
       },
       "support": [
-        80.24,
         79.84,
-        79.35
+        79.35,
+        78.59
       ],
       "resistance": [
-        80.46,
+        80.35,
         81.18,
         82.05
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.81,
         "move1w": 1.81,
-        "bandLow": 79.56,
-        "bandHigh": 81.18,
-        "band2Low": 78.75,
-        "band2High": 81.99,
-        "bear": 79.58,
-        "base": 80.39,
-        "bull": 81.2,
+        "bandLow": 79.21,
+        "bandHigh": 80.83,
+        "band2Low": 78.4,
+        "band2High": 81.64,
+        "bear": 79.22,
+        "base": 80.03,
+        "bull": 80.83,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.81",
         "vol1wStr": "±2.26%",
         "vol1wSub": "±$1.81",
-        "volBandStr": "$79.56 – $81.18",
-        "volBand2Str": "$78.75 – $81.99",
-        "bearStr": "$79.58",
-        "baseStr": "$80.39",
-        "bullStr": "$81.20",
-        "driftPct": 0.02
+        "volBandStr": "$79.21 – $80.83",
+        "volBand2Str": "$78.40 – $81.64",
+        "bearStr": "$79.22",
+        "baseStr": "$80.03",
+        "bullStr": "$80.83",
+        "driftPct": 0.01
       },
       "drivers": [
         {
@@ -21681,16 +21681,16 @@
     "SILVER": {
       "symbol": "SI=F",
       "currency": "USD",
-      "price": 42.74,
+      "price": 42.67,
       "prevClose": 41.55,
-      "change": 1.19,
-      "changePct": 2.86,
+      "change": 1.12,
+      "changePct": 2.68,
       "dayLow": 42.06,
       "dayHigh": 43.17,
       "w52Low": 40.05,
       "w52High": 121.3,
-      "volume": 12299,
-      "marketTime": "2026-12-29T11:52:01.000Z",
+      "volume": 12961,
+      "marketTime": "2026-12-29T12:06:33.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -22138,73 +22138,73 @@
           "open": 42.12,
           "high": 43.17,
           "low": 42.06,
-          "close": 42.74
+          "close": 42.67
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 40,
+        "bullish": 39,
         "flat": 23,
-        "bearish": 37
+        "bearish": 38
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 40,
+          "bullish": 39,
           "flat": 23,
-          "bearish": 37
+          "bearish": 38
         },
         "regimeType": "BULLISH",
-        "bullishProb": 40,
+        "bullishProb": 39,
         "flatProb": 23,
-        "bearishProb": 37,
+        "bearishProb": 38,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 40,
-        "secondaryText": "Flat: 23% | Bearish: 37%",
-        "driverLine": "Move +2.86% (2.8σ), mid-range, 1W pos 82%, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "primaryProb": 39,
+        "secondaryText": "Flat: 23% | Bearish: 38%",
+        "driverLine": "Move +2.68% (2.7σ), mid-range, 1W pos 80%, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
         "patternLabel": "",
-        "weekSignal": 0.64,
-        "dirScore": -0.033
+        "weekSignal": 0.59,
+        "dirScore": -0.046
       },
       "support": [
-        42.69,
         42.49,
-        42.28
+        42.28,
+        42.06
       ],
       "resistance": [
+        42.72,
         42.94,
-        43.17,
-        43.49
+        43.17
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.43,
         "move1w": 0.96,
-        "bandLow": 42.31,
-        "bandHigh": 43.17,
-        "band2Low": 41.88,
-        "band2High": 43.6,
-        "bear": 42.3,
-        "base": 42.73,
-        "bull": 43.17,
+        "bandLow": 42.24,
+        "bandHigh": 43.1,
+        "band2Low": 41.81,
+        "band2High": 43.53,
+        "bear": 42.23,
+        "base": 42.66,
+        "bull": 43.09,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.43",
         "vol1wStr": "±2.26%",
         "vol1wSub": "±$0.96",
-        "volBandStr": "$42.31 – $43.17",
-        "volBand2Str": "$41.88 – $43.60",
-        "bearStr": "$42.30",
-        "baseStr": "$42.73",
-        "bullStr": "$43.17",
-        "driftPct": -0.01
+        "volBandStr": "$42.24 – $43.10",
+        "volBand2Str": "$41.81 – $43.53",
+        "bearStr": "$42.23",
+        "baseStr": "$42.66",
+        "bullStr": "$43.09",
+        "driftPct": -0.02
       },
       "drivers": [
         {
@@ -22232,16 +22232,16 @@
     "NATGAS": {
       "symbol": "NG=F",
       "currency": "USD",
-      "price": 2.751,
+      "price": 2.773,
       "prevClose": 2.987,
-      "change": -0.236,
-      "changePct": -7.9,
+      "change": -0.214,
+      "changePct": -7.16,
       "dayLow": 2.709,
-      "dayHigh": 2.772,
+      "dayHigh": 2.776,
       "w52Low": 2.483,
       "w52High": 7.827,
-      "volume": 20547,
-      "marketTime": "2026-12-29T11:52:00.000Z",
+      "volume": 22370,
+      "marketTime": "2026-12-29T12:07:01.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -22687,74 +22687,74 @@
         {
           "time": "2026-12-29",
           "open": 2.752,
-          "high": 2.772,
+          "high": 2.776,
           "low": 2.709,
-          "close": 2.751
+          "close": 2.773
         }
       ],
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 42,
-        "flat": 23,
+        "bullish": 41,
+        "flat": 24,
         "bearish": 35
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 42,
-          "flat": 23,
+          "bullish": 41,
+          "flat": 24,
           "bearish": 35
         },
         "regimeType": "BULLISH",
-        "bullishProb": 42,
-        "flatProb": 23,
+        "bullishProb": 41,
+        "flatProb": 24,
         "bearishProb": 35,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 42,
-        "secondaryText": "Flat: 23% | Bearish: 35%",
-        "driverLine": "Move -7.90% (-7.8σ), upper-range, 1W pos 4%, Lower Lows, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "primaryProb": 41,
+        "secondaryText": "Flat: 24% | Bearish: 35%",
+        "driverLine": "Move -7.16% (-7.1σ), upper-range, 1W pos 7%, Hammer, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
-        "patternLabel": "Lower Lows",
-        "weekSignal": -0.91,
-        "dirScore": 0.032
+        "patternLabel": "Hammer",
+        "weekSignal": -0.86,
+        "dirScore": 0.014
       },
       "support": [
-        2.744,
+        2.753,
         2.709,
-        2.71
+        2.731
       ],
       "resistance": [
-        2.772,
+        2.776,
         3.276,
         3.544
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
         "move1d": 0.028,
-        "move1w": 0.062,
-        "bandLow": 2.723,
-        "bandHigh": 2.779,
-        "band2Low": 2.696,
-        "band2High": 2.806,
-        "bear": 2.724,
-        "base": 2.751,
-        "bull": 2.779,
+        "move1w": 0.063,
+        "bandLow": 2.745,
+        "bandHigh": 2.801,
+        "band2Low": 2.717,
+        "band2High": 2.829,
+        "bear": 2.745,
+        "base": 2.773,
+        "bull": 2.801,
         "vol1dStr": "±1.01%",
         "vol1dSub": "±$0.028",
         "vol1wStr": "±2.26%",
-        "vol1wSub": "±$0.062",
-        "volBandStr": "$2.723 – $2.779",
-        "volBand2Str": "$2.696 – $2.806",
-        "bearStr": "$2.724",
-        "baseStr": "$2.751",
-        "bullStr": "$2.779",
+        "vol1wSub": "±$0.063",
+        "volBandStr": "$2.745 – $2.801",
+        "volBand2Str": "$2.717 – $2.829",
+        "bearStr": "$2.745",
+        "baseStr": "$2.773",
+        "bullStr": "$2.801",
         "driftPct": 0.01
       },
       "drivers": [
@@ -22786,13 +22786,13 @@
       "price": 5.49,
       "prevClose": 5.39,
       "change": 0.1,
-      "changePct": 1.92,
+      "changePct": 1.87,
       "dayLow": 5.43,
       "dayHigh": 5.52,
       "w52Low": 5.19,
       "w52High": 6.83,
-      "volume": 13747,
-      "marketTime": "2026-12-29T11:51:46.000Z",
+      "volume": 13905,
+      "marketTime": "2026-12-29T12:06:40.000Z",
       "candles": [
         {
           "time": "2026-09-29",
@@ -23246,32 +23246,32 @@
       "isIndex": false,
       "regimeType": "BULLISH",
       "regimeProbs": {
-        "bullish": 39,
-        "flat": 24,
+        "bullish": 40,
+        "flat": 23,
         "bearish": 37
       },
       "regimeProbabilities": {
         "regimeProbs": {
-          "bullish": 39,
-          "flat": 24,
+          "bullish": 40,
+          "flat": 23,
           "bearish": 37
         },
         "regimeType": "BULLISH",
-        "bullishProb": 39,
-        "flatProb": 24,
+        "bullishProb": 40,
+        "flatProb": 23,
         "bearishProb": 37,
         "primaryRegime": "BULLISH",
         "primaryLabel": "Bullish",
-        "primaryProb": 39,
-        "secondaryText": "Flat: 24% | Bearish: 37%",
-        "driverLine": "Move +1.92% (1.9σ), upper-range, 1W pos 82%, Doji, macro -0.11, drivers +0.33, VIX 16.0, F&G 54/100.",
-        "macroSignal": -0.11,
+        "primaryProb": 40,
+        "secondaryText": "Flat: 23% | Bearish: 37%",
+        "driverLine": "Move +1.87% (1.9σ), upper-range, 1W pos 82%, Doji, macro -0.14, drivers +0.33, VIX 16.1, F&G 54/100.",
+        "macroSignal": -0.14,
         "extSignal": null,
         "extLabel": null,
         "newsSignal": 0.33,
         "patternLabel": "Doji",
         "weekSignal": 0.63,
-        "dirScore": -0.018
+        "dirScore": -0.031
       },
       "support": [
         5.48,
@@ -23284,7 +23284,7 @@
         5.58
       ],
       "vol": {
-        "vix": 16.01,
+        "vix": 16.05,
         "tradingDays": 252,
         "vol1dPct": 1.01,
         "vol1wPct": 2.26,
@@ -23337,10 +23337,10 @@
       "BTC": {
         "id": "bitcoin",
         "symbol": "BTC-USD",
-        "price": 48255,
-        "changePct": 0.3,
-        "marketCap": 970871905079.7993,
-        "volume24h": 21147461896.591717,
+        "price": 48278,
+        "changePct": 0.29,
+        "marketCap": 971640690219.406,
+        "volume24h": 21225801701.923428,
         "candles": [
           {
             "time": "2026-10-01",
@@ -23970,14 +23970,14 @@
             "open": 48965.51,
             "high": 49195.64,
             "low": 48165.93,
-            "close": 48194.56
+            "close": 48303.91
           }
         ],
         "dayLow": 48165.93,
         "dayHigh": 49195.64,
         "w52Low": 40863.93,
         "w52High": 97860.6,
-        "marketTime": "2026-12-29T12:02:02.000Z",
+        "marketTime": "2026-12-29T12:17:01.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 33,
@@ -23998,14 +23998,14 @@
           "primaryLabel": "Bearish",
           "primaryProb": 45,
           "secondaryText": "Flat: 22% | Bullish: 33%",
-          "driverLine": "Move +0.30% (0.1σ), lower-range, 1W pos 48%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +0.29% (0.1σ), lower-range, 1W pos 48%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "3-Day Downtrend",
-          "weekSignal": -0.05,
-          "dirScore": -0.251
+          "weekSignal": -0.04,
+          "dirScore": -0.247
         },
         "support": [
           48165.93,
@@ -24013,7 +24013,7 @@
           47433.18
         ],
         "resistance": [
-          48518.71,
+          48555.16,
           49195.64,
           49483.32
         ],
@@ -24022,25 +24022,25 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 1389.18,
-          "move1w": 3675.43,
-          "bandLow": 46865.82,
-          "bandHigh": 49644.18,
-          "band2Low": 45476.64,
-          "band2High": 51033.36,
-          "bear": 46712.81,
-          "base": 48098.03,
-          "bull": 49483.25,
+          "move1d": 1389.84,
+          "move1w": 3677.18,
+          "bandLow": 46888.16,
+          "bandHigh": 49667.84,
+          "band2Low": 45498.32,
+          "band2High": 51057.68,
+          "bear": 46737.5,
+          "base": 48123.46,
+          "bull": 49509.41,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$1,389.18",
+          "vol1dSub": "±$1,389.84",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$3,675.43",
-          "volBandStr": "$46,865.82 – $49,644.18",
-          "volBand2Str": "$45,476.64 – $51,033.36",
-          "bearStr": "$46,712.81",
-          "baseStr": "$48,098.03",
-          "bullStr": "$49,483.25",
-          "driftPct": -0.33
+          "vol1wSub": "±$3,677.18",
+          "volBandStr": "$46,888.16 – $49,667.84",
+          "volBand2Str": "$45,498.32 – $51,057.68",
+          "bearStr": "$46,737.50",
+          "baseStr": "$48,123.46",
+          "bullStr": "$49,509.41",
+          "driftPct": -0.32
         },
         "drivers": [
           {
@@ -24068,10 +24068,10 @@
       "ETH": {
         "id": "ethereum",
         "symbol": "ETH-USD",
-        "price": 1547.57,
-        "changePct": 1.24,
-        "marketCap": 189329289495.43997,
-        "volume24h": 6490374003.350381,
+        "price": 1547.5,
+        "changePct": 1.06,
+        "marketCap": 189332098133.10822,
+        "volume24h": 6465188268.041838,
         "candles": [
           {
             "time": "2026-10-01",
@@ -24701,14 +24701,14 @@
             "open": 1572.85,
             "high": 1583.81,
             "low": 1544.6,
-            "close": 1545.96
+            "close": 1547.53
           }
         ],
         "dayLow": 1544.6,
         "dayHigh": 1583.81,
         "w52Low": 1245.52,
         "w52High": 3397.9,
-        "marketTime": "2026-12-29T12:01:58.000Z",
+        "marketTime": "2026-12-29T12:17:01.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 35,
@@ -24729,7 +24729,7 @@
           "primaryLabel": "Bearish",
           "primaryProb": 42,
           "secondaryText": "Flat: 23% | Bullish: 35%",
-          "driverLine": "Move +1.24% (0.4σ), lower-range, 1W pos 46%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +1.06% (0.4σ), lower-range, 1W pos 46%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
@@ -24744,7 +24744,7 @@
           1513.81
         ],
         "resistance": [
-          1558.12,
+          1558.65,
           1580.92,
           1588.08
         ],
@@ -24755,22 +24755,22 @@
           "vol1wPct": 7.62,
           "move1d": 44.55,
           "move1w": 117.87,
-          "bandLow": 1503.02,
-          "bandHigh": 1592.12,
-          "band2Low": 1458.47,
-          "band2High": 1636.67,
-          "bear": 1499.22,
-          "base": 1543.68,
-          "bull": 1588.14,
+          "bandLow": 1502.95,
+          "bandHigh": 1592.05,
+          "band2Low": 1458.4,
+          "band2High": 1636.6,
+          "bear": 1499.15,
+          "base": 1543.61,
+          "bull": 1588.07,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$44.55",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$117.87",
-          "volBandStr": "$1,503.02 – $1,592.12",
-          "volBand2Str": "$1,458.47 – $1,636.67",
-          "bearStr": "$1,499.22",
-          "baseStr": "$1,543.68",
-          "bullStr": "$1,588.14",
+          "volBandStr": "$1,502.95 – $1,592.05",
+          "volBand2Str": "$1,458.40 – $1,636.60",
+          "bearStr": "$1,499.15",
+          "baseStr": "$1,543.61",
+          "bullStr": "$1,588.07",
           "driftPct": -0.25
         },
         "drivers": [
@@ -24799,10 +24799,10 @@
       "SOL": {
         "id": "solana",
         "symbol": "SOL-USD",
-        "price": 59.48,
-        "changePct": 1.71,
-        "marketCap": 35501369847.86007,
-        "volume24h": 1310615175.7991047,
+        "price": 59.45,
+        "changePct": 1.57,
+        "marketCap": 35478996812.23272,
+        "volume24h": 1308471743.978574,
         "candles": [
           {
             "time": "2026-10-01",
@@ -25432,14 +25432,14 @@
             "open": 60.01,
             "high": 60.28,
             "low": 59.32,
-            "close": 59.41
+            "close": 59.43
           }
         ],
         "dayLow": 59.32,
         "dayHigh": 60.28,
         "w52Low": 53,
         "w52High": 148.22,
-        "marketTime": "2026-12-29T12:01:58.000Z",
+        "marketTime": "2026-12-29T12:17:01.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 36,
@@ -25460,14 +25460,14 @@
           "primaryLabel": "Bearish",
           "primaryProb": 41,
           "secondaryText": "Flat: 23% | Bullish: 36%",
-          "driverLine": "Move +1.71% (0.6σ), lower-range, 1W pos 32%, Bearish Engulfing, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +1.57% (0.5σ), lower-range, 1W pos 31%, Bearish Engulfing, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "Bearish Engulfing",
-          "weekSignal": -0.37,
-          "dirScore": -0.154
+          "weekSignal": -0.38,
+          "dirScore": -0.157
         },
         "support": [
           59.35,
@@ -25475,7 +25475,7 @@
           58.49
         ],
         "resistance": [
-          59.67,
+          59.68,
           60.1,
           60.41
         ],
@@ -25486,22 +25486,22 @@
           "vol1wPct": 7.62,
           "move1d": 1.71,
           "move1w": 4.53,
-          "bandLow": 57.77,
-          "bandHigh": 61.19,
-          "band2Low": 56.06,
-          "band2High": 62.9,
-          "bear": 57.65,
-          "base": 59.36,
-          "bull": 61.07,
+          "bandLow": 57.74,
+          "bandHigh": 61.16,
+          "band2Low": 56.03,
+          "band2High": 62.87,
+          "bear": 57.62,
+          "base": 59.33,
+          "bull": 61.04,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$1.71",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$4.53",
-          "volBandStr": "$57.77 – $61.19",
-          "volBand2Str": "$56.06 – $62.90",
-          "bearStr": "$57.65",
-          "baseStr": "$59.36",
-          "bullStr": "$61.07",
+          "volBandStr": "$57.74 – $61.16",
+          "volBand2Str": "$56.03 – $62.87",
+          "bearStr": "$57.62",
+          "baseStr": "$59.33",
+          "bullStr": "$61.04",
           "driftPct": -0.2
         },
         "drivers": [
@@ -25530,10 +25530,10 @@
       "BNB": {
         "id": "binancecoin",
         "symbol": "BNB-USD",
-        "price": 459.21,
-        "changePct": 1.1,
-        "marketCap": 60384363037.41856,
-        "volume24h": 314005597.03253937,
+        "price": 459.01,
+        "changePct": 1,
+        "marketCap": 60363206264.4951,
+        "volume24h": 314617653.7926574,
         "candles": [
           {
             "time": "2026-10-01",
@@ -26162,15 +26162,15 @@
             "time": "2026-12-29",
             "open": 462.37,
             "high": 463.96,
-            "low": 458.77,
-            "close": 458.64
+            "low": 458.76,
+            "close": 458.75
           }
         ],
-        "dayLow": 458.64,
+        "dayLow": 458.75,
         "dayHigh": 463.96,
         "w52Low": 407.59,
         "w52High": 954.86,
-        "marketTime": "2026-12-29T12:01:46.000Z",
+        "marketTime": "2026-12-29T12:16:48.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 33,
@@ -26191,14 +26191,14 @@
           "primaryLabel": "Bearish",
           "primaryProb": 44,
           "secondaryText": "Flat: 23% | Bullish: 33%",
-          "driverLine": "Move +1.10% (0.4σ), lower-range, 1W pos 46%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +1.00% (0.3σ), lower-range, 1W pos 46%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "3-Day Downtrend",
-          "weekSignal": -0.08,
-          "dirScore": -0.231
+          "weekSignal": -0.09,
+          "dirScore": -0.238
         },
         "support": [
           451.89,
@@ -26206,7 +26206,7 @@
           446.07
         ],
         "resistance": [
-          460.46,
+          460.49,
           463.96,
           467.87
         ],
@@ -26215,25 +26215,25 @@
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 13.22,
-          "move1w": 34.98,
-          "bandLow": 445.99,
-          "bandHigh": 472.43,
-          "band2Low": 432.77,
-          "band2High": 485.65,
-          "bear": 444.65,
-          "base": 457.84,
-          "bull": 471.02,
+          "move1d": 13.21,
+          "move1w": 34.96,
+          "bandLow": 445.8,
+          "bandHigh": 472.22,
+          "band2Low": 432.58,
+          "band2High": 485.44,
+          "bear": 444.42,
+          "base": 457.59,
+          "bull": 470.77,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$13.22",
+          "vol1dSub": "±$13.21",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$34.98",
-          "volBandStr": "$445.99 – $472.43",
-          "volBand2Str": "$432.77 – $485.65",
-          "bearStr": "$444.65",
-          "baseStr": "$457.84",
-          "bullStr": "$471.02",
-          "driftPct": -0.3
+          "vol1wSub": "±$34.96",
+          "volBandStr": "$445.80 – $472.22",
+          "volBand2Str": "$432.58 – $485.44",
+          "bearStr": "$444.42",
+          "baseStr": "$457.59",
+          "bullStr": "$470.77",
+          "driftPct": -0.31
         },
         "drivers": [
           {
@@ -26261,10 +26261,10 @@
       "XRP": {
         "id": "ripple",
         "symbol": "XRP-USD",
-        "price": 0.7546,
-        "changePct": -1.29,
-        "marketCap": 48097002320.004654,
-        "volume24h": 980250010.1196259,
+        "price": 0.7536,
+        "changePct": -1.5,
+        "marketCap": 48032799154.01908,
+        "volume24h": 975391081.0572544,
         "candles": [
           {
             "time": "2026-10-01",
@@ -26893,15 +26893,15 @@
             "time": "2026-12-29",
             "open": 0.7722,
             "high": 0.7728,
-            "low": 0.7528,
-            "close": 0.7537
+            "low": 0.7526,
+            "close": 0.7534
           }
         ],
-        "dayLow": 0.7528,
+        "dayLow": 0.7526,
         "dayHigh": 0.7728,
         "w52Low": 0.6843,
         "w52High": 2.4103,
-        "marketTime": "2026-12-29T12:01:58.000Z",
+        "marketTime": "2026-12-29T12:17:00.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 36,
@@ -26922,17 +26922,17 @@
           "primaryLabel": "Bearish",
           "primaryProb": 41,
           "secondaryText": "Flat: 23% | Bullish: 36%",
-          "driverLine": "Move -1.29% (-0.4σ), lower-range, 1W pos 3%, Lower Lows, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move -1.50% (-0.5σ), lower-range, 1W pos 2%, Lower Lows, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "Lower Lows",
-          "weekSignal": -0.95,
-          "dirScore": -0.129
+          "weekSignal": -0.97,
+          "dirScore": -0.132
         },
         "support": [
-          0.7528,
+          0.7526,
           0.7482,
           0.741
         ],
@@ -26947,23 +26947,23 @@
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
           "move1d": 0.0217,
-          "move1w": 0.0575,
-          "bandLow": 0.7329,
-          "bandHigh": 0.7763,
-          "band2Low": 0.7112,
-          "band2High": 0.798,
-          "bear": 0.7316,
-          "base": 0.7533,
-          "bull": 0.775,
+          "move1w": 0.0574,
+          "bandLow": 0.7319,
+          "bandHigh": 0.7753,
+          "band2Low": 0.7102,
+          "band2High": 0.797,
+          "bear": 0.7306,
+          "base": 0.7523,
+          "bull": 0.774,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0217",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.0575",
-          "volBandStr": "$0.7329 – $0.7763",
-          "volBand2Str": "$0.7112 – $0.7980",
-          "bearStr": "$0.7316",
-          "baseStr": "$0.7533",
-          "bullStr": "$0.7750",
+          "vol1wSub": "±$0.0574",
+          "volBandStr": "$0.7319 – $0.7753",
+          "volBand2Str": "$0.7102 – $0.7970",
+          "bearStr": "$0.7306",
+          "baseStr": "$0.7523",
+          "bullStr": "$0.7740",
           "driftPct": -0.17
         },
         "drivers": [
@@ -26992,10 +26992,10 @@
       "DOGE": {
         "id": "dogecoin",
         "symbol": "DOGE-USD",
-        "price": 0.0463,
-        "changePct": -1.39,
-        "marketCap": 7277683469.721193,
-        "volume24h": 311355476.8419369,
+        "price": 0.0462,
+        "changePct": -1.54,
+        "marketCap": 7265278533.597688,
+        "volume24h": 311975130.9767987,
         "candles": [
           {
             "time": "2026-10-01",
@@ -27632,7 +27632,7 @@
         "dayHigh": 0.0477,
         "w52Low": 0.0418,
         "w52High": 0.1561,
-        "marketTime": "2026-12-29T12:01:54.000Z",
+        "marketTime": "2026-12-29T12:16:50.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 36,
@@ -27653,14 +27653,14 @@
           "primaryLabel": "Bearish",
           "primaryProb": 41,
           "secondaryText": "Flat: 23% | Bullish: 36%",
-          "driverLine": "Move -1.39% (-0.5σ), lower-range, 1W pos 5%, Lower Lows, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move -1.54% (-0.5σ), lower-range, 1W pos 3%, Lower Lows, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "Lower Lows",
-          "weekSignal": -0.89,
-          "dirScore": -0.129
+          "weekSignal": -0.93,
+          "dirScore": -0.131
         },
         "support": [
           0.046,
@@ -27679,22 +27679,22 @@
           "vol1wPct": 7.62,
           "move1d": 0.0013,
           "move1w": 0.0035,
-          "bandLow": 0.045,
-          "bandHigh": 0.0476,
-          "band2Low": 0.0436,
-          "band2High": 0.049,
-          "bear": 0.0449,
-          "base": 0.0462,
-          "bull": 0.0476,
+          "bandLow": 0.0449,
+          "bandHigh": 0.0475,
+          "band2Low": 0.0435,
+          "band2High": 0.0489,
+          "bear": 0.0448,
+          "base": 0.0461,
+          "bull": 0.0474,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0013",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0035",
-          "volBandStr": "$0.0450 – $0.0476",
-          "volBand2Str": "$0.0436 – $0.0490",
-          "bearStr": "$0.0449",
-          "baseStr": "$0.0462",
-          "bullStr": "$0.0476",
+          "volBandStr": "$0.0449 – $0.0475",
+          "volBand2Str": "$0.0435 – $0.0489",
+          "bearStr": "$0.0448",
+          "baseStr": "$0.0461",
+          "bullStr": "$0.0474",
           "driftPct": -0.17
         },
         "drivers": [
@@ -27723,10 +27723,10 @@
       "ADA": {
         "id": "cardano",
         "symbol": "ADA-USD",
-        "price": 0.1231,
-        "changePct": 0.11,
-        "marketCap": 4632074285.865034,
-        "volume24h": 225614644.97276452,
+        "price": 0.123,
+        "changePct": 0.05,
+        "marketCap": 4628743396.307678,
+        "volume24h": 223489392.00406742,
         "candles": [
           {
             "time": "2026-10-01",
@@ -28356,14 +28356,14 @@
             "open": 0.1233,
             "high": 0.1254,
             "low": 0.1225,
-            "close": 0.123
+            "close": 0.1228
           }
         ],
         "dayLow": 0.1225,
         "dayHigh": 0.1254,
         "w52Low": 0.1137,
         "w52High": 0.4357,
-        "marketTime": "2026-12-29T12:02:00.000Z",
+        "marketTime": "2026-12-29T12:16:56.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 37,
@@ -28384,13 +28384,13 @@
           "primaryLabel": "Bearish",
           "primaryProb": 40,
           "secondaryText": "Flat: 23% | Bullish: 37%",
-          "driverLine": "Move +0.11% (0.0σ), lower-range, 1W pos 12%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +0.05% (0.0σ), lower-range, 1W pos 10%, 3-Day Downtrend, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "3-Day Downtrend",
-          "weekSignal": -0.77,
+          "weekSignal": -0.79,
           "dirScore": -0.125
         },
         "support": [
@@ -28410,22 +28410,22 @@
           "vol1wPct": 7.62,
           "move1d": 0.0035,
           "move1w": 0.0094,
-          "bandLow": 0.1196,
-          "bandHigh": 0.1266,
-          "band2Low": 0.116,
-          "band2High": 0.1302,
-          "bear": 0.1194,
-          "base": 0.1229,
-          "bull": 0.1264,
+          "bandLow": 0.1195,
+          "bandHigh": 0.1265,
+          "band2Low": 0.1159,
+          "band2High": 0.1301,
+          "bear": 0.1193,
+          "base": 0.1228,
+          "bull": 0.1263,
           "vol1dStr": "±2.88%",
           "vol1dSub": "±$0.0035",
           "vol1wStr": "±7.62%",
           "vol1wSub": "±$0.0094",
-          "volBandStr": "$0.1196 – $0.1266",
-          "volBand2Str": "$0.1160 – $0.1302",
-          "bearStr": "$0.1194",
-          "baseStr": "$0.1229",
-          "bullStr": "$0.1264",
+          "volBandStr": "$0.1195 – $0.1265",
+          "volBand2Str": "$0.1159 – $0.1301",
+          "bearStr": "$0.1193",
+          "baseStr": "$0.1228",
+          "bullStr": "$0.1263",
           "driftPct": -0.16
         },
         "drivers": [
@@ -28454,10 +28454,10 @@
       "LINK": {
         "id": "chainlink",
         "symbol": "LINK-USD",
-        "price": 7.54,
-        "changePct": 1.18,
-        "marketCap": 5868258584.146324,
-        "volume24h": 146123437.15135673,
+        "price": 7.53,
+        "changePct": 0.84,
+        "marketCap": 5859887219.871135,
+        "volume24h": 145479941.2027863,
         "candles": [
           {
             "time": "2026-10-01",
@@ -29087,14 +29087,14 @@
             "open": 7.57,
             "high": 7.74,
             "low": 7.51,
-            "close": 7.53
+            "close": 7.52
           }
         ],
         "dayLow": 7.51,
         "dayHigh": 7.74,
         "w52Low": 6.71,
         "w52High": 15.74,
-        "marketTime": "2026-12-29T12:01:57.000Z",
+        "marketTime": "2026-12-29T12:16:59.000Z",
         "regimeType": "BEARISH",
         "regimeProbs": {
           "bullish": 36,
@@ -29115,49 +29115,49 @@
           "primaryLabel": "Bearish",
           "primaryProb": 41,
           "secondaryText": "Flat: 23% | Bullish: 36%",
-          "driverLine": "Move +1.18% (0.4σ), lower-range, 1W pos 20%, Shooting Star, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
+          "driverLine": "Move +0.84% (0.3σ), lower-range, 1W pos 18%, Shooting Star, macro -0.25, drivers -0.50, VIX 55.0, F&G 12/100.",
           "macroSignal": -0.25,
           "extSignal": null,
           "extLabel": null,
           "newsSignal": -0.5,
           "patternLabel": "Shooting Star",
-          "weekSignal": -0.61,
-          "dirScore": -0.139
+          "weekSignal": -0.64,
+          "dirScore": -0.143
         },
         "support": [
-          7.515,
+          7.5145,
           7.48,
           7.44
         ],
         "resistance": [
           7.56,
-          7.5933,
-          7.65
+          7.65,
+          7.71
         ],
         "vol": {
           "vix": 55,
           "tradingDays": 365,
           "vol1dPct": 2.88,
           "vol1wPct": 7.62,
-          "move1d": 0.2171,
-          "move1w": 0.5743,
-          "bandLow": 7.3229,
-          "bandHigh": 7.7571,
-          "band2Low": 7.1059,
-          "band2High": 7.9741,
-          "bear": 7.3097,
-          "base": 7.5264,
-          "bull": 7.7432,
+          "move1d": 0.2168,
+          "move1w": 0.5735,
+          "bandLow": 7.3132,
+          "bandHigh": 7.7468,
+          "band2Low": 7.0964,
+          "band2High": 7.9636,
+          "bear": 7.2996,
+          "base": 7.516,
+          "bull": 7.7325,
           "vol1dStr": "±2.88%",
-          "vol1dSub": "±$0.2171",
+          "vol1dSub": "±$0.2168",
           "vol1wStr": "±7.62%",
-          "vol1wSub": "±$0.5743",
-          "volBandStr": "$7.3229 – $7.7571",
-          "volBand2Str": "$7.1059 – $7.9741",
-          "bearStr": "$7.3097",
-          "baseStr": "$7.5264",
-          "bullStr": "$7.7432",
-          "driftPct": -0.18
+          "vol1wSub": "±$0.5735",
+          "volBandStr": "$7.3132 – $7.7468",
+          "volBand2Str": "$7.0964 – $7.9636",
+          "bearStr": "$7.2996",
+          "baseStr": "$7.5160",
+          "bullStr": "$7.7325",
+          "driftPct": -0.19
         },
         "drivers": [
           {
@@ -29189,8 +29189,8 @@
       "timestamp": "2026-12-29T00:00:00.000Z"
     },
     "global": {
-      "totalMarketCapUsd": 1756399308060,
-      "mcapChangePct": -2.52,
+      "totalMarketCapUsd": 1761755045579,
+      "mcapChangePct": -2.39,
       "btcDominance": 55.1
     }
   },
@@ -29200,13 +29200,13 @@
       "tnxChangePct": 0.12,
       "yield2y": 4.82,
       "yield2yChangePct": 0,
-      "dxy": 106.33,
-      "dxyChangePct": -0.06,
-      "brent": 88.46,
-      "brentChangePct": -1.87,
-      "gold": 3604.1,
-      "goldChangePct": 0.03,
-      "futuresDelta": -0.16,
+      "dxy": 106.38,
+      "dxyChangePct": -0.02,
+      "brent": 88.07,
+      "brentChangePct": -2.31,
+      "gold": 3602.1,
+      "goldChangePct": -0.03,
+      "futuresDelta": -0.14,
       "vix3m": 18.25,
       "vvix": 78.61,
       "move": 88.69
@@ -29216,34 +29216,34 @@
       "giftNiftyChangePct": -0.46,
       "usdInr": 93.57,
       "usdInrChangePct": 0.79,
-      "brent": 88.46,
-      "brentChangePct": -1.87,
+      "brent": 88.07,
+      "brentChangePct": -2.31,
       "usSpyClose": 738.58,
       "usSpyChangePct": -0.22,
       "tnx10y": 5.04,
       "tnxChangePct": 0.12,
-      "dxy": 106.33,
-      "dxyChangePct": -0.06,
-      "gold": 3604.1,
-      "goldChangePct": 0.03,
+      "dxy": 106.38,
+      "dxyChangePct": -0.02,
+      "gold": 3602.1,
+      "goldChangePct": -0.03,
       "fiiNetCr": 1297.94,
       "diiNetCr": -441.85,
       "fiiDiiDate": "28-Dec-2026"
     },
     "crypto": {
       "usdInr": 93.57,
-      "btcInr": 4515220,
-      "btcChangePct": 0.3,
-      "totalMarketCapUsd": 1756399308060,
-      "mcapChangePct": -2.52,
+      "btcInr": 4517372,
+      "btcChangePct": 0.29,
+      "totalMarketCapUsd": 1761755045579,
+      "mcapChangePct": -2.39,
       "btcDominance": 55.1,
-      "dxy": 106.33,
-      "dxyChangePct": -0.06,
+      "dxy": 106.38,
+      "dxyChangePct": -0.02,
       "tnx10y": 5.04,
       "tnxChangePct": 0.12,
       "qqq": 678.67,
       "qqqChangePct": -0.32,
-      "futuresDelta": -0.16,
+      "futuresDelta": -0.14,
       "fearGreed": {
         "value": 12,
         "classification": "Extreme Fear",
@@ -29251,13 +29251,13 @@
       }
     },
     "commodities": {
-      "dxy": 106.33,
-      "dxyChangePct": -0.06,
-      "futuresDelta": -0.16,
-      "vix": 16.01,
-      "vixChangePct": 3.76,
+      "dxy": 106.38,
+      "dxyChangePct": -0.02,
+      "futuresDelta": -0.14,
+      "vix": 16.05,
+      "vixChangePct": 4.02,
       "eurUsd": 1.07,
-      "eurUsdChangePct": -0.18,
+      "eurUsdChangePct": -0.21,
       "hyg": 76.29,
       "hygChangePct": -0.1,
       "usSpyClose": 738.58,
@@ -29282,13 +29282,13 @@
         "title": "Motilal Oswal spots the next big winners for 2027! 10 stocks across 4 themes to buy",
         "summary": "Motilal Oswal expects the Nifty to rise in 2027, with earnings per share forecast to grow 17%.",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/motilal-oswal-spots-the-next-big-winners-for-2027-10-stocks-across-4-themes-to-buy/slideshow/137130928.cms",
-        "time": "5h ago"
+        "time": "6h ago"
       },
       {
         "title": "Rupee falls 5 paise to 93.63 against US dollar in early trade",
         "summary": "The rupee weakened five paise to 93.63 against the dollar in Tuesday’s early interbank trade, pressured by a stronger US currency, rising crude prices, geopolitical...",
         "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-5-paise-to-93-63-against-us-dollar-in-early-trade/articleshow/137127654.cms",
-        "time": "7h ago"
+        "time": "8h ago"
       },
       {
         "title": "Bonus shares, stock split: Up 180% in 2026! Multibagger stock hits new high rising 10% after announcement of record date",
@@ -29308,7 +29308,7 @@
         "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
         "summary": "Russia’s new crypto tax law requires intermediaries to withhold taxes from 2028, following legislation introducing progressive rates of 13% to 22%.",
         "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "time": "1h ago"
+        "time": "2h ago"
       },
       {
         "title": "Artemis shuts down crypto business following acquisition by Token Terminal",
@@ -29366,19 +29366,19 @@
         "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
         "summary": "\"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
         "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-        "time": "21h ago"
+        "time": "22h ago"
       },
       {
         "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
         "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
         "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-        "time": "6h ago"
+        "time": "14m ago"
       },
       {
-        "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-        "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut",
-        "link": "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories",
-        "time": "15h ago"
+        "title": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+        "summary": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+        "link": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+        "time": "11d ago"
       },
       {
         "title": "Treasury yields rise as investors await Fed Minutes",
@@ -29397,15 +29397,15 @@
   "forex": {
     "base": "USD",
     "source": "Yahoo Finance (live)",
-    "updatedUtc": "Tue, 29 Dec 2026 12:02:03 GMT",
+    "updatedUtc": "Tue, 29 Dec 2026 12:17:03 GMT",
     "rates": {
       "INR": 93.5725,
-      "EUR": 0.9362,
-      "GBP": 0.7818,
-      "JPY": 162.763,
-      "AED": 3.6726,
-      "CHF": 0.8653,
-      "CAD": 1.437,
+      "EUR": 0.9365,
+      "GBP": 0.7819,
+      "JPY": 162.733,
+      "AED": 3.6728,
+      "CHF": 0.8657,
+      "CAD": 1.4374,
       "AUD": 1.5351
     }
   },
@@ -29415,7 +29415,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.353Z",
+        "fetchedAt": "2026-12-29T12:17:04.030Z",
         "luckyNumber": 3,
         "luckyColor": "Light Copper",
         "overall": "You are ever eager to socialise, and today especially, you may want to mix business with pleasure. You will be welcomed to join in group activities because you can work and play with equal enthusiasm. In fact, you may learn a lot from such a healthy exchange of ideas, says Ganesha.",
@@ -29428,7 +29428,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.350Z",
+        "fetchedAt": "2026-12-29T12:17:04.034Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Without apparent reason you may go into your shell today. No doubt you will acknowledge the contribution of others, but Ganesha says you have to do more than that; you will have to share your knowledge with your peers. Besides this, Ganesha says you need to cut down on your spending.",
@@ -29443,7 +29443,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.400Z",
+        "fetchedAt": "2026-12-29T12:17:04.072Z",
         "luckyNumber": 6,
         "luckyColor": "Light Emerald Green",
         "overall": "Light bulbs will flash relentlessly today, as you ideate in the fervour of a creative mood. Your business acumen will help you negotiate problems with ease. The Leo charms will ring out loud in your laughter as you deal with bosses and colleagues at the workplace, says Ganesha.",
@@ -29456,7 +29456,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.396Z",
+        "fetchedAt": "2026-12-29T12:17:04.068Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Your thinking is expected to be immensely clear and focused this day. So says Ganesha. This, therefore is a great day for holding important meetings with colleagues and partners, for resolving vital issues, for entering new tie business tie ups. Knowing what you want as well as how to get it will give you tremendous advantage. Those engaged in joint ventures could have a windfall. This is a very auspicious day. Put it to good use.",
@@ -29471,7 +29471,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.429Z",
+        "fetchedAt": "2026-12-29T12:17:04.132Z",
         "luckyNumber": 3,
         "luckyColor": "Deep Light Green",
         "overall": "You will let your personal likes and dislikes cloud your judgement today. Don’t let that happen, or you may lose a worthy friend. You are likely to have a chance meeting with your soul mate or maybe even your ex-sweetheart. A romantic evening is on the anvil. But it remains to be seen whether it will be your past, present or future lover.",
@@ -29484,7 +29484,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.426Z",
+        "fetchedAt": "2026-12-29T12:17:04.126Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Today will be a day of joy, happiness and festivities on the home-front. You will try and spend as much time as possible with the children and will enthusiastically participate in home improvement projects. You will be able to solve pending issues at home by taking an intelligent interest in them, says Ganesha.",
@@ -29499,7 +29499,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.440Z",
+        "fetchedAt": "2026-12-29T12:17:04.151Z",
         "luckyNumber": 4,
         "luckyColor": "Deep Pearl",
         "overall": "Today may not be a productive day for you. Though there may not be any major loss, you may feel a little lost and would like to be left alone. If you have kids, you may suffer from the empty nest syndrome with your kids not at home.",
@@ -29512,7 +29512,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.443Z",
+        "fetchedAt": "2026-12-29T12:17:04.147Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha says that you will feel tiredness and weakness but in the office or business you will be relaxed , with less tension. Ganesha suggests that you should be careful to fulfil new responsibilities entrusted to you. You will spend on travel.",
@@ -29527,7 +29527,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.459Z",
+        "fetchedAt": "2026-12-29T12:17:04.164Z",
         "luckyNumber": 1,
         "luckyColor": "Deep Amber",
         "overall": "You may wear the trendiest suit, drive the swankiest car and dine at the costliest restaurant, but if luck is not on your side, you can forget becoming a business tycoon. Fortunately, that is not the case with you today. With a favourable alignment of the cosmos, you are set for a day where your business proposals will be the hardest thing to overlook. Take bold and cautious steps as you launch your enterprise. Just remember, short-term gains are fine, but what you really want to focus on is the long-term goodwill of the people around you.",
@@ -29540,7 +29540,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.462Z",
+        "fetchedAt": "2026-12-29T12:17:04.167Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You may not get the desired results inspite of working hard. You need to keep your weaknesses in mind, and your mistakes, before starting anew again. You will need to do more than necessary, if required, to make sure that your business relationships stay strong. Finances will improve, says Ganesha.",
@@ -29555,7 +29555,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.476Z",
+        "fetchedAt": "2026-12-29T12:17:04.192Z",
         "luckyNumber": 7,
         "luckyColor": "Forest Green",
         "overall": "Family matters. And matters of family matter more. Your negotiation skills are supreme and you shall bring harmonious ends to disputes today. Life has taught you to be balanced and level-headed, and you strongly believe that there is progression in opposition.",
@@ -29568,7 +29568,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.479Z",
+        "fetchedAt": "2026-12-29T12:17:04.188Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Issues regarding religious beliefs and spirituality will surface today. Pursue your goals single-mindedly to attain success in the field of your choice, and exploit your abilities and talents to the hilt, advises Ganesha. You will be more logical and calculative, rather than emotional, in matters of your relationships.",
@@ -29583,7 +29583,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.496Z",
+        "fetchedAt": "2026-12-29T12:17:04.213Z",
         "luckyNumber": 3,
         "luckyColor": "Lavender",
         "overall": "It’s a full platter today, and you have to manage it all somehow. The day promises to be full of activities, especially those that involve writing letters and reviving old contacts. Expect a call to appear for an interview for a better job. Also, look forward to being put in charge of organising events at work, says Ganesha.",
@@ -29596,7 +29596,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.503Z",
+        "fetchedAt": "2026-12-29T12:17:04.208Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Ganesha says the higher officials in your work place may be displeased with you and you will face issues with them. Due to this you will feel mentally depressed and down but towards the afternoon you will be able to please them with your impressive work ability. Ganesha says that today is not a good day to try out any new business ventures.",
@@ -29611,7 +29611,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.522Z",
+        "fetchedAt": "2026-12-29T12:17:04.224Z",
         "luckyNumber": 4,
         "luckyColor": "Black",
         "overall": "In all probability, you are set to shine out as a man of care and kindness. Ganesha advises you to shut the doors on worries and open the windows to let merrymaking and happiness sweep you off your feet today. The social bug will bite you hard, says Ganesha.",
@@ -29624,7 +29624,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.526Z",
+        "fetchedAt": "2026-12-29T12:17:04.231Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Life is the best teacher, they say. And today, you even experience this. You may learn to survive the neck-tight competition in the market. This may invite a lot of envy, but nothing shall bother you. Ganesha reminds you of the adage, ‘To err is human, to forgive is divine,’ so, it’s fine even if you commit some errors.",
@@ -29639,7 +29639,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.539Z",
+        "fetchedAt": "2026-12-29T12:17:04.243Z",
         "luckyNumber": 6,
         "luckyColor": "Saffron",
         "overall": "Providence smiles upon you today, predicts Ganesha. Catching a film with your beloved today is a very good idea. Chances are you may have a nice outing along with your friends or family. In either case, the load in your wallet is likely to lessen, steadily if not dramatically.",
@@ -29652,7 +29652,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.546Z",
+        "fetchedAt": "2026-12-29T12:17:04.247Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Lengthy business meetings keep you occupied almost throughout the day. You may also do some value addition to your work by taking co-workers’ suggestions and inputs, says Ganesha. Implementation of these inputs will prove highly beneficial in the long run.",
@@ -29667,7 +29667,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.560Z",
+        "fetchedAt": "2026-12-29T12:17:04.264Z",
         "luckyNumber": 1,
         "luckyColor": "Light Navy Blue",
         "overall": "Not many can match you when it comes to living a healthy lifestyle, and as Ganesha says, health won’t be an issue today either. On the work front, you are likely to complete pending projects successfully and your boss, who may be furious because of the delay caused, will reluctantly admit that you did justice to the work and that it was worth the wait. While money matters may take a back seat later in the day, small issues will affect you in a big way.",
@@ -29680,7 +29680,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.557Z",
+        "fetchedAt": "2026-12-29T12:17:04.257Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "Now is the perfect time to showcase your talents and skills. You are all geared up to hit your target and do everything that is needed to be done. Your efforts will not go in vain as they will bear fruits for sure, says Ganesha. You will spend quality time with your family member and catch with old friends.",
@@ -29695,7 +29695,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.573Z",
+        "fetchedAt": "2026-12-29T12:17:04.276Z",
         "luckyNumber": 7,
         "luckyColor": "Light Turquoise",
         "overall": "Today, you will wish there were two of you! You are deluged with pending work, and even doubling up efforts will not seem enough. You may even cancel your movie date, deciding to deal with your sweetheart’s tantrums later. It’s your boss you are worried about, says Ganesha.",
@@ -29708,7 +29708,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.569Z",
+        "fetchedAt": "2026-12-29T12:17:04.280Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "You will spend the day introspecting, but the mental peace will still seem distant. Some unavoidable circumstances will force you to handle the situations with diligence, feels Ganesha. Due to your devotion to the Almighty and spiritualism, you will be able to deal with problems pretty well.",
@@ -29723,7 +29723,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-29",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.590Z",
+        "fetchedAt": "2026-12-29T12:17:04.300Z",
         "luckyNumber": 8,
         "luckyColor": "Light Lilac",
         "overall": "Bright prospects will greet whatever new ventures you decide to focus on today, says Ganesha. It is a good time to implement your plans. Apart from short-term monetary gains, you may also find yourself pursuing activities which bring you intangible rewards, like goodwill for example.",
@@ -29736,7 +29736,7 @@
         "source": "GaneshaSpeaks",
         "date": "2026-12-30",
         "stale": false,
-        "fetchedAt": "2026-12-29T12:02:04.587Z",
+        "fetchedAt": "2026-12-29T12:17:04.296Z",
         "luckyNumber": null,
         "luckyColor": null,
         "overall": "It is difficult for you to be part of one team and to work as a member on two teams, but today you can do anything you want. You will be able to show your expertise to your team today and will be praised by all. Women will make a profit today and will feel encouraged.",
@@ -29808,7 +29808,7 @@
         "tag": "CNBC",
         "title": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
         "summary": "Amazon, Meta, Navan and Shopify are among Wall Street analysts' top stock picks for 2027.",
-        "time": "20m ago",
+        "time": "35m ago",
         "link": "https://www.cnbc.com/2026/12/29/2027-stock-picks-amazon-meta-navan-and-shopify.html"
       },
       {
@@ -29816,7 +29816,7 @@
         "tag": "CNBC",
         "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
         "summary": "American Airlines operates more flights between the U.S. and Cuba than any U.S. airline.",
-        "time": "43m ago",
+        "time": "58m ago",
         "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html"
       },
       {
@@ -29842,7 +29842,7 @@
         "tag": "ET MARKETS",
         "title": "Rupee slides 2 paise to settle at 93.60 against US dollar",
         "summary": "The rupee fell two paise to 93.60 against the dollar on Tuesday as market pressures mounted.",
-        "time": "1h ago",
+        "time": "2h ago",
         "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-slides-2-paise-to-settle-at-93-60-against-us-dollar/articleshow/137137186.cms"
       },
       {
@@ -29850,7 +29850,7 @@
         "tag": "LIVEMINT",
         "title": "Small-cap pharma stock under ₹100 shows resilience against sharp sell-off in Indian stock market today; do you own it?",
         "summary": "Lord’s Mark Industries received EU MDR certification for its surgical and wound care products, enabling sales across EU and EEA markets.",
-        "time": "2h ago",
+        "time": "3h ago",
         "link": "https://www.livemint.com/market/stock-market-news/smallcap-pharma-stock-under-rs-100-shows-resilience-against-sharp-sell-off-in-indian-stock-market-today-do-you-own-11798535991082.html"
       },
       {
@@ -29858,7 +29858,7 @@
         "tag": "THE HINDU",
         "title": "Winter Session of Parliament Day 6 LIVE updates: Calling tribals Dimagi Naxal is an insult, says Kharge",
         "summary": "The number of deaths caused by disasters has declined significantly due to improved forecasting, early warning systems and quicker deployment of response teams, Minister...",
-        "time": "25m ago",
+        "time": "8m ago",
         "link": "https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-29-2026/article71867365.ece"
       },
       {
@@ -29900,7 +29900,7 @@
         "tag": "ARS SCIENCE",
         "title": "Scientists turned fish cells into lasers",
         "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
-        "time": "16h ago",
+        "time": "17h ago",
         "link": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/"
       }
     ]
