@@ -150,12 +150,24 @@ function renderCueStrip(marketKey) {
     const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
     return `<span class="inline-flex items-center justify-center min-w-[4.9rem] px-1.5 py-0.5 rounded text-[11px] font-mono font-bold tabular-nums border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
   };
+  const fmtBps = (bps) => {
+    if (bps == null || !Number.isFinite(Number(bps))) return '';
+    const n = Number(bps);
+    const cls = n > 0
+      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+      : n < 0
+        ? 'text-rose-700 dark:text-rose-400 bg-rose-500/15 border-rose-500/30'
+        : 'txt-muted bg-slate-500/10 border-slate-500/25';
+    const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '◆';
+    return `<span class="inline-flex items-center justify-center min-w-[4.9rem] px-1.5 py-0.5 rounded text-[11px] font-mono font-bold tabular-nums border ${cls}">${arrow} ${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
+  };
+  const bpsTile = (label, val, deltaBps = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 flex-wrap"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtBps(deltaBps)}${val ? `<span class="text-xs font-bold ${valCls} w-[4.25rem] text-right tabular-nums">${val}</span>` : ''}</span></div>`;
   const tile = (label, val, chgPct = null, valCls = 'txt-primary') => `<div class="px-2.5 py-1 rounded-lg inner-panel min-w-0 overflow-hidden flex items-center justify-between gap-1.5 flex-wrap"><span class="text-[11px] uppercase tracking-wider txt-muted truncate">${label}</span><span class="flex items-center gap-1.5 shrink-0">${fmtChg(chgPct)}${val ? `<span class="text-xs font-bold ${valCls} w-[4.25rem] text-right tabular-nums">${val}</span>` : ''}</span></div>`;
   if (marketKey === 'us') {
     const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
-    const tnxChg = cues?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const tnxBps = cues?.tnxChangeBps ?? null;
     const y2 = cues?.yield2y ?? US_ASSETS.YIELD2Y?.price;
-    const y2Chg = cues?.yield2yChangePct ?? US_ASSETS.YIELD2Y?.changePct;
+    const y2Bps = cues?.yield2yChangeBps ?? null;
     const dxy = cues?.dxy ?? US_ASSETS.DXY?.price;
     const dxyChg = cues?.dxyChangePct ?? US_ASSETS.DXY?.changePct;
     const brent = cues?.brent ?? COMMODITIES_ASSETS.BRENT?.price;
@@ -164,12 +176,15 @@ function renderCueStrip(marketKey) {
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
     const parts = [];
-    if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
-    if (y2 != null) parts.push(tile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Chg));
+    if (tnx != null) parts.push(bpsTile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (y2 != null) parts.push(bpsTile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Bps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
     if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
     if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (cues?.curve2s10sBps != null) parts.push(bpsTile('2s10s Slope', '', cues.curve2s10sBps));
+    if (cues?.hyOas != null) parts.push(bpsTile('HY OAS', `${Number(cues.hyOas).toFixed(2)}%`, cues.hyOasChangeBps));
+    if (cues?.real10y != null) parts.push(bpsTile('Real 10Y', `${Number(cues.real10y).toFixed(2)}%`, cues.real10yChangeBps));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'india') {
     const inr = cues?.usdInr ?? USD_FX.INR?.value;
@@ -179,7 +194,7 @@ function renderCueStrip(marketKey) {
     const spy = cues?.usSpyClose ?? US_ASSETS.SPY?.price;
     const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
     const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
-    const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const tnxBps = cues?.tnxChangeBps ?? window.__cues?.us?.tnxChangeBps ?? null;
     const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
     const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
     const gold = cues?.gold ?? COMMODITIES_ASSETS.GOLD?.price;
@@ -192,7 +207,7 @@ function renderCueStrip(marketKey) {
     if (inr != null) parts.push(tile('USD/INR', `₹${Number(inr).toFixed(2)}`, inrChg));
     if (brent != null) parts.push(tile('Brent', `$${Number(brent).toFixed(2)}`, brentChg));
     if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
-    if (tnx != null) parts.push(tile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxChg));
+    if (tnx != null) parts.push(bpsTile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (gold != null) parts.push(tile('Gold', `$${Number(gold).toFixed(0)}`, goldChg));
     if (fiiNet != null || diiNet != null) {
@@ -209,7 +224,7 @@ function renderCueStrip(marketKey) {
     const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
     const dxyChg = cues?.dxyChangePct ?? window.__cues?.us?.dxyChangePct;
     const tnx = cues?.tnx10y ?? window.__cues?.us?.tnx10y ?? US_ASSETS.TNX10Y?.price;
-    const tnxChg = cues?.tnxChangePct ?? window.__cues?.us?.tnxChangePct ?? US_ASSETS.TNX10Y?.changePct;
+    const tnxBps = cues?.tnxChangeBps ?? window.__cues?.us?.tnxChangeBps ?? null;
     const qqq = cues?.qqq ?? US_ASSETS.QQQ?.price;
     const qqqChg = cues?.qqqChangePct ?? US_ASSETS.QQQ?.rawChangePct ?? US_ASSETS.QQQ?.changePct;
     const fut = cues?.futuresDelta ?? window.__cues?.us?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
@@ -218,9 +233,11 @@ function renderCueStrip(marketKey) {
     if (mcap != null) parts.push(tile('MCap', fmtMcap(mcap), mcapChg));
     if (btcDom != null) parts.push(tile('BTC Dom', `${Number(btcDom).toFixed(1)}%`));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (tnx != null) parts.push(tile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxChg));
+    if (tnx != null) parts.push(bpsTile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (qqq != null) parts.push(tile('QQQ', formatTargetUsd(qqq, 0), qqqChg));
     if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (cues?.fundingRate != null) parts.push(tile('BTC Funding', `${(Number(cues.fundingRate) * 100).toFixed(4)}%`));
+    if (cues?.perpBasis != null) parts.push(tile('Perp Basis', `${(Number(cues.perpBasis) * 100).toFixed(3)}%`));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'comm') {
     const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
@@ -245,18 +262,24 @@ function renderCueStrip(marketKey) {
   }
 }
 
-function renderVolStatePill(pillId, vol1dStr) {
+function renderVolStatePill(pillId, vol1dStr, volDiag) {
   const el = document.getElementById(pillId);
   if (!el) return;
-  const pct = parseFloat(String(vol1dStr || '').replace(/[^0-9.]/g, '')) || 1.1;
-  if (pct >= 1.8) {
-    el.textContent = 'HIGH';
+  const pctRank = volDiag && typeof volDiag.ivPctRank252 === 'number' ? volDiag.ivPctRank252 : null;
+  if (pctRank === null) {
+    el.textContent = 'VOL';
+    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/30';
+    return;
+  }
+  const pLabel = Math.round(pctRank * 100);
+  if (pctRank >= 0.67) {
+    el.textContent = `HIGH P${pLabel}`;
     el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-  } else if (pct <= 0.95) {
-    el.textContent = 'LOW';
+  } else if (pctRank <= 0.33) {
+    el.textContent = `LOW P${pLabel}`;
     el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
   } else {
-    el.textContent = 'FLAT';
+    el.textContent = `MID P${pLabel}`;
     el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
   }
 }
@@ -280,15 +303,16 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   const probs = DailyDigestMetrics.resolveRegimeProbs(d, fallbackPct, fearGreed);
   const pill = document.getElementById(pillId);
   if (pill) {
+    const tagSuffix = probs.skillActive ? '' : ' • BASE';
     if (probs.primaryRegime === 'BULLISH') {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
-      pill.textContent = `▲ BULLISH ${probs.primaryProb}%`;
+      pill.textContent = `▲ BULLISH ${probs.primaryProb}%${tagSuffix}`;
     } else if (probs.primaryRegime === 'BEARISH') {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
-      pill.textContent = `▼ BEARISH ${probs.primaryProb}%`;
+      pill.textContent = `▼ BEARISH ${probs.primaryProb}%${tagSuffix}`;
     } else {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
-      pill.textContent = `◆ FLAT ${probs.primaryProb}%`;
+      pill.textContent = `◆ FLAT ${probs.primaryProb}%${tagSuffix}`;
     }
     if (probs.driverLine) pill.title = probs.driverLine;
   }
@@ -325,7 +349,7 @@ function renderIndiaCard(key) {
   document.getElementById('india-day-range').textContent = d.dayRange;
   document.getElementById('india-52w-range').textContent = d.w52Range;
   document.getElementById('india-vix-badge').textContent = d.vixBadge;
-  renderVolStatePill('india-vol-state', d.vol1d);
+  renderVolStatePill('india-vol-state', d.vol1d, d.volDiagnostics);
   document.getElementById('india-vol-1d').textContent = d.vol1d;
   document.getElementById('india-vol-1d-etf').textContent = d.vol1dSub;
   document.getElementById('india-vol-1w').textContent = d.vol1w;
@@ -339,10 +363,12 @@ function renderIndiaCard(key) {
   document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('india');
 
-  const indiaFg = window.__indiaFgScore ?? 56;
+  const indiaFg = window.__indiaFgScore;
   const indiaFgLbl = document.getElementById('india-fg-label');
   if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
-  renderFearGreedDial('india-fg-dial', indiaFg);
+  if (Number.isFinite(indiaFg)) renderFearGreedDial('india-fg-dial', indiaFg);
+  if (window.__activeSubViews?.india === 'forecast' && typeof window.renderForecastPanel === 'function') window.renderForecastPanel('india-forecast-body', 'india', key);
+  if (window.__activeSubViews?.india === 'options' && typeof window.renderOptionsPanel === 'function') window.renderOptionsPanel('india-options-body', 'india', key);
 }
 
 function renderUSCard(key) {
@@ -382,7 +408,7 @@ function renderUSCard(key) {
     ? `${formatTargetUsd(d.rawLow, 2)} – ${formatTargetUsd(d.rawHigh, 2)}`
     : d.range;
   document.getElementById('us-vix-badge').textContent = d.vixBadge;
-  renderVolStatePill('us-vol-state', d.vol1d);
+  renderVolStatePill('us-vol-state', d.vol1d, d.volDiagnostics);
   document.getElementById('us-vol-1d').textContent = d.vol1d;
   document.getElementById('us-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, 2)}` : d.vol1dSub;
   document.getElementById('us-vol-1w').textContent = d.vol1w;
@@ -404,11 +430,13 @@ function renderUSCard(key) {
   document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('us');
 
-  const usFg = window.__usFgScore ?? 34;
+  const usFg = window.__usFgScore;
   const usFgLbl = document.getElementById('us-fg-label');
   if (usFgLbl) usFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(usFg);
-  renderFearGreedDial('us-fg-dial', usFg);
+  if (Number.isFinite(usFg)) renderFearGreedDial('us-fg-dial', usFg);
   renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  if (window.__activeSubViews?.us === 'forecast' && typeof window.renderForecastPanel === 'function') window.renderForecastPanel('us-forecast-body', 'us', key);
+  if (window.__activeSubViews?.us === 'options' && typeof window.renderOptionsPanel === 'function') window.renderOptionsPanel('us-options-body', 'us', key);
 }
 
 function formatUsd(val, decimals) {
@@ -437,11 +465,16 @@ function renderCryptoCard(key) {
     : d.band;
   document.getElementById('crypto-dominance').textContent = d.dominance;
   document.getElementById('crypto-dvol-badge').textContent = d.dvol;
-  renderVolStatePill('crypto-vol-state', d.vol1d);
+  renderVolStatePill('crypto-vol-state', d.vol1d, d.volDiagnostics);
   document.getElementById('crypto-vol-1d').textContent = d.vol1d;
   document.getElementById('crypto-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
   document.getElementById('crypto-vol-7d').textContent = d.vol7d;
   document.getElementById('crypto-vol-7d-sub').textContent = typeof d.rawMove1w === 'number' ? `±${formatTargetUsd(d.rawMove1w, d.decimals)}` : d.vol7dSub;
+  const pcEl = document.getElementById('crypto-pc-ratio');
+  if (pcEl) {
+    const optPc = window.__optionsData?.crypto?.[key]?.putCallOiRatio;
+    pcEl.textContent = Number.isFinite(optPc) ? `${optPc.toFixed(2)} (Deribit OI)` : '—';
+  }
   document.getElementById('crypto-bear').textContent = typeof d.bear === 'number' ? formatUsd(d.bear, d.decimals) : '—';
   document.getElementById('crypto-base').textContent = typeof d.base === 'number' ? formatUsd(d.base, d.decimals) : '—';
   document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
@@ -452,11 +485,13 @@ function renderCryptoCard(key) {
   document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('crypto');
 
-  const cryptoFg = window.__cryptoFgScore ?? 50;
+  const cryptoFg = window.__cryptoFgScore;
   const cryptoFgLbl = document.getElementById('crypto-fg-label');
   if (cryptoFgLbl) cryptoFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(cryptoFg);
-  renderFearGreedDial('crypto-fg-dial', cryptoFg);
+  if (Number.isFinite(cryptoFg)) renderFearGreedDial('crypto-fg-dial', cryptoFg);
   renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  if (window.__activeSubViews?.crypto === 'forecast' && typeof window.renderForecastPanel === 'function') window.renderForecastPanel('crypto-forecast-body', 'crypto', key);
+  if (window.__activeSubViews?.crypto === 'options' && typeof window.renderOptionsPanel === 'function') window.renderOptionsPanel('crypto-options-body', 'crypto', key);
 }
 
 function renderCommoditiesCard(key) {
@@ -489,7 +524,7 @@ function renderCommoditiesCard(key) {
     : d.w52Range;
   document.getElementById('comm-fg-label').textContent = d.fgLabel;
   document.getElementById('comm-iv-badge').textContent = d.ivBadge;
-  renderVolStatePill('comm-vol-state', d.vol1d);
+  renderVolStatePill('comm-vol-state', d.vol1d, d.volDiagnostics);
   document.getElementById('comm-vol-1d').textContent = d.vol1d;
   document.getElementById('comm-vol-1d-sub').textContent = typeof d.rawMove1d === 'number' ? `±${formatTargetUsd(d.rawMove1d, d.decimals)}` : d.vol1dSub;
   document.getElementById('comm-vol-1w').textContent = d.vol1w;
@@ -511,8 +546,10 @@ function renderCommoditiesCard(key) {
   document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('comm');
 
-  renderFearGreedDial('comm-fg-dial', d.fgScore);
+  if (Number.isFinite(d.fgScore)) renderFearGreedDial('comm-fg-dial', d.fgScore);
   renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  if (window.__activeSubViews?.commodities === 'forecast' && typeof window.renderForecastPanel === 'function') window.renderForecastPanel('commodities-forecast-body', 'commodities', key);
+  if (window.__activeSubViews?.commodities === 'options' && typeof window.renderOptionsPanel === 'function') window.renderOptionsPanel('commodities-options-body', 'commodities', key);
 }
 
 function renderAstroCard() {

@@ -42,49 +42,51 @@ async function tryLoadLiveBrief(forceBust = false) {
     }
 
     try {
+      const optRes = await fetch(`./data/options.json${qs}`, { cache: 'no-store' });
+      if (optRes.ok) window.__optionsData = await optRes.json();
+    } catch (e) {}
+
+    try {
       if (brief.india) {
       const nifty = brief.india.NIFTY50;
       const sensex = brief.india.SENSEX;
-      const vixVal = brief.india.INDIAVIX?.price || 16.5;
-      window.__indiaFgScore = DailyDigestMetrics.computeMarketSentiment(vixVal, nifty?.changePct, 16.5);
+      const vixVal = brief.india.INDIAVIX?.price ?? null;
+      window.__indiaFgScore = Number.isFinite(brief.cues?.india?.compositeFg) ? brief.cues.india.compositeFg : null;
       Object.keys(INDIA_ASSETS).forEach((k) => {
         const q = brief.india[k];
         if (!q || typeof q.price !== 'number') return;
         const d = INDIA_ASSETS[k];
-        const computed = DailyDigestMetrics.computeAssetMetrics({
-              market: 'india', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
-              sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__indiaFgScore || 56,
-              cues: brief.cues?.india, drivers: q.drivers, news: brief.news?.india,
-              tradingDays: 252, currency: '₹', decimals: 2
-            });
         d.price = q.price;
         d.rawChangePct = q.changePct;
         const sign = q.change >= 0 ? '+' : '-';
         d.isPositive = q.change >= 0;
-        d.regimeType = computed.regimeType;
-        d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
-        d.regimeProbabilities = computed.regimeProbabilities;
+        d.volDiagnostics = q.volDiagnostics || null;
+        d.bands = q.bands || null;
+        d.tech = q.tech || null;
+        d.factorBeta = q.factorBeta || null;
+        d.regimeType = q.regimeType || 'FLAT';
+        d.regimeProbs = q.regimeProbs;
+        d.regimeProbabilities = q.regimeProbabilities;
         d.changeStr = `${sign}₹${Math.abs(q.change).toFixed(2)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
-        d.dayRange = `${fmtInr(computed.sessionLow)} – ${fmtInr(computed.sessionHigh)}`;
+        d.dayRange = (q.dayLow != null && q.dayHigh != null) ? `${fmtInr(q.dayLow)} – ${fmtInr(q.dayHigh)}` : '—';
         if (q.w52Low && q.w52High) d.w52Range = `${fmtInr(q.w52Low)} – ${fmtInr(q.w52High)}`;
         if (k === 'NIFTYBEES' && nifty?.price) d.indexReadout = `Nifty 50: <strong class="txt-primary">${nifty.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
         if (k === 'SENSEXIETF' && sensex?.price) d.indexReadout = `Sensex: <strong class="txt-primary">${sensex.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong>`;
-        if (vixVal && ['NIFTYBEES', 'SENSEXIETF', 'BANKBEES'].includes(k)) d.vixBadge = `INDIA VIX ${vixVal.toFixed(2)}`;
-        else if (typeof computed.vol?.vix === 'number') d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-        const indFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 16.5);
-        d.fgScore = indFg;
-        d.fgLabel = DailyDigestMetrics.getSentimentLabel(indFg);
-        if (computed.vol) {
-          d.vol1d = computed.vol.vol1dStr;
-          d.vol1dSub = computed.vol.vol1dSub;
-          d.vol1w = computed.vol.vol1wStr;
-          d.vol1wSub = computed.vol.vol1wSub;
-          d.volBand = computed.vol.volBandStr;
-          d.bear = computed.vol.bearStr;
-          d.base = computed.vol.baseStr;
-          d.bull = computed.vol.bullStr;
+        const vSrc = q.vol?.source;
+        d.vixBadge = (vSrc === 'direct_iv' || vSrc === 'direct_iv_har_rv') && q.vol?.directIvPct
+          ? (k === 'GOLDBEES' ? `GVZ ${q.vol.directIvPct.toFixed(1)}` : `INDIA VIX ${q.vol.directIvPct.toFixed(2)}`)
+          : (vSrc === 'factor_decomposed' && q.vol?.vix ? `FACTOR ${q.vol.vix.toFixed(1)}%` : (q.vol?.vix ? `YZ/EWMA ${q.vol.vix.toFixed(1)}%` : '—'));
+        if (q.vol) {
+          d.vol1d = q.vol.vol1dStr;
+          d.vol1dSub = q.vol.vol1dSub;
+          d.vol1w = q.vol.vol1wStr;
+          d.vol1wSub = q.vol.vol1wSub;
+          d.volBand = q.vol.volBandStr;
+          d.bear = q.vol.bearStr;
+          d.base = q.vol.baseStr;
+          d.bull = q.vol.bullStr;
         }
-        if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = (Array.isArray(q.drivers) && q.drivers.length) ? q.drivers : computed.drivers;
+        if (Array.isArray(q.drivers) && q.drivers.length) d.catalysts = q.drivers;
         if (Array.isArray(q.support)) d.support = q.support;
         if (Array.isArray(q.resistance)) d.resistance = q.resistance;
         if (q.marketTime) {
@@ -99,8 +101,8 @@ async function tryLoadLiveBrief(forceBust = false) {
     try {
       if (brief.us) {
       const sp500 = brief.us.SP500;
-      const vixVal = brief.us.VIX?.price || 18.0;
-      window.__usFgScore = DailyDigestMetrics.computeMarketSentiment(vixVal, sp500?.changePct, 18.0);
+      const vixVal = brief.us.VIX?.price ?? null;
+      window.__usFgScore = Number.isFinite(brief.cues?.us?.compositeFg) ? brief.cues.us.compositeFg : null;
       const usSt = getMarketStatus('us');
       Object.keys(US_ASSETS).forEach((k) => {
         const q = brief.us[k];
@@ -110,23 +112,22 @@ async function tryLoadLiveBrief(forceBust = false) {
         const displayPrice = useExt ? q.extPrice : q.price;
         const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
         const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
-        const computed = DailyDigestMetrics.computeAssetMetrics({
-              market: 'us', symbol: q.symbol || k, spotPrice: displayPrice, changePct: q.changePct ?? displayChgPct,
-              extChangePct: useExt ? q.extChangePct : null, extLabel: useExt ? q.extLabel : null,
-              sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
-              cues: brief.cues?.us, drivers: q.drivers, news: brief.news?.us,
-              tradingDays: 252, currency: '$', decimals: 2
-            });
+        // Never overwrite regular-session dayLow/dayHigh using extPrice
         d.price = displayPrice;
+        d.regPrice = q.price;
         d.extPrice = useExt ? q.extPrice : null;
         d.extLabel = q.extLabel;
         d.rawChange = displayChg;
         d.rawChangePct = displayChgPct;
-        d.regimeType = computed.regimeType;
-        d.regimeProbs = computed.regimeProbabilities?.regimeProbs;
-        d.regimeProbabilities = computed.regimeProbabilities;
-        d.rawLow = computed.sessionLow;
-        d.rawHigh = computed.sessionHigh;
+        d.volDiagnostics = q.volDiagnostics || null;
+        d.bands = q.bands || null;
+        d.tech = q.tech || null;
+        d.factorBeta = q.factorBeta || null;
+        d.regimeType = q.regimeType || 'FLAT';
+        d.regimeProbs = q.regimeProbs;
+        d.regimeProbabilities = q.regimeProbabilities;
+        d.rawLow = q.dayLow;
+        d.rawHigh = q.dayHigh;
         if (q.w52Low && q.w52High) {
           d.raw52Low = q.w52Low;
           d.raw52High = q.w52High;
@@ -135,31 +136,30 @@ async function tryLoadLiveBrief(forceBust = false) {
         const sign = displayChg >= 0 ? '+' : '-';
         d.isPositive = displayChg >= 0;
         d.changeStr = `${sign}$${Math.abs(displayChg).toFixed(2)} (${displayChgPct >= 0 ? '+' : ''}${displayChgPct.toFixed(2)}%)`;
-        d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
+        d.range = (q.dayLow != null && q.dayHigh != null) ? `${fmtUsdVal(q.dayLow)} – ${fmtUsdVal(q.dayHigh)}` : '—';
         if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
-        if (vixVal && ['SPY', 'QQQ', 'DIA', 'IWM'].includes(k)) d.vixBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
-        else if (typeof computed.vol?.vix === 'number') d.vixBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-        const usItemFg = DailyDigestMetrics.computeMarketSentiment(vixVal, displayChgPct, 18.0);
-        d.fgScore = usItemFg;
-        d.fgLabel = DailyDigestMetrics.getSentimentLabel(usItemFg);
-        if (computed.vol) {
-          d.vol1d = computed.vol.vol1dStr;
-          d.vol1dSub = computed.vol.vol1dSub;
-          d.rawMove1d = computed.vol.move1d;
-          d.vol1w = computed.vol.vol1wStr;
-          d.vol1wSub = computed.vol.vol1wSub;
-          d.rawMove1w = computed.vol.move1w;
-          d.volBand = computed.vol.volBandStr;
-          d.rawBandLow = computed.vol.bandLow;
-          d.rawBandHigh = computed.vol.bandHigh;
-          d.bear = computed.vol.bearStr;
-          d.base = computed.vol.baseStr;
-          d.bull = computed.vol.bullStr;
-          d.rawBear = computed.vol.bear;
-          d.rawBase = computed.vol.base;
-          d.rawBull = computed.vol.bull;
+        const vSrc = q.vol?.source;
+        d.vixBadge = (vSrc === 'direct_iv' || vSrc === 'direct_iv_har_rv') && q.vol?.directIvPct
+          ? (k === 'QQQ' ? `VXN ${q.vol.directIvPct.toFixed(2)}` : `CBOE VIX ${q.vol.directIvPct.toFixed(2)}`)
+          : (vSrc === 'factor_decomposed' && q.vol?.vix ? `FACTOR ${q.vol.vix.toFixed(1)}%` : (q.vol?.vix ? `YZ/EWMA ${q.vol.vix.toFixed(1)}%` : (vixVal ? `VIX ${vixVal.toFixed(2)}` : '—')));
+        if (q.vol) {
+          d.vol1d = q.vol.vol1dStr;
+          d.vol1dSub = q.vol.vol1dSub;
+          d.rawMove1d = q.vol.move1d;
+          d.vol1w = q.vol.vol1wStr;
+          d.vol1wSub = q.vol.vol1wSub;
+          d.rawMove1w = q.vol.move1w;
+          d.volBand = q.vol.volBandStr;
+          d.rawBandLow = q.vol.bandLow;
+          d.rawBandHigh = q.vol.bandHigh;
+          d.bear = q.vol.bearStr;
+          d.base = q.vol.baseStr;
+          d.bull = q.vol.bullStr;
+          d.rawBear = q.vol.bear;
+          d.rawBase = q.vol.base;
+          d.rawBull = q.vol.bull;
         }
-        if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = (Array.isArray(q.drivers) && q.drivers.length) ? q.drivers : computed.drivers;
+        if (Array.isArray(q.drivers) && q.drivers.length) d.catalysts = q.drivers;
         if (Array.isArray(q.support)) d.support = q.support;
         if (Array.isArray(q.resistance)) d.resistance = q.resistance;
         if (q.marketTime) {
@@ -182,44 +182,38 @@ async function tryLoadLiveBrief(forceBust = false) {
         if (lbl) lbl.textContent = `${brief.crypto.fearGreed.classification} (${brief.crypto.fearGreed.value}/100)`;
       }
       if (brief.crypto.assets) {
-        const fgVal = window.__cryptoFgScore || 50;
         Object.keys(CRYPTO_ASSETS).forEach((k) => {
           const q = brief.crypto.assets[k];
           if (!q || typeof q.price !== 'number') return;
           const d = CRYPTO_ASSETS[k];
-          const dec = d.decimals || 2;
-          const computed = DailyDigestMetrics.computeAssetMetrics({
-                market: 'crypto', symbol: k, spotPrice: q.price, changePct: q.changePct || 0,
-                sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: 55, fearGreed: fgVal,
-                cues: brief.cues?.crypto, drivers: q.drivers, news: brief.news?.world,
-                tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
-              });
           d.usdPrice = q.price;
-          d.rawLow = computed.sessionLow;
-          d.rawHigh = computed.sessionHigh;
+          d.rawLow = q.dayLow;
+          d.rawHigh = q.dayHigh;
           if (typeof q.changePct === 'number') d.changePct = q.changePct;
-          d.regimeType = computed.regimeType;
-          d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
-          d.regimeProbabilities = computed.regimeProbabilities;
-          if (typeof q.marketCap === 'number' && q.marketCap > 0) {
-            d.dominance = `$${(q.marketCap / 1e9).toFixed(1)}B`;
+          d.volDiagnostics = q.volDiagnostics || null;
+          d.bands = q.bands || null;
+          d.tech = q.tech || null;
+          d.factorBeta = q.factorBeta || null;
+          d.regimeType = q.regimeType || 'FLAT';
+          d.regimeProbs = q.regimeProbs;
+          d.regimeProbabilities = q.regimeProbabilities;
+          if (typeof q.marketCap === 'number' && q.marketCap > 0) d.dominance = `$${(q.marketCap / 1e9).toFixed(1)}B`;
+          if (q.vol) {
+            d.dvol = q.vol.directIvPct ? `DVOL ${q.vol.directIvPct.toFixed(1)}` : (q.vol.source === 'factor_decomposed' ? `FACTOR ${q.vol.vix.toFixed(1)}%` : `YZ/EWMA ${q.vol.vix.toFixed(1)}%`);
+            d.vol1d = q.vol.vol1dStr;
+            d.vol1dSub = q.vol.vol1dSub;
+            d.rawMove1d = q.vol.move1d;
+            d.vol7d = q.vol.vol1wStr;
+            d.vol7dSub = q.vol.vol1wSub;
+            d.rawMove1w = q.vol.move1w;
+            d.band = q.vol.volBandStr;
+            d.bear = q.vol.bear;
+            d.base = q.vol.base;
+            d.bull = q.vol.bull;
           }
-          if (computed.vol) {
-            if (typeof computed.vol.vix === 'number') d.dvol = `IV ${computed.vol.vix.toFixed(1)}`;
-            d.vol1d = computed.vol.vol1dStr;
-            d.vol1dSub = computed.vol.vol1dSub;
-            d.rawMove1d = computed.vol.move1d;
-            d.vol7d = computed.vol.vol1wStr;
-            d.vol7dSub = computed.vol.vol1wSub;
-            d.rawMove1w = computed.vol.move1w;
-            d.band = computed.vol.volBandStr;
-            d.bear = computed.vol.bear;
-            d.base = computed.vol.base;
-            d.bull = computed.vol.bull;
-          }
-          if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = (Array.isArray(q.drivers) && q.drivers.length) ? q.drivers : computed.drivers;
-        if (Array.isArray(q.support)) d.support = q.support;
-        if (Array.isArray(q.resistance)) d.resistance = q.resistance;
+          if (Array.isArray(q.drivers) && q.drivers.length) d.catalysts = q.drivers;
+          if (Array.isArray(q.support)) d.support = q.support;
+          if (Array.isArray(q.resistance)) d.resistance = q.resistance;
           if (q.marketTime) {
             const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
             d.novPerf = `${dtStr} Spot${q.volume24h ? ` • 24h Vol: $${(q.volume24h / 1e9).toFixed(2)}B` : ''}`;
@@ -232,26 +226,23 @@ async function tryLoadLiveBrief(forceBust = false) {
 
     try {
       if (brief.commodities) {
-      const vixVal = brief.us?.VIX?.price || 18.0;
       Object.keys(COMMODITIES_ASSETS).forEach((k) => {
         const q = brief.commodities[k];
         if (!q || typeof q.price !== 'number') return;
         const d = COMMODITIES_ASSETS[k];
         const dec = d.decimals || 2;
-        const computed = DailyDigestMetrics.computeAssetMetrics({
-              market: 'commodities', symbol: q.symbol || k, spotPrice: q.price, changePct: q.changePct || 0,
-              sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: q.candles, vix: vixVal, fearGreed: d.fgScore || 55,
-              cues: brief.cues?.commodities, drivers: q.drivers, news: brief.news?.world,
-              tradingDays: 252, currency: '$', decimals: dec
-            });
         d.price = q.price;
         d.rawChange = q.change;
         d.rawChangePct = q.changePct;
-        d.regimeType = computed.regimeType;
-        d.regimeProbs = computed.regimeProbabilities?.regimeProbs || q.regimeProbs;
-        d.regimeProbabilities = computed.regimeProbabilities;
-        d.rawLow = computed.sessionLow;
-        d.rawHigh = computed.sessionHigh;
+        d.volDiagnostics = q.volDiagnostics || null;
+        d.bands = q.bands || null;
+        d.tech = q.tech || null;
+        d.factorBeta = q.factorBeta || null;
+        d.regimeType = q.regimeType || 'FLAT';
+        d.regimeProbs = q.regimeProbs;
+        d.regimeProbabilities = q.regimeProbabilities;
+        d.rawLow = q.dayLow;
+        d.rawHigh = q.dayHigh;
         if (q.w52Low && q.w52High) {
           d.raw52Low = q.w52Low;
           d.raw52High = q.w52High;
@@ -260,33 +251,32 @@ async function tryLoadLiveBrief(forceBust = false) {
         const sign = q.change >= 0 ? '+' : '-';
         d.isPositive = q.change >= 0;
         d.changeStr = `${sign}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
-        d.dayRange = `${fmtUsdVal(computed.sessionLow, dec)} – ${fmtUsdVal(computed.sessionHigh, dec)}`;
-        const commFg = DailyDigestMetrics.computeMarketSentiment(vixVal, q.changePct, 18.0);
-        d.fgScore = commFg;
-        d.fgLabel = DailyDigestMetrics.getSentimentLabel(commFg);
-        if (typeof computed.vol?.vix === 'number') {
-          d.ivBadge = `IV ${computed.vol.vix.toFixed(1)}`;
-        } else {
-          d.ivBadge = `CBOE VIX ${vixVal.toFixed(2)}`;
+        d.dayRange = (q.dayLow != null && q.dayHigh != null) ? `${fmtUsdVal(q.dayLow, dec)} – ${fmtUsdVal(q.dayHigh, dec)}` : '—';
+        const rankPct = q.volDiagnostics?.ivPctRank252;
+        d.fgScore = typeof rankPct === 'number' ? Math.round((1 - rankPct) * 100) : null;
+        d.fgLabel = DailyDigestMetrics.getSentimentLabel(d.fgScore);
+        const vSrc = q.vol?.source;
+        d.ivBadge = (vSrc === 'direct_iv' || vSrc === 'direct_iv_har_rv') && q.vol?.directIvPct
+          ? (k === 'GOLD' ? `GVZ ${q.vol.directIvPct.toFixed(2)}` : `OVX ${q.vol.directIvPct.toFixed(2)}`)
+          : (q.vol?.vix ? `YZ/EWMA ${q.vol.vix.toFixed(1)}%` : '—');
+        if (q.vol) {
+          d.vol1d = q.vol.vol1dStr;
+          d.vol1dSub = q.vol.vol1dSub;
+          d.rawMove1d = q.vol.move1d;
+          d.vol1w = q.vol.vol1wStr;
+          d.vol1wSub = q.vol.vol1wSub;
+          d.rawMove1w = q.vol.move1w;
+          d.volBand = q.vol.volBandStr;
+          d.rawBandLow = q.vol.bandLow;
+          d.rawBandHigh = q.vol.bandHigh;
+          d.bear = q.vol.bearStr;
+          d.base = q.vol.baseStr;
+          d.bull = q.vol.bullStr;
+          d.rawBear = q.vol.bear;
+          d.rawBase = q.vol.base;
+          d.rawBull = q.vol.bull;
         }
-        if (computed.vol) {
-          d.vol1d = computed.vol.vol1dStr;
-          d.vol1dSub = computed.vol.vol1dSub;
-          d.rawMove1d = computed.vol.move1d;
-          d.vol1w = computed.vol.vol1wStr;
-          d.vol1wSub = computed.vol.vol1wSub;
-          d.rawMove1w = computed.vol.move1w;
-          d.volBand = computed.vol.volBandStr;
-          d.rawBandLow = computed.vol.bandLow;
-          d.rawBandHigh = computed.vol.bandHigh;
-          d.bear = computed.vol.bearStr;
-          d.base = computed.vol.baseStr;
-          d.bull = computed.vol.bullStr;
-          d.rawBear = computed.vol.bear;
-          d.rawBase = computed.vol.base;
-          d.rawBull = computed.vol.bull;
-        }
-        if (Array.isArray(computed.drivers) && computed.drivers.length) d.catalysts = (Array.isArray(q.drivers) && q.drivers.length) ? q.drivers : computed.drivers;
+        if (Array.isArray(q.drivers) && q.drivers.length) d.catalysts = q.drivers;
         if (Array.isArray(q.support)) d.support = q.support;
         if (Array.isArray(q.resistance)) d.resistance = q.resistance;
         if (q.marketTime) {
@@ -389,9 +379,9 @@ async function tryFetchLiveCrypto() {
       if (typeof d.usdPrice !== 'number' || !Number.isFinite(d.usdPrice)) return;
       const dec = d.decimals || 2;
       const computed = DailyDigestMetrics.computeAssetMetrics({
-        market: 'crypto', symbol: k, spotPrice: d.usdPrice, changePct: d.changePct || 0,
-        sessionLow: d.rawLow, sessionHigh: d.rawHigh, candles: d.candles, vix: 55, fearGreed: fgVal,
-        cues: window.__cues?.crypto, drivers: d.catalysts, news: window.__newsBuckets?.world,
+        market: 'crypto', symbol: k, regSpot: d.usdPrice,
+        sessionLow: d.rawLow, sessionHigh: d.rawHigh, candles: d.candles,
+        directIv: window.__digestData?.crypto?.assets?.[k]?.vol?.directIvPct ? window.__digestData.crypto.assets[k].vol.directIvPct / 100 : null,
         tradingDays: 365, currency: '$', decimals: dec, isCrypto: true
       });
       d.rawLow = computed.sessionLow;
@@ -518,12 +508,11 @@ function applyLiveQuoteToMarket(market, key, q) {
     const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
     const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
     const computed = DailyDigestMetrics.computeAssetMetrics({
-      market: 'us', symbol: d.symbol || key, spotPrice: displayPrice, changePct: q.changePct ?? displayChgPct,
-      extChangePct: useExt ? q.extChangePct : null, extLabel: useExt ? q.extLabel : null,
-      sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles, vix: vixVal, fearGreed: window.__usFgScore || 45,
-      cues: window.__cues?.us, drivers: d.catalysts, news: window.__newsBuckets?.us, tradingDays: 252, currency: '$', decimals: 2
+      market: 'us', symbol: d.symbol || key, regSpot: q.price,
+      sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles,
+      tradingDays: 252, currency: '$', decimals: 2
     });
-    d.price = displayPrice; d.extPrice = useExt ? q.extPrice : null; d.extLabel = q.extLabel;
+    d.price = displayPrice; d.regPrice = q.price; d.extPrice = useExt ? q.extPrice : null; d.extLabel = q.extLabel;
     d.rawChange = displayChg; d.rawChangePct = displayChgPct; d.isPositive = displayChg >= 0;
     d.regimeType = computed.regimeType; d.regimeProbs = computed.regimeProbabilities?.regimeProbs; d.regimeProbabilities = computed.regimeProbabilities;
     d.rawLow = computed.sessionLow; d.rawHigh = computed.sessionHigh;

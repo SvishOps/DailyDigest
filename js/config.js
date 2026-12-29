@@ -28,6 +28,10 @@ const TAB_META = {
   intel: {
     title: 'World News',
     icon: `<span class="text-lg">🌐</span>`
+  },
+  scanner: {
+    title: 'Quant & Options Scanner',
+    icon: `<span class="text-lg">📡</span>`
   }
 };
 

@@ -114,6 +114,11 @@
             <svg class="w-5 h-3.5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/></svg>
             <span>Indian Markets</span>
           </button>
+
+          <button type="button" data-card-tab="scanner" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
+            <span class="text-base leading-none" aria-hidden="true">📡</span>
+            <span>Scanner</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -160,7 +165,14 @@
           </div>
         </div>
         <div id="india-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="inline-flex p-1 rounded-xl pill-track text-[11.5px] font-mono gap-0.5" data-subview-group="india" role="tablist">
+          <button type="button" data-subview="overview" class="seg-btn active px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Overview</button>
+          <button type="button" data-subview="forecast" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Forecast &amp; Risk</button>
+          <button type="button" data-subview="options" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Options</button>
+        </div>
       </div>
+
+      <div id="india-overview-body" class="space-y-1.5">
 
       <!-- Price Hero Strip (with Compact Regime Pill) -->
       <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -247,6 +259,9 @@
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, and U.S. SPY close influencing Indian equities." aria-label="Info">i</button></div>
         <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
+      </div>
+      <div id="india-forecast-body" class="hidden"></div>
+      <div id="india-options-body" class="hidden"></div>
 
       </div>
 
@@ -295,7 +310,14 @@
           </div>
         </div>
         <div id="us-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="inline-flex p-1 rounded-xl pill-track text-[11.5px] font-mono gap-0.5" data-subview-group="us" role="tablist">
+          <button type="button" data-subview="overview" class="seg-btn active px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Overview</button>
+          <button type="button" data-subview="forecast" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Forecast &amp; Risk</button>
+          <button type="button" data-subview="options" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Options</button>
+        </div>
       </div>
+
+      <div id="us-overview-body" class="space-y-1.5">
 
       <!-- Price Hero Strip (with Compact Regime Pill) -->
       <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -382,6 +404,9 @@
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live 10Y Treasury yield, Brent crude, and S&amp;P 500 futures delta." aria-label="Info">i</button></div>
         <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
+      </div>
+      <div id="us-forecast-body" class="hidden"></div>
+      <div id="us-options-body" class="hidden"></div>
 
       </div>
 
@@ -441,7 +466,14 @@
           </div>
         </div>
         <div id="crypto-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="inline-flex p-1 rounded-xl pill-track text-[11.5px] font-mono gap-0.5" data-subview-group="crypto" role="tablist">
+          <button type="button" data-subview="overview" class="seg-btn active px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Overview</button>
+          <button type="button" data-subview="forecast" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Forecast &amp; Risk</button>
+          <button type="button" data-subview="options" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Options</button>
+        </div>
       </div>
+
+      <div id="crypto-overview-body" class="space-y-1.5">
 
       <!-- Price Hero Strip (with Compact Regime Pill) -->
       <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -486,24 +518,24 @@
             <span class="text-[12px] uppercase tracking-wider text-rose-700 dark:text-rose-300 font-bold">Expected Vol (±1&sigma;)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from VIX / implied volatility." aria-label="Info">i</button></span>
             <div class="flex items-center gap-1">
               <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">HIGH</span>
-              <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">DVOL 55.45</span>
+              <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[12px] bg-rose-500/20 text-rose-800 dark:text-rose-200 border border-rose-500/40 font-semibold">—</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2 rounded-lg inner-panel">
               <span class="block text-[12px] txt-muted uppercase">24H (±1&sigma;)</span>
-              <span id="crypto-vol-1d" class="text-base font-bold text-rose-700 dark:text-rose-300 block">±2.90%</span>
-              <span id="crypto-vol-1d-sub" class="text-[12px] txt-muted block">±$1,783</span>
+              <span id="crypto-vol-1d" class="text-base font-bold text-rose-700 dark:text-rose-300 block">—</span>
+              <span id="crypto-vol-1d-sub" class="text-[12px] txt-muted block">—</span>
             </div>
             <div class="p-2 rounded-lg inner-panel">
               <span class="block text-[12px] txt-muted uppercase">7D (±1&sigma;)</span>
-              <span id="crypto-vol-7d" class="text-base font-bold text-amber-700 dark:text-amber-300 block">±7.65%</span>
-              <span id="crypto-vol-7d-sub" class="text-[12px] txt-muted block">$7.0B Expiry</span>
+              <span id="crypto-vol-7d" class="text-base font-bold text-amber-700 dark:text-amber-300 block">—</span>
+              <span id="crypto-vol-7d-sub" class="text-[12px] txt-muted block">—</span>
             </div>
           </div>
           <div class="text-[12px] txt-secondary pt-1.5 border-t border-rose-500/20 flex justify-between">
             <span>Put / Call Ratio:</span>
-            <strong class="text-amber-700 dark:text-amber-300">0.89 (Elevated)</strong>
+            <strong id="crypto-pc-ratio" class="text-amber-700 dark:text-amber-300">—</strong>
           </div>
         </div>
 
@@ -528,6 +560,9 @@
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live Total Crypto Market Cap (24h), BTC Dominance, and U.S. Dollar Index (DXY)." aria-label="Info">i</button></div>
         <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
+      </div>
+      <div id="crypto-forecast-body" class="hidden"></div>
+      <div id="crypto-options-body" class="hidden"></div>
 
       </div>
 
@@ -587,7 +622,14 @@
           </div>
         </div>
         <div id="comm-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="inline-flex p-1 rounded-xl pill-track text-[11.5px] font-mono gap-0.5" data-subview-group="commodities" role="tablist">
+          <button type="button" data-subview="overview" class="seg-btn active px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Overview</button>
+          <button type="button" data-subview="forecast" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Forecast &amp; Risk</button>
+          <button type="button" data-subview="options" class="seg-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Options</button>
+        </div>
       </div>
+
+      <div id="commodities-overview-body" class="space-y-1.5">
 
       <!-- Price Hero Strip (with Compact Regime Pill) -->
       <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -674,6 +716,9 @@
         <div class="text-[12px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), S&amp;P 500 futures, and CBOE VIX driving commodity prices." aria-label="Info">i</button></div>
         <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono tabular-nums"></div>
       </div>
+      </div>
+      <div id="commodities-forecast-body" class="hidden"></div>
+      <div id="commodities-options-body" class="hidden"></div>
 
       </div>
 
@@ -786,12 +831,21 @@
       </div>
     </section>
 
+    <!-- TAB 7: CROSS-MARKET QUANT & OPTIONS SCANNER                         -->
+    <!-- =================================================================== -->
+    <section id="panel-scanner" class="card-panel max-w-6xl mx-auto terminal-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div id="scanner-root"><p class="text-sm font-mono txt-muted">Loading scanner data...</p></div>
+    </section>
+
   </main>
 
+  <script src="./shared/options.js"></script>
   <script src="./js/config.js"></script>
   <script src="./js/charts.js"></script>
   <script src="./js/search.js"></script>
   <script src="./js/renderers.js"></script>
+  <script src="./js/forecast-panel.js"></script>
+  <script src="./js/options-panel.js"></script>
   <script src="./js/data-loader.js"></script>
   <script src="./js/app.js"></script>
 </body>
