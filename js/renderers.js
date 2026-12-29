@@ -37,24 +37,10 @@ function renderFearGreedDial(containerId, score) {
 
 function getChipRegime(d) {
   if (!d) return 'FLAT';
-  const p = d.regimeProbs || d.regimeProbabilities?.regimeProbs;
-  if (p && typeof p.bullish === 'number' && typeof p.flat === 'number' && typeof p.bearish === 'number') {
-    if (p.bullish >= p.flat && p.bullish >= p.bearish) return 'BULLISH';
-    if (p.bearish >= p.flat && p.bearish >= p.bullish) return 'BEARISH';
-    return 'FLAT';
-  }
-  if (window.DailyDigestMetrics && typeof window.DailyDigestMetrics.computeRegimeProbabilities === 'function') {
-    const volNum = parseFloat(String(d.vol1d || '').replace(/[^0-9.]/g, '')) || 1.1;
-    const chg = typeof d.rawChangePct === 'number' ? d.rawChangePct : (typeof d.changePct === 'number' ? d.changePct : (d.isPositive ? 0.8 : -0.8));
-    const res = window.DailyDigestMetrics.computeRegimeProbabilities({
-      spotPrice: d.price ?? d.usdPrice,
-      changePct: chg,
-      sessionLow: d.rawLow,
-      sessionHigh: d.rawHigh,
-      fgScore: d.fgScore,
-      vol1dPct: volNum
-    });
-    if (res?.regimeType) return res.regimeType;
+  const rProb = d.regimeProbabilities;
+  if (rProb && rProb.skillActive === false) return 'FLAT';
+  if (rProb && (rProb.primaryRegime === 'BULLISH' || rProb.primaryRegime === 'BEARISH' || rProb.primaryRegime === 'FLAT')) {
+    return rProb.primaryRegime;
   }
   if (d.regimeType === 'BULLISH' || d.regimeType === 'FLAT' || d.regimeType === 'BEARISH') return d.regimeType;
   return 'FLAT';
@@ -298,15 +284,19 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   const probs = DailyDigestMetrics.resolveRegimeProbs(d, fallbackPct, fearGreed);
   const pill = document.getElementById(pillId);
   if (pill) {
-    if (probs.primaryRegime === 'BULLISH') {
+    if (!probs.skillActive) {
+      pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/35';
+      pill.textContent = '◆ NO EDGE (BASE)';
+    } else if (probs.primaryRegime === 'BULLISH') {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
       pill.textContent = `▲ BULLISH ${probs.primaryProb}%`;
     } else if (probs.primaryRegime === 'BEARISH') {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
       pill.textContent = `▼ BEARISH ${probs.primaryProb}%`;
     } else {
+      const lbl = (probs.primaryLabel || 'FLAT').toUpperCase();
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
-      pill.textContent = `◆ FLAT ${probs.primaryProb}%`;
+      pill.textContent = `◆ ${lbl} ${probs.primaryProb}%`;
     }
     if (probs.driverLine) pill.title = probs.driverLine;
   }

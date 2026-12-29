@@ -196,16 +196,26 @@ test('Section 10.6: Un-clamped probabilities sum to 1.0 ± 1e-9 and skill gate s
   assert.ok(extreme.probs.bullish > 0.99, `expected un-clamped > 0.99, got ${extreme.probs.bullish}`);
   assert.equal(extreme.bullishProb + extreme.flatProb + extreme.bearishProb, 100);
 
-  // Pure random noise -> skillActive: false, returns exact base rate
+  // Pure random noise -> skillActive: false, returns exact base rate AND never labels BULLISH/BEARISH
   const inactive = metrics.computeRegimeProbabilities({
     model: { ...model, skillActive: false },
     features: [5, 5],
     baseRate: [0.28, 0.42, 0.30]
   });
   assert.equal(inactive.skillActive, false);
+  assert.equal(inactive.primaryRegime, 'FLAT');
+  assert.equal(inactive.primaryLabel, 'No Edge');
   assert.ok(Math.abs(inactive.probs.bearish - 0.28) < 1e-9);
   assert.ok(Math.abs(inactive.probs.flat - 0.42) < 1e-9);
   assert.ok(Math.abs(inactive.probs.bullish - 0.30) < 1e-9);
+
+  // Even with skillActive: true, a 3-way tie or razor-thin margin MUST label Mixed/Flat, never Bullish
+  const tie = metrics.computeRegimeProbabilities({
+    model: { alpha: [-0.693147, 0.693147], beta: [0], baseRate: [1 / 3, 1 / 3, 1 / 3], temperature: 1, skillActive: true },
+    features: [0]
+  });
+  assert.equal(tie.primaryRegime, 'FLAT');
+  assert.equal(tie.primaryLabel, 'Mixed');
 });
 
 // 7. Trading-day turn-of-month & Meeus ephemeris accuracy

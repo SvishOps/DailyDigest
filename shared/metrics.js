@@ -2012,26 +2012,45 @@
     var flatPct = ints[1];
     var bearishPct = ints[2];
 
+    var sortedDec = [pBull, pFlat, pBear].sort(function (a, b) { return b - a; });
+    var leadMargin = sortedDec[0] - sortedDec[1];
+    var dirMargin = Math.abs(pBull - pBear);
+    var MIN_LEAD_MARGIN = 0.05; // 5 pp over runner-up
+    var MIN_DIR_MARGIN = 0.08;  // 8 pp Bull vs Bear gap
+
     var primaryRegime, primaryLabel, primaryProb, secondaryText;
-    if (pBull >= pFlat && pBull >= pBear) {
+    if (!skillActive) {
+      primaryRegime = 'FLAT';
+      primaryLabel = 'No Edge';
+      primaryProb = flatPct;
+      secondaryText = 'Bullish: ' + bullishPct + '% | Flat: ' + flatPct + '% | Bearish: ' + bearishPct + '%';
+    } else if (leadMargin < MIN_LEAD_MARGIN) {
+      primaryRegime = 'FLAT';
+      primaryLabel = 'Mixed';
+      primaryProb = flatPct;
+      secondaryText = 'Bullish: ' + bullishPct + '% | Flat: ' + flatPct + '% | Bearish: ' + bearishPct + '%';
+    } else if (pBull > pFlat && pBull > pBear && dirMargin >= MIN_DIR_MARGIN) {
       primaryRegime = 'BULLISH'; primaryLabel = 'Bullish'; primaryProb = bullishPct;
       secondaryText = 'Flat: ' + flatPct + '% | Bearish: ' + bearishPct + '%';
-    } else if (pBear >= pFlat && pBear >= pBull) {
+    } else if (pBear > pFlat && pBear > pBull && dirMargin >= MIN_DIR_MARGIN) {
       primaryRegime = 'BEARISH'; primaryLabel = 'Bearish'; primaryProb = bearishPct;
       secondaryText = 'Flat: ' + flatPct + '% | Bullish: ' + bullishPct + '%';
     } else {
-      primaryRegime = 'FLAT'; primaryLabel = 'Flat'; primaryProb = flatPct;
+      primaryRegime = 'FLAT';
+      primaryLabel = pFlat >= pBull && pFlat >= pBear ? 'Flat' : 'Mixed';
+      primaryProb = flatPct;
       secondaryText = 'Bullish: ' + bullishPct + '% | Bearish: ' + bearishPct + '%';
     }
 
     var driverLine = skillActive
-      ? 'Calibrated ordinal model (skill gate active, BSS ' + (model.bss !== undefined ? (model.bss * 100).toFixed(2) + '%' : 'positive') + ').'
-      : 'No positive OOS directional skill — showing empirical base rate (skillActive: false).';
+      ? 'Calibrated ordinal model (skill gate active, BSS ' + (model.bss !== undefined ? (model.bss * 100).toFixed(2) + '%' : 'positive') + ') • ' + secondaryText
+      : 'No positive OOS directional skill — showing empirical base rate (' + secondaryText + ').';
 
     return {
       // Exact un-clamped decimals summing to 1.0 ± 1e-9
       probs: { bearish: pBear, flat: pFlat, bullish: pBull },
       skillActive: skillActive,
+      leadMargin: roundNum(leadMargin, 4),
       // Display-rounded integers summing to 100 (largest remainder)
       regimeProbs: { bullish: bullishPct, flat: flatPct, bearish: bearishPct },
       regimeType: primaryRegime,
@@ -2049,21 +2068,26 @@
 
   function resolveRegimeProbs(d) {
     var rp = d && d.regimeProbs;
+    var rProb = d && d.regimeProbabilities;
     if (rp && Number.isFinite(rp.bullish) && Number.isFinite(rp.flat) && Number.isFinite(rp.bearish) &&
         Math.abs(rp.bullish + rp.flat + rp.bearish - 100) <= 1) {
-      var pRegime = rp.bullish >= rp.flat && rp.bullish >= rp.bearish
-        ? 'BULLISH' : (rp.bearish >= rp.flat && rp.bearish > rp.bullish ? 'BEARISH' : 'FLAT');
+      var skill = Boolean(rProb && rProb.skillActive);
+      var pRegime = (rProb && rProb.primaryRegime) ? rProb.primaryRegime : 'FLAT';
+      var pLabel = (rProb && rProb.primaryLabel) ? rProb.primaryLabel : (skill ? pRegime : 'No Edge');
+      var pProb = (rProb && Number.isFinite(rProb.primaryProb)) ? rProb.primaryProb : rp.flat;
+      if (!skill) { pRegime = 'FLAT'; pLabel = 'No Edge'; }
       return {
         bullish: rp.bullish, flat: rp.flat, bearish: rp.bearish,
         primaryRegime: pRegime,
-        primaryProb: Math.max(rp.bullish, rp.flat, rp.bearish),
-        skillActive: Boolean(d.regimeProbabilities && d.regimeProbabilities.skillActive),
-        driverLine: (d.regimeProbabilities && d.regimeProbabilities.driverLine) || ''
+        primaryLabel: pLabel,
+        primaryProb: pProb,
+        skillActive: skill,
+        driverLine: (rProb && rProb.driverLine) || ''
       };
     }
     return {
       bullish: 33, flat: 34, bearish: 33,
-      primaryRegime: 'FLAT', primaryProb: 34, skillActive: false,
+      primaryRegime: 'FLAT', primaryLabel: 'No Edge', primaryProb: 34, skillActive: false,
       driverLine: 'Empirical prior — awaiting validated model.'
     };
   }

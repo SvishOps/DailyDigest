@@ -1,215 +1,172 @@
 {
-  "generatedAt": "2026-12-26T04:53:27.570Z",
+  "version": "2.0.0",
+  "configHash": "c801333840c6",
+  "generatedAt": "2026-12-29T17:52:38.750Z",
+  "availableAtUtcRules": {
+    "XNYS": "21:00Z same day",
+    "XNSE": "10:00Z same day (US close valid for India t+1 only)",
+    "XCME": "22:00Z same day",
+    "24x7": "21:00Z resampled for equity alignment",
+    "FRED": "next business day 21:00Z"
+  },
   "cueAvailability": {
-    "TNX": 502,
-    "VVIX": 501,
-    "MOVE": 497,
-    "INDIAVIX": 492,
-    "GOLD": 503,
-    "COPPER": 503,
-    "IRX": 502,
-    "DXY": 503,
-    "VIX": 504,
-    "VIX3M": 501,
-    "USDJPY": 517,
-    "USDINR": 518,
-    "BRENT": 503,
-    "RSP": 501,
-    "HYG": 501,
-    "IEF": 501,
-    "QQQ": 501,
-    "SPY": 501
+    "FRED_DGS10": 16230,
+    "FRED_DGS2": 12638,
+    "FRED_DFII10": 5999,
+    "FRED_HY_OAS": 784,
+    "VIX": 1258,
+    "VIX3M": 1255,
+    "VVIX": 1255,
+    "OVX": 1255,
+    "GVZ": 1255,
+    "IRX": 1255,
+    "DXY": 1257,
+    "INDIAVIX": 1228,
+    "MOVE": 1246,
+    "TNX": 1255,
+    "VXN": 1255,
+    "USDJPY": 1299,
+    "HYG": 1255,
+    "IEF": 1255,
+    "RSP": 1255,
+    "USDINR": 1299,
+    "SPY": 1255
   },
   "dateRange": {
-    "start": "2025-02-19",
-    "splitDate": "2026-03-28",
-    "end": "2026-12-20"
+    "start": "2022-05-08",
+    "end": "2026-12-07",
+    "uniqueDates": 1675
   },
   "samples": {
-    "total": 3755,
-    "train": 2211,
-    "test": 1544
+    "total": 9381,
+    "folds1d": 22,
+    "folds5d": 22
   },
-  "horizon1d": {
-    "naivePrior": {
-      "n": 1544,
-      "brier": 0.6453,
-      "logLoss": 1.0645,
-      "acc3Pct": 41.52,
-      "dirAccPct": 52.98
-    },
-    "globalV1": {
-      "n": 1544,
-      "brier": 0.6481,
-      "logLoss": 1.0682,
-      "acc3Pct": 41,
-      "dirAccPct": 52.31
-    },
-    "globalV2": {
-      "n": 1544,
-      "brier": 0.6586,
-      "logLoss": 1.0824,
-      "acc3Pct": 39.12,
-      "dirAccPct": 49.92
-    },
-    "perAssetClassV2": {
-      "n": 1544,
-      "brier": 0.6626,
-      "logLoss": 1.0879,
-      "acc3Pct": 39.05,
-      "dirAccPct": 49.83
-    },
-    "globalV2Weights": {
-      "macro": 0.1127,
-      "tech": 0.008,
-      "mom": 0.0145,
-      "clv": 0.02,
-      "week": -0.0915,
-      "pattern": -0.0106,
-      "vixTerm": 0.2684,
-      "vvix": -0.2564,
-      "move": -0.0577,
-      "creditRatio": -0.1011,
-      "curveSlope": -0.0686,
-      "breadthRatio": 0.0599,
-      "yenCarry": 0.0567,
-      "copperGold": 0.0784,
-      "turnOfMonth": -0.0819
-    },
-    "globalV2Bias": {
-      "flatBias": -0.5237,
-      "dirBias": 0.2125,
-      "vixCoef": -0.0819
-    },
-    "perAssetClassWeights": {
-      "us": {
-        "macro": 0.1537,
-        "tech": 0.0183,
-        "mom": -0.0072,
-        "clv": 0.1081,
-        "week": -0.1612,
-        "pattern": -0.0437,
-        "vixTerm": 0.2799,
-        "vvix": -0.3055,
-        "move": -0.0503,
-        "creditRatio": -0.1475,
-        "curveSlope": -0.1337,
-        "breadthRatio": 0.0413,
-        "yenCarry": 0.0377,
-        "copperGold": 0.0799,
-        "turnOfMonth": -0.0684
-      },
-      "india": {
-        "macro": 0.2155,
-        "tech": -0.139,
-        "mom": 0.0812,
-        "clv": 0.0577,
-        "week": -0.0923,
-        "pattern": -0.0785,
-        "vixTerm": 0.0814,
-        "vvix": -0.047,
-        "move": 0.0944,
-        "creditRatio": 0.0358,
-        "curveSlope": -0.0789,
-        "breadthRatio": 0.0315,
-        "yenCarry": 0.0722,
-        "copperGold": 0.1364,
-        "turnOfMonth": -0.0376
-      },
-      "commodities": {
-        "macro": 0.039,
-        "tech": -0.0065,
-        "mom": 0.0428,
-        "clv": -0.2467,
-        "week": 0.1151,
-        "pattern": -0.0944,
-        "vixTerm": 0.1317,
-        "vvix": -0.1852,
-        "move": -0.1339,
-        "creditRatio": -0.0006,
-        "curveSlope": 0.1191,
-        "breadthRatio": 0.0783,
-        "yenCarry": 0.1131,
-        "copperGold": -0.0168,
-        "turnOfMonth": -0.2058
-      },
-      "crypto": {
-        "macro": -0.136,
-        "tech": -0.0645,
-        "mom": 0.0144,
-        "clv": -0.05,
-        "week": -0.1,
-        "pattern": 0.1266,
-        "vixTerm": 0.0983,
-        "vvix": -0.1476,
-        "move": 0.1027,
-        "creditRatio": -0.0988,
-        "curveSlope": -0.077,
-        "breadthRatio": 0.0892,
-        "yenCarry": 0.004,
-        "copperGold": 0.1491,
-        "turnOfMonth": 0.0459
-      }
-    }
+  "baselines": {
+    "baseRate1d_bearFlatBull": [
+      0.28568,
+      0.37938,
+      0.33493
+    ],
+    "baseRate5d_bearFlatBull": [
+      0.28227,
+      0.35039,
+      0.36734
+    ],
+    "volExpandingRate5d": 0.3687
   },
-  "horizon5d": {
-    "naivePrior": {
-      "n": 1544,
-      "brier": 0.6419,
-      "logLoss": 1.0557,
-      "acc3Pct": 40.41,
-      "dirAccPct": 49.76
+  "directional1d": {
+    "n": 8044,
+    "brier": 0.66679,
+    "priorBrier": 0.66217,
+    "bss": -0.00697,
+    "bssCi95": [
+      -0.01071,
+      -0.00368
+    ],
+    "logLoss": 1.09913,
+    "priorLogLoss": 1.09181,
+    "logLossSkill": -0.00671,
+    "ic": 0.0171,
+    "acc3Pct": 37.34,
+    "acc3Ci95": {
+      "p": 0.373446046742914,
+      "low": 0.3629380688850185,
+      "high": 0.3840748400523863
     },
-    "globalV2": {
-      "n": 1544,
-      "brier": 0.6569,
-      "logLoss": 1.076,
-      "acc3Pct": 38.47,
-      "dirAccPct": 47.37
+    "dirAccPct": 51.33,
+    "dmStat": 4.253,
+    "dmPValue": 0,
+    "skillActive": false
+  },
+  "directional5d": {
+    "n": 8043,
+    "brier": 0.67798,
+    "priorBrier": 0.66346,
+    "bss": -0.02189,
+    "bssCi95": [
+      -0.03391,
+      -0.01051
+    ],
+    "logLoss": 1.11601,
+    "priorLogLoss": 1.09367,
+    "logLossSkill": -0.02043,
+    "ic": 0.0461,
+    "acc3Pct": 33.35,
+    "acc3Ci95": {
+      "p": 0.33345766505035435,
+      "low": 0.32323609577168255,
+      "high": 0.34383824467485813
     },
-    "perAssetClassV2": {
-      "n": 1544,
-      "brier": 0.6793,
-      "logLoss": 1.1098,
-      "acc3Pct": 38.73,
-      "dirAccPct": 47.69
-    },
-    "globalV2Weights": {
-      "macro": 0.0686,
-      "tech": 0.0702,
-      "mom": 0.048,
-      "clv": -0.0618,
-      "week": -0.2234,
-      "pattern": -0.0746,
-      "vixTerm": 0.0054,
-      "vvix": -0.1792,
-      "move": 0.1839,
-      "creditRatio": 0.0062,
-      "curveSlope": -0.2058,
-      "breadthRatio": 0.0969,
-      "yenCarry": -0.0099,
-      "copperGold": 0.037,
-      "turnOfMonth": -0.048
-    }
+    "dirAccPct": 50.36,
+    "dmStat": 5.895,
+    "dmPValue": 0,
+    "skillActive": false
   },
   "volRegime5d": {
-    "naivePriorRate": 0.3329,
-    "naivePrior": {
-      "n": 1544,
-      "brier": 0.2173,
-      "accPct": 68.13
+    "n": 8043,
+    "brier": 0.22913,
+    "priorBrier": 0.23251,
+    "bss": 0.01457,
+    "logLoss": 0.64994,
+    "priorLogLoss": 0.6578,
+    "accPct": 62.61,
+    "priorAccPct": 63.41,
+    "r2LogRv5": 0.4959,
+    "icLogRv5": 0.7101,
+    "dmStat": -2.073,
+    "dmPValue": 0.0382
+  },
+  "coverageSpy1d": {
+    "band68Kupiec": {
+      "observedBreachRate": 0.1931,
+      "expected": 0.3173,
+      "pValue": 0,
+      "pass95": false
     },
-    "model": {
-      "n": 1544,
-      "brier": 0.2159,
-      "accPct": 68.01
+    "var95Kupiec": {
+      "observedRate": 0.0218,
+      "expected": 0.05,
+      "pValue": 0,
+      "pass95": false
     },
-    "weights": {
-      "vixRatio": 0.0177,
-      "vixTerm": 0.1543,
-      "vvix": 0.3457,
-      "move": -0.0988,
-      "absMom": 0.1417
+    "var95Christoffersen": {
+      "pValue": 0.547,
+      "pass95": true
+    },
+    "var99Kupiec": {
+      "observedRate": 0.0082,
+      "expected": 0.01,
+      "pValue": 0.5257,
+      "pass95": true
     }
+  },
+  "trainedModels": {
+    "harRv5Spy": {
+      "intercept": 0.196762,
+      "coef": [
+        -0.013305,
+        0.021838,
+        0.065217,
+        1.203561,
+        -0.032814
+      ],
+      "residVar": 0.774394,
+      "nTrain": 1103
+    },
+    "harRv21Spy": {
+      "intercept": -0.518596,
+      "coef": [
+        0.045387,
+        -0.02447,
+        0.055511,
+        0.912478,
+        0.00488
+      ],
+      "residVar": 0.383755,
+      "nTrain": 1103
+    },
+    "dir1dSkillActive": false,
+    "dir5dSkillActive": false
   }
 }
