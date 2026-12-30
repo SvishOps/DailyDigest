@@ -360,19 +360,19 @@ html, body {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 5px 9px;
+  gap: 5px;
+  padding: 5px 7px;
   border-right: 1px solid var(--border-subtle);
   background: transparent;
   white-space: nowrap;
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   cursor: pointer;
   transition: background-color 0.14s ease;
 }
 @media (min-width: 1280px) {
   .yf-pinned-item {
-    gap: 8px;
-    padding: 6px 11px;
+    gap: 6px;
+    padding: 5px 8px;
   }
 }
 .yf-sparkline {

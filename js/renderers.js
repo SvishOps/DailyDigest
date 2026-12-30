@@ -79,8 +79,8 @@ function renderMiniSparkline(candles, isPos, idSeed) {
   const min = Math.min(...closes);
   const max = Math.max(...closes);
   const span = max - min || 1;
-  const w = 44;
-  const h = 20;
+  const w = 34;
+  const h = 18;
   const pad = 1.5;
   const pts = closes.map((v, i) => {
     const x = ((i / (closes.length - 1)) * w).toFixed(1);
@@ -120,11 +120,11 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
     const spark = renderMiniSparkline(asset?.candles, pct >= 0, `${containerId}-${k}`);
     return `<button type="button" data-chip="${k}" title="${k} · 20D trend" class="yf-pinned-item${isActive ? ' active' : ''}">
       <span class="flex flex-col items-start gap-0.5 min-w-0">
-        <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'} leading-tight">${k}</span>
         <span class="flex items-baseline gap-1 leading-tight">
-          ${priceStr ? `<span class="text-[10.5px] font-mono txt-secondary tabular-nums">${priceStr}</span>` : ''}
+          <span class="text-[11px] font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${k}</span>
           ${deltaHtml}
         </span>
+        ${priceStr ? `<span class="text-[10.5px] font-mono txt-secondary tabular-nums leading-tight">${priceStr}</span>` : ''}
       </span>
       ${spark}
     </button>`;

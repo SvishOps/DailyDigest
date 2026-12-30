@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.8-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Zero cutoff on pinned ticker bar:** Stacked **`Symbol + %`** over **`Price`** with a sleek `34×18px` 20D sparkline and snug `padding: 5px 8px` so all 11 U.S. (`SPY` → `TSLA`) and 11 Indian (`NIFTYBEES` → `ITC`) pinned tickers fit completely visible inside `max-w-[1440px]` without clipping `AMZN` or trailing symbols.
+
 ## [2.4.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
