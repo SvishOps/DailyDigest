@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Extended the lower double rule under the market tabs to **`max-w-[1620px]`** so it aligns edge-for-edge with the pinned ticker bar below.
+
 ## [2.5.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
