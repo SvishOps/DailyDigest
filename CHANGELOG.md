@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Snug cockpit fit & clean TradingView header:** Removed all redundant outer chart control buttons (`Candles/Line/Area`, `5m/15m/1H/D/W`, `SMA`, `1D–1Y`) leaving just the minimal symbol header above TradingView's full native toolbars; tightened page padding (`px-3 sm:px-4 pt-2.5 pb-6`), panel spacing (`space-y-3`), and `.dd-cockpit` gap (`0.75rem`).
+
 ## [2.4.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed / Changed
