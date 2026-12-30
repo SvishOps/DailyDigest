@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Clean text-only section nav:** Removed all flags/icons/emoji symbols from the 6 market navigation tabs (`U.S. Markets`, `Commodities`, `Crypto Markets`, `Astrology`, `News`, `Indian Markets`) for a cleaner broadsheet look.
+
 ## [2.6.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
