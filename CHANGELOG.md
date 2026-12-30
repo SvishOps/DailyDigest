@@ -2,10 +2,24 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed / Changed
+- **Full responsive optimization (phone → tablet → laptop → 1080p+):**
+  - `.dd-cockpit`: single-column stack on phones (`Quote+Chart → Sentiment/Scenarios → Options`), **full-width `Quote+Chart` with 2-col side-by-side rails** on tablets & small laptops (`768–1279px` — no cramped 400px chart!), and full 3-column cockpit (`305px / 1fr / 305px`, growing to `340px` at `2xl`) on desktop (`≥ 1280px`).
+  - `.yf-pinned-strip`: switched to `justify-content: safe center` so leftmost pinned tickers (`SPY` / `NIFTYBEES`) never clip off-screen when scrolling on narrower laptops.
+  - `.dd-tab-strip`: single smooth horizontally scrollable row on phones (`< 640px`), centered wrapping cards on tablet/desktop.
+  - Responsive `Chomsky` masthead (`clamp(2.15rem, 5vw, 3.85rem)`), responsive kicker tracking, phone-friendly chart height (`340px / 440px / 520px`), and scrollable mobile chart toolbar rows.
+
 ## [2.4.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
 - **Quote header nested inside center chart column:** Moved the quote header (title, search, price, delta, Day/52W range tracks) across all 4 market tabs directly inside `.dd-cockpit-center` as a matching card right above the chart — exact same width as the chart, while the left (`Sentiment & Scenarios`) and right (`Options Snapshot`) rails rise flush alongside it.
+
+## [2.4.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Restored full TradingView interactive toolbars** (`hide_top_toolbar: false`, `hide_side_toolbar: false`, `withdateranges: true`, `allow_symbol_change: true`) so all drawing tools, full indicator library, symbol compare, settings, and timeframe controls are available again. *(TradingView's cross-origin embed widget does not expose a JS API to recreate/trigger those tools from custom external HTML buttons.)*
 
 ## [2.4.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 

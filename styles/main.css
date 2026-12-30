@@ -111,15 +111,15 @@ html, body {
 .dd-brand-wordmark {
   font-family: 'ChomskyRegular', 'Chomsky', 'UnifrakturCook', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.65rem, 4.9vw, 3.85rem);
+  font-size: clamp(2.15rem, 5vw, 3.85rem);
   letter-spacing: 0.01em;
   line-height: 0.96;
 }
 .dd-brand-kicker {
   font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 10px;
+  font-size: clamp(8.5px, 1.8vw, 10px);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: clamp(0.1em, 0.3vw, 0.22em);
   text-transform: uppercase;
 }
 .dd-double-rule {
@@ -278,11 +278,22 @@ html, body {
 .dd-tab-strip {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: stretch;
-  justify-content: center;
-  gap: 8px;
-  padding: 0;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+@media (min-width: 640px) {
+  .dd-tab-strip {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    overflow-x: visible;
+  }
 }
 .dd-splash-indicator {
   display: none;
@@ -304,18 +315,26 @@ html, body {
   position: relative;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  padding: 8px 16px;
-  min-height: 38px;
+  padding: 6px 12px;
+  min-height: 36px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   flex: 0 0 auto;
   background-color: var(--bg-inner);
+}
+@media (min-width: 640px) {
+  .dd-icon-tab {
+    padding: 8px 16px;
+    min-height: 38px;
+    gap: 7px;
+    font-size: 13px;
+  }
 }
 .dd-icon-tab.active {
   color: var(--text-primary) !important;
@@ -329,15 +348,11 @@ html, body {
 .yf-pinned-strip {
   display: flex;
   align-items: stretch;
-  justify-content: center;
+  justify-content: flex-start;
+  justify-content: safe center;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding: 4px 0;
-}
-@media (max-width: 1180px) {
-  .yf-pinned-strip {
-    justify-content: flex-start;
-  }
 }
 .yf-pinned-item {
   position: relative;
@@ -345,14 +360,20 @@ html, body {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 5px 9px;
   border-right: 1px solid var(--border-subtle);
   background: transparent;
   white-space: nowrap;
   flex: 0 0 auto;
   cursor: pointer;
   transition: background-color 0.14s ease;
+}
+@media (min-width: 1280px) {
+  .yf-pinned-item {
+    gap: 8px;
+    padding: 6px 11px;
+  }
 }
 .yf-sparkline {
   display: block;
@@ -414,28 +435,34 @@ input.search-input:focus, select.custom-select:focus {
   gap: 1rem;
   align-items: start;
 }
-@media (min-width: 1024px) {
+.dd-cockpit-center { order: 1; }
+.dd-cockpit-left { order: 2; }
+.dd-cockpit-right { order: 3; }
+/* Tablet & small laptop: full-width Quote+Chart on top, Left & Right rails side-by-side below */
+@media (min-width: 768px) and (max-width: 1279px) {
   .dd-cockpit {
-    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .dd-cockpit-center {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .dd-cockpit-left { order: 2; }
+  .dd-cockpit-right { order: 3; }
 }
+/* Desktop: symmetrical 3-column cockpit */
 @media (min-width: 1280px) {
   .dd-cockpit {
-    grid-template-columns: 315px minmax(0, 1fr) 315px;
+    grid-template-columns: 305px minmax(0, 1fr) 305px;
   }
-}
-@media (min-width: 1536px) {
-  .dd-cockpit {
-    grid-template-columns: 345px minmax(0, 1fr) 345px;
-  }
-}
-.dd-cockpit-left { order: 2; }
-.dd-cockpit-center { order: 1; }
-.dd-cockpit-right { order: 3; }
-@media (min-width: 1024px) {
   .dd-cockpit-left { order: 1; }
   .dd-cockpit-center { order: 2; }
   .dd-cockpit-right { order: 3; }
+}
+@media (min-width: 1536px) {
+  .dd-cockpit {
+    grid-template-columns: 340px minmax(0, 1fr) 340px;
+  }
 }
 
 .water-ripple { display: none; }
