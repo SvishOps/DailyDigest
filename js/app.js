@@ -19,6 +19,10 @@ function setActiveTab(tabKey) {
   if (fxContainer) {
     fxContainer.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
   }
+  const tickerBar = document.getElementById('header-ticker-bar');
+  if (tickerBar) {
+    tickerBar.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
+  }
 
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {
     const match = btn.getAttribute('data-card-tab') === tabKey;

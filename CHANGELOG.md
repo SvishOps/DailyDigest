@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.1.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Editorial wordmark:** Set **`Daily Digest`** in italic *Playfair Display* (`700`) in Row 1 of the sticky header.
+- **Yahoo-style 2-row header with pinned tickers in Row 2:** Moved the 6 flat underline tabs (`U.S. | Commodities | Crypto | Astro | News | India`) cleanly into Row 1 alongside the brand & FX/theme controls (zero clipping at `1440px`), and moved each market's **pinned tickers** with live `%` deltas into Row 2 (`#header-ticker-bar`). Automatically hides Row 2 on `Astro` and `News` tabs.
+- Removed the duplicate ticker chip strip from inside the quote header to lift the chart and right-rail cards higher above the fold.
+
 ## [2.1.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

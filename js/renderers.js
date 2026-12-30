@@ -46,36 +46,37 @@ function getChipRegime(d) {
   return 'FLAT';
 }
 
+function getChipDeltaHtml(d) {
+  if (!d) return '';
+  const pct = typeof d.rawChangePct === 'number'
+    ? d.rawChangePct
+    : (typeof d.changePct === 'number' ? d.changePct : null);
+  if (pct === null || !Number.isFinite(pct)) return '';
+  const cls = pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : (pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted');
+  return `<span class="text-[10.5px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+}
+
 function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
-  const wrap = document.getElementById(containerId);
+  const wrap = document.getElementById('header-pinned-tickers') || document.getElementById(containerId);
   if (!wrap) return;
-  const toneMap = {
-    BULLISH: {
-      active: 'bg-emerald-600 border border-emerald-600 text-white font-bold shadow-sm',
-      idle: 'bg-transparent border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10',
-      dot: 'bg-emerald-500',
-      dotActive: 'bg-white',
-    },
-    FLAT: {
-      active: 'bg-slate-900 border border-slate-900 text-white dark:bg-slate-100 dark:border-slate-100 dark:text-slate-950 font-bold shadow-sm',
-      idle: 'bg-transparent border divider-line txt-secondary hover:bg-slate-500/10',
-      dot: 'bg-slate-400',
-      dotActive: 'bg-emerald-400 dark:bg-emerald-600',
-    },
-    BEARISH: {
-      active: 'bg-rose-600 border border-rose-600 text-white font-bold shadow-sm',
-      idle: 'bg-transparent border border-rose-500/25 text-rose-700 dark:text-rose-300 hover:bg-rose-500/10',
-      dot: 'bg-rose-500',
-      dotActive: 'bg-white',
-    },
-  };
-  wrap.classList.remove('flex-wrap');
-  wrap.classList.add('flex-nowrap', 'overflow-x-auto', 'no-scrollbar');
+  const tabMatch = (
+    (containerId === 'us-chip-list' && activeTab === 'us') ||
+    (containerId === 'india-chip-list' && activeTab === 'india') ||
+    (containerId === 'crypto-chip-list' && activeTab === 'crypto') ||
+    (containerId === 'comm-chip-list' && activeTab === 'commodities')
+  );
+  if (!tabMatch) return;
   wrap.innerHTML = keys.map((k) => {
-    const reg = getChipRegime(assetsObj?.[k]);
-    const t = toneMap[reg] || toneMap.FLAT;
+    const asset = assetsObj?.[k];
     const isActive = k === activeKey;
-    return `<button type="button" data-chip="${k}" title="${k}" class="inline-flex items-center gap-1.5 shrink-0 ${isActive ? t.active : t.idle} px-3 py-1 rounded-full text-xs font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"><span class="w-1.5 h-1.5 rounded-full ${isActive ? t.dotActive : t.dot} shrink-0"></span>${k}</button>`;
+    const deltaHtml = getChipDeltaHtml(asset);
+    const cls = isActive
+      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 font-bold shadow-sm border border-transparent'
+      : 'bg-transparent border divider-line txt-primary hover:bg-slate-500/10 font-semibold';
+    const activeDeltaHtml = isActive && deltaHtml
+      ? deltaHtml.replace('text-emerald-600 dark:text-emerald-400', 'text-emerald-300 dark:text-emerald-700').replace('text-rose-600 dark:text-rose-400', 'text-rose-300 dark:text-rose-700')
+      : deltaHtml;
+    return `<button type="button" data-chip="${k}" title="${k}" class="inline-flex items-center gap-1.5 shrink-0 ${cls} px-2.5 py-1 rounded-full text-xs font-mono whitespace-nowrap cursor-pointer transition-colors"><span>${k}</span>${activeDeltaHtml}</button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {
     btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));
