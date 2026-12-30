@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Updated macro ribbon labels to **`10Y T-Bill`**, **`2Y T-Bill`**, **`US 10Y T-Bill`**, and full **`S&P Futures`** across U.S., India, Crypto, and Commodities with `min-width: fit-content` so labels never clip.
+
 ## [2.2.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Added

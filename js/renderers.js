@@ -334,12 +334,12 @@ function renderCueStrip(marketKey) {
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
     const parts = [];
-    if (tnx != null) parts.push(bpsTile('10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
-    if (y2 != null) parts.push(bpsTile('2Y', `${Number(y2).toFixed(2)}%`, y2Bps));
+    if (tnx != null) parts.push(bpsTile('10Y T-Bill', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (y2 != null) parts.push(bpsTile('2Y T-Bill', `${Number(y2).toFixed(2)}%`, y2Bps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
     if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
-    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'india') {
     const inr = cues?.usdInr ?? USD_FX.INR?.value;
@@ -362,7 +362,7 @@ function renderCueStrip(marketKey) {
     if (inr != null) parts.push(tile('USD/INR', `₹${Number(inr).toFixed(2)}`, inrChg));
     if (brent != null) parts.push(tile('Brent', `$${Number(brent).toFixed(2)}`, brentChg));
     if (spy != null) parts.push(tile('SPY', `$${Number(spy).toFixed(2)}`, spyChg));
-    if (tnx != null) parts.push(bpsTile('US 10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (tnx != null) parts.push(bpsTile('US 10Y T-Bill', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (gold != null) parts.push(tile('Gold', `$${Number(gold).toLocaleString('en-US', { maximumFractionDigits: 0 })}`, goldChg));
     if (fiiNet != null || diiNet != null) {
@@ -388,9 +388,9 @@ function renderCueStrip(marketKey) {
     if (mcap != null) parts.push(tile('MCap', fmtMcap(mcap), mcapChg));
     if (btcDom != null) parts.push(tile('BTC Dom', `${Number(btcDom).toFixed(1)}%`));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (tnx != null) parts.push(bpsTile('10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (tnx != null) parts.push(bpsTile('10Y T-Bill', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (qqq != null) parts.push(tile('QQQ', formatTargetUsd(qqq, 0), qqqChg));
-    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'comm') {
     const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
@@ -406,7 +406,7 @@ function renderCueStrip(marketKey) {
     const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
     const parts = [];
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
     if (vix != null) parts.push(tile('VIX', Number(vix).toFixed(2), vixChg));
     if (eur != null) parts.push(tile('EUR/USD', Number(eur).toFixed(4), eurChg));
     if (hyg != null) parts.push(tile('HYG', `$${Number(hyg).toFixed(2)}`, hygChg));
