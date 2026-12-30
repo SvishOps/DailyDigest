@@ -71,6 +71,34 @@ function getChipDeltaHtml(d) {
   return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
+function renderMiniSparkline(candles, isPos, idSeed) {
+  if (!Array.isArray(candles) || candles.length < 2) return '';
+  const slice = candles.slice(-20);
+  const closes = slice.map((c) => Number(c?.close)).filter((n) => Number.isFinite(n));
+  if (closes.length < 2) return '';
+  const min = Math.min(...closes);
+  const max = Math.max(...closes);
+  const span = max - min || 1;
+  const w = 44;
+  const h = 20;
+  const pad = 1.5;
+  const pts = closes.map((v, i) => {
+    const x = ((i / (closes.length - 1)) * w).toFixed(1);
+    const y = (h - pad - ((v - min) / span) * (h - pad * 2)).toFixed(1);
+    return `${x},${y}`;
+  });
+  const baseY = (h - pad - ((closes[0] - min) / span) * (h - pad * 2)).toFixed(1);
+  const color = isPos ? '#10b981' : '#f43f5e';
+  const gradId = `sp-${idSeed.replace(/[^a-z0-9]/gi, '')}`;
+  const areaPts = `0,${h} ${pts.join(' ')} ${w},${h}`;
+  return `<svg class="yf-sparkline" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+    <defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.28"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" y1="${baseY}" x2="${w}" y2="${baseY}" stroke="${color}" stroke-opacity="0.25" stroke-width="0.75" stroke-dasharray="2 2"/>
+    <polygon points="${areaPts}" fill="url(#${gradId})"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>`;
+}
+
 function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
   const wrap = document.getElementById('header-pinned-tickers') || document.getElementById(containerId);
   if (!wrap) return;
@@ -86,12 +114,19 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
     const isActive = k === activeKey;
     const priceStr = getChipPriceStr(containerId, asset);
     const deltaHtml = getChipDeltaHtml(asset);
-    return `<button type="button" data-chip="${k}" title="${k}" class="yf-pinned-item${isActive ? ' active' : ''}">
-      <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'} leading-tight">${k}</span>
-      <span class="flex items-baseline gap-1.5 leading-tight">
-        ${priceStr ? `<span class="text-[11px] font-mono txt-secondary tabular-nums">${priceStr}</span>` : ''}
-        ${deltaHtml}
+    const pct = typeof asset?.rawChangePct === 'number'
+      ? asset.rawChangePct
+      : (typeof asset?.changePct === 'number' ? asset.changePct : 0);
+    const spark = renderMiniSparkline(asset?.candles, pct >= 0, `${containerId}-${k}`);
+    return `<button type="button" data-chip="${k}" title="${k} · 20D trend" class="yf-pinned-item${isActive ? ' active' : ''}">
+      <span class="flex flex-col items-start gap-0.5 min-w-0">
+        <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'} leading-tight">${k}</span>
+        <span class="flex items-baseline gap-1 leading-tight">
+          ${priceStr ? `<span class="text-[10.5px] font-mono txt-secondary tabular-nums">${priceStr}</span>` : ''}
+          ${deltaHtml}
+        </span>
       </span>
+      ${spark}
     </button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {

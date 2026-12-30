@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Mini 20D Sparklines on Pinned Tickers:** Added inline zero-dependency SVG sparklines (with gradient fill, dashed opening baseline, and emerald/rose trend coloring) next to every pinned ticker's symbol, price, and `%` change using the existing `candles` array across U.S., India, Crypto, and Commodities.
+
 ## [2.2.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

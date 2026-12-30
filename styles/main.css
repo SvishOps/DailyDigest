@@ -342,17 +342,22 @@ html, body {
 .yf-pinned-item {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  padding: 7px 13px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
   border-right: 1px solid var(--border-subtle);
   background: transparent;
   white-space: nowrap;
   flex: 0 0 auto;
   cursor: pointer;
   transition: background-color 0.14s ease;
+}
+.yf-sparkline {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
 }
 .yf-pinned-item:last-child {
   border-right: 0;
