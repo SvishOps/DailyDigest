@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Compact 2-line quote header (half height):** Collapsed the bulky 4-row quote header across all 4 market tabs into a sleek 2-row strip — **Row 1:** Flag, Name, `OPEN` badge, Price, Change, `◆ FLAT`, and slim Search bar; **Row 2:** Metadata left + inline mini `Day` & `52W` range sliders right. Reclaimed **~70px** straight into the TradingView chart (`xl:h-[515px]`).
+
 ## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
