@@ -107,13 +107,13 @@ html, body {
 }
 #dd-floating-tip.visible { opacity: 1; }
 
-/* Surfaces & Broadsheet Masthead */
+/* Surfaces & Broadsheet Masthead (Chomsky SIL OFL — straight-stem American broadsheet blackletter) */
 .dd-brand-wordmark {
-  font-family: 'UnifrakturMaguntia', 'Old English Text MT', Georgia, serif;
+  font-family: 'ChomskyRegular', 'Chomsky', 'UnifrakturCook', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.55rem, 4.6vw, 3.65rem);
-  letter-spacing: 0.015em;
-  line-height: 0.98;
+  font-size: clamp(2.65rem, 4.9vw, 3.85rem);
+  letter-spacing: 0.01em;
+  line-height: 0.96;
 }
 .dd-brand-kicker {
   font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;

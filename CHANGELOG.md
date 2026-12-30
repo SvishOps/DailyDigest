@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Masthead font → *Chomsky* (SIL OFL):** Replaced curvy *UnifrakturMaguntia* with *Chomsky* (`fontlibrary.org`, *UnifrakturCook 700* fallback) — straight-stem, angular American newspaper blackletter with diamond serifs (`clamp(2.65rem, 4.9vw, 3.85rem)`). Copyright- and trademark-free.
+
 ## [2.2.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
