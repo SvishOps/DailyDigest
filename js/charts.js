@@ -40,7 +40,7 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
   const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
   const spec = getTradingViewTimeframe(tf, !mStatus.open);
   const theme = isLightMode ? 'light' : 'dark';
-  const bg = isLightMode ? '#f0e9db' : '#0c121e';
+  const bg = isLightMode ? '#ffffff' : '#121821';
   container.innerHTML = '';
   const wrap = document.createElement('div');
   wrap.className = 'tradingview-widget-container w-full h-full';

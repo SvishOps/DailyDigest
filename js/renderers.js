@@ -27,7 +27,7 @@ function renderFearGreedDial(containerId, score) {
       </defs>
       <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" />
       <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
-      <circle cx="${dotX}" cy="${dotY}" r="9" fill="var(--bg-inner)" stroke="${scoreColor}" stroke-width="3.5" />
+      <circle cx="${dotX}" cy="${dotY}" r="9" fill="var(--bg-card)" stroke="${scoreColor}" stroke-width="3.5" />
       <text x="100" y="88" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28">${clamped}</text>
       <text x="18" y="113" text-anchor="start" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">FEAR</text>
       <text x="182" y="113" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">GREED</text>
@@ -104,24 +104,58 @@ const DRIVER_HEADERS = [
 
 function renderDriversHtml(catalysts) {
   const esc = DailyDigestMetrics.escapeHtml;
-  return (catalysts || []).map((c, idx) => {
+  const list = catalysts || [];
+  const isOdd = list.length % 2 === 1;
+  return list.map((c, idx) => {
     const hdr = DRIVER_HEADERS[idx % DRIVER_HEADERS.length];
     const title = (typeof c === 'object' && (c.title || c.header)) ? String(c.title || c.header).replace(/&nbsp;/gi, ' ').trim() : hdr.label;
     const rawBody = (typeof c === 'object' && (c.summary || c.body)) ? (c.summary || c.body) : c;
     const body = String(rawBody || '').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
     const isDup = typeof c === 'object' && c.title && body.length <= title.length + 20 && body.toLowerCase().startsWith(title.slice(0, 35).toLowerCase());
     const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
+    const isLastOdd = isOdd && idx === list.length - 1;
     return `
-      <li class="p-4 rounded-xl inner-panel flex flex-col gap-2 h-full min-w-0 overflow-hidden break-words">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">${hdr.label}</span>
-          <span class="text-[10.5px] font-mono txt-muted tabular-nums">0${idx + 1}</span>
+      <li class="pb-3 border-b divider-line last:border-b-0 ${isLastOdd ? 'md:col-span-2' : ''} flex flex-col gap-1 min-w-0 overflow-hidden break-words">
+        <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono">
+          <span class="font-bold uppercase tracking-wide txt-muted">${hdr.label}</span>
+          <span class="txt-muted tabular-nums">${esc(metaSub || `0${idx + 1}`)}</span>
         </div>
-        ${typeof c === 'object' && c.title ? `<div class="text-[13px] font-semibold txt-primary leading-snug line-clamp-2 break-words">${esc(title)}</div>` : ''}
-        ${isDup ? (metaSub ? `<p class="text-xs font-mono txt-muted mt-auto">${esc(metaSub)}</p>` : '') : `<p class="text-xs txt-secondary leading-relaxed line-clamp-3 break-words">${esc(body)}</p>`}
+        ${typeof c === 'object' && c.title ? `<div class="text-[13.5px] font-semibold txt-primary leading-snug line-clamp-2 break-words">${esc(title)}</div>` : ''}
+        ${isDup ? '' : `<p class="text-xs txt-secondary leading-relaxed line-clamp-2 break-words">${esc(body)}</p>`}
       </li>
     `;
   }).join('');
+}
+
+function updateRangePin(pinId, cur, lo, hi) {
+  const el = document.getElementById(pinId);
+  if (!el) return;
+  const c = parseNumericLevel(cur);
+  const l = parseNumericLevel(lo);
+  const h = parseNumericLevel(hi);
+  if (c === null || l === null || h === null || h <= l) {
+    el.style.left = '50%';
+    el.style.opacity = '0.35';
+    return;
+  }
+  const pct = Math.max(3, Math.min(97, ((c - l) / (h - l)) * 100));
+  el.style.left = `${pct.toFixed(1)}%`;
+  el.style.opacity = '1';
+}
+
+function updateTargetPin(prefix, curFormatted, curNum, bearVal, bullVal) {
+  const badge = document.getElementById(`${prefix}-target-badge`);
+  const pin = document.getElementById(`${prefix}-target-pin`);
+  if (badge) badge.textContent = curFormatted && curFormatted !== '—' ? `Now ${curFormatted}` : 'Now —';
+  const c = parseNumericLevel(curNum);
+  const l = parseNumericLevel(bearVal);
+  const h = parseNumericLevel(bullVal);
+  let pct = 50;
+  if (c !== null && l !== null && h !== null && h > l) {
+    pct = Math.max(12, Math.min(88, ((c - l) / (h - l)) * 100));
+  }
+  if (badge) badge.style.left = `${pct.toFixed(1)}%`;
+  if (pin) pin.style.left = `${pct.toFixed(1)}%`;
 }
 
 function renderOptionsStrip(marketKey, assetKey) {
@@ -131,6 +165,7 @@ function renderOptionsStrip(marketKey, assetKey) {
   const opt = window.__optionsData?.[marketKey]?.[assetKey] || null;
   const digest = window.__digestData || {};
   const q = marketKey === 'crypto' ? digest.crypto?.assets?.[assetKey] : digest[marketKey]?.[assetKey];
+  const spot = q?.price ?? opt?.spot ?? null;
   const cur = opt?.currency || (marketKey === 'india' ? '₹' : '$');
 
   const fmtPct = (v, d = 1, sgn = false) => (v == null || !Number.isFinite(Number(v))) ? '—' : `${sgn && v > 0 ? '+' : ''}${(Number(v) * 100).toFixed(d)}%`;
@@ -142,32 +177,54 @@ function renderOptionsStrip(marketKey, assetKey) {
     if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(1)}M`;
     return `${s}$${Math.round(a).toLocaleString('en-US')}`;
   };
-  const cell = (label, val, sub = '', cls = 'txt-primary') => `
-    <div class="stat-cell">
-      <span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span>
-      <div class="flex items-baseline justify-between gap-1.5 flex-wrap">
-        <strong class="text-sm font-mono font-bold tabular-nums ${cls}">${val}</strong>
-        ${sub ? `<span class="text-[10.5px] font-mono txt-muted tabular-nums">${sub}</span>` : ''}
-      </div>
+  const kv = (label, val, cls = 'txt-primary', tip = '') => `
+    <div class="yf-kv"${tip ? ` title="${esc(tip)}"` : ''}>
+      <span class="yf-kv-label">${label}</span>
+      <span class="yf-kv-val ${cls}">${val}</span>
     </div>`;
 
   if (opt && opt.chainAvailable) {
-    const expSub = opt.dte != null ? `${Math.round(opt.dte)}d` : '';
-    const gexTxt = Number.isFinite(opt.netGex) ? `Net GEX ${fmtBig(opt.netGex)}` : '';
+    const expTxt = [opt.primaryExpiry ? `Exp ${opt.primaryExpiry}` : '', opt.dte != null ? `${Math.round(opt.dte)}d` : ''].filter(Boolean).join(' · ');
     const skewCls = opt.skew25Delta > 0.02 ? 'text-rose-600 dark:text-rose-400' : (opt.skew25Delta < -0.02 ? 'text-emerald-600 dark:text-emerald-400' : 'txt-primary');
-    const vrpSub = Number.isFinite(opt.vrp) ? `VRP ${opt.vrp >= 0 ? '+' : ''}${Math.round(opt.vrp * 10000)} var-bps` : '';
+    const vrpTxt = Number.isFinite(opt.vrp) ? `${opt.vrp >= 0 ? '+' : ''}${Math.round(opt.vrp * 10000)} var-bps` : '—';
+    const vrpCls = Number.isFinite(opt.vrp) ? (opt.vrp > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary';
+    const gexTxt = Number.isFinite(opt.netGex) ? fmtBig(opt.netGex) : '—';
+    const gexCls = Number.isFinite(opt.netGex) ? (opt.netGex >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary';
+    const pWall = parseNumericLevel(opt.putWall);
+    const cWall = parseNumericLevel(opt.callWall);
+    const sNum = parseNumericLevel(spot);
+    const wallPct = (sNum !== null && pWall !== null && cWall !== null && cWall > pWall)
+      ? Math.max(4, Math.min(96, ((sNum - pWall) / (cWall - pWall)) * 100))
+      : 50;
     el.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-        <span class="uppercase tracking-wider txt-muted font-bold">Options Snapshot <span class="font-normal opacity-75">· ${esc(opt.source)}</span></span>
-        <span class="txt-muted" title="Variance Risk Premium = IV² − RV² in variance bps (100 var-bps = 0.01 variance)">${esc([opt.primaryExpiry ? `Exp ${opt.primaryExpiry}` : '', vrpSub, gexTxt].filter(Boolean).join(' · '))}</span>
+      <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options Snapshot</h3>
+          <div class="text-[11px] font-mono txt-muted mt-0.5">${esc(opt.source)}</div>
+        </div>
+        ${expTxt ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-mono inner-panel txt-muted shrink-0">${esc(expTxt)}</span>` : ''}
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums">
-        ${cell('ATM IV', fmtPct(opt.atmIv, 1), expSub)}
-        ${cell('Straddle Move', opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—', '', 'text-amber-700 dark:text-amber-300')}
-        ${cell('25Δ Skew', fmtPct(opt.skew25Delta, 1, true), '', skewCls)}
-        ${cell('P/C OI Ratio', opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—')}
-        ${cell('Max Pain', fmtPx(opt.maxPain, 0))}
-        ${cell('Call / Put Wall', `${fmtPx(opt.callWall, 0)} / ${fmtPx(opt.putWall, 0)}`)}
+      <div>
+        ${kv('ATM IV', fmtPct(opt.atmIv, 1))}
+        ${kv('Straddle Move', opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—', 'text-amber-700 dark:text-amber-300')}
+        ${kv('25Δ Skew', fmtPct(opt.skew25Delta, 1, true), skewCls)}
+        ${kv('P/C OI Ratio', opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—')}
+        ${kv('Max Pain', fmtPx(opt.maxPain, 0))}
+        ${kv('VRP (IV²−RV²)', vrpTxt, vrpCls, 'Variance Risk Premium = IV² − RV² in variance bps (100 var-bps = 0.01 variance)')}
+      </div>
+      ${(pWall !== null && cWall !== null) ? `
+        <div class="pt-2 border-t divider-line space-y-1.5 font-mono tabular-nums text-[11px]">
+          <div class="flex justify-between gap-2 txt-muted">
+            <span>Put Wall <strong class="txt-primary">${fmtPx(pWall, 0)}</strong></span>
+            <span>Call Wall <strong class="txt-primary">${fmtPx(cWall, 0)}</strong></span>
+          </div>
+          <div class="yf-range-track" style="height:6px;background:linear-gradient(90deg,rgba(244,63,94,0.38),rgba(16,185,129,0.38));">
+            <div class="yf-range-pin" style="left:${wallPct.toFixed(1)}%;"></div>
+          </div>
+        </div>` : ''}
+      <div class="yf-kv pt-2 border-t divider-line text-xs">
+        <span class="yf-kv-label">Dealer Net GEX</span>
+        <span class="yf-kv-val ${gexCls}">${gexTxt}</span>
       </div>`;
     return;
   }
@@ -177,18 +234,21 @@ function renderOptionsStrip(marketKey, assetKey) {
   const vrp = opt?.vrp ?? q?.volDiagnostics?.vrp ?? null;
   const b1 = q?.bands?.d1;
   const srcNote = opt?.source || (q?.vol?.source === 'factor_decomposed' ? 'Factor-Decomposed Vol' : 'Realized Vol');
-  const reasonNote = marketKey === 'india' ? 'Live NSE chain unavailable from host IP — showing IV/factor vol' : (marketKey === 'commodities' ? 'IV index only (no free strike chain)' : 'Strike chain unavailable');
+  const reasonNote = marketKey === 'india' ? 'Live NSE chain unavailable from host IP — showing IV / factor vol.' : (marketKey === 'commodities' ? 'IV index only (no free strike chain).' : 'Strike chain unavailable.');
   el.innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-      <span class="uppercase tracking-wider txt-muted font-bold">Options &amp; Implied Vol <span class="font-normal opacity-75">· ${esc(srcNote)}</span></span>
-      <span class="txt-muted">${esc(reasonNote)}</span>
+    <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options &amp; Implied Vol</h3>
+        <div class="text-[11px] font-mono txt-muted mt-0.5">${esc(srcNote)}</div>
+      </div>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
-      ${cell('Est. Ann Vol / IV', fmtPct(ivAnn, 1))}
-      ${cell('IV Rank (252D)', fmtPct(ivRank, 0))}
-      ${cell('VRP (IV² − RV²)', vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—')}
-      ${cell('1D 68% Band', b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—', '', 'text-amber-700 dark:text-amber-300')}
-    </div>`;
+    <div>
+      ${kv('Est. Ann Vol / IV', fmtPct(ivAnn, 1))}
+      ${kv('IV Rank (252D)', fmtPct(ivRank, 0))}
+      ${kv('VRP (IV² − RV²)', vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—', vrp != null ? (vrp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary', 'Variance Risk Premium = IV² − RV² in variance bps')}
+      ${kv('1D 68% Band', b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—', 'text-amber-700 dark:text-amber-300')}
+    </div>
+    <p class="text-[11px] txt-muted pt-2 border-t divider-line leading-snug">${esc(reasonNote)}</p>`;
 }
 
 function renderCueStrip(marketKey) {
@@ -199,16 +259,16 @@ function renderCueStrip(marketKey) {
     if (pct == null || !Number.isFinite(Number(pct))) return '';
     const n = Number(pct);
     const cls = n > 0 ? 'text-emerald-600 dark:text-emerald-400' : n < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted';
-    return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+    return `<span class="font-semibold ${cls}">${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
   };
   const fmtBps = (bps) => {
     if (bps == null || !Number.isFinite(Number(bps))) return '';
     const n = Number(bps);
     const cls = n > 0 ? 'text-emerald-600 dark:text-emerald-400' : n < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted';
-    return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
+    return `<span class="font-semibold ${cls}">${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
   };
-  const bpsTile = (label, val, deltaBps = null) => `<div class="stat-cell"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span><div class="flex items-baseline justify-between gap-1.5 flex-wrap"><strong class="text-sm font-mono font-bold tabular-nums txt-primary">${val || fmtBps(deltaBps)}</strong>${val ? fmtBps(deltaBps) : ''}</div></div>`;
-  const tile = (label, val, chgPct = null) => `<div class="stat-cell"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">${label}</span><div class="flex items-baseline justify-between gap-1.5 flex-wrap"><strong class="text-sm font-mono font-bold tabular-nums txt-primary">${val || fmtChg(chgPct)}</strong>${val ? fmtChg(chgPct) : ''}</div></div>`;
+  const bpsTile = (label, val, deltaBps = null) => `<div class="yf-ribbon-item"><span class="text-[11px] uppercase txt-muted font-semibold">${label}</span><span class="flex items-baseline gap-1.5"><strong class="txt-primary font-bold">${val || fmtBps(deltaBps)}</strong>${val ? fmtBps(deltaBps) : ''}</span></div>`;
+  const tile = (label, val, chgPct = null) => `<div class="yf-ribbon-item"><span class="text-[11px] uppercase txt-muted font-semibold">${label}</span><span class="flex items-baseline gap-1.5"><strong class="txt-primary font-bold">${val || fmtChg(chgPct)}</strong>${val ? fmtChg(chgPct) : ''}</span></div>`;
   if (marketKey === 'us') {
     const tnx = cues?.tnx10y ?? US_ASSETS.TNX10Y?.price;
     const tnxBps = cues?.tnxChangeBps ?? null;
@@ -222,12 +282,12 @@ function renderCueStrip(marketKey) {
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fut = cues?.futuresDelta ?? US_ASSETS.ES_FUT?.changePct;
     const parts = [];
-    if (tnx != null) parts.push(bpsTile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxBps));
-    if (y2 != null) parts.push(bpsTile('2Y Yield', `${Number(y2).toFixed(2)}%`, y2Bps));
+    if (tnx != null) parts.push(bpsTile('10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (y2 != null) parts.push(bpsTile('2Y', `${Number(y2).toFixed(2)}%`, y2Bps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (brent != null) parts.push(tile('Brent', formatTargetUsd(brent, 2), brentChg));
     if (gold != null) parts.push(tile('Gold', formatTargetUsd(gold, 0), goldChg));
-    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'india') {
     const inr = cues?.usdInr ?? USD_FX.INR?.value;
@@ -244,20 +304,20 @@ function renderCueStrip(marketKey) {
     const goldChg = cues?.goldChangePct ?? COMMODITIES_ASSETS.GOLD?.rawChangePct;
     const fiiNet = cues?.fiiNetCr;
     const diiNet = cues?.diiNetCr;
-    const fiiDate = cues?.fiiDiiDate ? ` (${cues.fiiDiiDate})` : '';
+    const fiiDate = cues?.fiiDiiDate ? ` ${cues.fiiDiiDate}` : '';
     const fmtCr = (n) => `${n >= 0 ? '+' : '-'}₹${Math.abs(Math.round(Number(n))).toLocaleString('en-IN')}Cr`;
     const parts = [];
     if (inr != null) parts.push(tile('USD/INR', `₹${Number(inr).toFixed(2)}`, inrChg));
     if (brent != null) parts.push(tile('Brent', `$${Number(brent).toFixed(2)}`, brentChg));
-    if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(2)}`, spyChg));
-    if (tnx != null) parts.push(bpsTile('U.S. 10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (spy != null) parts.push(tile('SPY', `$${Number(spy).toFixed(2)}`, spyChg));
+    if (tnx != null) parts.push(bpsTile('US 10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
     if (gold != null) parts.push(tile('Gold', `$${Number(gold).toLocaleString('en-US', { maximumFractionDigits: 0 })}`, goldChg));
     if (fiiNet != null || diiNet != null) {
       const flowCls = (n) => Number(n) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400';
-      const fiiTxt = fiiNet != null ? `<span class="font-bold tabular-nums ${flowCls(fiiNet)}">FII ${fmtCr(fiiNet)}</span>` : '';
-      const diiTxt = diiNet != null ? `<span class="font-bold tabular-nums ${flowCls(diiNet)}">DII ${fmtCr(diiNet)}</span>` : '';
-      parts.push(`<div class="inner-panel rounded-xl px-3.5 py-2.5 min-w-0 overflow-hidden flex items-center justify-between gap-3 col-span-2 sm:col-span-3 lg:col-span-6" title="NSE Provisional Cash Market Institutional Flows${fiiDate}"><span class="text-[10.5px] uppercase tracking-wider txt-muted truncate">FII / DII Cash${fiiDate}</span><span class="flex items-center gap-4 shrink-0 text-xs sm:text-sm font-mono">${fiiTxt}${diiTxt}</span></div>`);
+      const fiiTxt = fiiNet != null ? `<span class="font-bold ${flowCls(fiiNet)}">FII ${fmtCr(fiiNet)}</span>` : '';
+      const diiTxt = diiNet != null ? `<span class="font-bold ${flowCls(diiNet)}">DII ${fmtCr(diiNet)}</span>` : '';
+      parts.push(`<div class="yf-ribbon-item" title="NSE Provisional Cash Market Flows${fiiDate}"><span class="text-[11px] uppercase txt-muted font-semibold">Flows</span><span class="flex items-baseline gap-2">${fiiTxt}${diiTxt}</span></div>`);
     }
     el.innerHTML = parts.join('');
   } else if (marketKey === 'crypto') {
@@ -276,9 +336,9 @@ function renderCueStrip(marketKey) {
     if (mcap != null) parts.push(tile('MCap', fmtMcap(mcap), mcapChg));
     if (btcDom != null) parts.push(tile('BTC Dom', `${Number(btcDom).toFixed(1)}%`));
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (tnx != null) parts.push(bpsTile('10Y Yield', `${Number(tnx).toFixed(2)}%`, tnxBps));
+    if (tnx != null) parts.push(bpsTile('10Y', `${Number(tnx).toFixed(2)}%`, tnxBps));
     if (qqq != null) parts.push(tile('QQQ', formatTargetUsd(qqq, 0), qqqChg));
-    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
     el.innerHTML = parts.join('');
   } else if (marketKey === 'comm') {
     const dxy = cues?.dxy ?? window.__cues?.us?.dxy;
@@ -294,16 +354,11 @@ function renderCueStrip(marketKey) {
     const spyChg = cues?.usSpyChangePct ?? US_ASSETS.SPY?.changePct;
     const parts = [];
     if (dxy != null) parts.push(tile('DXY', Number(dxy).toFixed(2), dxyChg));
-    if (fut != null) parts.push(tile('S&amp;P Futures', '', fut));
+    if (fut != null) parts.push(tile('S&amp;P Fut', '', fut));
     if (vix != null) parts.push(tile('VIX', Number(vix).toFixed(2), vixChg));
     if (eur != null) parts.push(tile('EUR/USD', Number(eur).toFixed(4), eurChg));
     if (hyg != null) parts.push(tile('HYG', `$${Number(hyg).toFixed(2)}`, hygChg));
-    if (spy != null) parts.push(tile('U.S. SPY', `$${Number(spy).toFixed(0)}`, spyChg));
-    el.className = parts.length <= 3
-      ? 'grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums'
-      : parts.length === 4
-        ? 'grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums'
-        : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums';
+    if (spy != null) parts.push(tile('SPY', `$${Number(spy).toFixed(0)}`, spyChg));
     el.innerHTML = parts.join('');
   }
 }
@@ -370,9 +425,16 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
     const bearLbl = document.getElementById(`${prefix}-bear-label`);
     const baseLbl = document.getElementById(`${prefix}-base-label`);
     const bullLbl = document.getElementById(`${prefix}-bull-label`);
-    if (bearLbl) bearLbl.textContent = `▼ Bear (${probs.bearish}%)`;
-    if (baseLbl) baseLbl.textContent = `◆ Base (${probs.flat}%)`;
-    if (bullLbl) bullLbl.textContent = `▲ Bull (${probs.bullish}%)`;
+    if (bearLbl) bearLbl.textContent = `▼ Bear ${probs.bearish}%`;
+    if (baseLbl) baseLbl.textContent = `◆ Base ${probs.flat}%`;
+    if (bullLbl) bullLbl.textContent = `▲ Bull ${probs.bullish}%`;
+    const setBar = (id, p) => {
+      const b = document.getElementById(id);
+      if (b) b.style.width = `${Math.max(6, Math.min(100, Math.round(p * 2)))}%`;
+    };
+    setBar(`${prefix}-bear-bar`, probs.bearish);
+    setBar(`${prefix}-base-bar`, probs.flat);
+    setBar(`${prefix}-bull-bar`, probs.bullish);
   }
   const metaEl = document.getElementById(metaId);
   if (metaEl) metaEl.innerHTML = '';
@@ -409,6 +471,11 @@ function renderIndiaCard(key) {
   document.getElementById('india-base').textContent = d.base;
   document.getElementById('india-bull').textContent = d.bull;
   renderExpectedPct('india', d.price, d.bear, d.base, d.bull);
+  const indDrParts = String(d.dayRange || '').split(/[–-]/);
+  const ind52Parts = String(d.w52Range || '').split(/[–-]/);
+  updateRangePin('india-day-pin', d.price, d.rawLow ?? indDrParts[0], d.rawHigh ?? indDrParts[1]);
+  updateRangePin('india-52w-pin', d.price, d.raw52Low ?? ind52Parts[0], d.raw52High ?? ind52Parts[1]);
+  updateTargetPin('india', document.getElementById('india-price').textContent, d.price, d.bear, d.bull);
 
   document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('india');
@@ -473,6 +540,9 @@ function renderUSCard(key) {
   document.getElementById('us-base').textContent = baseVal !== null ? formatTargetUsd(baseVal, 2) : d.base;
   document.getElementById('us-bull').textContent = bullVal !== null ? formatTargetUsd(bullVal, 2) : d.bull;
   renderExpectedPct('us', d.price, bearVal ?? d.bear, baseVal ?? d.base, bullVal ?? d.bull);
+  updateRangePin('us-day-pin', d.price, d.rawLow, d.rawHigh);
+  updateRangePin('us-52w-pin', d.price, d.raw52Low, d.raw52High);
+  updateTargetPin('us', document.getElementById('us-price').textContent, d.price, bearVal ?? d.bear, bullVal ?? d.bull);
   const ucl = document.getElementById('us-chart-label');
   if (ucl) ucl.textContent = d.symbol;
 
@@ -527,6 +597,8 @@ function renderCryptoCard(key) {
   document.getElementById('crypto-base').textContent = typeof d.base === 'number' ? formatUsd(d.base, d.decimals) : '—';
   document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
   renderExpectedPct('crypto', d.usdPrice, d.bear, d.base, d.bull);
+  updateRangePin('crypto-day-pin', d.usdPrice, d.rawLow, d.rawHigh);
+  updateTargetPin('crypto', document.getElementById('crypto-price').textContent, d.usdPrice, d.bear, d.bull);
   const crcl = document.getElementById('crypto-chart-label');
   if (crcl) crcl.textContent = d.symbol;
 
@@ -587,6 +659,9 @@ function renderCommoditiesCard(key) {
   document.getElementById('comm-base').textContent = cBaseVal !== null ? formatTargetUsd(cBaseVal, d.decimals) : d.base;
   document.getElementById('comm-bull').textContent = cBullVal !== null ? formatTargetUsd(cBullVal, d.decimals) : d.bull;
   renderExpectedPct('comm', d.price, cBearVal ?? d.bear, cBaseVal ?? d.base, cBullVal ?? d.bull);
+  updateRangePin('comm-day-pin', d.price, d.rawLow, d.rawHigh);
+  updateRangePin('comm-52w-pin', d.price, d.raw52Low, d.raw52High);
+  updateTargetPin('comm', document.getElementById('comm-price').textContent, d.price, cBearVal ?? d.bear, cBullVal ?? d.bull);
   const cmcl = document.getElementById('comm-chart-label');
   if (cmcl) cmcl.textContent = d.symbol;
 

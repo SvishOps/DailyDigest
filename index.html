@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0a0e14" />
   <meta name="description" content="Daily Digest: Live U.S. &amp; Indian Markets, Commodities, Crypto, Astro Daily, and World News." />
   <title>U.S. Markets — Daily Digest</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -29,89 +29,79 @@
   </script>
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-6">
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-10">
 
-  <!-- TOP HEADER BAR (DYNAMIC ACTIVE SECTION + USD BASE FOREX + THEME) -->
+  <!-- TOP UTILITY BAR + YAHOO FINANCE UNDERLINE NAVIGATION -->
   <header class="sticky top-0 z-40 terminal-header backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-      <!-- Dynamic Respective Section Title -->
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div id="header-active-icon" class="w-10 h-10 rounded-xl inner-panel flex items-center justify-center shrink-0"><svg class="w-6 h-4 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg></div>
-          <div>
-            <h1 id="header-active-title" class="font-bold text-lg sm:text-xl tracking-tight txt-primary leading-none">U.S. Markets</h1>
-            <div class="mt-1 flex items-center gap-2 text-xs font-mono txt-muted tabular-nums flex-wrap">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="header-active-icon" class="w-8 h-8 rounded-lg inner-panel flex items-center justify-center shrink-0"><svg class="w-5 h-3.5 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg></div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2.5">
+            <h1 id="header-active-title" class="font-bold text-base sm:text-lg tracking-tight txt-primary truncate leading-none">U.S. Markets</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono txt-muted tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
               <span id="live-clock">IST</span>
-              <span id="freshness-pill" class="px-2 py-0.5 rounded-full text-[12px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
-            </div>
+            </span>
           </div>
         </div>
-
-        <!-- Mobile Theme Toggle -->
-        <button type="button" id="theme-toggle-mobile" aria-label="Toggle theme" title="Toggle theme" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm inner-panel txt-primary cursor-pointer">
-          <span class="theme-icon text-amber-500">☀</span>
-        </button>
+        <span id="freshness-pill" class="hidden md:inline-flex px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="hidden md:inline-flex dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
       </div>
 
-      <!-- USD-Base Live Forex Switcher + Desktop Theme Toggle -->
-      <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
-        <div id="fx-selector-container" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl inner-panel">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Live Forex"></span>
-          <span class="text-xs sm:text-sm font-mono font-bold txt-primary">1 USD =</span>
-          <span id="fx-rate-value" class="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">$1.00</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="fx-selector-container" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg inner-panel">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="Live Forex"></span>
+          <span class="text-xs font-mono font-semibold txt-muted hidden sm:inline">1 USD =</span>
+          <span id="fx-rate-value" class="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">$1.00</span>
           <label for="fx-target-select" class="sr-only">Select Target Currency</label>
-          <select id="fx-target-select" class="bg-transparent text-xs sm:text-sm font-mono font-bold txt-secondary focus:outline-none cursor-pointer border-l divider-line pl-2">
-            <option value="USD" selected class="text-slate-900">USD ($)</option>
-            <option value="INR" class="text-slate-900">INR (₹)</option>
-            <option value="EUR" class="text-slate-900">EUR (€)</option>
-            <option value="GBP" class="text-slate-900">GBP (£)</option>
-            <option value="JPY" class="text-slate-900">JPY (¥)</option>
-            <option value="AED" class="text-slate-900">AED (د.إ)</option>
-            <option value="CHF" class="text-slate-900">CHF (Fr)</option>
-            <option value="CAD" class="text-slate-900">CAD (C$)</option>
-            <option value="AUD" class="text-slate-900">AUD (A$)</option>
+          <select id="fx-target-select" class="bg-transparent text-xs font-mono font-bold txt-secondary focus:outline-none cursor-pointer border-l divider-line pl-1.5">
+            <option value="USD" selected class="text-slate-900">USD</option>
+            <option value="INR" class="text-slate-900">INR</option>
+            <option value="EUR" class="text-slate-900">EUR</option>
+            <option value="GBP" class="text-slate-900">GBP</option>
+            <option value="JPY" class="text-slate-900">JPY</option>
+            <option value="AED" class="text-slate-900">AED</option>
+            <option value="CHF" class="text-slate-900">CHF</option>
+            <option value="CAD" class="text-slate-900">CAD</option>
+            <option value="AUD" class="text-slate-900">AUD</option>
           </select>
-          <button type="button" class="dd-tip-btn" data-tip="Live USD spot conversion rate from Frankfurter / Yahoo Finance." aria-label="Info">i</button>
         </div>
 
-        <button type="button" id="theme-toggle-desktop" aria-label="Toggle theme" title="Toggle theme" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm inner-panel txt-primary hover:opacity-90 transition cursor-pointer">
+        <button type="button" id="theme-toggle-mobile" aria-label="Toggle theme" title="Toggle theme" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm inner-panel txt-primary cursor-pointer">
+          <span class="theme-icon text-amber-500">☀</span>
+        </button>
+        <button type="button" id="theme-toggle-desktop" aria-label="Toggle theme" title="Toggle theme" class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm inner-panel txt-primary hover:opacity-85 transition cursor-pointer">
           <span class="theme-icon text-amber-500">☀</span>
         </button>
       </div>
     </div>
 
-    <!-- SEGMENTED NAVIGATION BAR (TOP & BOTTOM BLEND INTO HEADER DIVIDERS) -->
+    <!-- Flat Yahoo-style Horizontal Underline Nav -->
     <nav class="border-t divider-line" aria-label="Briefing Modules">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-0">
-        <div class="dd-tab-strip overflow-x-auto no-scrollbar" role="tablist">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6">
+        <div class="dd-tab-strip no-scrollbar" role="tablist">
           <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab dd-icon-tab active cursor-pointer">
-            <svg class="w-5 h-3.5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
+            <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
             <span>U.S. Markets</span>
           </button>
-
           <button type="button" data-card-tab="commodities" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
-            <span class="text-base leading-none" aria-hidden="true">🛢️</span>
+            <span class="text-sm leading-none" aria-hidden="true">🛢️</span>
             <span>Commodities</span>
           </button>
-
           <button type="button" data-card-tab="crypto" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" aria-label="Bitcoin"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1l-.2-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.7 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.7c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-4 1.1-.2 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 32 32" aria-label="Bitcoin"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1l-.2-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.7 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.7c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-4 1.1-.2 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>
             <span>Crypto Markets</span>
           </button>
-
           <button type="button" data-card-tab="astro" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
-            <span class="text-base leading-none" aria-hidden="true">♉</span>
+            <span class="text-sm leading-none" aria-hidden="true">♉</span>
             <span>Astro Daily</span>
           </button>
-
           <button type="button" data-card-tab="intel" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
-            <span class="text-base leading-none" aria-hidden="true">🌐</span>
+            <span class="text-sm leading-none" aria-hidden="true">🌐</span>
             <span>World News</span>
           </button>
-
           <button type="button" data-card-tab="india" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
-            <svg class="w-5 h-3.5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/></svg>
+            <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/></svg>
             <span>Indian Markets</span>
           </button>
         </div>
@@ -119,630 +109,698 @@
     </nav>
   </header>
 
-  <!-- FOCUSED SINGLE-CARD VIEWPORT -->
-  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-10">
+  <!-- MAIN CONTENT — YAHOO FINANCE QUOTE PAGE ARCHITECTURE -->
+  <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 pb-10">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: INDIA MARKETS                                                -->
+    <!-- TAB 1: U.S. MARKETS                                                 -->
     <!-- =================================================================== -->
-    <section id="panel-india" class="card-panel space-y-5">
-      <div class="terminal-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="space-y-3.5 pb-4 border-b divider-line">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <svg class="w-9 h-6 rounded shadow-sm border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="India Flag">
-              <rect width="24" height="5.33" fill="#FF9933" />
-              <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-              <rect width="24" height="5.33" y="10.67" fill="#138808" />
-              <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.65" />
+    <section id="panel-us" class="card-panel active space-y-4">
+      <!-- Macro Ticker Ribbon -->
+      <div id="us-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+
+      <!-- Yahoo-Style Unboxed Quote Header -->
+      <div class="pb-4 border-b divider-line space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="United States Flag">
+              <rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFFFFF"/><rect width="24" height="2.28" y="6.85" fill="#FFFFFF"/><rect width="24" height="2.28" y="11.42" fill="#FFFFFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/>
             </svg>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">NSE / BSE &bull; INDIAN MARKETS</span>
-                <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-wider txt-muted font-semibold">NYSE / Nasdaq &bull; U.S. Markets</span>
+                <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
               </div>
-              <h2 id="india-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Nippon India ETF Nifty 50 BeES</h2>
+              <h2 id="us-etf-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">SPDR S&amp;P 500 ETF Trust</h2>
             </div>
           </div>
 
-          <!-- Search Box with Search Icon + Interactive Dropdown -->
-          <div class="relative w-full md:w-80" data-search-wrapper="india">
-            <form id="india-search-form" class="relative flex items-center">
-              <svg class="w-4 h-4 txt-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-              <input id="india-search-input" type="text" placeholder="Search NSE ticker..." class="search-input w-full pl-10 pr-10 py-1.5 rounded-xl text-sm font-mono" autocomplete="off" />
-              <button type="button" id="india-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle India tickers dropdown">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </button>
-            </form>
-            <div id="india-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-2xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
-          </div>
-        </div>
-        <div id="india-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-
-      <!-- Price Hero Strip (with Compact Regime Pill) -->
-      <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-6">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-mono uppercase txt-muted">Last Traded Price</span>
-            <span id="india-index-readout" class="text-xs font-mono txt-secondary tabular-nums">Nifty 50: <strong class="txt-primary">25,607.20</strong></span>
-          </div>
-          <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
-            <span id="india-price" class="text-3xl font-mono font-bold txt-primary tabular-nums">₹292.00</span>
-            <span id="india-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30 tabular-nums">-₹3.33 (-1.13%)</span>
-            <span id="india-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35">▼ BEARISH</span><button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button>
-          </div>
-          <div id="india-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
-            <span id="india-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Loading live data...</span>
-        </div>
-        <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
-          <div>
-            <span class="block text-xs txt-muted uppercase">Session Range<button type="button" class="dd-tip-btn" data-tip="Intraday session low–high trading range." aria-label="Info">i</button></span>
-            <span id="india-day-range" class="txt-primary font-semibold mt-1 block">₹291.75 – ₹295.44</span>
-          </div>
-          <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">52-Week Range<button type="button" class="dd-tip-btn" data-tip="52-week (1-year) low–high trading range." aria-label="Info">i</button></span>
-            <span id="india-52w-range" class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">₹251.70 – ₹302.25</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div class="lg:col-span-3 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center gap-2">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
-            <span class="uppercase font-bold txt-muted">Market Mood<button type="button" class="dd-tip-btn" data-tip="Composite sentiment gauge for Indian equities (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
-            <span class="text-[10px] txt-muted font-semibold">SENTIMENT</span>
-          </div>
-          <div id="india-fg-dial" class="w-full max-w-[144px] my-1"></div>
-          <div id="india-fg-label" class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide">—</div>
-        </div>
-
-        <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-3 font-mono tabular-nums">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider txt-muted font-bold">Expected Vol (±1<span class="normal-case">&sigma;</span>)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from asset-specific IV or factor-decomposed vol." aria-label="Info">i</button></span>
-            <div class="flex items-center gap-1.5">
-              <span id="india-vol-state" class="px-2 py-0.5 rounded-md text-[10.5px] font-bold uppercase bg-slate-500/15 txt-secondary border border-slate-500/25">FLAT</span>
-              <span id="india-vix-badge" class="px-2 py-0.5 rounded-md text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4 py-1">
-            <div>
-              <span class="block text-[11px] txt-muted uppercase">1D Implied</span>
-              <span id="india-vol-1d" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="india-vol-1d-etf" class="text-xs txt-muted block mt-0.5">—</span>
-            </div>
-            <div class="border-l divider-line pl-4">
-              <span class="block text-[11px] txt-muted uppercase">1W Implied</span>
-              <span id="india-vol-1w" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="india-vol-1w-pts" class="text-xs txt-muted block mt-0.5">—</span>
-            </div>
-          </div>
-          <div class="text-xs txt-secondary flex items-center justify-between pt-2.5 border-t divider-line">
-            <span class="txt-muted">68% Band:</span>
-            <strong id="india-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 grid grid-cols-1 gap-2.5 font-mono tabular-nums">
-          <div class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-3">
-            <div><span id="india-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase block">▼ Bear</span><span id="india-bear-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="india-bear" class="text-lg font-bold text-rose-700 dark:text-rose-300">—</span>
-          </div>
-          <div class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-3">
-            <div><span id="india-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase block">◆ Base</span><span id="india-base-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="india-base" class="text-lg font-bold text-amber-700 dark:text-amber-300">—</span>
-          </div>
-          <div class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-            <div><span id="india-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase block">▲ Bull</span><span id="india-bull-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="india-bull" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">—</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cross-Asset Cues -->
-      <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live USD/INR, Brent crude, U.S. 10Y (in bps), and U.S. SPY close influencing Indian equities." aria-label="Info">i</button></div>
-        <div id="india-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums"></div>
-      </div>
-
-      <!-- Options Snapshot (Inline, No Dropdown) -->
-      <div id="india-options-strip" class="pt-4 border-t divider-line space-y-2.5"></div>
-
-      </div>
-
-      <!-- Market Drivers -->
-      <div class="terminal-card rounded-2xl p-5 space-y-3">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Key Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="india-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-sm txt-secondary leading-snug items-stretch"></ul>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 2: U.S. MARKETS                                                 -->
-    <!-- =================================================================== -->
-    <section id="panel-us" class="card-panel active space-y-5">
-      <div class="terminal-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="space-y-3.5 pb-4 border-b divider-line">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <svg class="w-9 h-6 rounded shadow-sm border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="United States Flag">
-              <rect width="24" height="16" fill="#B22234" />
-              <rect width="24" height="2.28" y="2.28" fill="#FFFFFF" />
-              <rect width="24" height="2.28" y="6.85" fill="#FFFFFF" />
-              <rect width="24" height="2.28" y="11.42" fill="#FFFFFF" />
-              <rect width="10.5" height="9.14" fill="#3C3B6E" />
-            </svg>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">NYSE / NASDAQ &bull; U.S. MARKETS</span>
-                <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
-              </div>
-              <h2 id="us-etf-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">SPDR S&amp;P 500 ETF Trust</h2>
-            </div>
-          </div>
-
-          <div class="relative w-full md:w-80" data-search-wrapper="us">
+          <div class="relative w-full md:w-72 shrink-0" data-search-wrapper="us">
             <form id="us-search-form" class="relative flex items-center">
-              <svg class="w-4 h-4 txt-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-              <input id="us-search-input" type="text" placeholder="Search U.S. ticker..." class="search-input w-full pl-10 pr-10 py-1.5 rounded-xl text-sm font-mono" autocomplete="off" />
+              <svg class="w-4 h-4 txt-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="us-search-input" type="text" placeholder="Search U.S. ticker..." class="search-input w-full pl-9 pr-9 py-1.5 rounded-full text-xs font-mono" autocomplete="off" />
               <button type="button" id="us-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle U.S. tickers dropdown">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </form>
-            <div id="us-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-2xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
+            <div id="us-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
           </div>
-        </div>
-        <div id="us-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-
-      <!-- Price Hero Strip (with Compact Regime Pill) -->
-      <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-6">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span id="us-quote-label" class="text-xs font-mono uppercase txt-muted">Last Regular Close</span>
-            <span id="us-index-readout" class="text-xs font-mono txt-secondary tabular-nums">S&amp;P 500: <strong class="txt-primary">7,182.78</strong></span>
-          </div>
-          <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
-            <span id="us-price" class="text-3xl font-mono font-bold txt-primary tabular-nums">$728.87</span>
-            <span id="us-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$10.09 (+1.40%)</span>
-            <span id="us-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button>
-          </div>
-          <div id="us-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
-          <div id="us-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Prev Close: $718.78 &bull; Short Session: 20:00–23:30 IST</div>
-        </div>
-        <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
-          <div>
-            <span id="us-range-label" class="block text-xs txt-muted uppercase">Session Range</span>
-            <span id="us-range" class="txt-primary font-semibold mt-1 block">$701.80 – $711.43</span>
-          </div>
-          <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">52-Week Range</span>
-            <span id="us-52w-range" class="txt-primary font-semibold mt-1 block">—</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div class="lg:col-span-3 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center gap-2">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
-            <span class="uppercase font-bold txt-muted">U.S. Fear &amp; Greed<button type="button" class="dd-tip-btn" data-tip="Composite 252D percentile sentiment gauge (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
-            <span class="text-[10px] txt-muted font-semibold">SENTIMENT</span>
-          </div>
-          <div id="us-fg-dial" class="w-full max-w-[144px] my-1"></div>
-          <div id="us-fg-label" class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">—</div>
         </div>
 
-        <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-3 font-mono tabular-nums">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider txt-muted font-bold">Expected Vol (±1<span class="normal-case">&sigma;</span>)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ price move derived from asset-specific IV, HAR-RV, or factor-decomposed vol." aria-label="Info">i</button></span>
-            <div class="flex items-center gap-1.5">
-              <span id="us-vol-state" class="px-2 py-0.5 rounded-md text-[10.5px] font-bold uppercase bg-slate-500/15 txt-secondary border border-slate-500/25">FLAT</span>
-              <span id="us-vix-badge" class="px-2 py-0.5 rounded-md text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+        <div id="us-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Big Price Hero + Visual Day / 52W Range Tracks -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
+          <div class="lg:col-span-6 space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="us-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+              <span id="us-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
+              <span id="us-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal (≥5pp lead &amp; ≥8pp Bull vs Bear gap required)." aria-label="Info">i</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono txt-muted tabular-nums">
+              <span id="us-quote-label" class="uppercase">Last Regular Close</span>
+              <span id="us-index-readout" class="txt-secondary">S&amp;P 500: <strong class="txt-primary">—</strong></span>
+              <span id="us-subprice">—</span>
+            </div>
+            <div id="us-regime-meta" class="hidden"></div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:pl-6 font-mono tabular-nums text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="us-range-label" class="uppercase txt-muted font-semibold text-[11px]">Day Range</span>
+                <span id="us-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="us-day-pin" class="yf-range-pin"></div></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">52-Week Range</span>
+                <span id="us-52w-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="us-52w-pin" class="yf-range-pin"></div></div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-4 py-1">
-            <div>
-              <span class="block text-[11px] txt-muted uppercase">1D Implied</span>
-              <span id="us-vol-1d" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="us-vol-1d-sub" class="text-xs txt-muted block mt-0.5">—</span>
+        </div>
+      </div>
+
+      <!-- Yahoo Finance 8 / 4 Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- LEFT 8 COLS: Interactive Chart + News Drivers -->
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span id="us-chart-label" class="font-bold text-sm txt-primary">AMEX:SPY</span>
+                  <span id="us-chart-ohlc" class="txt-muted">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="us">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="us-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
             </div>
-            <div class="border-l divider-line pl-4">
-              <span class="block text-[11px] txt-muted uppercase">1W Implied</span>
-              <span id="us-vol-1w" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="us-vol-1w-sub" class="text-xs txt-muted block mt-0.5">—</span>
+          </div>
+
+          <div class="terminal-card rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2.5">
+              <h3 class="text-sm font-bold txt-primary">Recent News &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></h3>
+              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+            </div>
+            <ul id="us-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
+          </div>
+        </div>
+
+        <!-- RIGHT 4 COLS: Sentiment & Vol + Target Pin + Options Sidebar -->
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- 1. Sentiment Dial + Expected Vol -->
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Sentiment &amp; Vol<button type="button" class="dd-tip-btn" data-tip="Composite 252D sentiment gauge alongside implied 1-day and 1-week ±1σ price moves." aria-label="Info">i</button></h3>
+              <div class="flex items-center gap-1.5 font-mono">
+                <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
+                <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="text-center">
+                <div id="us-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
+                <div id="us-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+              </div>
+              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="us-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="us-vol-1d-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="us-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="us-vol-1w-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="yf-kv pt-2 border-t divider-line text-xs">
+              <span class="yf-kv-label">68% 1D Band</span>
+              <span id="us-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
-          <div class="text-xs txt-secondary flex items-center justify-between pt-2.5 border-t divider-line">
-            <span class="txt-muted">68% Band:</span>
-            <strong id="us-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
-          </div>
-        </div>
 
-        <div class="lg:col-span-5 grid grid-cols-1 gap-2.5 font-mono tabular-nums">
-          <div class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-3">
-            <div><span id="us-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase block">▼ Bear</span><span id="us-bear-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="us-bear" class="text-lg font-bold text-rose-700 dark:text-rose-300">—</span>
+          <!-- 2. Yahoo-Style Price Target Pin + 3 Vertical Scenario Cards -->
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+            </div>
+            <div class="relative pt-6 pb-1 font-mono tabular-nums">
+              <div id="us-target-badge" class="yf-target-badge">Now —</div>
+              <div class="yf-target-track">
+                <div id="us-target-pin" class="yf-range-pin"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
+                <div id="us-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
+                <div id="us-bear" class="text-sm font-bold txt-primary">—</div>
+                <div id="us-bear-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
+                <div id="us-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
+                <div id="us-base" class="text-sm font-bold txt-primary">—</div>
+                <div id="us-base-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+                <div id="us-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
+                <div id="us-bull" class="text-sm font-bold txt-primary">—</div>
+                <div id="us-bull-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
+              </div>
+            </div>
           </div>
-          <div class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-3">
-            <div><span id="us-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase block">◆ Base</span><span id="us-base-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="us-base" class="text-lg font-bold text-amber-700 dark:text-amber-300">—</span>
-          </div>
-          <div class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-            <div><span id="us-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase block">▲ Bull</span><span id="us-bull-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="us-bull" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">—</span>
-          </div>
-        </div>
+
+          <!-- 3. Dedicated Options Snapshot Sidebar Card -->
+          <div id="us-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+        </aside>
       </div>
-
-      <!-- Cross-Asset Cues -->
-      <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live 10Y &amp; 2Y Treasury yields (bps deltas), DXY, Brent crude, Gold, and S&amp;P 500 futures." aria-label="Info">i</button></div>
-        <div id="us-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums"></div>
-      </div>
-
-      <!-- Options Snapshot (Inline, No Dropdown) -->
-      <div id="us-options-strip" class="pt-4 border-t divider-line space-y-2.5"></div>
-
-      </div>
-
-      <div class="terminal-card rounded-2xl p-5 space-y-3">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Session &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="us-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-sm txt-secondary leading-snug items-stretch"></ul>
-      </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="terminal-card rounded-2xl p-4"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="us-chart-label" class="font-bold txt-primary">AMEX:SPY</span>
-            <span id="us-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="us">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="us-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: CRYPTO MARKETS (PURE USD)                                    -->
+    <!-- TAB 2: INDIAN MARKETS                                               -->
     <!-- =================================================================== -->
-    <section id="panel-crypto" class="card-panel space-y-5">
-      <div class="terminal-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="space-y-3.5 pb-4 border-b divider-line">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div id="crypto-coin-icon" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0"></div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">24/7 GLOBAL SPOT (USD) &bull; CRYPTO MARKETS</span>
-                <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
+    <section id="panel-india" class="card-panel space-y-4">
+      <div id="india-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+
+      <div class="pb-4 border-b divider-line space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="India Flag">
+              <rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.65"/>
+            </svg>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-wider txt-muted font-semibold">NSE / BSE &bull; Indian Markets</span>
+                <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
               </div>
-              <h2 id="crypto-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Bitcoin (BTC / USD)</h2>
+              <h2 id="india-etf-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Nippon India ETF Nifty 50 BeES</h2>
             </div>
           </div>
 
-          <div class="relative w-full md:w-80" data-search-wrapper="crypto">
+          <div class="relative w-full md:w-72 shrink-0" data-search-wrapper="india">
+            <form id="india-search-form" class="relative flex items-center">
+              <svg class="w-4 h-4 txt-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="india-search-input" type="text" placeholder="Search NSE ticker..." class="search-input w-full pl-9 pr-9 py-1.5 rounded-full text-xs font-mono" autocomplete="off" />
+              <button type="button" id="india-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle India tickers dropdown">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </form>
+            <div id="india-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
+          </div>
+        </div>
+
+        <div id="india-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
+          <div class="lg:col-span-6 space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="india-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+              <span id="india-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
+              <span id="india-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono txt-muted tabular-nums">
+              <span id="india-index-readout" class="txt-secondary">Nifty 50: <strong class="txt-primary">—</strong></span>
+              <span id="india-subprice">—</span>
+            </div>
+            <div id="india-regime-meta" class="hidden"></div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:pl-6 font-mono tabular-nums text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">Session Range</span>
+                <span id="india-day-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="india-day-pin" class="yf-range-pin"></div></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">52-Week Range</span>
+                <span id="india-52w-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="india-52w-pin" class="yf-range-pin"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          <!-- FII/DII Cash Summary + Market Drivers -->
+          <div class="terminal-card rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2.5">
+              <h3 class="text-sm font-bold txt-primary">India Market Drivers &amp; Catalysts<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+              <span class="text-[11px] font-mono uppercase txt-muted">NSE / RBI Feed</span>
+            </div>
+            <ul id="india-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Market Mood &amp; Vol</h3>
+              <div class="flex items-center gap-1.5 font-mono">
+                <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
+                <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="text-center">
+                <div id="india-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
+                <div id="india-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+              </div>
+              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="india-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="india-vol-1d-etf" class="text-[11px] txt-muted">—</div>
+                </div>
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="india-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="india-vol-1w-pts" class="text-[11px] txt-muted">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="yf-kv pt-2 border-t divider-line text-xs">
+              <span class="yf-kv-label">68% 1D Band</span>
+              <span id="india-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
+            </div>
+          </div>
+
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+            </div>
+            <div class="relative pt-6 pb-1 font-mono tabular-nums">
+              <div id="india-target-badge" class="yf-target-badge">Now —</div>
+              <div class="yf-target-track">
+                <div id="india-target-pin" class="yf-range-pin"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
+                <div id="india-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
+                <div id="india-bear" class="text-sm font-bold txt-primary">—</div>
+                <div id="india-bear-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
+                <div id="india-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
+                <div id="india-base" class="text-sm font-bold txt-primary">—</div>
+                <div id="india-base-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+                <div id="india-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
+                <div id="india-bull" class="text-sm font-bold txt-primary">—</div>
+                <div id="india-bull-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="india-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CRYPTO MARKETS                                               -->
+    <!-- =================================================================== -->
+    <section id="panel-crypto" class="card-panel space-y-4">
+      <div id="crypto-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+
+      <div class="pb-4 border-b divider-line space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="crypto-coin-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0"></div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-wider txt-muted font-semibold">24/7 Global Spot (USD) &bull; Crypto Markets</span>
+                <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
+              </div>
+              <h2 id="crypto-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Bitcoin (BTC / USD)</h2>
+            </div>
+          </div>
+
+          <div class="relative w-full md:w-72 shrink-0" data-search-wrapper="crypto">
             <form id="crypto-search-form" class="relative flex items-center">
-              <svg class="w-4 h-4 txt-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-              <input id="crypto-search-input" type="text" placeholder="Search crypto..." class="search-input w-full pl-10 pr-10 py-1.5 rounded-xl text-sm font-mono" autocomplete="off" />
+              <svg class="w-4 h-4 txt-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="crypto-search-input" type="text" placeholder="Search crypto..." class="search-input w-full pl-9 pr-9 py-1.5 rounded-full text-xs font-mono" autocomplete="off" />
               <button type="button" id="crypto-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle crypto tickers dropdown">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </form>
-            <div id="crypto-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-2xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
+            <div id="crypto-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
           </div>
-        </div>
-        <div id="crypto-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-
-      <!-- Price Hero Strip (with Compact Regime Pill) -->
-      <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-6">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-mono uppercase txt-muted">Global Spot Price (USD)</span>
-            <span class="text-xs font-mono txt-muted">&bull; 24H Reset 00:00 UTC</span>
-          </div>
-          <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
-            <span id="crypto-price" class="text-3xl font-mono font-bold txt-primary tabular-nums">$61,484</span>
-            <span id="crypto-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+1.63%</span>
-            <span id="crypto-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button>
-          </div>
-          <div id="crypto-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
-          <div id="crypto-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">Nov Performance: -22.85%</div>
-        </div>
-        <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
-          <div>
-            <span class="block text-xs txt-muted uppercase">24H Range</span>
-            <span id="crypto-band" class="txt-primary font-semibold mt-1 block">$60,459 – $61,806</span>
-          </div>
-          <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">Market Share</span>
-            <span id="crypto-dominance" class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">BTC Dom: ~59.0%</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div class="lg:col-span-3 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center gap-2">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
-            <span class="uppercase font-bold txt-muted">Crypto Fear &amp; Greed<button type="button" class="dd-tip-btn" data-tip="Alternative.me Crypto Fear &amp; Greed Index (0 = Extreme Fear, 100 = Extreme Greed)." aria-label="Info">i</button></span>
-            <span class="text-[10px] txt-muted font-semibold">SENTIMENT</span>
-          </div>
-          <div id="crypto-fg-dial" class="w-full max-w-[144px] my-1"></div>
-          <div id="crypto-fg-label" class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">—</div>
         </div>
 
-        <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-3 font-mono tabular-nums">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider txt-muted font-bold">Expected Vol (±1<span class="normal-case">&sigma;</span>)<button type="button" class="dd-tip-btn" data-tip="24H and 7D ±1σ move from Deribit DVOL (BTC/ETH) or factor-decomposed vol (alts)." aria-label="Info">i</button></span>
-            <div class="flex items-center gap-1.5">
-              <span id="crypto-vol-state" class="px-2 py-0.5 rounded-md text-[10.5px] font-bold uppercase bg-slate-500/15 txt-secondary border border-slate-500/25">FLAT</span>
-              <span id="crypto-dvol-badge" class="px-2 py-0.5 rounded-md text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+        <div id="crypto-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
+          <div class="lg:col-span-6 space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="crypto-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+              <span id="crypto-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
+              <span id="crypto-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono txt-muted tabular-nums">
+              <span id="crypto-subprice">—</span>
+              <span>24H Reset 00:00 UTC</span>
+            </div>
+            <div id="crypto-regime-meta" class="hidden"></div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:pl-6 font-mono tabular-nums text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">24H Range</span>
+                <span id="crypto-band" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="crypto-day-pin" class="yf-range-pin"></div></div>
+            </div>
+            <div class="flex items-center justify-between sm:block space-y-1 sm:border-l divider-line sm:pl-4">
+              <span class="uppercase txt-muted font-semibold text-[11px] block">Market Cap</span>
+              <span id="crypto-dominance" class="text-amber-600 dark:text-amber-300 font-semibold text-sm block">—</span>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-4 py-1">
-            <div>
-              <span class="block text-[11px] txt-muted uppercase">24H (±1<span class="normal-case">&sigma;</span>)</span>
-              <span id="crypto-vol-1d" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="crypto-vol-1d-sub" class="text-xs txt-muted block mt-0.5">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span id="crypto-chart-label" class="font-bold text-sm txt-primary">BTC / USD</span>
+                  <span id="crypto-chart-ohlc" class="txt-muted">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="crypto">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="crypto-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
             </div>
-            <div class="border-l divider-line pl-4">
-              <span class="block text-[11px] txt-muted uppercase">7D (±1<span class="normal-case">&sigma;</span>)</span>
-              <span id="crypto-vol-7d" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="crypto-vol-7d-sub" class="text-xs txt-muted block mt-0.5">—</span>
+          </div>
+
+          <div class="terminal-card rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2.5">
+              <h3 class="text-sm font-bold txt-primary">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+            </div>
+            <ul id="crypto-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed &amp; Vol</h3>
+              <div class="flex items-center gap-1.5 font-mono">
+                <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
+                <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="text-center">
+                <div id="crypto-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
+                <div id="crypto-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+              </div>
+              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">24H (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="crypto-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="crypto-vol-1d-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">7D (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="crypto-vol-7d" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="crypto-vol-7d-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="yf-kv pt-2 border-t divider-line text-xs">
+              <span class="yf-kv-label">Put / Call Ratio</span>
+              <span id="crypto-pc-ratio" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
-          <div class="text-xs txt-secondary pt-2.5 border-t divider-line flex justify-between">
-            <span class="txt-muted">Put / Call Ratio:</span>
-            <strong id="crypto-pc-ratio" class="text-amber-700 dark:text-amber-300">—</strong>
-          </div>
-        </div>
 
-        <div class="lg:col-span-5 grid grid-cols-1 gap-2.5 font-mono tabular-nums">
-          <div class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-3">
-            <div><span id="crypto-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase block">▼ Bear</span><span id="crypto-bear-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="crypto-bear" class="text-lg font-bold text-rose-700 dark:text-rose-300">—</span>
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">24H Price Scenarios</h3>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+            </div>
+            <div class="relative pt-6 pb-1 font-mono tabular-nums">
+              <div id="crypto-target-badge" class="yf-target-badge">Now —</div>
+              <div class="yf-target-track">
+                <div id="crypto-target-pin" class="yf-range-pin"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
+                <div id="crypto-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
+                <div id="crypto-bear" class="text-sm font-bold txt-primary">—</div>
+                <div id="crypto-bear-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
+                <div id="crypto-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
+                <div id="crypto-base" class="text-sm font-bold txt-primary">—</div>
+                <div id="crypto-base-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+                <div id="crypto-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
+                <div id="crypto-bull" class="text-sm font-bold txt-primary">—</div>
+                <div id="crypto-bull-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
+              </div>
+            </div>
           </div>
-          <div class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-3">
-            <div><span id="crypto-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase block">◆ Base</span><span id="crypto-base-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="crypto-base" class="text-lg font-bold text-amber-700 dark:text-amber-300">—</span>
-          </div>
-          <div class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-            <div><span id="crypto-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase block">▲ Bull</span><span id="crypto-bull-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="crypto-bull" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">—</span>
-          </div>
-        </div>
+
+          <div id="crypto-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+        </aside>
       </div>
-
-      <!-- Cross-Asset Cues -->
-      <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live Total Crypto Market Cap (24h), BTC Dominance, DXY, 10Y yield (bps), QQQ, and futures." aria-label="Info">i</button></div>
-        <div id="crypto-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums"></div>
-      </div>
-
-      <!-- Options Snapshot (Inline, No Dropdown) -->
-      <div id="crypto-options-strip" class="pt-4 border-t divider-line space-y-2.5"></div>
-
-      </div>
-
-      <div class="terminal-card rounded-2xl p-5 space-y-3">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="crypto-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-sm txt-secondary leading-snug items-stretch"></ul>
-      </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="terminal-card rounded-2xl p-4"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="crypto-chart-label" class="font-bold txt-primary">BTC / USD</span>
-            <span id="crypto-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="crypto">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="crypto-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: COMMODITIES (GOLD, SILVER, BRENT OIL, WTI, NATGAS, COPPER)   -->
+    <!-- TAB 4: COMMODITIES                                                  -->
     <!-- =================================================================== -->
-    <section id="panel-commodities" class="card-panel space-y-5">
-      <div class="terminal-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="space-y-3.5 pb-4 border-b divider-line">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div id="comm-icon" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-lg shrink-0">🥇</div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">GLOBAL FUTURES &amp; SPOT &bull; COMMODITIES</span>
-                <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-mono font-bold uppercase border"></span>
+    <section id="panel-commodities" class="card-panel space-y-4">
+      <div id="comm-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+
+      <div class="pb-4 border-b divider-line space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="comm-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-lg shrink-0">🥇</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-wider txt-muted font-semibold">Global Futures &amp; Spot &bull; Commodities</span>
+                <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
               </div>
-              <h2 id="comm-name" class="text-lg sm:text-xl font-bold txt-primary mt-0.5">Gold Spot (XAU / USD)</h2>
+              <h2 id="comm-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Gold Spot (XAU / USD)</h2>
             </div>
           </div>
 
-          <div class="relative w-full md:w-80" data-search-wrapper="commodities">
+          <div class="relative w-full md:w-72 shrink-0" data-search-wrapper="commodities">
             <form id="comm-search-form" class="relative flex items-center">
-              <svg class="w-4 h-4 txt-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-              <input id="comm-search-input" type="text" placeholder="Search commodity..." class="search-input w-full pl-10 pr-10 py-1.5 rounded-xl text-sm font-mono" autocomplete="off" />
+              <svg class="w-4 h-4 txt-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="comm-search-input" type="text" placeholder="Search commodity..." class="search-input w-full pl-9 pr-9 py-1.5 rounded-full text-xs font-mono" autocomplete="off" />
               <button type="button" id="comm-dropdown-toggle" class="absolute right-2.5 p-1 txt-muted hover:txt-primary cursor-pointer" aria-label="Toggle commodities dropdown">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </form>
-            <div id="comm-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-2xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
+            <div id="comm-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
           </div>
-        </div>
-        <div id="comm-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-
-      <!-- Price Hero Strip (with Compact Regime Pill) -->
-      <div class="px-3.5 py-2 rounded-2xl inner-panel grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div class="md:col-span-6">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-mono uppercase txt-muted">Benchmark Price</span>
-            <span id="comm-unit-readout" class="text-xs font-mono txt-secondary tabular-nums">Unit: <strong class="txt-primary">USD / Troy Oz</strong></span>
-          </div>
-          <div class="mt-1.5 flex items-center gap-2.5 flex-wrap">
-            <span id="comm-price" class="text-3xl font-mono font-bold txt-primary tabular-nums">$3,842.50</span>
-            <span id="comm-change" class="px-2.5 py-1 rounded-lg text-sm font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 tabular-nums">+$44.20 (+1.16%)</span>
-            <span id="comm-regime-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">▲ BULLISH</span><button type="button" class="dd-tip-btn" data-tip="Directional regime (momentum, intraday range, sentiment, and news/driver catalysts)." aria-label="Info">i</button>
-          </div>
-          <div id="comm-regime-meta" class="mt-1 text-[12px] font-mono txt-muted tabular-nums"></div>
-          <div id="comm-subprice" class="mt-1.5 text-xs sm:text-sm font-mono txt-muted tabular-nums">MCX Equivalent: ~₹1,25,400 / 10g</div>
-        </div>
-        <div class="md:col-span-6 grid grid-cols-2 gap-3 pt-3 md:pt-0 md:border-l divider-line md:pl-5 text-sm font-mono tabular-nums">
-          <div>
-            <span class="block text-xs txt-muted uppercase">Session Range<button type="button" class="dd-tip-btn" data-tip="Intraday session low–high trading range." aria-label="Info">i</button></span>
-            <span id="comm-day-range" class="txt-primary font-semibold mt-1 block">$3,795.00 – $3,858.40</span>
-          </div>
-          <div class="border-l divider-line pl-3">
-            <span class="block text-xs txt-muted uppercase">52-Week Range<button type="button" class="dd-tip-btn" data-tip="52-week (1-year) low–high trading range." aria-label="Info">i</button></span>
-            <span id="comm-52w-range" class="text-amber-600 dark:text-amber-300 font-semibold mt-1 block">$2,680.00 – $3,910.00</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SINGLE ROW: FEAR & GREED + EXPECTED VOLATILITY + LOSS / BASE / BULL -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div class="lg:col-span-3 p-4 rounded-xl inner-panel flex flex-col items-center justify-between text-center gap-2">
-          <div class="w-full flex items-center justify-between text-[11px] font-mono">
-            <span class="uppercase font-bold txt-muted">Vol Sentiment<button type="button" class="dd-tip-btn" data-tip="Inverted 252D volatility percentile gauge for the selected commodity." aria-label="Info">i</button></span>
-            <span class="text-[10px] txt-muted font-semibold">REGIME</span>
-          </div>
-          <div id="comm-fg-dial" class="w-full max-w-[144px] my-1"></div>
-          <div id="comm-fg-label" class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">—</div>
         </div>
 
-        <div class="lg:col-span-4 p-4 rounded-xl inner-panel flex flex-col justify-between gap-3 font-mono tabular-nums">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] uppercase tracking-wider txt-muted font-bold">Expected Vol (±1<span class="normal-case">&sigma;</span>)<button type="button" class="dd-tip-btn" data-tip="Implied 1-day and 1-week ±1σ move derived from ^GVZ (Gold), ^OVX (Oil), or realized YZ/EWMA blend." aria-label="Info">i</button></span>
-            <div class="flex items-center gap-1.5">
-              <span id="comm-vol-state" class="px-2 py-0.5 rounded-md text-[10.5px] font-bold uppercase bg-slate-500/15 txt-secondary border border-slate-500/25">FLAT</span>
-              <span id="comm-iv-badge" class="px-2 py-0.5 rounded-md text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+        <div id="comm-chip-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
+          <div class="lg:col-span-6 space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="comm-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+              <span id="comm-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
+              <span id="comm-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-mono txt-muted tabular-nums">
+              <span id="comm-unit-readout" class="txt-secondary">Unit: <strong class="txt-primary">USD / Troy Oz</strong></span>
+              <span id="comm-subprice">—</span>
+            </div>
+            <div id="comm-regime-meta" class="hidden"></div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:pl-6 font-mono tabular-nums text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">Session Range</span>
+                <span id="comm-day-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="comm-day-pin" class="yf-range-pin"></div></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uppercase txt-muted font-semibold text-[11px]">52-Week Range</span>
+                <span id="comm-52w-range" class="txt-primary font-semibold">—</span>
+              </div>
+              <div class="yf-range-track"><div id="comm-52w-pin" class="yf-range-pin"></div></div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-4 py-1">
-            <div>
-              <span class="block text-[11px] txt-muted uppercase">1D Implied</span>
-              <span id="comm-vol-1d" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="comm-vol-1d-sub" class="text-xs txt-muted block mt-0.5">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span id="comm-chart-label" class="font-bold text-sm txt-primary">XAU / USD</span>
+                  <span id="comm-chart-ohlc" class="txt-muted">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="commodities">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="comm-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
             </div>
-            <div class="border-l divider-line pl-4">
-              <span class="block text-[11px] txt-muted uppercase">1W Implied</span>
-              <span id="comm-vol-1w" class="text-xl font-bold txt-primary block mt-0.5">—</span>
-              <span id="comm-vol-1w-sub" class="text-xs txt-muted block mt-0.5">—</span>
+          </div>
+
+          <div class="terminal-card rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2.5">
+              <h3 class="text-sm font-bold txt-primary">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+            </div>
+            <ul id="comm-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Vol Sentiment &amp; Vol</h3>
+              <div class="flex items-center gap-1.5 font-mono">
+                <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
+                <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="text-center">
+                <div id="comm-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
+                <div id="comm-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+              </div>
+              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="comm-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="comm-vol-1d-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+                <div>
+                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
+                  <div id="comm-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
+                  <div id="comm-vol-1w-sub" class="text-[11px] txt-muted">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="yf-kv pt-2 border-t divider-line text-xs">
+              <span class="yf-kv-label">68% 1D Band</span>
+              <span id="comm-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
-          <div class="text-xs txt-secondary flex items-center justify-between pt-2.5 border-t divider-line">
-            <span class="txt-muted">68% Band:</span>
-            <strong id="comm-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
-          </div>
-        </div>
 
-        <div class="lg:col-span-5 grid grid-cols-1 gap-2.5 font-mono tabular-nums">
-          <div class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-3">
-            <div><span id="comm-bear-label" class="text-xs text-rose-700 dark:text-rose-400 font-bold uppercase block">▼ Bear</span><span id="comm-bear-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="comm-bear" class="text-lg font-bold text-rose-700 dark:text-rose-300">—</span>
+          <div class="terminal-card rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+            </div>
+            <div class="relative pt-6 pb-1 font-mono tabular-nums">
+              <div id="comm-target-badge" class="yf-target-badge">Now —</div>
+              <div class="yf-target-track">
+                <div id="comm-target-pin" class="yf-range-pin"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
+                <div id="comm-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
+                <div id="comm-bear" class="text-sm font-bold txt-primary">—</div>
+                <div id="comm-bear-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
+                <div id="comm-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
+                <div id="comm-base" class="text-sm font-bold txt-primary">—</div>
+                <div id="comm-base-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+                <div id="comm-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
+                <div id="comm-bull" class="text-sm font-bold txt-primary">—</div>
+                <div id="comm-bull-pct" class="text-[10.5px] txt-muted">—</div>
+                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
+              </div>
+            </div>
           </div>
-          <div class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-3">
-            <div><span id="comm-base-label" class="text-xs text-amber-700 dark:text-amber-400 font-bold uppercase block">◆ Base</span><span id="comm-base-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="comm-base" class="text-lg font-bold text-amber-700 dark:text-amber-300">—</span>
-          </div>
-          <div class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-            <div><span id="comm-bull-label" class="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase block">▲ Bull</span><span id="comm-bull-pct" class="text-[11px] txt-muted block mt-0.5">—</span></div>
-            <span id="comm-bull" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">—</span>
-          </div>
-        </div>
+
+          <div id="commodities-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+        </aside>
       </div>
-
-      <!-- Cross-Asset Cues -->
-      <div class="pt-4 border-t divider-line space-y-2.5">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Macro &amp; Cross-Asset Indicators<button type="button" class="dd-tip-btn" data-tip="Live U.S. Dollar (DXY), S&amp;P 500 futures, VIX, EUR/USD, HYG, and SPY driving commodities." aria-label="Info">i</button></div>
-        <div id="comm-cues" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono tabular-nums"></div>
-      </div>
-
-      <!-- Options / IV Snapshot (Inline, No Dropdown) -->
-      <div id="commodities-options-strip" class="pt-4 border-t divider-line space-y-2.5"></div>
-
-      </div>
-
-      <div class="terminal-card rounded-2xl p-5 space-y-3">
-        <div class="text-[11px] font-mono uppercase tracking-wider txt-muted font-bold">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></div>
-        <ul id="comm-catalysts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-sm txt-secondary leading-snug items-stretch"></ul>
-      </div>
-
-      <!-- INTERACTIVE CHART -->
-      <div class="terminal-card rounded-2xl p-4"><div class="chart-box rounded-xl inner-panel overflow-hidden">
-        <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <div class="flex items-center gap-2">
-            <span id="comm-chart-label" class="font-bold txt-primary">XAU / USD</span>
-            <span id="comm-chart-ohlc" class="txt-muted hidden sm:inline">Interactive Candlestick</span>
-          </div>
-          <div class="flex items-center gap-1" data-tf-group="commodities">
-            <button type="button" data-tf="1D" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1D</button>
-            <button type="button" data-tf="1W" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1W</button>
-            <button type="button" data-tf="1M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">1M</button>
-            <button type="button" data-tf="3M" class="tf-btn seg-btn px-2 py-1 rounded-lg cursor-pointer">3M</button>
-            <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2 py-1 rounded-lg cursor-pointer">1Y</button>
-          </div>
-        </div>
-        <div id="comm-chart-container" class="w-full h-[360px] sm:h-[400px] relative"></div>
-      </div></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 5: ASTRO DAILY                                                  -->
     <!-- =================================================================== -->
-    <section id="panel-astro" class="card-panel terminal-card rounded-2xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
-      <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
-
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b divider-line">
-        <div class="flex items-center gap-4 min-w-0">
-          <div id="astro-glyph" class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-2xl text-amber-600 dark:text-amber-300 shrink-0">♉</div>
+    <section id="panel-astro" class="card-panel terminal-card rounded-xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b divider-line">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="astro-glyph" class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-2xl text-amber-600 dark:text-amber-300 shrink-0">♉</div>
           <div class="min-w-0">
-            <span id="astro-system-kicker" class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold block">VEDIC MOON (ROHINI PADA 1) &bull; VAKYA PANCHANG</span>
+            <span id="astro-system-kicker" class="text-[11px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold block">VEDIC MOON &bull; PANCHANG</span>
             <h2 id="astro-title" class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">Vrishabha (Taurus) Rashi</h2>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2.5 shrink-0">
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-2 shrink-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="astro-source-badge" class="hidden px-2.5 py-1 rounded-full text-[12px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300"></span>
-            <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
+            <span id="astro-source-badge" class="hidden px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold inner-panel text-amber-600 dark:text-amber-300"></span>
+            <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer">&#8635; Refresh</button>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 w-full sm:w-auto items-stretch">
-            <div class="px-3.5 py-2 rounded-xl inner-panel flex flex-col justify-center text-center min-w-[92px]">
-              <div class="text-[12px] font-mono uppercase txt-muted whitespace-nowrap">Lucky No</div>
-              <div id="astro-lucky-num" class="text-base font-mono font-bold txt-primary tabular-nums mt-0.5">8</div>
+          <div class="grid grid-cols-2 gap-2 w-full sm:w-auto items-stretch">
+            <div class="px-3 py-1.5 rounded-lg inner-panel flex flex-col justify-center text-center min-w-[84px]">
+              <div class="text-[10.5px] font-mono uppercase txt-muted whitespace-nowrap">Lucky No</div>
+              <div id="astro-lucky-num" class="text-base font-mono font-bold txt-primary tabular-nums">8</div>
             </div>
-            <div class="px-3.5 py-2 rounded-xl inner-panel flex items-center gap-2.5 min-w-[140px]">
-              <span id="astro-color-swatch" class="w-4 h-4 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
+            <div class="px-3 py-1.5 rounded-lg inner-panel flex items-center gap-2 min-w-[136px]">
+              <span id="astro-color-swatch" class="w-3.5 h-3.5 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span>
               <div class="min-w-0">
-                <div class="text-[12px] font-mono uppercase txt-muted whitespace-nowrap">Lucky Color</div>
-                <div id="astro-lucky-color" class="text-sm font-semibold txt-primary leading-tight truncate mt-0.5">Light Cream</div>
+                <div class="text-[10.5px] font-mono uppercase txt-muted whitespace-nowrap">Lucky Color</div>
+                <div id="astro-lucky-color" class="text-xs font-semibold txt-primary leading-tight truncate">Light Cream</div>
               </div>
             </div>
           </div>
@@ -750,51 +808,51 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div class="grid grid-cols-2 p-1.5 rounded-2xl pill-track" role="tablist" aria-label="Astrology System">
-          <button type="button" data-astro-sys="VEDIC" class="astro-sys-tab seg-btn active py-2 px-2.5 rounded-xl text-xs font-mono font-bold cursor-pointer">VEDIC MOON</button>
-          <button type="button" data-astro-sys="WESTERN" class="astro-sys-tab seg-btn py-2 px-2.5 rounded-xl text-xs font-mono font-bold cursor-pointer">WESTERN SUN</button>
+        <div class="grid grid-cols-2 p-1 rounded-xl pill-track" role="tablist" aria-label="Astrology System">
+          <button type="button" data-astro-sys="VEDIC" class="astro-sys-tab seg-btn active py-1.5 px-2.5 rounded-lg text-xs font-mono font-bold cursor-pointer">VEDIC MOON</button>
+          <button type="button" data-astro-sys="WESTERN" class="astro-sys-tab seg-btn py-1.5 px-2.5 rounded-lg text-xs font-mono font-bold cursor-pointer">WESTERN SUN</button>
         </div>
 
         <div class="flex items-center">
           <label for="astro-sign-select" class="sr-only">Choose Zodiac Sign</label>
-          <select id="astro-sign-select" class="custom-select w-full px-4 py-2.5 rounded-2xl text-sm font-mono font-semibold cursor-pointer"></select>
+          <select id="astro-sign-select" class="custom-select w-full px-3.5 py-2 rounded-xl text-sm font-mono font-semibold cursor-pointer"></select>
         </div>
 
-        <div class="grid grid-cols-2 p-1.5 rounded-2xl pill-track" role="tablist" aria-label="Forecast Day">
-          <button type="button" data-astro-day="TODAY" class="astro-day-tab seg-btn active py-2 px-2.5 rounded-xl text-xs font-mono font-bold cursor-pointer">TODAY • NOV 27</button>
-          <button type="button" data-astro-day="TOMORROW" class="astro-day-tab seg-btn py-2 px-2.5 rounded-xl text-xs font-mono font-bold cursor-pointer">TOMORROW • NOV 28</button>
+        <div class="grid grid-cols-2 p-1 rounded-xl pill-track" role="tablist" aria-label="Forecast Day">
+          <button type="button" data-astro-day="TODAY" class="astro-day-tab seg-btn active py-1.5 px-2.5 rounded-lg text-xs font-mono font-bold cursor-pointer">TODAY</button>
+          <button type="button" data-astro-day="TOMORROW" class="astro-day-tab seg-btn py-1.5 px-2.5 rounded-lg text-xs font-mono font-bold cursor-pointer">TOMORROW</button>
         </div>
       </div>
 
-      <div id="astro-telemetry" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl inner-panel text-xs sm:text-sm font-mono"></div>
+      <div id="astro-telemetry" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl inner-panel text-xs sm:text-sm font-mono"></div>
       <div id="astro-blocks" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      <div id="astro-footer" class="pt-4 border-t divider-line text-xs sm:text-sm txt-muted"></div>
+      <div id="astro-footer" class="pt-3 border-t divider-line text-xs txt-muted"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 6: WORLD NEWS                                                   -->
     <!-- =================================================================== -->
-    <section id="panel-intel" class="card-panel terminal-card rounded-2xl p-5 sm:p-6 space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b divider-line">
+    <section id="panel-intel" class="card-panel terminal-card rounded-xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b divider-line">
         <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">DAILY BRIEFING &bull; LIVE 24/7</span>
-          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights from BBC, NPR, Al Jazeera, CNBC, The Hindu, Livemint, NASA, and Ars Technica." aria-label="Info">i</button></h2>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Daily Briefing &bull; Live 24/7</span>
+          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights." aria-label="Info">i</button></h2>
         </div>
 
-        <div class="inline-flex flex-wrap p-1.5 rounded-2xl pill-track self-start md:self-auto" role="tablist" aria-label="News Category Filter">
-          <button type="button" data-news-cat="ALL" class="news-tab seg-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold cursor-pointer">ALL (16)</button>
-          <button type="button" data-news-cat="WORLD" class="news-tab seg-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold cursor-pointer">WORLD (4)</button>
-          <button type="button" data-news-cat="US" class="news-tab seg-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold cursor-pointer">U.S. (4)</button>
-          <button type="button" data-news-cat="INDIA" class="news-tab seg-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold cursor-pointer">INDIA (4)</button>
-          <button type="button" data-news-cat="STEM" class="news-tab seg-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold cursor-pointer">STEM (4)</button>
+        <div class="inline-flex flex-wrap p-1 rounded-xl pill-track self-start md:self-auto" role="tablist" aria-label="News Category Filter">
+          <button type="button" data-news-cat="ALL" class="news-tab seg-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">ALL</button>
+          <button type="button" data-news-cat="WORLD" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">WORLD</button>
+          <button type="button" data-news-cat="US" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">U.S.</button>
+          <button type="button" data-news-cat="INDIA" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">INDIA</button>
+          <button type="button" data-news-cat="STEM" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">STEM</button>
         </div>
       </div>
 
       <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-      <div class="pt-4 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
+      <div class="pt-3 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
         <span id="briefing-window-label">BRIEFING WINDOW: LIVE &bull; KEYS 1–6 SWITCH TABS</span>
-        <span id="news-count-label" class="txt-secondary font-semibold">Showing 16 briefs</span>
+        <span id="news-count-label" class="txt-secondary font-semibold">Loading...</span>
       </div>
     </section>
 

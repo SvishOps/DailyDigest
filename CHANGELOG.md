@@ -2,6 +2,21 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.1.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Full Yahoo Finance-style quote page rebuild (`max-w-[1440px]`)**:
+  - Replaced bloated pill tabs with a flat horizontal underline navigation bar (`#10b981` dark / `#0f766e` light active indicator) synced to font load and resize.
+  - Added a slim top macro ticker ribbon (`#*-cues`) right beneath the nav on every market tab (including India `FII / DII` flows inline).
+  - Rebuilt the unboxed quote header with bold hero price, delta pill, `NO EDGE (BASE)` pill, and live **Day / Session & 52-Week visual range tracks** with position pins.
+  - Switched all 4 market tabs to Yahoo Finance's **`8 / 4` split**: Interactive TradingView Chart + 2-column News/Drivers feed on the left (`lg:col-span-8`, with odd 5th catalyst spanning cleanly full width) and a dedicated stacked right rail (`lg:col-span-4`).
+  - **Right rail cards:**
+    1. **Sentiment & Vol** — restores the full Fear & Greed dial arc alongside `1D / 1W ±1σ` and `68% 1D Band` (plus `Put / Call Ratio` on Crypto).
+    2. **1D Price Scenarios** — replaces stretched horizontal bars with a Yahoo-style **`Now` price-target gradient pin track** plus 3 tight equal-width vertical `Bear / Base / Bull` cards with proportional probability bars.
+    3. **Options Snapshot** — moved side-by-side next to the chart/drivers with `2×3` hairline key-value rows, visual **Put Wall ↔ Spot ↔ Call Wall** range bar, and `Dealer Net GEX` footer (clean 4-row IV/factor fallback for India and Commodities).
+  - Matched TradingView chart canvas background to `#121821` (dark) / `#ffffff` (light) for seamless framing.
+  - Preserved all v2.0.1 math, tests, and original 6-tab element IDs; clean separate branch from `v2.0.1-math` so every prior version remains revertible.
+
 ## [2.0.1-math] - 2026-12-29 (branch: `feat/v2-math-only`)
 
 ### Changed

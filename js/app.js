@@ -182,9 +182,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const cur = document.querySelector('[data-card-tab].active');
     if (cur) window.updateDdSplashIndicator(cur);
   });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      const cur = document.querySelector('[data-card-tab].active');
+      if (cur) window.updateDdSplashIndicator(cur);
+    });
+  }
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {
-    btn.addEventListener('click', (ev) => {
-      triggerRipple(btn, ev);
+    btn.addEventListener('click', () => {
       setActiveTab(btn.getAttribute('data-card-tab'));
     });
   });
