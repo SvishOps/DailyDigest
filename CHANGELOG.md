@@ -2,6 +2,16 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Market-moving News & Drivers ranking (`scripts/fetch-data.mjs`):**
+  - Replaced noisy `MARKETWATCH` (`mw_topstories`) personal-finance/lifestyle feed in U.S. drivers with **`CNBC TOP`** (`id=100003114`) + **`CNBC TECH`** (`id=19854910`), alongside Economy, Markets, and Earnings.
+  - Added **`OILPRICE`** (`oilprice.com/rss/main`) to Commodities for sharper energy/geopolitical catalysts (removed `DECRYPT` due to HTTP 403).
+  - Expanded junk/fluff filter (air miles, retirement lifestyle, personal advice, prediction-market essays, retail stock-tip lists, holiday-hours explainers, generic daily roundups).
+  - Upgraded `scoreMarketDriver(item, market)` with high-impact catalyst weighting, title-hit priority, per-market focus enforcement, hard penalties for zero-signal items, stale-story penalties (>48h/>72h), and low-signal retrospective demotion.
+  - Refreshed `data/digest.json`.
+
 ## [2.6.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
@@ -12,13 +22,6 @@ All notable changes to DailyDigest follow [Semantic Versioning](https://semver.o
 
 ### Changed
 - **Compact 2-line quote header (half height):** Collapsed the bulky 4-row quote header across all 4 market tabs into a sleek 2-row strip — **Row 1:** Flag, Name, `OPEN` badge, Price, Change, `◆ FLAT`, and slim Search bar; **Row 2:** Metadata left + inline mini `Day` & `52W` range sliders right. Reclaimed **~70px** straight into the TradingView chart (`xl:h-[515px]`).
-
-## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
-
-### Changed
-- **Restyled Fear & Greed + Expected Vol cards to match reference:**
-  - **Fear & Greed:** Mood-tinted **`SENTIMENT`** pill badge top-right, centered pointer-needle dial, and colored mood readout (`GREED (67/100)`) centered below the dial.
-  - **Expected Vol (±1σ):** Subtle mood-tinted card border/surface (`LOW` emerald / `FLAT` amber / `HIGH` rose), **`LOW/FLAT/HIGH` + VIX** pills top-right, two crisp inset **`1D IMPLIED`** and **`1W IMPLIED`** sub-boxes, and **`1D Range:`** footer row.
 
 ## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 

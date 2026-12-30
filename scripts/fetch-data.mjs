@@ -536,34 +536,97 @@ async function fetchNews() {
   return buckets;
 }
 
-const DRIVER_MACRO_RE = /\b(fomc|fed|federal reserve|powell|rate cut|rate hike|raises? rates?|cuts? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|unemployment|gdp|treasury|yield|bond|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude|oil|gold|silver|copper|etf|inflow|outflow|sec|sebi|bps|basis points|dxy|dollar|rupee|inr|yen|boj|ecb|nasdaq|s&p 500|dow jones|wall street|nifty|sensex|fii|dii|earnings|eps|guidance|revenue|profit|buyback|dividend|merger|acquisition|m&a|bitcoin|btc|ethereum|eth|crypto|stablecoin|volatility|vix)\b/gi;
-const DRIVER_JUNK_RE = /\b(401\(k\)|retirement|tax-loss harvesting|medicare|mutual funds?|financial adviser|forever home|life savings|credit card|mortgage tips|keeps me awake|buy or sell\?|personal finance|millionaire|shoppers|black friday|celebrity|horoscope|movie|football|cricket)\b/i;
+const DRIVER_MACRO_RE = /\b(fomc|fed|federal reserve|powell|rate cut|rate hike|raises? rates?|cuts? rates?|interest rate|cpi|pce|ppi|inflation|nonfarm|payroll|jobs report|jobless|unemployment|gdp|treasury|yield|bond|tariff|recession|rbi|mpc|repo rate|opec|brent|wti|crude|oil|gold|silver|copper|natural gas|gas prices?|lng|energy|etf|inflow|outflow|sec|sebi|bps|basis points|dxy|dollar|rupee|inr|yen|boj|ecb|nasdaq|s&p 500|dow jones|wall street|stocks?|equities|nifty|sensex|fii|dii|earnings|eps|guidance|revenue|profit|buyback|dividend|merger|acquisition|m&a|bitcoin|btc|ethereum|eth|crypto|coinbase|binance|stablecoin|volatility|vix|hormuz|iran|sanctions|bankrupt\w*|hack\w*|chip\w*|semiconductor|billion)\b/gi;
+const DRIVER_HIGH_IMPACT_RE = /\b(fomc|fed minutes|federal reserve|powell|rate cut|rate hike|interest rate|cpi|pce|ppi|core inflation|nonfarm|payrolls?|jobs report|jobless claims|unemployment|treasury yields?|bond selloff|bond yields?|tariff|recession|rbi|mpc|repo rate|opec\+?|hormuz|oil production|crude oil|brent|wti|gas prices?|gold|silver|copper|etf|inflows?|outflows?|sec|sebi|court ruling|hack\w*|halts? operations|bankrupt\w*|beats? on earnings|earnings beat|miss\w* estimates|guidance|stocks seesaw|stocks slide|stocks rally|stocks drop|stocks jump|s&p 500|nasdaq|dow jones|nifty|sensex|rupee|fii|dii|boj|ecb|live updates)\b/gi;
+const DRIVER_MARKET_FOCUS_RE = {
+  us: /\b(fed|fomc|powell|fed minutes|cpi|pce|ppi|inflation|payroll|jobs|jobless|treasury|yield|bond|s&p|nasdaq|dow|wall street|stocks?|equities|earnings|guidance|revenue|tariff|recession|vix|dollar|dxy|billion|chip\w*|semiconductor|ai)\b/gi,
+  india: /\b(rbi|mpc|repo|sebi|nifty|sensex|rupee|inr|india|indian|fii|dii|bond|yield|fed|gold|silver|crude|tariff|gdp|inflation)\b/gi,
+  crypto: /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|coinbase|binance|etf|inflow|outflow|sec|cftc|stablecoin|hack|stolen|halts?|reserve|treasury|yield|fed|court ruling)\b/gi,
+  commodities: /\b(oil|crude|brent|wti|opec|gas|lng|energy|power grid|hormuz|tanker|iran|saudi|houthi|russia|ukraine|gold|silver|copper|iron ore|steel|metals?|wheat|corn|coffee|commodity|commodities|bpd)\b/gi
+};
+const DRIVER_LOW_SIGNAL_RE = /\b(in six charts|what awaits .* in 20\d\d|boldest .* predictions|year in .* 20\d\d|newsletter|opinion|commentary|roundup|wrap-up)\b/i;
+const DRIVER_JUNK_RE = /\b(401\(k\)|retirement|retire\b|tax-loss harvesting|medicare|mutual funds?|financial adviser|forever home|life savings|credit card|mortgage tips|keeps me awake|buy or sell\?|personal finance|millionaire|shoppers|black friday|celebrity|horoscope|movie|football|cricket|air miles|frequent flyer|flights? for my|my partner|partner and me|my husband|my wife|work less|vacation|travel tips|free money|side hustle|student loan|wedding|divorce|renting|social security|budgeting|savings account|dating|parenting|credit score|gift guide|holiday shopping|who['’]s right|advice column|\bdear [a-z]+|here['’]s how to|\bquiz\b|podcast|newsletter|here['’]s what happened in crypto today|prediction markets?|top \d+ stocks?|stocks? to buy|stop loss|multibagger|penny stocks?|my top play|i['’]m buying .* stock|social media.*children|open or closed|markets? holiday|trading hours)\b/i;
 
-function scoreMarketDriver(item) {
-  const txt = `${item.title} ${item.summary}`;
+function scoreMarketDriver(item, market) {
+  const title = item.title || '';
+  const summary = item.summary || '';
+  const txt = `${title} ${summary}`;
   if (DRIVER_JUNK_RE.test(txt)) return -100;
-  const hits = txt.match(DRIVER_MACRO_RE);
-  const uniq = hits ? new Set(hits.map((m) => m.toLowerCase())).size : 0;
+
+  const titleMacro = title.match(DRIVER_MACRO_RE);
+  const fullMacro = txt.match(DRIVER_MACRO_RE);
+  const titleHigh = title.match(DRIVER_HIGH_IMPACT_RE);
+  const fullHigh = txt.match(DRIVER_HIGH_IMPACT_RE);
+  const focusRe = DRIVER_MARKET_FOCUS_RE[market];
+  const titleFocus = focusRe ? title.match(focusRe) : null;
+
+  const uniqMacroTitle = titleMacro ? new Set(titleMacro.map((m) => m.toLowerCase())).size : 0;
+  const uniqMacroFull = fullMacro ? new Set(fullMacro.map((m) => m.toLowerCase())).size : 0;
+  const uniqHighTitle = titleHigh ? new Set(titleHigh.map((m) => m.toLowerCase())).size : 0;
+  const uniqHighFull = fullHigh ? new Set(fullHigh.map((m) => m.toLowerCase())).size : 0;
+  const uniqFocusTitle = titleFocus ? new Set(titleFocus.map((m) => m.toLowerCase())).size : 0;
+
+  // Hard penalty for items with zero market/macro signal
+  if (uniqMacroFull === 0 && uniqHighFull === 0) return -50;
+  // Require at least one market-specific signal in commodities & crypto titles/bodies
+  if (market === 'commodities' && uniqFocusTitle === 0 && !(focusRe && focusRe.test(txt))) return -30;
+  if (market === 'crypto' && uniqFocusTitle === 0 && !(focusRe && focusRe.test(txt))) return -30;
+
   const ageHrs = item.pubTs ? Math.max(0, (Date.now() - item.pubTs) / 3600000) : 48;
-  return uniq * 4 + (item.hasRealSummary ? 2 : -5) - ageHrs * 0.2;
+  const stalePenalty = ageHrs > 72 ? 35 : ageHrs > 48 ? 14 : 0;
+  const freshnessPenalty = Math.min(18, ageHrs * 0.25) + stalePenalty;
+  const lowSignalPenalty = DRIVER_LOW_SIGNAL_RE.test(title) ? -8 : 0;
+  const summaryScore = item.hasRealSummary ? 2 : -4;
+
+  return (
+    uniqHighTitle * 8 +
+    (uniqHighFull - uniqHighTitle) * 3 +
+    uniqMacroTitle * 4 +
+    (uniqMacroFull - uniqMacroTitle) * 1.5 +
+    uniqFocusTitle * 5 +
+    summaryScore +
+    lowSignalPenalty -
+    freshnessPenalty
+  );
 }
 
 async function fetchMarketDrivers() {
   const sources = {
-    us: [['CNBC ECONOMY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258'], ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664'], ['CNBC EARNINGS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135'], ['MARKETWATCH', 'https://feeds.content.dowjones.io/public/rss/mw_topstories']],
-    india: [['LIVEMINT', 'https://www.livemint.com/rss/markets'], ['ET MARKETS', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms']],
-    crypto: [['THE BLOCK', 'https://www.theblock.co/rss.xml'], ['COINTELEGRAPH', 'https://cointelegraph.com/rss']],
-    commodities: [['CNBC ENERGY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768'], ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664']]
+    us: [
+      ['CNBC TOP', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114'],
+      ['CNBC ECONOMY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258'],
+      ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664'],
+      ['CNBC EARNINGS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135'],
+      ['CNBC TECH', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910']
+    ],
+    india: [
+      ['LIVEMINT', 'https://www.livemint.com/rss/markets'],
+      ['ET MARKETS', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms']
+    ],
+    crypto: [
+      ['THE BLOCK', 'https://www.theblock.co/rss.xml'],
+      ['COINTELEGRAPH', 'https://cointelegraph.com/rss']
+    ],
+    commodities: [
+      ['OILPRICE', 'https://oilprice.com/rss/main'],
+      ['CNBC ENERGY', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19836768'],
+      ['CNBC MARKETS', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664']
+    ]
   };
   const out = {};
   await Promise.all(Object.entries(sources).map(async ([k, feeds]) => {
     const pool = [];
     for (const [tag, url] of feeds) {
-      try { pool.push(...parseRssItems(await fetchText(url, 9000), k.toUpperCase(), tag, 12)); }
+      try { pool.push(...parseRssItems(await fetchText(url, 9000), k.toUpperCase(), tag, 15)); }
       catch (e) { console.warn(`[warn] Driver RSS failed (${k}/${tag}): ${e.message}`); }
     }
-    const filtered = pool.filter((item) => !DRIVER_JUNK_RE.test(`${item.title} ${item.summary}`));
-    const ranked = (filtered.length >= 5 ? filtered : pool).sort((a, b) => scoreMarketDriver(b) - scoreMarketDriver(a));
+    const clean = pool
+      .map((item) => ({ item, score: scoreMarketDriver(item, k) }))
+      .filter(({ score }) => score > -20);
+    const strong = clean.filter(({ score }) => score > 0);
+    const ranked = (strong.length >= 5 ? strong : clean.length ? clean : pool.map((item) => ({ item, score: -50 })))
+      .sort((a, b) => b.score - a.score)
+      .map(({ item }) => item);
     const dedup = metrics.deduplicateNews(ranked, 0.45);
     out[k] = dedup.slice(0, 5).map((p) => {
       const delta = metrics.extractDriverDelta(`${p.title} ${p.summary}`);
