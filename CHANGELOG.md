@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Broadsheet section links:** Removed pill boxes/borders from the 6 market tabs so they sit flat and clean between the two double rules, with a crisp `2px` underline on the selected market.
+
 ## [2.5.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

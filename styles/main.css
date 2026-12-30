@@ -299,13 +299,11 @@ html, body {
   display: none;
 }
 .nav-tab {
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-  color: var(--text-secondary);
+  transition: color 0.16s ease, border-color 0.16s ease;
+  color: var(--text-muted);
 }
 .nav-tab:hover {
   color: var(--text-primary);
-  border-color: var(--border-hover);
-  background-color: var(--bg-card);
 }
 .nav-tab:focus-visible, .seg-btn:focus-visible, button:focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
@@ -313,35 +311,36 @@ html, body {
 }
 .dd-icon-tab {
   position: relative;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   padding: 6px 12px;
-  min-height: 36px;
+  min-height: 34px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   flex: 0 0 auto;
-  background-color: var(--bg-inner);
+  background: transparent;
 }
 @media (min-width: 640px) {
   .dd-icon-tab {
-    padding: 8px 16px;
-    min-height: 38px;
+    padding: 6px 16px;
+    min-height: 36px;
     gap: 7px;
-    font-size: 13px;
+    font-size: 13.5px;
   }
 }
 .dd-icon-tab.active {
   color: var(--text-primary) !important;
   font-weight: 700;
-  background-color: var(--bg-card) !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 1px 0 0 var(--accent), 0 4px 14px -8px color-mix(in srgb, var(--accent) 65%, transparent) !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--accent) !important;
+  box-shadow: none !important;
 }
 
 /* Yahoo Finance Row-3 Pinned Ticker Strip */
