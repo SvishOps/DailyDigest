@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.9-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- Tightened pinned ticker tiles (`28×16px` sparkline, `10–10.5px` mono type, `padding: 4px 6px`) so **every** ticker including `TSLA` and `ITC` fits completely inside `max-w-[1440px]` with ~160px margin to spare.
+
 ## [2.4.8-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
