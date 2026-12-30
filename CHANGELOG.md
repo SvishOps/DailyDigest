@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Restyled Fear & Greed + Expected Vol cards to match reference:**
+  - **Fear & Greed:** Mood-tinted **`SENTIMENT`** pill badge top-right, centered pointer-needle dial, and colored mood readout (`GREED (67/100)`) centered below the dial.
+  - **Expected Vol (±1σ):** Subtle mood-tinted card border/surface (`LOW` emerald / `FLAT` amber / `HIGH` rose), **`LOW/FLAT/HIGH` + VIX** pills top-right, two crisp inset **`1D IMPLIED`** and **`1W IMPLIED`** sub-boxes, and **`1D Range:`** footer row.
+
 ## [2.6.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed / Fixed

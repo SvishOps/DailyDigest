@@ -8,10 +8,23 @@ function renderFearGreedDial(containerId, score) {
   const container = document.getElementById(containerId);
   if (!container) return;
   const clamped = Math.max(0, Math.min(100, score));
-  const angle = -90 + (clamped / 100) * 180;
+  const prefix = containerId.replace('-fg-dial', '');
   let scoreColor = '#f59e0b';
-  if (clamped <= 35) scoreColor = '#f43f5e';
-  else if (clamped >= 60) scoreColor = '#10b981';
+  let pillCls = 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/35';
+  let lblCls = 'text-xs font-mono font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400';
+  if (clamped <= 35) {
+    scoreColor = '#f43f5e';
+    pillCls = 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35';
+    lblCls = 'text-xs font-mono font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400';
+  } else if (clamped >= 60) {
+    scoreColor = '#10b981';
+    pillCls = 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35';
+    lblCls = 'text-xs font-mono font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400';
+  }
+  const fgPill = document.getElementById(`${prefix}-fg-pill`);
+  if (fgPill) fgPill.className = `px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${pillCls}`;
+  const fgLbl = document.getElementById(`${prefix}-fg-label`);
+  if (fgLbl) fgLbl.className = lblCls;
 
   const rad = ((180 - (clamped / 100) * 180) * Math.PI) / 180;
   const tipX = (100 + 62 * Math.cos(rad)).toFixed(2);
@@ -452,21 +465,27 @@ function renderCueStrip(marketKey) {
 function renderVolStatePill(pillId, vol1dStr, volDiag) {
   const el = document.getElementById(pillId);
   if (!el) return;
+  const prefix = pillId.replace('-vol-state', '');
+  const card = document.getElementById(`${prefix}-vol-card`);
   const pctRank = volDiag && typeof volDiag.ivPctRank252 === 'number' ? volDiag.ivPctRank252 : null;
   if (pctRank === null) {
     el.textContent = 'FLAT';
-    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+    el.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+    if (card) card.style.borderColor = 'rgba(245, 158, 11, 0.35)';
     return;
   }
   if (pctRank >= 0.67) {
     el.textContent = 'HIGH';
-    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+    el.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35';
+    if (card) { card.style.borderColor = 'rgba(244, 63, 94, 0.38)'; card.style.backgroundColor = 'rgba(244, 63, 94, 0.045)'; }
   } else if (pctRank <= 0.33) {
     el.textContent = 'LOW';
-    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+    el.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
+    if (card) { card.style.borderColor = 'rgba(16, 185, 129, 0.35)'; card.style.backgroundColor = 'rgba(16, 185, 129, 0.045)'; }
   } else {
     el.textContent = 'FLAT';
-    el.className = 'px-2 py-0.5 rounded-md text-[12px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+    el.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+    if (card) { card.style.borderColor = 'rgba(245, 158, 11, 0.35)'; card.style.backgroundColor = 'rgba(245, 158, 11, 0.045)'; }
   }
   el.title = `252D Vol Percentile: P${Math.round(pctRank * 100)}`;
 }

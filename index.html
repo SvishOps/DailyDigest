@@ -144,36 +144,37 @@
         <!-- LEFT RAIL: Sentiment & Vol + 1D Price Scenarios -->
         <aside class="dd-cockpit-left min-w-0">
           <!-- 1. Sentiment Dial + Expected Vol -->
-          <div class="terminal-card rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed Dial</h3>
-              <span id="us-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+          <div id="us-fg-card" class="terminal-card rounded-xl p-3 flex flex-col items-center justify-between gap-2 text-center">
+            <div class="w-full flex items-center justify-between gap-2">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">U.S. Fear &amp; Greed</h3>
+              <span id="us-fg-pill" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">SENTIMENT</span>
             </div>
-            <div id="us-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+            <div id="us-fg-dial" class="w-full max-w-[136px] mx-auto"></div>
+            <div id="us-fg-label" class="text-xs font-mono font-bold uppercase tracking-wide txt-muted">—</div>
           </div>
-          <div class="terminal-card rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
+          <div id="us-vol-card" class="terminal-card rounded-xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol (±1<span class="normal-case">&sigma;</span>)</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
-                <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+                <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
-              <div>
-                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="us-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="us-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1D Implied</div>
+                <div id="us-vol-1d" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="us-vol-1d-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
-              <div class="border-l divider-line pl-3">
-                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="us-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="us-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1W Implied</div>
+                <div id="us-vol-1w" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="us-vol-1w-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
-              <span class="yf-kv-label">68% 1D Band</span>
-              <span id="us-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
+            <div class="flex items-center justify-between pt-2 border-t divider-line text-xs font-mono tabular-nums">
+              <span class="txt-muted">1D Range:</span>
+              <strong id="us-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
             </div>
           </div>
 
@@ -316,36 +317,37 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Market Mood Dial</h3>
-              <span id="india-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+          <div id="india-fg-card" class="terminal-card rounded-xl p-3 flex flex-col items-center justify-between gap-2 text-center">
+            <div class="w-full flex items-center justify-between gap-2">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Market Mood</h3>
+              <span id="india-fg-pill" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">SENTIMENT</span>
             </div>
-            <div id="india-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+            <div id="india-fg-dial" class="w-full max-w-[136px] mx-auto"></div>
+            <div id="india-fg-label" class="text-xs font-mono font-bold uppercase tracking-wide txt-muted">—</div>
           </div>
-          <div class="terminal-card rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
+          <div id="india-vol-card" class="terminal-card rounded-xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol (±1<span class="normal-case">&sigma;</span>)</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
-                <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+                <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
-              <div>
-                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="india-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="india-vol-1d-etf" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1D Implied</div>
+                <div id="india-vol-1d" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="india-vol-1d-etf" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
-              <div class="border-l divider-line pl-3">
-                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="india-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="india-vol-1w-pts" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1W Implied</div>
+                <div id="india-vol-1w" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="india-vol-1w-pts" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
-              <span class="yf-kv-label">68% 1D Band</span>
-              <span id="india-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
+            <div class="flex items-center justify-between pt-2 border-t divider-line text-xs font-mono tabular-nums">
+              <span class="txt-muted">1D Range:</span>
+              <strong id="india-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
             </div>
           </div>
 
@@ -469,36 +471,37 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed Dial</h3>
-              <span id="crypto-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+          <div id="crypto-fg-card" class="terminal-card rounded-xl p-3 flex flex-col items-center justify-between gap-2 text-center">
+            <div class="w-full flex items-center justify-between gap-2">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Crypto Fear &amp; Greed</h3>
+              <span id="crypto-fg-pill" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">SENTIMENT</span>
             </div>
-            <div id="crypto-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+            <div id="crypto-fg-dial" class="w-full max-w-[136px] mx-auto"></div>
+            <div id="crypto-fg-label" class="text-xs font-mono font-bold uppercase tracking-wide txt-muted">—</div>
           </div>
-          <div class="terminal-card rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
+          <div id="crypto-vol-card" class="terminal-card rounded-xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol (±1<span class="normal-case">&sigma;</span>)</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
-                <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+                <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
-              <div>
-                <div class="text-[10px] uppercase txt-muted">24H (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="crypto-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="crypto-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">24H (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="crypto-vol-1d" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="crypto-vol-1d-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
-              <div class="border-l divider-line pl-3">
-                <div class="text-[10px] uppercase txt-muted">7D (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="crypto-vol-7d" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="crypto-vol-7d-sub" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">7D (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="crypto-vol-7d" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="crypto-vol-7d-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
-              <span class="yf-kv-label">Put / Call Ratio</span>
-              <span id="crypto-pc-ratio" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
+            <div class="flex items-center justify-between pt-2 border-t divider-line text-xs font-mono tabular-nums">
+              <span class="txt-muted">Put / Call Ratio:</span>
+              <strong id="crypto-pc-ratio" class="text-amber-700 dark:text-amber-300">—</strong>
             </div>
           </div>
 
@@ -630,36 +633,37 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Vol Sentiment Dial</h3>
-              <span id="comm-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+          <div id="comm-fg-card" class="terminal-card rounded-xl p-3 flex flex-col items-center justify-between gap-2 text-center">
+            <div class="w-full flex items-center justify-between gap-2">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Vol Sentiment</h3>
+              <span id="comm-fg-pill" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">SENTIMENT</span>
             </div>
-            <div id="comm-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+            <div id="comm-fg-dial" class="w-full max-w-[136px] mx-auto"></div>
+            <div id="comm-fg-label" class="text-xs font-mono font-bold uppercase tracking-wide txt-muted">—</div>
           </div>
-          <div class="terminal-card rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
-              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
+          <div id="comm-vol-card" class="terminal-card rounded-xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol (±1<span class="normal-case">&sigma;</span>)</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
-                <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+                <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
-              <div>
-                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="comm-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="comm-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-2 gap-2 font-mono tabular-nums">
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1D Implied</div>
+                <div id="comm-vol-1d" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="comm-vol-1d-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
-              <div class="border-l divider-line pl-3">
-                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
-                <div id="comm-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
-                <div id="comm-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2.5 rounded-lg inner-panel">
+                <div class="text-[10px] uppercase txt-muted font-semibold">1W Implied</div>
+                <div id="comm-vol-1w" class="text-lg font-bold txt-primary leading-tight mt-0.5">—</div>
+                <div id="comm-vol-1w-sub" class="text-[10.5px] txt-muted mt-0.5">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
-              <span class="yf-kv-label">68% 1D Band</span>
-              <span id="comm-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
+            <div class="flex items-center justify-between pt-2 border-t divider-line text-xs font-mono tabular-nums">
+              <span class="txt-muted">1D Range:</span>
+              <strong id="comm-vol-band" class="text-amber-700 dark:text-amber-300">—</strong>
             </div>
           </div>
 
