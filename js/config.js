@@ -22,11 +22,11 @@ const TAB_META = {
     icon: `<span class="text-lg">🛢️</span>`
   },
   astro: {
-    title: 'Astro Daily',
+    title: 'Astrology',
     icon: `<span class="text-lg text-amber-500">♉</span>`
   },
   intel: {
-    title: 'World News',
+    title: 'News',
     icon: `<span class="text-lg">🌐</span>`
   }
 };
