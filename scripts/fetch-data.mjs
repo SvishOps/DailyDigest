@@ -976,16 +976,51 @@ async function main() {
     }
     pctRanks.push(metrics.rollingPercentileRank(bSpreads[bSpreads.length - 1], bSpreads));
   }
+  const momentumSignals = (candles) => {
+    const out = [];
+    if (!Array.isArray(candles) || candles.length < 30) return out;
+    const t = metrics.computeTechnicalSuite(candles);
+    if (Number.isFinite(t?.rsi14)) out.push(Math.max(0, Math.min(1, t.rsi14 / 100)));
+    const closes = candles.map((c) => c.adjClose ?? c.close).filter(Number.isFinite);
+    if (closes.length >= 40) {
+      const r20s = [];
+      for (let i = Math.max(20, closes.length - 272); i < closes.length; i += 1) {
+        if (closes[i - 20] > 0) r20s.push(closes[i] / closes[i - 20] - 1);
+      }
+      if (r20s.length >= 20) out.push(metrics.rollingPercentileRank(r20s[r20s.length - 1], r20s));
+    }
+    return out;
+  };
   if (spyFull.length >= 252) {
     const dp = metrics.donchianPosition(spyFull, 252);
     if (dp !== null) pctRanks.push(dp);
   }
+  pctRanks.push(...momentumSignals(spyFull));
   const compositeUsFg = metrics.computeCompositeFearGreed(pctRanks);
   const indVixHist = ivHistoryLookup.INDIAVIX;
   const indVixCur = ivLookup.INDIAVIX;
   const indRanks = [];
+  const niftyFull = indiaSrc.NIFTY50?.fullCandles || [];
   if (indVixCur && indVixHist.length >= 20) indRanks.push(1 - metrics.rollingPercentileRank(indVixCur, indVixHist));
-  if ((indiaSrc.NIFTY50?.fullCandles || []).length >= 252) indRanks.push(metrics.donchianPosition(indiaSrc.NIFTY50.fullCandles, 252));
+  if (niftyFull.length >= 252) {
+    const dpIn = metrics.donchianPosition(niftyFull, 252);
+    if (dpIn !== null) indRanks.push(dpIn);
+  }
+  indRanks.push(...momentumSignals(niftyFull));
+  const indBreadthKeys = ['NIFTYBEES', 'BANKBEES', 'RELIANCE', 'HDFCBANK', 'TCS', 'INFY', 'ICICIBANK', 'SBIN', 'ITC'];
+  let indAbove = 0, indTotal = 0;
+  for (const bk of indBreadthKeys) {
+    const bc = indiaSrc[bk]?.fullCandles || [];
+    if (bc.length >= 25) {
+      const bt = metrics.computeTechnicalSuite(bc);
+      const lastPx = bc[bc.length - 1]?.adjClose ?? bc[bc.length - 1]?.close;
+      if (Number.isFinite(bt?.ema20) && Number.isFinite(lastPx)) {
+        indTotal += 1;
+        if (lastPx > bt.ema20) indAbove += 1;
+      }
+    }
+  }
+  if (indTotal >= 5) indRanks.push(indAbove / indTotal);
   const compositeIndiaFg = metrics.computeCompositeFearGreed(indRanks);
 
   const baseRate1d = backtest?.baselines?.baseRate1d_bearFlatBull || [1 / 3, 1 / 3, 1 / 3];
@@ -1079,6 +1114,23 @@ async function main() {
   const india = enrichAssetMap(indiaSrc, 'india', { ...commonOpts, marketDriversList: marketDrivers.india, newsSentiment: sentIn });
   const us = enrichAssetMap(usSrc, 'us', { ...commonOpts, marketDriversList: marketDrivers.us, newsSentiment: sentUs });
   const commodities = enrichAssetMap(commSrc, 'commodities', { ...commonOpts, marketDriversList: marketDrivers.commodities, newsSentiment: sentCm, decimalsFn: (k) => (k === 'NATGAS' ? 3 : 2) });
+  // Multi-factor Fear & Greed per commodity (avoid pure inverted-IV spikes like Brent -5.7% -> 94 Greed)
+  for (const [ck, ca] of Object.entries(commodities)) {
+    const cCandles = commSrc[ck]?.fullCandles || [];
+    const cRanks = [];
+    const ivR = ca.volDiagnostics?.ivPctRank252;
+    if (typeof ivR === 'number') cRanks.push(1 - ivR);
+    if (cCandles.length >= 30) {
+      const dpC = metrics.donchianPosition(cCandles, Math.min(252, cCandles.length));
+      if (dpC !== null) cRanks.push(dpC);
+      cRanks.push(...momentumSignals(cCandles));
+    }
+    const fgC = metrics.computeCompositeFearGreed(cRanks);
+    if (fgC !== null) {
+      ca.fgScore = fgC;
+      ca.fgLabel = metrics.getSentimentLabel(fgC);
+    }
+  }
   const crypto = {
     fearGreed: cryptoSrc.fearGreed,
     global: cryptoSrc.global,

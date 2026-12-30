@@ -529,6 +529,13 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
     if (probs.driverLine) pill.title = probs.driverLine;
   }
   if (prefix) {
+    const subEl = document.getElementById(`${prefix}-scenarios-sub`);
+    if (subEl) {
+      subEl.textContent = probs.skillActive ? 'Bear · Flat · Bull' : '5Y Base Rate';
+      subEl.title = probs.skillActive
+        ? 'Calibrated out-of-sample directional probabilities.'
+        : 'Historical 5-year daily frequency (not a live directional call).';
+    }
     const bearLbl = document.getElementById(`${prefix}-bear-label`);
     const baseLbl = document.getElementById(`${prefix}-base-label`);
     const bullLbl = document.getElementById(`${prefix}-bull-label`);

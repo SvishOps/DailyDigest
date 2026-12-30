@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Honest multi-factor Fear & Greed (stops screaming Greed during selloffs):**
+  - **Commodities (`scripts/fetch-data.mjs`, `js/data-loader.js`):** Replaced raw inverted IV percentile (which rated `BRENT -5.73%` as `94 Extreme Greed`) with an equal-weight composite of inverted IV rank, 252D range position, RSI(14), and 20D return percentile.
+  - **India (`scripts/fetch-data.mjs`):** Expanded `compositeIndiaFg` beyond 2 slow signals (`-INDIAVIX`, `NIFTY50` Donchian) to include `NIFTY50` RSI(14), 20D return percentile, and core constituent breadth (`> EMA20`).
+  - **U.S. (`scripts/fetch-data.mjs`):** Added `SPY` RSI(14) and 20D return percentile alongside the existing 5 macro/volatility/breadth signals.
+- **Clearer scenario card subtitle (`index.html`, `js/renderers.js`):** Displays **`5Y Base Rate`** (with explanatory tooltip) whenever `skillActive === false` so the historical `33%` up / `29%` down frequency is never misread as a live bullish call.
+
 ## [2.6.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

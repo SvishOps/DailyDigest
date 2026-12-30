@@ -240,8 +240,10 @@ async function tryLoadLiveBrief(forceBust = false) {
         d.changeStr = `${sign}$${Math.abs(q.change).toFixed(dec)} (${q.change >= 0 ? '+' : ''}${q.changePct.toFixed(2)}%)`;
         d.dayRange = (q.dayLow != null && q.dayHigh != null) ? `${fmtUsdVal(q.dayLow, dec)} – ${fmtUsdVal(q.dayHigh, dec)}` : '—';
         const rankPct = q.volDiagnostics?.ivPctRank252;
-        d.fgScore = typeof rankPct === 'number' ? Math.round((1 - rankPct) * 100) : null;
-        d.fgLabel = DailyDigestMetrics.getSentimentLabel(d.fgScore);
+        d.fgScore = Number.isFinite(q.fgScore)
+          ? q.fgScore
+          : (typeof rankPct === 'number' ? Math.round((1 - rankPct) * 100) : null);
+        d.fgLabel = q.fgLabel || DailyDigestMetrics.getSentimentLabel(d.fgScore);
         const vSrc = q.vol?.source;
         d.ivBadge = (vSrc === 'direct_iv' || vSrc === 'direct_iv_har_rv') && q.vol?.directIvPct
           ? (k === 'GOLD' ? `GVZ ${q.vol.directIvPct.toFixed(2)}` : `OVX ${q.vol.directIvPct.toFixed(2)}`)
