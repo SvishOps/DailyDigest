@@ -2,6 +2,17 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed / Fixed
+- **Snug above-the-fold fit:** Slightly shrank the `The Daily Digest` masthead (`clamp(1.9rem, 3.3vw, 2.65rem)`), quote header (`px-3.5 py-2`, `h2` `text-lg sm:text-xl`, price `text-3xl`), and chart height (`h-[320px] sm:h-[380px] xl:h-[445px]`) so masthead, cards, pinned bar, quote header, chart, and side boxes fit cleanly above the fold.
+- **Standalone left-rail cards:** Split `Sentiment & Vol` into **3 separate compact boxes** across all 4 market tabs:
+  1. **Fear & Greed Dial** (restored classic pointer needle + hub + clear numeric score underneath).
+  2. **Expected Vol / VIX** (standalone box).
+  3. **1D / 24H Price Scenarios (`Bear · Flat · Bull`)** (standalone box).
+- **No Edge → `FLAT`:** When `skillActive === false`, the regime badge displays **`◆ FLAT`** (with full base-rate explanation on hover) and the middle scenario card reads **`◆ Flat`**.
+- Fixed `sm:flex-wrap.5` class typo on quote price rows.
+
 ## [2.5.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

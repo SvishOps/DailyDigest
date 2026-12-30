@@ -14,10 +14,10 @@ function renderFearGreedDial(containerId, score) {
   else if (clamped >= 60) scoreColor = '#10b981';
 
   const rad = ((180 - (clamped / 100) * 180) * Math.PI) / 180;
-  const dotX = (100 + 80 * Math.cos(rad)).toFixed(2);
-  const dotY = (100 - 80 * Math.sin(rad)).toFixed(2);
+  const tipX = (100 + 62 * Math.cos(rad)).toFixed(2);
+  const tipY = (100 - 62 * Math.sin(rad)).toFixed(2);
   container.innerHTML = `
-    <svg viewBox="0 0 200 116" class="w-full h-auto overflow-visible" aria-label="Sentiment score ${clamped} out of 100">
+    <svg viewBox="0 0 200 124" class="w-full h-auto overflow-visible" aria-label="Sentiment score ${clamped} out of 100">
       <defs>
         <linearGradient id="fgGrad-${containerId}" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#f43f5e" />
@@ -25,12 +25,13 @@ function renderFearGreedDial(containerId, score) {
           <stop offset="100%" stop-color="#10b981" />
         </linearGradient>
       </defs>
-      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" />
-      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
-      <circle cx="${dotX}" cy="${dotY}" r="9" fill="var(--bg-card)" stroke="${scoreColor}" stroke-width="3.5" />
-      <text x="100" y="88" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28">${clamped}</text>
-      <text x="18" y="113" text-anchor="start" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">FEAR</text>
-      <text x="182" y="113" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="11">GREED</text>
+      <path d="M 20 96 A 80 80 0 0 1 180 96" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" />
+      <path d="M 20 96 A 80 80 0 0 1 180 96" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
+      <line x1="100" y1="96" x2="${tipX}" y2="${(Number(tipY) - 4).toFixed(2)}" stroke="${scoreColor}" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="100" cy="96" r="6" fill="var(--bg-card)" stroke="${scoreColor}" stroke-width="3" />
+      <text x="100" y="121" text-anchor="middle" fill="${scoreColor}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22">${clamped}</text>
+      <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="10.5">FEAR</text>
+      <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="10.5">GREED</text>
     </svg>
   `;
 }
@@ -491,8 +492,9 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   const pill = document.getElementById(pillId);
   if (pill) {
     if (!probs.skillActive) {
-      pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/35';
-      pill.textContent = '◆ NO EDGE (BASE)';
+      pill.className = 'px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35';
+      pill.textContent = '◆ FLAT';
+      pill.title = probs.driverLine || 'No statistically significant directional edge out-of-sample — showing empirical base rate.';
     } else if (probs.primaryRegime === 'BULLISH') {
       pill.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35';
       pill.textContent = `▲ BULLISH ${probs.primaryProb}%`;
@@ -511,7 +513,7 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
     const baseLbl = document.getElementById(`${prefix}-base-label`);
     const bullLbl = document.getElementById(`${prefix}-bull-label`);
     if (bearLbl) bearLbl.textContent = `▼ Bear ${probs.bearish}%`;
-    if (baseLbl) baseLbl.textContent = `◆ Base ${probs.flat}%`;
+    if (baseLbl) baseLbl.textContent = `◆ Flat ${probs.flat}%`;
     if (bullLbl) bullLbl.textContent = `▲ Bull ${probs.bullish}%`;
     const setBar = (id, p) => {
       const b = document.getElementById(id);

@@ -35,7 +35,7 @@
   <!-- CLASSIC BROADSHEET MASTHEAD (SIL OFL BLACKLETTER) + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
   <header class="relative z-40 terminal-header">
     <!-- Row 1: Broadsheet Masthead -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2.5 sm:pt-3 pb-2 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-1.5 sm:pt-2 pb-1.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2">
       <!-- Left: Edition Clock & Freshness -->
       <div class="flex md:flex-col items-center md:items-start justify-center gap-2 md:gap-1.5 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1">
         <span class="inline-flex items-center gap-1.5">
@@ -50,7 +50,7 @@
       <!-- Center: Broadsheet Masthead Wordmark + Edition Kicker -->
       <div class="text-center order-1 md:order-2 px-2">
         <span class="dd-brand-wordmark txt-primary leading-none select-none block">The Daily Digest</span>
-        <span class="dd-brand-kicker txt-muted block mt-2">Global Markets &nbsp;&bull;&nbsp; Macro &nbsp;&bull;&nbsp; News &nbsp;&bull;&nbsp; Astrology</span>
+        <span class="dd-brand-kicker txt-muted block mt-1">Global Markets &nbsp;&bull;&nbsp; Macro &nbsp;&bull;&nbsp; News &nbsp;&bull;&nbsp; Astrology</span>
         <div id="header-active-icon" class="sr-only"></div>
         <h1 id="header-active-title" class="sr-only">U.S. Markets</h1>
       </div>
@@ -144,19 +144,22 @@
         <!-- LEFT RAIL: Sentiment & Vol + 1D Price Scenarios -->
         <aside class="dd-cockpit-left min-w-0">
           <!-- 1. Sentiment Dial + Expected Vol -->
-          <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Sentiment &amp; Vol<button type="button" class="dd-tip-btn" data-tip="Composite 252D sentiment gauge alongside implied 1-day and 1-week ±1σ price moves." aria-label="Info">i</button></h3>
+          <div class="terminal-card rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed Dial</h3>
+              <span id="us-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+            </div>
+            <div id="us-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+          </div>
+          <div class="terminal-card rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
                 <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="text-center">
-              <div id="us-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
-              <div id="us-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
               <div>
                 <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
                 <div id="us-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
@@ -168,17 +171,17 @@
                 <div id="us-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-2 border-t divider-line text-xs">
+            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
               <span class="yf-kv-label">68% 1D Band</span>
               <span id="us-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
 
           <!-- 2. Yahoo-Style Price Target Pin + 3 Vertical Scenario Cards -->
-          <div class="terminal-card rounded-xl p-4 space-y-3">
+          <div class="terminal-card rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
-              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Flat · Bull</span>
             </div>
             <div class="relative pt-6 pb-1 font-mono tabular-nums">
               <div id="us-target-badge" class="yf-target-badge">Now —</div>
@@ -194,7 +197,7 @@
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
               <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
-                <div id="us-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="us-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Flat</div>
                 <div id="us-base" class="text-xs font-bold txt-primary truncate">—</div>
                 <div id="us-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
@@ -211,7 +214,7 @@
 
         <!-- CENTER: Interactive TradingView Chart with Native Controls -->
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-4 py-3 space-y-2">
+          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="United States Flag">
@@ -222,7 +225,7 @@
                     <span class="uppercase tracking-wider txt-muted font-semibold">NYSE / Nasdaq &bull; U.S. Markets</span>
                     <span id="us-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
                   </div>
-                  <h2 id="us-etf-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">SPDR S&amp;P 500 ETF Trust</h2>
+                  <h2 id="us-etf-name" class="text-lg sm:text-xl font-bold txt-primary leading-tight truncate">SPDR S&amp;P 500 ETF Trust</h2>
                 </div>
               </div>
     
@@ -243,8 +246,8 @@
             <!-- Big Price Hero + Visual Day / 52W Range Tracks -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
               <div class="lg:col-span-6 space-y-1">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap.5">
-                  <span id="us-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
+                  <span id="us-price" class="text-3xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
                   <span id="us-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
                   <span id="us-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal (≥5pp lead &amp; ≥8pp Bull vs Bear gap required)." aria-label="Info">i</button>
                 </div>
@@ -283,14 +286,14 @@
                 </div>
                 <span class="text-[11px] txt-muted">TradingView</span>
               </div>
-              <div id="us-chart-container" class="w-full h-[340px] sm:h-[430px] xl:h-[510px] relative"></div>
+              <div id="us-chart-container" class="w-full h-[320px] sm:h-[380px] xl:h-[445px] relative"></div>
             </div>
           </div>
         </div>
 
         <!-- RIGHT RAIL: Dedicated Options Snapshot Card -->
         <aside class="dd-cockpit-right min-w-0">
-          <div id="us-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+          <div id="us-options-strip" class="terminal-card rounded-xl p-3 space-y-2"></div>
         </aside>
       </div>
 
@@ -313,19 +316,22 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Market Mood &amp; Vol</h3>
+          <div class="terminal-card rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Market Mood Dial</h3>
+              <span id="india-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+            </div>
+            <div id="india-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+          </div>
+          <div class="terminal-card rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
                 <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="text-center">
-              <div id="india-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
-              <div id="india-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
               <div>
                 <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
                 <div id="india-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
@@ -337,16 +343,16 @@
                 <div id="india-vol-1w-pts" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-2 border-t divider-line text-xs">
+            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
               <span class="yf-kv-label">68% 1D Band</span>
               <span id="india-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
 
-          <div class="terminal-card rounded-xl p-4 space-y-3">
+          <div class="terminal-card rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
-              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Flat · Bull</span>
             </div>
             <div class="relative pt-6 pb-1 font-mono tabular-nums">
               <div id="india-target-badge" class="yf-target-badge">Now —</div>
@@ -362,7 +368,7 @@
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
               <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
-                <div id="india-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="india-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Flat</div>
                 <div id="india-base" class="text-xs font-bold txt-primary truncate">—</div>
                 <div id="india-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
@@ -378,7 +384,7 @@
         </aside>
 
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-4 py-3 space-y-2">
+          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="India Flag">
@@ -389,7 +395,7 @@
                     <span class="uppercase tracking-wider txt-muted font-semibold">NSE / BSE &bull; Indian Markets</span>
                     <span id="india-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
                   </div>
-                  <h2 id="india-etf-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Nippon India ETF Nifty 50 BeES</h2>
+                  <h2 id="india-etf-name" class="text-lg sm:text-xl font-bold txt-primary leading-tight truncate">Nippon India ETF Nifty 50 BeES</h2>
                 </div>
               </div>
     
@@ -409,8 +415,8 @@
     
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
               <div class="lg:col-span-6 space-y-1">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap.5">
-                  <span id="india-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
+                  <span id="india-price" class="text-3xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
                   <span id="india-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
                   <span id="india-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
                 </div>
@@ -449,7 +455,7 @@
         </div>
 
         <aside class="dd-cockpit-right min-w-0">
-          <div id="india-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+          <div id="india-options-strip" class="terminal-card rounded-xl p-3 space-y-2"></div>
         </aside>
       </div>
     </section>
@@ -463,19 +469,22 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Fear &amp; Greed &amp; Vol</h3>
+          <div class="terminal-card rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed Dial</h3>
+              <span id="crypto-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+            </div>
+            <div id="crypto-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+          </div>
+          <div class="terminal-card rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
                 <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="text-center">
-              <div id="crypto-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
-              <div id="crypto-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
               <div>
                 <div class="text-[10px] uppercase txt-muted">24H (±1<span class="normal-case">&sigma;</span>)</div>
                 <div id="crypto-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
@@ -487,16 +496,16 @@
                 <div id="crypto-vol-7d-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-2 border-t divider-line text-xs">
+            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
               <span class="yf-kv-label">Put / Call Ratio</span>
               <span id="crypto-pc-ratio" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
 
-          <div class="terminal-card rounded-xl p-4 space-y-3">
+          <div class="terminal-card rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">24H Price Scenarios</h3>
-              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Flat · Bull</span>
             </div>
             <div class="relative pt-6 pb-1 font-mono tabular-nums">
               <div id="crypto-target-badge" class="yf-target-badge">Now —</div>
@@ -512,7 +521,7 @@
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
               <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
-                <div id="crypto-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="crypto-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Flat</div>
                 <div id="crypto-base" class="text-xs font-bold txt-primary truncate">—</div>
                 <div id="crypto-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
@@ -528,7 +537,7 @@
         </aside>
 
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-4 py-3 space-y-2">
+          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div id="crypto-coin-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0"></div>
@@ -537,7 +546,7 @@
                     <span class="uppercase tracking-wider txt-muted font-semibold">24/7 Global Spot (USD) &bull; Crypto Markets</span>
                     <span id="crypto-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
                   </div>
-                  <h2 id="crypto-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Bitcoin (BTC / USD)</h2>
+                  <h2 id="crypto-name" class="text-lg sm:text-xl font-bold txt-primary leading-tight truncate">Bitcoin (BTC / USD)</h2>
                 </div>
               </div>
     
@@ -557,8 +566,8 @@
     
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
               <div class="lg:col-span-6 space-y-1">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap.5">
-                  <span id="crypto-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
+                  <span id="crypto-price" class="text-3xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
                   <span id="crypto-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
                   <span id="crypto-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
                 </div>
@@ -593,13 +602,13 @@
                 </div>
                 <span class="text-[11px] txt-muted">TradingView</span>
               </div>
-              <div id="crypto-chart-container" class="w-full h-[340px] sm:h-[430px] xl:h-[510px] relative"></div>
+              <div id="crypto-chart-container" class="w-full h-[320px] sm:h-[380px] xl:h-[445px] relative"></div>
             </div>
           </div>
         </div>
 
         <aside class="dd-cockpit-right min-w-0">
-          <div id="crypto-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+          <div id="crypto-options-strip" class="terminal-card rounded-xl p-3 space-y-2"></div>
         </aside>
       </div>
 
@@ -621,19 +630,22 @@
 
       <div class="dd-cockpit">
         <aside class="dd-cockpit-left min-w-0">
-          <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Vol Sentiment &amp; Vol</h3>
+          <div class="terminal-card rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Vol Sentiment Dial</h3>
+              <span id="comm-fg-label" class="text-[10.5px] font-mono font-bold uppercase tracking-wide txt-muted">—</span>
+            </div>
+            <div id="comm-fg-dial" class="w-full max-w-[128px] mx-auto"></div>
+          </div>
+          <div class="terminal-card rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-1.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Expected Vol / VIX</h3>
               <div class="flex items-center gap-1 font-mono shrink-0">
                 <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
                 <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="text-center">
-              <div id="comm-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
-              <div id="comm-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+            <div class="grid grid-cols-2 gap-3 font-mono tabular-nums">
               <div>
                 <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
                 <div id="comm-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
@@ -645,16 +657,16 @@
                 <div id="comm-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
-            <div class="yf-kv pt-2 border-t divider-line text-xs">
+            <div class="yf-kv pt-1.5 border-t divider-line text-xs">
               <span class="yf-kv-label">68% 1D Band</span>
               <span id="comm-vol-band" class="yf-kv-val text-amber-700 dark:text-amber-300">—</span>
             </div>
           </div>
 
-          <div class="terminal-card rounded-xl p-4 space-y-3">
+          <div class="terminal-card rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">1D Price Scenarios</h3>
-              <span class="text-[10.5px] font-mono txt-muted">Bear · Base · Bull</span>
+              <span class="text-[10.5px] font-mono txt-muted">Bear · Flat · Bull</span>
             </div>
             <div class="relative pt-6 pb-1 font-mono tabular-nums">
               <div id="comm-target-badge" class="yf-target-badge">Now —</div>
@@ -670,7 +682,7 @@
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
               <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
-                <div id="comm-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="comm-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Flat</div>
                 <div id="comm-base" class="text-xs font-bold txt-primary truncate">—</div>
                 <div id="comm-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
@@ -686,7 +698,7 @@
         </aside>
 
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-4 py-3 space-y-2">
+          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div id="comm-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-lg shrink-0">🥇</div>
@@ -695,7 +707,7 @@
                     <span class="uppercase tracking-wider txt-muted font-semibold">Global Futures &amp; Spot &bull; Commodities</span>
                     <span id="commodities-market-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border"></span>
                   </div>
-                  <h2 id="comm-name" class="text-xl sm:text-2xl font-bold txt-primary leading-tight truncate">Gold Spot (XAU / USD)</h2>
+                  <h2 id="comm-name" class="text-lg sm:text-xl font-bold txt-primary leading-tight truncate">Gold Spot (XAU / USD)</h2>
                 </div>
               </div>
     
@@ -715,8 +727,8 @@
     
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
               <div class="lg:col-span-6 space-y-1">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap.5">
-                  <span id="comm-price" class="text-4xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap">
+                  <span id="comm-price" class="text-3xl font-mono font-bold txt-primary tabular-nums tracking-tight leading-none">—</span>
                   <span id="comm-change" class="px-2 py-0.5 rounded-md text-sm font-mono font-bold tabular-nums border">—</span>
                   <span id="comm-regime-pill" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border">—</span><button type="button" class="dd-tip-btn" data-tip="Out-of-sample skill-gated directional regime signal." aria-label="Info">i</button>
                 </div>
@@ -754,13 +766,13 @@
                 </div>
                 <span class="text-[11px] txt-muted">TradingView</span>
               </div>
-              <div id="comm-chart-container" class="w-full h-[340px] sm:h-[430px] xl:h-[510px] relative"></div>
+              <div id="comm-chart-container" class="w-full h-[320px] sm:h-[380px] xl:h-[445px] relative"></div>
             </div>
           </div>
         </div>
 
         <aside class="dd-cockpit-right min-w-0">
-          <div id="commodities-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
+          <div id="commodities-options-strip" class="terminal-card rounded-xl p-3 space-y-2"></div>
         </aside>
       </div>
 
