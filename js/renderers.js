@@ -167,7 +167,7 @@ function renderDriversHtml(catalysts) {
     const metaSub = (typeof c === 'object' && c.time && isDup) ? c.time : '';
     const isLastOdd = isOdd && idx === list.length - 1;
     return `
-      <li class="pb-3 border-b divider-line last:border-b-0 ${isLastOdd ? 'md:col-span-2' : ''} flex flex-col gap-1 min-w-0 overflow-hidden break-words">
+      <li class="pb-3 border-b divider-line last:border-b-0 lg:border-b-0 lg:pb-0 ${isLastOdd ? 'md:col-span-2 lg:col-span-1' : ''} flex flex-col gap-1 min-w-0 overflow-hidden break-words">
         <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono">
           <span class="font-bold uppercase tracking-wide txt-muted">${hdr.label}</span>
           <span class="txt-muted tabular-nums">${esc(metaSub || `0${idx + 1}`)}</span>

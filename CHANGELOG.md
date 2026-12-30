@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Symmetrical 3-column cockpit (`3 / 6 / 3`):** Centered the interactive TradingView chart (`lg:col-span-6`, `order-1 lg:order-2`) flanked by **Sentiment & Vol + 1D Price Scenarios** on the left (`lg:col-span-3`) and **Options Snapshot** on the right (`lg:col-span-3`). Drivers sit full-width below in a balanced 5-column row (on India without a TV chart, Drivers occupy the center `col-6`).
+- **Native chart toolbar font:** Switched the site's chart header & `1D / 1W / 1M / 3M / 1Y` clickable buttons to native `IBM Plex Sans` (`font-sans`). *(Internal buttons inside TradingView's cross-origin iframe cannot be restyled by page CSS.)*
+
 ## [2.2.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

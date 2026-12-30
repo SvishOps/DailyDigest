@@ -203,65 +203,33 @@
         </div>
       </div>
 
-      <!-- Yahoo Finance 8 / 4 Split -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- LEFT 8 COLS: Interactive Chart + News Drivers -->
-        <div class="lg:col-span-8 space-y-5 min-w-0">
-          <div class="terminal-card rounded-xl overflow-hidden">
-            <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <div class="flex items-center gap-2">
-                  <span id="us-chart-label" class="font-bold text-sm txt-primary">AMEX:SPY</span>
-                  <span id="us-chart-ohlc" class="txt-muted">1Y</span>
-                </div>
-                <div class="flex items-center gap-1" data-tf-group="us">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
-                </div>
-              </div>
-              <div id="us-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
-            </div>
-          </div>
-
-          <div class="terminal-card rounded-xl p-5 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2.5">
-              <h3 class="text-sm font-bold txt-primary">Recent News &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></h3>
-              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
-            </div>
-            <ul id="us-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
-          </div>
-        </div>
-
-        <!-- RIGHT 4 COLS: Sentiment & Vol + Target Pin + Options Sidebar -->
-        <aside class="lg:col-span-4 space-y-4 min-w-0">
+      <!-- Symmetrical 3-Column Cockpit: Left (Sentiment + Scenarios) | Center (Chart) | Right (Options) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- LEFT 3 COLS: Sentiment & Vol + 1D Price Scenarios -->
+        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
           <!-- 1. Sentiment Dial + Expected Vol -->
           <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Sentiment &amp; Vol<button type="button" class="dd-tip-btn" data-tip="Composite 252D sentiment gauge alongside implied 1-day and 1-week ±1σ price moves." aria-label="Info">i</button></h3>
-              <div class="flex items-center gap-1.5 font-mono">
-                <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
-                <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Sentiment &amp; Vol<button type="button" class="dd-tip-btn" data-tip="Composite 252D sentiment gauge alongside implied 1-day and 1-week ±1σ price moves." aria-label="Info">i</button></h3>
+              <div class="flex items-center gap-1 font-mono shrink-0">
+                <span id="us-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
+                <span id="us-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 items-center">
-              <div class="text-center">
-                <div id="us-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
-                <div id="us-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            <div class="text-center">
+              <div id="us-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
+              <div id="us-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+              <div>
+                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="us-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="us-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
-              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="us-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="us-vol-1d-sub" class="text-[11px] txt-muted">—</div>
-                </div>
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="us-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="us-vol-1w-sub" class="text-[11px] txt-muted">—</div>
-                </div>
+              <div class="border-l divider-line pl-3">
+                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="us-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="us-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
             <div class="yf-kv pt-2 border-t divider-line text-xs">
@@ -282,31 +250,64 @@
                 <div id="us-target-pin" class="yf-range-pin"></div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
-              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
-                <div id="us-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
-                <div id="us-bear" class="text-sm font-bold txt-primary">—</div>
-                <div id="us-bear-pct" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
+              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1 min-w-0">
+                <div id="us-bear-label" class="text-[10px] font-bold text-rose-700 dark:text-rose-400 truncate">▼ Bear</div>
+                <div id="us-bear" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="us-bear-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                <div id="us-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
-                <div id="us-base" class="text-sm font-bold txt-primary">—</div>
-                <div id="us-base-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
+                <div id="us-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="us-base" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="us-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div id="us-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
-                <div id="us-bull" class="text-sm font-bold txt-primary">—</div>
-                <div id="us-bull-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 min-w-0">
+                <div id="us-bull-label" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 truncate">▲ Bull</div>
+                <div id="us-bull" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="us-bull-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="us-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
               </div>
             </div>
           </div>
+        </aside>
 
-          <!-- 3. Dedicated Options Snapshot Sidebar Card -->
+        <!-- CENTER 6 COLS: Interactive TradingView Chart -->
+        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2">
+                  <span id="us-chart-label" class="font-bold text-sm txt-primary tracking-tight">AMEX:SPY</span>
+                  <span id="us-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="us">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="us-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 3 COLS: Dedicated Options Snapshot Card -->
+        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
           <div id="us-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
+      </div>
+
+      <!-- Full-Width News & Macro Drivers -->
+      <div class="terminal-card rounded-xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b divider-line pb-2.5">
+          <h3 class="text-sm font-bold txt-primary">Recent News &amp; Macro Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 U.S. economic &amp; market catalysts ranked by market impact." aria-label="Info">i</button></h3>
+          <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+        </div>
+        <ul id="us-catalysts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-sm txt-secondary"></ul>
       </div>
     </section>
 
@@ -378,43 +379,30 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 space-y-5 min-w-0">
-          <!-- FII/DII Cash Summary + Market Drivers -->
-          <div class="terminal-card rounded-xl p-5 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2.5">
-              <h3 class="text-sm font-bold txt-primary">India Market Drivers &amp; Catalysts<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
-              <span class="text-[11px] font-mono uppercase txt-muted">NSE / RBI Feed</span>
-            </div>
-            <ul id="india-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
-          </div>
-        </div>
-
-        <aside class="lg:col-span-4 space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Market Mood &amp; Vol</h3>
-              <div class="flex items-center gap-1.5 font-mono">
-                <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
-                <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Market Mood &amp; Vol</h3>
+              <div class="flex items-center gap-1 font-mono shrink-0">
+                <span id="india-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
+                <span id="india-vix-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 items-center">
-              <div class="text-center">
-                <div id="india-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
-                <div id="india-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            <div class="text-center">
+              <div id="india-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
+              <div id="india-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+              <div>
+                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="india-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="india-vol-1d-etf" class="text-[10.5px] txt-muted">—</div>
               </div>
-              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="india-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="india-vol-1d-etf" class="text-[11px] txt-muted">—</div>
-                </div>
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="india-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="india-vol-1w-pts" class="text-[11px] txt-muted">—</div>
-                </div>
+              <div class="border-l divider-line pl-3">
+                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="india-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="india-vol-1w-pts" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
             <div class="yf-kv pt-2 border-t divider-line text-xs">
@@ -434,28 +422,40 @@
                 <div id="india-target-pin" class="yf-range-pin"></div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
-              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
-                <div id="india-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
-                <div id="india-bear" class="text-sm font-bold txt-primary">—</div>
-                <div id="india-bear-pct" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
+              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1 min-w-0">
+                <div id="india-bear-label" class="text-[10px] font-bold text-rose-700 dark:text-rose-400 truncate">▼ Bear</div>
+                <div id="india-bear" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="india-bear-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                <div id="india-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
-                <div id="india-base" class="text-sm font-bold txt-primary">—</div>
-                <div id="india-base-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
+                <div id="india-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="india-base" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="india-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div id="india-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
-                <div id="india-bull" class="text-sm font-bold txt-primary">—</div>
-                <div id="india-bull-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 min-w-0">
+                <div id="india-bull-label" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 truncate">▲ Bull</div>
+                <div id="india-bull" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="india-bull-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="india-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
               </div>
             </div>
           </div>
+        </aside>
 
+        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div class="terminal-card rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b divider-line pb-2.5">
+              <h3 class="text-sm font-bold txt-primary">India Market Drivers &amp; Catalysts<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+              <span class="text-[11px] font-mono uppercase txt-muted">NSE / RBI Feed</span>
+            </div>
+            <ul id="india-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
           <div id="india-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
       </div>
@@ -524,61 +524,30 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 space-y-5 min-w-0">
-          <div class="terminal-card rounded-xl overflow-hidden">
-            <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <div class="flex items-center gap-2">
-                  <span id="crypto-chart-label" class="font-bold text-sm txt-primary">BTC / USD</span>
-                  <span id="crypto-chart-ohlc" class="txt-muted">1Y</span>
-                </div>
-                <div class="flex items-center gap-1" data-tf-group="crypto">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
-                </div>
-              </div>
-              <div id="crypto-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
-            </div>
-          </div>
-
-          <div class="terminal-card rounded-xl p-5 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2.5">
-              <h3 class="text-sm font-bold txt-primary">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
-              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
-            </div>
-            <ul id="crypto-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
-          </div>
-        </div>
-
-        <aside class="lg:col-span-4 space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Fear &amp; Greed &amp; Vol</h3>
-              <div class="flex items-center gap-1.5 font-mono">
-                <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
-                <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Fear &amp; Greed &amp; Vol</h3>
+              <div class="flex items-center gap-1 font-mono shrink-0">
+                <span id="crypto-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
+                <span id="crypto-dvol-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 items-center">
-              <div class="text-center">
-                <div id="crypto-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
-                <div id="crypto-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            <div class="text-center">
+              <div id="crypto-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
+              <div id="crypto-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+              <div>
+                <div class="text-[10px] uppercase txt-muted">24H (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="crypto-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="crypto-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
-              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">24H (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="crypto-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="crypto-vol-1d-sub" class="text-[11px] txt-muted">—</div>
-                </div>
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">7D (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="crypto-vol-7d" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="crypto-vol-7d-sub" class="text-[11px] txt-muted">—</div>
-                </div>
+              <div class="border-l divider-line pl-3">
+                <div class="text-[10px] uppercase txt-muted">7D (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="crypto-vol-7d" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="crypto-vol-7d-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
             <div class="yf-kv pt-2 border-t divider-line text-xs">
@@ -598,30 +567,61 @@
                 <div id="crypto-target-pin" class="yf-range-pin"></div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
-              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
-                <div id="crypto-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
-                <div id="crypto-bear" class="text-sm font-bold txt-primary">—</div>
-                <div id="crypto-bear-pct" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
+              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1 min-w-0">
+                <div id="crypto-bear-label" class="text-[10px] font-bold text-rose-700 dark:text-rose-400 truncate">▼ Bear</div>
+                <div id="crypto-bear" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="crypto-bear-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                <div id="crypto-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
-                <div id="crypto-base" class="text-sm font-bold txt-primary">—</div>
-                <div id="crypto-base-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
+                <div id="crypto-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="crypto-base" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="crypto-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div id="crypto-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
-                <div id="crypto-bull" class="text-sm font-bold txt-primary">—</div>
-                <div id="crypto-bull-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 min-w-0">
+                <div id="crypto-bull-label" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 truncate">▲ Bull</div>
+                <div id="crypto-bull" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="crypto-bull-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
               </div>
             </div>
           </div>
+        </aside>
 
+        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2">
+                  <span id="crypto-chart-label" class="font-bold text-sm txt-primary tracking-tight">BTC / USD</span>
+                  <span id="crypto-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="crypto">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="crypto-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
           <div id="crypto-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
+      </div>
+
+      <div class="terminal-card rounded-xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b divider-line pb-2.5">
+          <h3 class="text-sm font-bold txt-primary">Crypto Market Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 crypto &amp; macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+          <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+        </div>
+        <ul id="crypto-catalysts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-sm txt-secondary"></ul>
       </div>
     </section>
 
@@ -691,61 +691,30 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 space-y-5 min-w-0">
-          <div class="terminal-card rounded-xl overflow-hidden">
-            <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <div class="flex items-center gap-2">
-                  <span id="comm-chart-label" class="font-bold text-sm txt-primary">XAU / USD</span>
-                  <span id="comm-chart-ohlc" class="txt-muted">1Y</span>
-                </div>
-                <div class="flex items-center gap-1" data-tf-group="commodities">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn active px-2.5 py-1 cursor-pointer">1Y</button>
-                </div>
-              </div>
-              <div id="comm-chart-container" class="w-full h-[380px] sm:h-[430px] relative"></div>
-            </div>
-          </div>
-
-          <div class="terminal-card rounded-xl p-5 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2.5">
-              <h3 class="text-sm font-bold txt-primary">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
-              <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
-            </div>
-            <ul id="comm-catalysts" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm txt-secondary"></ul>
-          </div>
-        </div>
-
-        <aside class="lg:col-span-4 space-y-4 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between border-b divider-line pb-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Vol Sentiment &amp; Vol</h3>
-              <div class="flex items-center gap-1.5 font-mono">
-                <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10.5px] font-bold uppercase border">—</span>
-                <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10.5px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
+            <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Vol Sentiment &amp; Vol</h3>
+              <div class="flex items-center gap-1 font-mono shrink-0">
+                <span id="comm-vol-state" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border">—</span>
+                <span id="comm-iv-badge" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-semibold">—</span>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3 items-center">
-              <div class="text-center">
-                <div id="comm-fg-dial" class="w-full max-w-[144px] mx-auto"></div>
-                <div id="comm-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            <div class="text-center">
+              <div id="comm-fg-dial" class="w-full max-w-[146px] mx-auto"></div>
+              <div id="comm-fg-label" class="text-[11px] font-mono font-bold uppercase tracking-wide mt-0.5">—</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t divider-line font-mono tabular-nums">
+              <div>
+                <div class="text-[10px] uppercase txt-muted">1D (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="comm-vol-1d" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="comm-vol-1d-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
-              <div class="border-l divider-line pl-3 font-mono tabular-nums space-y-2.5">
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1D Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="comm-vol-1d" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="comm-vol-1d-sub" class="text-[11px] txt-muted">—</div>
-                </div>
-                <div>
-                  <div class="text-[10.5px] uppercase txt-muted">1W Implied (±1<span class="normal-case">&sigma;</span>)</div>
-                  <div id="comm-vol-1w" class="text-lg font-bold txt-primary leading-tight">—</div>
-                  <div id="comm-vol-1w-sub" class="text-[11px] txt-muted">—</div>
-                </div>
+              <div class="border-l divider-line pl-3">
+                <div class="text-[10px] uppercase txt-muted">1W (±1<span class="normal-case">&sigma;</span>)</div>
+                <div id="comm-vol-1w" class="text-base font-bold txt-primary leading-tight">—</div>
+                <div id="comm-vol-1w-sub" class="text-[10.5px] txt-muted">—</div>
               </div>
             </div>
             <div class="yf-kv pt-2 border-t divider-line text-xs">
@@ -765,30 +734,61 @@
                 <div id="comm-target-pin" class="yf-range-pin"></div>
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 font-mono tabular-nums">
-              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
-                <div id="comm-bear-label" class="text-[11px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</div>
-                <div id="comm-bear" class="text-sm font-bold txt-primary">—</div>
-                <div id="comm-bear-pct" class="text-[10.5px] txt-muted">—</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
+              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1 min-w-0">
+                <div id="comm-bear-label" class="text-[10px] font-bold text-rose-700 dark:text-rose-400 truncate">▼ Bear</div>
+                <div id="comm-bear" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="comm-bear-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                <div id="comm-base-label" class="text-[11px] font-bold text-amber-700 dark:text-amber-400">◆ Base</div>
-                <div id="comm-base" class="text-sm font-bold txt-primary">—</div>
-                <div id="comm-base-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
+                <div id="comm-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Base</div>
+                <div id="comm-base" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="comm-base-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
               </div>
-              <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div id="comm-bull-label" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</div>
-                <div id="comm-bull" class="text-sm font-bold txt-primary">—</div>
-                <div id="comm-bull-pct" class="text-[10.5px] txt-muted">—</div>
+              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 min-w-0">
+                <div id="comm-bull-label" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 truncate">▲ Bull</div>
+                <div id="comm-bull" class="text-xs font-bold txt-primary truncate">—</div>
+                <div id="comm-bull-pct" class="text-[10px] txt-muted truncate">—</div>
                 <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="comm-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
               </div>
             </div>
           </div>
+        </aside>
 
+        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2">
+                  <span id="comm-chart-label" class="font-bold text-sm txt-primary tracking-tight">XAU / USD</span>
+                  <span id="comm-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                </div>
+                <div class="flex items-center gap-1" data-tf-group="commodities">
+                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
+                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
+                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
+                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
+                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                </div>
+              </div>
+              <div id="comm-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
           <div id="commodities-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
+      </div>
+
+      <div class="terminal-card rounded-xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b divider-line pb-2.5">
+          <h3 class="text-sm font-bold txt-primary">Commodity Drivers<button type="button" class="dd-tip-btn" data-tip="Top 5 supply, geopolitical, and macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
+          <span class="text-[11px] font-mono uppercase txt-muted">Top 5 Catalysts</span>
+        </div>
+        <ul id="comm-catalysts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-sm txt-secondary"></ul>
       </div>
     </section>
 
