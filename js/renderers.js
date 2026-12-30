@@ -315,9 +315,9 @@ function renderCueStrip(marketKey) {
   };
   const fmtBps = (bps) => {
     if (bps == null || !Number.isFinite(Number(bps))) return '';
-    const n = Number(bps);
+    const n = Number(bps) / 100;
     const cls = n > 0 ? 'text-emerald-600 dark:text-emerald-400' : n < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted';
-    return `<span class="font-semibold ${cls}">${n > 0 ? '+' : ''}${n.toFixed(0)} bps</span>`;
+    return `<span class="font-semibold ${cls}" title="Yield change in percentage points (0.01 = 1 bp)">${n > 0 ? '+' : ''}${n.toFixed(2)}</span>`;
   };
   const bpsTile = (label, val, deltaBps = null) => `<div class="yf-ribbon-item"><span class="text-[11px] uppercase txt-muted font-semibold">${label}</span><span class="flex items-baseline gap-1.5"><strong class="txt-primary font-bold">${val || fmtBps(deltaBps)}</strong>${val ? fmtBps(deltaBps) : ''}</span></div>`;
   const tile = (label, val, chgPct = null) => `<div class="yf-ribbon-item"><span class="text-[11px] uppercase txt-muted font-semibold">${label}</span><span class="flex items-baseline gap-1.5"><strong class="txt-primary font-bold">${val || fmtChg(chgPct)}</strong>${val ? fmtChg(chgPct) : ''}</span></div>`;

@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Display 10Y/2Y yield changes as clean decimal points (e.g. **`+0.01`** / **`-0.01`**) instead of `+1 bps` / `-1 bps`, with a hover tooltip explaining percentage points (`0.01 = 1 bp`).
+
 ## [2.2.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
