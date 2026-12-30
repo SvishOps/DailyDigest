@@ -248,6 +248,7 @@ function renderOptionsStrip(marketKey, assetKey) {
     const wallPct = (sNum !== null && pWall !== null && cWall !== null && cWall > pWall)
       ? Math.max(4, Math.min(96, ((sNum - pWall) / (cWall - pWall)) * 100))
       : 50;
+    const diagHtml = renderVolDiagnosticsSection(q, cur);
     el.innerHTML = `
       <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
         <div>
@@ -277,7 +278,8 @@ function renderOptionsStrip(marketKey, assetKey) {
       <div class="yf-kv pt-2 border-t divider-line text-xs">
         <span class="yf-kv-label">Dealer Net GEX</span>
         <span class="yf-kv-val ${gexCls}">${gexTxt}</span>
-      </div>`;
+      </div>
+      ${diagHtml}`;
     return;
   }
 
@@ -287,6 +289,7 @@ function renderOptionsStrip(marketKey, assetKey) {
   const b1 = q?.bands?.d1;
   const srcNote = opt?.source || (q?.vol?.source === 'factor_decomposed' ? 'Factor-Decomposed Vol' : 'Realized Vol');
   const reasonNote = marketKey === 'india' ? 'Live NSE chain unavailable from host IP — showing IV / factor vol.' : (marketKey === 'commodities' ? 'IV index only (no free strike chain).' : 'Strike chain unavailable.');
+  const diagHtml = renderVolDiagnosticsSection(q, cur);
   el.innerHTML = `
     <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
       <div>
@@ -300,7 +303,37 @@ function renderOptionsStrip(marketKey, assetKey) {
       ${kv('VRP (IV² − RV²)', vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—', vrp != null ? (vrp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary', 'Variance Risk Premium = IV² − RV² in variance bps')}
       ${kv('1D 68% Band', b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—', 'text-amber-700 dark:text-amber-300')}
     </div>
-    <p class="text-[11px] txt-muted pt-2 border-t divider-line leading-snug">${esc(reasonNote)}</p>`;
+    <p class="text-[11px] txt-muted pt-2 border-t divider-line leading-snug">${esc(reasonNote)}</p>
+    ${diagHtml}`;
+}
+
+function renderVolDiagnosticsSection(q, cur) {
+  if (!q?.vol && !q?.volDiagnostics) return '';
+  const v = q.vol || {};
+  const vd = q.volDiagnostics || {};
+  const pct = (x, d = 1) => (x != null && Number.isFinite(Number(x))) ? `${(Number(x) * 100).toFixed(d)}%` : '—';
+  const row = (l, val, cls = 'txt-primary') => `<div class="yf-kv"><span class="yf-kv-label">${l}</span><span class="yf-kv-val ${cls}">${val}</span></div>`;
+  const rows = [];
+  if (v.yz20 != null) rows.push(row('Yang-Zhang 20D RV', pct(v.yz20)));
+  if (v.ewma != null) rows.push(row('EWMA (λ=0.94) Vol', pct(v.ewma)));
+  if (vd.ivPctRank252 != null) rows.push(row('IV Percentile (252D)', pct(vd.ivPctRank252, 0)));
+  if (vd.ivRobustZ252 != null && Number.isFinite(Number(vd.ivRobustZ252))) {
+    const z = Number(vd.ivRobustZ252);
+    rows.push(row('Vol Robust Z-Score', `${z > 0 ? '+' : ''}${z.toFixed(2)}σ`, z >= 1 ? 'text-rose-600 dark:text-rose-400' : (z <= -0.5 ? 'text-emerald-600 dark:text-emerald-400' : 'txt-primary')));
+  }
+  if (vd.ts1 != null && Number.isFinite(Number(vd.ts1))) {
+    const t = Number(vd.ts1);
+    rows.push(row('Term Structure', `${t.toFixed(2)} (${t > 1 ? 'Backw.' : 'Contango'})`, t > 1 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'));
+  }
+  if (v.volBand2Str) rows.push(row('95% 1D Band (2σ)', v.volBand2Str, 'text-amber-700 dark:text-amber-300'));
+  if (!rows.length) return '';
+  return `<div class="pt-3 mt-1 border-t divider-line space-y-1">
+    <div class="flex items-center justify-between">
+      <h4 class="text-[11px] font-bold uppercase tracking-wider txt-muted">Vol &amp; Risk Diagnostics</h4>
+      <span class="text-[10px] font-mono txt-muted uppercase">${(v.method || 'student_t').replace('_', '-')}</span>
+    </div>
+    <div>${rows.join('')}</div>
+  </div>`;
 }
 
 function renderCueStrip(marketKey) {

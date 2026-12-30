@@ -433,9 +433,39 @@ input.search-input:focus, select.custom-select:focus {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  align-items: start;
+  align-items: stretch;
 }
-.dd-cockpit-center { order: 1; }
+.dd-cockpit-left, .dd-cockpit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.dd-cockpit-left > .terminal-card,
+.dd-cockpit-right > .terminal-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dd-cockpit-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  order: 1;
+}
+.dd-cockpit-center > .terminal-card:last-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.dd-cockpit-center > .terminal-card:last-child .chart-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.dd-cockpit-center > .terminal-card:last-child [id$="-chart-container"] {
+  flex: 1 1 auto;
+}
 .dd-cockpit-left { order: 2; }
 .dd-cockpit-right { order: 3; }
 /* Tablet & small laptop: full-width Quote+Chart on top, Left & Right rails side-by-side below */

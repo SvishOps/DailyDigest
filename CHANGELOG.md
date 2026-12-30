@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed / Added
+- **Flush, balanced 3-column cockpit (zero dead holes):** Switched `.dd-cockpit` to `align-items: stretch` with flex-column rails so **Left (`Sentiment & Scenarios`), Center (`Quote + Chart`), and Right (`Options + Vol & Risk`)** terminate 100% flush on the exact same baseline.
+- **Vol & Risk Diagnostics (live v2 math):** Filled the empty right-rail space beneath `Options Snapshot` with real already-computed diagnostics from `digest.json` (`Yang-Zhang 20D RV`, `EWMA λ=0.94`, `IV Percentile 252D`, `Vol Robust Z-Score`, `Term Structure`, and `95% 1D Band 2σ`).
+- Tightened masthead (`pt-2.5 sm:pt-3 pb-2`) and nav (`py-1.5`) padding to pull the entire dashboard higher above the fold.
+
 ## [2.4.9-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
