@@ -2,10 +2,21 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Balanced pinned ticker bar width to **`max-w-[1620px]`** (slightly narrower than the `1860px` cockpit below, still wide enough for all 11 tickers + sparklines).
+- Set `<nav class="pt-1.5 pb-0">` so the selected market underline sits flush against the double rule below.
+
 ## [2.5.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
 - **Broadsheet section links:** Removed pill boxes/borders from the 6 market tabs so they sit flat and clean between the two double rules, with a crisp `2px` underline on the selected market.
+
+## [2.5.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Larger, readable pinned ticker bar:** Widened `#header-ticker-bar` (and its double rule) to `max-w-[1860px]` to match the cockpit below, scaling each tile up to `12px` bold symbol, `11.5px` price, `11px` `%`, generous `8px 14px` padding, and a crisp **`46×22px`** 20D sparkline with zero cutoff.
 
 ## [2.5.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
