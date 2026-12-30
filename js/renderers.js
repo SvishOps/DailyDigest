@@ -264,36 +264,34 @@ function renderOptionsStrip(marketKey, assetKey) {
       : 50;
     const diagHtml = renderVolDiagnosticsSection(q, cur);
     el.innerHTML = `
-      <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options Snapshot</h3>
-          <div class="text-[11px] font-mono txt-muted mt-0.5">${esc(opt.source)}</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options Snapshot <span class="font-normal txt-muted">· ${esc(opt.source)}</span></h3>
+            </div>
+            ${expTxt ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-mono inner-panel txt-muted shrink-0">${esc(expTxt)}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 font-mono tabular-nums">
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">ATM IV</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPct(opt.atmIv, 1)}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Straddle</div><div class="text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">${opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—'}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">25Δ Skew</div><div class="text-sm font-bold ${skewCls} mt-0.5">${fmtPct(opt.skew25Delta, 1, true)}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">P/C OI</div><div class="text-sm font-bold txt-primary mt-0.5">${opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—'}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Max Pain</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPx(opt.maxPain, 0)}</div></div>
+            <div class="p-2 rounded-lg inner-panel" title="Variance Risk Premium = IV² − RV² in variance bps"><div class="text-[10px] uppercase txt-muted">VRP</div><div class="text-xs font-bold ${vrpCls} mt-1">${vrpTxt}</div></div>
+          </div>
+          ${(pWall !== null && cWall !== null) ? `
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono tabular-nums text-[11px]">
+              <span class="txt-muted">Put Wall <strong class="txt-primary">${fmtPx(pWall, 0)}</strong></span>
+              <span class="yf-range-track flex-1 min-w-[120px]" style="height:6px;background:linear-gradient(90deg,rgba(244,63,94,0.38),rgba(16,185,129,0.38));"><span class="yf-range-pin" style="left:${wallPct.toFixed(1)}%;"></span></span>
+              <span class="txt-muted">Call Wall <strong class="txt-primary">${fmtPx(cWall, 0)}</strong></span>
+              <span class="pl-3 border-l divider-line txt-muted">Net GEX <strong class="${gexCls}">${gexTxt}</strong></span>
+            </div>` : `<div class="text-xs font-mono pt-1"><span class="txt-muted">Dealer Net GEX: </span><strong class="${gexCls}">${gexTxt}</strong></div>`}
         </div>
-        ${expTxt ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-mono inner-panel txt-muted shrink-0">${esc(expTxt)}</span>` : ''}
-      </div>
-      <div>
-        ${kv('ATM IV', fmtPct(opt.atmIv, 1))}
-        ${kv('Straddle Move', opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—', 'text-amber-700 dark:text-amber-300')}
-        ${kv('25Δ Skew', fmtPct(opt.skew25Delta, 1, true), skewCls)}
-        ${kv('P/C OI Ratio', opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—')}
-        ${kv('Max Pain', fmtPx(opt.maxPain, 0))}
-        ${kv('VRP (IV²−RV²)', vrpTxt, vrpCls, 'Variance Risk Premium = IV² − RV² in variance bps (100 var-bps = 0.01 variance)')}
-      </div>
-      ${(pWall !== null && cWall !== null) ? `
-        <div class="pt-2 border-t divider-line space-y-1.5 font-mono tabular-nums text-[11px]">
-          <div class="flex justify-between gap-2 txt-muted">
-            <span>Put Wall <strong class="txt-primary">${fmtPx(pWall, 0)}</strong></span>
-            <span>Call Wall <strong class="txt-primary">${fmtPx(cWall, 0)}</strong></span>
-          </div>
-          <div class="yf-range-track" style="height:6px;background:linear-gradient(90deg,rgba(244,63,94,0.38),rgba(16,185,129,0.38));">
-            <div class="yf-range-pin" style="left:${wallPct.toFixed(1)}%;"></div>
-          </div>
-        </div>` : ''}
-      <div class="yf-kv pt-2 border-t divider-line text-xs">
-        <span class="yf-kv-label">Dealer Net GEX</span>
-        <span class="yf-kv-val ${gexCls}">${gexTxt}</span>
-      </div>
-      ${diagHtml}`;
+        <div class="lg:col-span-5 lg:border-l divider-line lg:pl-5">
+          ${diagHtml}
+        </div>
+      </div>`;
     return;
   }
 
@@ -305,20 +303,23 @@ function renderOptionsStrip(marketKey, assetKey) {
   const reasonNote = marketKey === 'india' ? 'Live NSE chain unavailable from host IP — showing IV / factor vol.' : (marketKey === 'commodities' ? 'IV index only (no free strike chain).' : 'Strike chain unavailable.');
   const diagHtml = renderVolDiagnosticsSection(q, cur);
   el.innerHTML = `
-    <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
-      <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options &amp; Implied Vol</h3>
-        <div class="text-[11px] font-mono txt-muted mt-0.5">${esc(srcNote)}</div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-7 space-y-2">
+        <div class="flex items-start justify-between gap-2 border-b divider-line pb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">Options &amp; Implied Vol <span class="font-normal txt-muted">· ${esc(srcNote)}</span></h3>
+          <span class="text-[11px] txt-muted">${esc(reasonNote)}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono tabular-nums">
+          <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Est. Ann Vol / IV</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPct(ivAnn, 1)}</div></div>
+          <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">IV Rank (252D)</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPct(ivRank, 0)}</div></div>
+          <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">VRP (IV²−RV²)</div><div class="text-xs font-bold ${vrp != null ? (vrp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary'} mt-1">${vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—'}</div></div>
+          <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">1D 68% Band</div><div class="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1">${b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—'}</div></div>
+        </div>
       </div>
-    </div>
-    <div>
-      ${kv('Est. Ann Vol / IV', fmtPct(ivAnn, 1))}
-      ${kv('IV Rank (252D)', fmtPct(ivRank, 0))}
-      ${kv('VRP (IV² − RV²)', vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} var-bps` : '—', vrp != null ? (vrp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary', 'Variance Risk Premium = IV² − RV² in variance bps')}
-      ${kv('1D 68% Band', b1 ? `${fmtPx(b1.low68, q?.price < 10 ? 3 : 2)} – ${fmtPx(b1.high68, q?.price < 10 ? 3 : 2)}` : '—', 'text-amber-700 dark:text-amber-300')}
-    </div>
-    <p class="text-[11px] txt-muted pt-2 border-t divider-line leading-snug">${esc(reasonNote)}</p>
-    ${diagHtml}`;
+      <div class="lg:col-span-5 lg:border-l divider-line lg:pl-5">
+        ${diagHtml}
+      </div>
+    </div>`;
 }
 
 function renderVolDiagnosticsSection(q, cur) {
@@ -341,12 +342,12 @@ function renderVolDiagnosticsSection(q, cur) {
   }
   if (v.volBand2Str) rows.push(row('95% 1D Band (2σ)', v.volBand2Str, 'text-amber-700 dark:text-amber-300'));
   if (!rows.length) return '';
-  return `<div class="pt-3 mt-1 border-t divider-line space-y-1">
-    <div class="flex items-center justify-between">
-      <h4 class="text-[11px] font-bold uppercase tracking-wider txt-muted">Vol &amp; Risk Diagnostics</h4>
+  return `<div class="space-y-1">
+    <div class="flex items-center justify-between border-b divider-line pb-2">
+      <h4 class="text-xs font-bold uppercase tracking-wider txt-primary">Vol &amp; Risk Diagnostics</h4>
       <span class="text-[10px] font-mono txt-muted uppercase">${(v.method || 'student_t').replace('_', '-')}</span>
     </div>
-    <div>${rows.join('')}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">${rows.join('')}</div>
   </div>`;
 }
 
@@ -559,7 +560,7 @@ function renderIndiaCard(key) {
 
   const chEl = document.getElementById('india-change');
   chEl.textContent = d.changeStr;
-  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+  chEl.className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
   renderRegimeBadge('india-regime-pill', 'india-regime-meta', d, d.isPositive ? 0.8 : -0.8, window.__indiaFgScore || 56, 'india');
 
@@ -621,7 +622,7 @@ function renderUSCard(key) {
   } else {
     chEl.textContent = d.changeStr;
   }
-  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+  chEl.className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
   renderRegimeBadge('us-regime-pill', 'us-regime-meta', d, d.isPositive ? 0.9 : -0.9, window.__usFgScore || 34, 'us');
 
@@ -679,7 +680,7 @@ function renderCryptoCard(key) {
 
   const chEl = document.getElementById('crypto-change');
   chEl.textContent = `${isPos ? '+' : ''}${d.changePct.toFixed(2)}%`;
-  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+  chEl.className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${isPos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
   renderRegimeBadge('crypto-regime-pill', 'crypto-regime-meta', d, d.changePct, window.__cryptoFgScore || 12, 'crypto');
 
@@ -736,7 +737,7 @@ function renderCommoditiesCard(key) {
   } else {
     chEl.textContent = d.changeStr;
   }
-  chEl.className = `px-2.5 py-1 rounded-lg text-sm font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
+  chEl.className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
   renderRegimeBadge('comm-regime-pill', 'comm-regime-meta', d, d.isPositive ? 0.9 : -0.9, d.fgScore || 55, 'comm');
 

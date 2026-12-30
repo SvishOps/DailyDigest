@@ -2,10 +2,23 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Standardized price delta pill:** Matched `-$2.93 (-0.40%)` sizing (`text-[11px] px-1.5 py-0.5 rounded-md`) directly to the adjacent `◆ FLAT` pill across all 4 market tabs.
+- **Swapped News ↔ Options Snapshot:** Moved **Recent News & Market Drivers** into the **right rail** beside the TradingView chart (clean vertical feed) and moved **Options Snapshot + Vol & Risk Diagnostics** to a wide **full-width horizontal panel** directly below the cockpit.
+
 ## [2.6.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
 - **Compact 2-line quote header (half height):** Collapsed the bulky 4-row quote header across all 4 market tabs into a sleek 2-row strip — **Row 1:** Flag, Name, `OPEN` badge, Price, Change, `◆ FLAT`, and slim Search bar; **Row 2:** Metadata left + inline mini `Day` & `52W` range sliders right. Reclaimed **~70px** straight into the TradingView chart (`xl:h-[515px]`).
+
+## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Restyled Fear & Greed + Expected Vol cards to match reference:**
+  - **Fear & Greed:** Mood-tinted **`SENTIMENT`** pill badge top-right, centered pointer-needle dial, and colored mood readout (`GREED (67/100)`) centered below the dial.
+  - **Expected Vol (±1σ):** Subtle mood-tinted card border/surface (`LOW` emerald / `FLAT` amber / `HIGH` rose), **`LOW/FLAT/HIGH` + VIX** pills top-right, two crisp inset **`1D IMPLIED`** and **`1W IMPLIED`** sub-boxes, and **`1D Range:`** footer row.
 
 ## [2.6.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
