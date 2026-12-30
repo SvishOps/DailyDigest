@@ -26,12 +26,12 @@ function getTradingViewSymbol(marketKey, tickerKey) {
 
 function getTradingViewTimeframe(tf, isClosed) {
   const map = {
-    '1D': { range: isClosed ? '5D' : '1D', label: isClosed ? 'Last Session (5D)' : '1D Live' },
-    '1W': { range: '5D', label: '1W (5D)' },
-    '1M': { range: '1M', label: '1M' },
-    '3M': { range: '3M', label: '3M' },
-    '1Y': { range: '12M', label: '1Y' },
-    '2Y': { range: '24M', label: '2Y' }
+    '1D': { range: isClosed ? '5D' : '1D', interval: isClosed ? '15' : '5', label: isClosed ? 'Last Session' : '1D Live' },
+    '1W': { range: '5D', interval: '30', label: '1W' },
+    '1M': { range: '1M', interval: '60', label: '1M' },
+    '3M': { range: '3M', interval: 'D', label: '3M' },
+    '1Y': { range: '12M', interval: 'D', label: '1Y' },
+    '2Y': { range: '24M', interval: 'W', label: '2Y' }
   };
   return map[tf] || map['1Y'];
 }
@@ -57,7 +57,7 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     width: '100%',
     height: '100%',
     symbol: tvSymbol,
-    interval: 'D',
+    interval: spec.interval || 'D',
     range: spec.range,
     timezone: 'Asia/Kolkata',
     theme,
@@ -65,11 +65,11 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     locale: 'en',
     backgroundColor: bg,
     gridColor: isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
-    hide_top_toolbar: false,
-    hide_side_toolbar: false,
+    hide_top_toolbar: true,
+    hide_side_toolbar: true,
     hide_legend: false,
-    withdateranges: true,
-    allow_symbol_change: true,
+    withdateranges: false,
+    allow_symbol_change: false,
     save_image: false,
     calendar: false,
     support_host: 'https://www.tradingview.com'

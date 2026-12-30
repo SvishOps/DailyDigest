@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.3.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Native-only chart controls:** Hid TradingView's duplicate built-in toolbars (`hide_top_toolbar`, `hide_side_toolbar`, `withdateranges: false`, `allow_symbol_change: false`) so only the site's native `IBM Plex Sans` timeframe buttons (`1D | 1W | 1M | 3M | 1Y`) remain visible, with smart intraday candle intervals (`5m / 15m / 30m / 1h / D`).
+
 ## [2.3.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
