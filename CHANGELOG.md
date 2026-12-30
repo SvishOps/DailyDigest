@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Added the broadsheet double rule (`.dd-double-rule`) directly above the pinned tickers strip inside `#header-ticker-bar` (replaces single `border-t`; auto-hides cleanly on `News` and `Astrology`).
+
 ## [2.2.6-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
