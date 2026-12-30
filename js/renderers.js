@@ -79,8 +79,8 @@ function renderMiniSparkline(candles, isPos, idSeed) {
   const min = Math.min(...closes);
   const max = Math.max(...closes);
   const span = max - min || 1;
-  const w = 46;
-  const h = 22;
+  const w = 40;
+  const h = 20;
   const pad = 1.5;
   const pts = closes.map((v, i) => {
     const x = ((i / (closes.length - 1)) * w).toFixed(1);

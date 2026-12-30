@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- Restored the lower double rule under the market tabs back to **`max-w-[1440px]`** (matching the top masthead rule).
+- Trimmed pinned ticker padding (`7px 9px`, `gap: 7px`, `40×20px` sparklines) so all 11 tickers including **`TSLA`** fit comfortably inside `max-w-[1620px]` with ~120px to spare.
+
 ## [2.5.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
