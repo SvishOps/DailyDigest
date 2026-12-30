@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Restored full TradingView interactive toolbars** (`hide_top_toolbar: false`, `hide_side_toolbar: false`, `withdateranges: true`, `allow_symbol_change: true`) so all drawing tools, full indicator library, symbol compare, settings, and timeframe controls are available again. *(TradingView's cross-origin embed widget does not expose a JS API to recreate/trigger those tools from custom external HTML buttons.)*
+
 ## [2.4.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
