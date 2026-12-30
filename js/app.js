@@ -13,7 +13,7 @@ function setActiveTab(tabKey) {
   const meta = TAB_META[tabKey];
   document.getElementById('header-active-title').textContent = meta.title;
   document.getElementById('header-active-icon').innerHTML = meta.icon;
-  document.title = `${meta.title} — Daily Digest`;
+  document.title = `${meta.title} — The Daily Digest`;
 
   const fxContainer = document.getElementById('fx-selector-container');
   if (fxContainer) {
