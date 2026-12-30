@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Scoped full width to chart & below:** Reverted the masthead, double rules, centered market cards, pinned ticker bar, macro ribbon, and quote header back to **`max-w-[1440px]`** (with tighter quote-header vertical padding `pb-3 space-y-2`), while keeping the chart cockpit (`.dd-cockpit`) and Drivers full-width at **`max-w-[1860px]`**.
+
 ## [2.4.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

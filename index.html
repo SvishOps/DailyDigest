@@ -35,7 +35,7 @@
   <!-- CLASSIC BROADSHEET MASTHEAD (SIL OFL BLACKLETTER) + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
   <header class="relative z-40 terminal-header">
     <!-- Row 1: Broadsheet Masthead -->
-    <div class="max-w-[1860px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
       <!-- Left: Edition Clock & Freshness -->
       <div class="flex md:flex-col items-center md:items-start justify-center gap-2 md:gap-1.5 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1">
         <span class="inline-flex items-center gap-1.5">
@@ -85,11 +85,11 @@
     </div>
 
     <!-- Authentic Broadsheet Double Rule -->
-    <div class="max-w-[1860px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
 
     <!-- Row 2: Centered Market Cards Navigation -->
     <nav class="py-2.5" aria-label="Briefing Modules">
-      <div class="max-w-[1860px] mx-auto px-4 sm:px-6 flex justify-center">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex justify-center">
         <div class="dd-tab-strip no-scrollbar" role="tablist">
           <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab dd-icon-tab active cursor-pointer">
             <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
@@ -121,8 +121,8 @@
 
     <!-- Row 3: Yahoo Finance-style Pinned Tickers Bar (Symbol + Price + %) -->
     <div id="header-ticker-bar" class="bg-[var(--bg-inner)]/65">
-      <div class="max-w-[1860px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
-      <div class="max-w-[1860px] mx-auto px-4 sm:px-6">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6">
         <div id="header-pinned-tickers" class="yf-pinned-strip no-scrollbar"></div>
       </div>
     </div>
@@ -136,10 +136,10 @@
     <!-- =================================================================== -->
     <section id="panel-us" class="card-panel active space-y-4">
       <!-- Macro Ticker Ribbon -->
-      <div id="us-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+      <div id="us-cues" class="max-w-[1440px] mx-auto terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
 
       <!-- Yahoo-Style Unboxed Quote Header -->
-      <div class="pb-4 border-b divider-line space-y-3">
+      <div class="max-w-[1440px] mx-auto pb-3 border-b divider-line space-y-2">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="United States Flag">
@@ -329,9 +329,9 @@
     <!-- TAB 2: INDIAN MARKETS                                               -->
     <!-- =================================================================== -->
     <section id="panel-india" class="card-panel space-y-4">
-      <div id="india-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+      <div id="india-cues" class="max-w-[1440px] mx-auto terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
 
-      <div class="pb-4 border-b divider-line space-y-3">
+      <div class="max-w-[1440px] mx-auto pb-3 border-b divider-line space-y-2">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <svg class="w-8 h-5 rounded-[2px] border border-black/15 shrink-0" viewBox="0 0 24 16" aria-label="India Flag">
@@ -479,9 +479,9 @@
     <!-- TAB 3: CRYPTO MARKETS                                               -->
     <!-- =================================================================== -->
     <section id="panel-crypto" class="card-panel space-y-4">
-      <div id="crypto-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+      <div id="crypto-cues" class="max-w-[1440px] mx-auto terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
 
-      <div class="pb-4 border-b divider-line space-y-3">
+      <div class="max-w-[1440px] mx-auto pb-3 border-b divider-line space-y-2">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div id="crypto-coin-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0"></div>
@@ -658,9 +658,9 @@
     <!-- TAB 4: COMMODITIES                                                  -->
     <!-- =================================================================== -->
     <section id="panel-commodities" class="card-panel space-y-4">
-      <div id="comm-cues" class="terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
+      <div id="comm-cues" class="max-w-[1440px] mx-auto terminal-card rounded-xl px-1 py-1.5 flex items-center overflow-x-auto no-scrollbar font-mono tabular-nums text-xs"></div>
 
-      <div class="pb-4 border-b divider-line space-y-3">
+      <div class="max-w-[1440px] mx-auto pb-3 border-b divider-line space-y-2">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div id="comm-icon" class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-lg shrink-0">🥇</div>
