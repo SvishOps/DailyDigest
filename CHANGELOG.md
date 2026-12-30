@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Quote header nested inside center chart column:** Moved the quote header (title, search, price, delta, Day/52W range tracks) across all 4 market tabs directly inside `.dd-cockpit-center` as a matching card right above the chart — exact same width as the chart, while the left (`Sentiment & Scenarios`) and right (`Options Snapshot`) rails rise flush alongside it.
+
 ## [2.4.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
