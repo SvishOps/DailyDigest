@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Full NYT-style broadsheet masthead (copyright-free):** Scaled **`Daily Digest`** (*UnifrakturMaguntia*, SIL Open Font License 1.1) up to `clamp(2.55rem, 4.6vw, 3.65rem)` with balanced flanking edition metadata (`date/clock + Updated` left, `FX + theme` right), an original tracked small-caps kicker (`Global Markets • Macro • News • Astrology`), and an authentic broadsheet **double rule** separating it from the centered market cards row.
+
 ## [2.2.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

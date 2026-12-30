@@ -31,22 +31,25 @@
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-10">
 
-  <!-- NYT / WAPO BROADSHEET MASTHEAD + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
+  <!-- CLASSIC BROADSHEET MASTHEAD (SIL OFL BLACKLETTER) + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
   <header class="relative z-40 terminal-header">
-    <!-- Row 1: Dead-Center Blackletter Masthead -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 sm:py-4 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
-      <!-- Left: Edition Date & Freshness -->
-      <div class="flex items-center justify-center md:justify-start gap-2 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1 flex-wrap">
+    <!-- Row 1: Broadsheet Masthead -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <!-- Left: Edition Clock & Freshness -->
+      <div class="flex md:flex-col items-center md:items-start justify-center gap-2 md:gap-1.5 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1">
         <span class="inline-flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
           <span id="live-clock">IST</span>
         </span>
-        <span id="freshness-pill" class="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
+        <span class="inline-flex items-center gap-1">
+          <span id="freshness-pill" class="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
+        </span>
       </div>
 
-      <!-- Center: Broadsheet Wordmark -->
-      <div class="text-center order-1 md:order-2">
-        <span class="dd-brand-wordmark txt-primary leading-none select-none inline-block">Daily Digest</span>
+      <!-- Center: Broadsheet Masthead Wordmark + Edition Kicker -->
+      <div class="text-center order-1 md:order-2 px-2">
+        <span class="dd-brand-wordmark txt-primary leading-none select-none block">Daily Digest</span>
+        <span class="dd-brand-kicker txt-muted block mt-2">Global Markets &nbsp;&bull;&nbsp; Macro &nbsp;&bull;&nbsp; News &nbsp;&bull;&nbsp; Astrology</span>
         <div id="header-active-icon" class="sr-only"></div>
         <h1 id="header-active-title" class="sr-only">U.S. Markets</h1>
       </div>
@@ -80,8 +83,11 @@
       </div>
     </div>
 
+    <!-- Authentic Broadsheet Double Rule -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
+
     <!-- Row 2: Centered Market Cards Navigation -->
-    <nav class="border-t divider-line py-2.5" aria-label="Briefing Modules">
+    <nav class="py-2.5" aria-label="Briefing Modules">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex justify-center">
         <div class="dd-tab-strip no-scrollbar" role="tablist">
           <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab dd-icon-tab active cursor-pointer">
