@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.5-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Vertically & horizontally centered markets nav between double rules:** Removed asymmetric `pt-1.5 pb-0` on `<nav>`, balanced `.dd-icon-tab` vertical padding (`9px` top / `7px` bottom + `2px` underline = mathematically centered text/icons between both rules while keeping the active underline flush on the lower double rule), and added `justify-content: safe center` on mobile.
+
 ## [2.6.4-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

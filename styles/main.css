@@ -279,8 +279,9 @@ html, body {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
-  align-items: stretch;
+  align-items: center;
   justify-content: flex-start;
+  justify-content: safe center;
   gap: 6px;
   padding: 0 2px;
   overflow-x: auto;
@@ -314,8 +315,8 @@ html, body {
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
-  padding: 6px 12px;
-  min-height: 34px;
+  padding: 8px 12px 6px;
+  min-height: 36px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
@@ -329,8 +330,8 @@ html, body {
 }
 @media (min-width: 640px) {
   .dd-icon-tab {
-    padding: 6px 16px;
-    min-height: 36px;
+    padding: 9px 16px 7px;
+    min-height: 38px;
     gap: 7px;
     font-size: 13.5px;
   }
