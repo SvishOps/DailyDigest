@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.3-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- Tightened the quote header (`SPDR S&P 500 ETF Trust` / price / search / range sliders) across all 4 market tabs to **`max-w-[1200px]`** with snug `pb-2.5 space-y-1.5` spacing.
+
 ## [2.4.2-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
