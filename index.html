@@ -13,7 +13,7 @@
   <script src="./shared/live-refresh.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -31,23 +31,28 @@
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-10">
 
-  <!-- YAHOO FINANCE 2-ROW STICKY HEADER: BRAND + TABS (ROW 1) | PINNED TICKERS (ROW 2) -->
-  <header class="sticky top-0 z-40 terminal-header backdrop-blur-md">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-4">
-      <!-- Fancy Serif Brand Wordmark -->
-      <div class="flex items-center gap-2.5 h-14 min-w-0 shrink-0">
-        <span class="dd-brand-wordmark txt-primary leading-none whitespace-nowrap">Daily Digest</span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 pl-2.5 border-l divider-line text-[11px] font-mono txt-muted tabular-nums">
+  <!-- NYT / WAPO BROADSHEET MASTHEAD + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
+  <header class="relative z-40 terminal-header">
+    <!-- Row 1: Dead-Center Blackletter Masthead -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 sm:py-4 grid grid-cols-1 md:grid-cols-3 items-center gap-3">
+      <!-- Left: Edition Date & Freshness -->
+      <div class="flex items-center justify-center md:justify-start gap-2 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1 flex-wrap">
+        <span class="inline-flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-live shrink-0"></span>
           <span id="live-clock">IST</span>
         </span>
-        <span id="freshness-pill" class="hidden md:inline-flex px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="hidden md:inline-flex dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
+        <span id="freshness-pill" class="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-semibold inner-panel txt-muted">Updated --</span><button type="button" class="dd-tip-btn" data-tip="Time since the last automated market, news, and astro data snapshot was generated." aria-label="Info">i</button>
+      </div>
+
+      <!-- Center: Broadsheet Wordmark -->
+      <div class="text-center order-1 md:order-2">
+        <span class="dd-brand-wordmark txt-primary leading-none select-none inline-block">Daily Digest</span>
         <div id="header-active-icon" class="sr-only"></div>
         <h1 id="header-active-title" class="sr-only">U.S. Markets</h1>
       </div>
 
-      <!-- Market Controls (Right on xl, Top-Right on mobile/tablet) -->
-      <div class="flex items-center gap-2 h-14 shrink-0 xl:order-3">
+      <!-- Right: Live FX Switcher + Theme Toggle -->
+      <div class="flex items-center justify-center md:justify-end gap-2 order-3 shrink-0">
         <div id="fx-selector-container" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg inner-panel">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="Live Forex"></span>
           <span class="text-xs font-mono font-semibold txt-muted hidden sm:inline">1 USD =</span>
@@ -73,13 +78,15 @@
           <span class="theme-icon text-amber-500">☀</span>
         </button>
       </div>
+    </div>
 
-      <!-- Flat Yahoo-style Horizontal Underline Nav (Center on xl, wraps cleanly on smaller screens) -->
-      <nav class="w-full xl:w-auto border-t xl:border-t-0 divider-line xl:order-2 min-w-0" aria-label="Briefing Modules">
+    <!-- Row 2: Centered Market Cards Navigation -->
+    <nav class="border-t divider-line py-2.5" aria-label="Briefing Modules">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex justify-center">
         <div class="dd-tab-strip no-scrollbar" role="tablist">
           <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab dd-icon-tab active cursor-pointer">
             <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
-            <span>U.S.</span>
+            <span>U.S. Markets</span>
           </button>
           <button type="button" data-card-tab="commodities" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
             <span class="text-sm leading-none" aria-hidden="true">🛢️</span>
@@ -87,29 +94,28 @@
           </button>
           <button type="button" data-card-tab="crypto" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 32 32" aria-label="Bitcoin"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1l-.2-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.7 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.7c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-4 1.1-.2 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>
-            <span>Crypto</span>
+            <span>Crypto Markets</span>
           </button>
           <button type="button" data-card-tab="astro" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
             <span class="text-sm leading-none" aria-hidden="true">♉</span>
-            <span>Astro</span>
+            <span>Astro Daily</span>
           </button>
           <button type="button" data-card-tab="intel" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
             <span class="text-sm leading-none" aria-hidden="true">🌐</span>
-            <span>News</span>
+            <span>World News</span>
           </button>
           <button type="button" data-card-tab="india" role="tab" aria-selected="false" class="nav-tab dd-icon-tab cursor-pointer">
             <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7"/></svg>
-            <span>India</span>
+            <span>Indian Markets</span>
           </button>
         </div>
-      </nav>
-    </div>
+      </div>
+    </nav>
 
-    <!-- Row 2: Yahoo Finance-style Pinned Tickers Strip for the Active Market -->
-    <div id="header-ticker-bar" class="border-t divider-line bg-[var(--bg-inner)]/70">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2">
-        <span class="text-[10px] font-mono uppercase tracking-wider txt-muted font-bold shrink-0 hidden sm:inline pr-2 border-r divider-line">Pinned</span>
-        <div id="header-pinned-tickers" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1"></div>
+    <!-- Row 3: Yahoo Finance-style Pinned Tickers Bar (Symbol + Price + %) -->
+    <div id="header-ticker-bar" class="border-t divider-line bg-[var(--bg-inner)]/65">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6">
+        <div id="header-pinned-tickers" class="yf-pinned-strip no-scrollbar"></div>
       </div>
     </div>
   </header>

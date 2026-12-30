@@ -46,6 +46,21 @@ function getChipRegime(d) {
   return 'FLAT';
 }
 
+function getChipPriceStr(containerId, d) {
+  if (!d) return '';
+  if (containerId === 'crypto-chip-list') {
+    return typeof d.usdPrice === 'number' && Number.isFinite(d.usdPrice)
+      ? formatTargetUsd(d.usdPrice, d.decimals ?? 2)
+      : '';
+  }
+  if (typeof d.price !== 'number' || !Number.isFinite(d.price) || d.price <= 0) return '';
+  if (containerId === 'india-chip-list') {
+    return `₹${d.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+  const dec = containerId === 'comm-chip-list' ? (d.decimals ?? 2) : 2;
+  return formatTargetUsd(d.price, dec);
+}
+
 function getChipDeltaHtml(d) {
   if (!d) return '';
   const pct = typeof d.rawChangePct === 'number'
@@ -53,7 +68,7 @@ function getChipDeltaHtml(d) {
     : (typeof d.changePct === 'number' ? d.changePct : null);
   if (pct === null || !Number.isFinite(pct)) return '';
   const cls = pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : (pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted');
-  return `<span class="text-[10.5px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+  return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
 function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
@@ -69,14 +84,15 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
   wrap.innerHTML = keys.map((k) => {
     const asset = assetsObj?.[k];
     const isActive = k === activeKey;
+    const priceStr = getChipPriceStr(containerId, asset);
     const deltaHtml = getChipDeltaHtml(asset);
-    const cls = isActive
-      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950 font-bold shadow-sm border border-transparent'
-      : 'bg-transparent border divider-line txt-primary hover:bg-slate-500/10 font-semibold';
-    const activeDeltaHtml = isActive && deltaHtml
-      ? deltaHtml.replace('text-emerald-600 dark:text-emerald-400', 'text-emerald-300 dark:text-emerald-700').replace('text-rose-600 dark:text-rose-400', 'text-rose-300 dark:text-rose-700')
-      : deltaHtml;
-    return `<button type="button" data-chip="${k}" title="${k}" class="inline-flex items-center gap-1.5 shrink-0 ${cls} px-2.5 py-1 rounded-full text-xs font-mono whitespace-nowrap cursor-pointer transition-colors"><span>${k}</span>${activeDeltaHtml}</button>`;
+    return `<button type="button" data-chip="${k}" title="${k}" class="yf-pinned-item${isActive ? ' active' : ''}">
+      <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'} leading-tight">${k}</span>
+      <span class="flex items-baseline gap-1.5 leading-tight">
+        ${priceStr ? `<span class="text-[11px] font-mono txt-secondary tabular-nums">${priceStr}</span>` : ''}
+        ${deltaHtml}
+      </span>
+    </button>`;
   }).join('');
   wrap.querySelectorAll('[data-chip]').forEach((btn) => {
     btn.addEventListener('click', () => onSelect(btn.getAttribute('data-chip')));

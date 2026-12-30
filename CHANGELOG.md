@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Broadsheet Masthead (`Daily Digest`):** Centered dead-middle in Row 1 using *UnifrakturMaguntia* (authentic NYTimes / Washington Post blackletter font) inside a balanced 3-column masthead grid (`clock & freshness | Daily Digest | FX & theme`).
+- **Centered Market Cards (Row 2):** Turned all 6 market tabs (`U.S. Markets | Commodities | Crypto Markets | Astro Daily | World News | Indian Markets`) into padded, centered, wrapping cards with active border & bottom accent highlight.
+- **Yahoo Finance Pinned Ticker Bar (Row 3):** Replaced pill chips with a clean divider-separated horizontal ticker strip displaying **Symbol + live Price + Percentage** for every pinned ticker (zero overflow across all 11 U.S. and 11 India tickers; auto-hides on `Astro Daily` and `World News`).
+- Switched the 3-row header from `sticky` to normal scroll flow so the masthead scrolls naturally out of the way when reading charts and news.
+
 ## [2.1.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
