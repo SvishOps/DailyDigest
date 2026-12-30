@@ -36,9 +36,17 @@ function getTradingViewTimeframe(tf, isClosed) {
   return map[tf] || map['1Y'];
 }
 
+window.activeChartOpts = window.activeChartOpts || {
+  us: { style: '1', interval: '', ma: false },
+  india: { style: '1', interval: '', ma: false },
+  crypto: { style: '1', interval: '', ma: false },
+  commodities: { style: '1', interval: '', ma: false }
+};
+
 function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
   const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
   const spec = getTradingViewTimeframe(tf, !mStatus.open);
+  const opts = window.activeChartOpts?.[marketKey] || { style: '1', interval: '', ma: false };
   const theme = isLightMode ? 'light' : 'dark';
   const bg = isLightMode ? '#ffffff' : '#121821';
   container.innerHTML = '';
@@ -57,11 +65,11 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     width: '100%',
     height: '100%',
     symbol: tvSymbol,
-    interval: spec.interval || 'D',
+    interval: opts.interval || spec.interval || 'D',
     range: spec.range,
     timezone: 'Asia/Kolkata',
     theme,
-    style: '8',
+    style: opts.style || '1',
     locale: 'en',
     backgroundColor: bg,
     gridColor: isLightMode ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
@@ -70,6 +78,7 @@ function renderTradingViewWidget(container, tvSymbol, tf, marketKey) {
     hide_legend: false,
     withdateranges: false,
     allow_symbol_change: false,
+    studies: opts.ma ? ['STD;SMA'] : [],
     save_image: false,
     calendar: false,
     support_host: 'https://www.tradingview.com'
@@ -100,9 +109,11 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
   if (activeTab !== marketKey) return;
   const mStatus = DailyDigestMetrics.getMarketStatus(marketKey);
   const spec = getTradingViewTimeframe(tf, !mStatus.open);
-  if (ohlcEl) ohlcEl.textContent = spec.label;
+  const opts = window.activeChartOpts?.[marketKey] || { style: '1', interval: '', ma: false };
+  const effInterval = opts.interval || spec.interval || 'D';
+  if (ohlcEl) ohlcEl.textContent = `${spec.label} · ${effInterval}`;
 
-  const nextKey = `${tvSym}|${tf || '1M'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
+  const nextKey = `${tvSym}|${tf || '1M'}|${effInterval}|${opts.style || '1'}|${opts.ma ? '1' : '0'}|${isLightMode ? 'light' : 'dark'}|${mStatus.open ? '1' : '0'}`;
   if (container.dataset.tvKey === nextKey && container.querySelector('.tradingview-widget-container')) {
     return;
   }

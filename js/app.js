@@ -224,18 +224,58 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Timeframe selectors
+  // Timeframe selectors + native chart controls (style, interval, SMA indicator)
+  const rerenderMarket = (market) => {
+    if (market === 'india') renderIndiaCard(activeTickers.india);
+    else if (market === 'us') renderUSCard(activeTickers.us);
+    else if (market === 'crypto') renderCryptoCard(activeTickers.crypto);
+    else if (market === 'commodities') renderCommoditiesCard(activeTickers.commodities);
+  };
   document.querySelectorAll('[data-tf-group]').forEach((group) => {
     const market = group.getAttribute('data-tf-group');
     group.querySelectorAll('.tf-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTimeframes[market] = btn.getAttribute('data-tf');
+        if (window.activeChartOpts?.[market]) window.activeChartOpts[market].interval = '';
         group.querySelectorAll('.tf-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        if (market === 'india') renderIndiaCard(activeTickers.india);
-        else if (market === 'us') renderUSCard(activeTickers.us);
-        else if (market === 'crypto') renderCryptoCard(activeTickers.crypto);
-        else if (market === 'commodities') renderCommoditiesCard(activeTickers.commodities);
+        document.querySelectorAll(`[data-chart-interval-group="${market}"] .tf-btn`).forEach((b) => b.classList.remove('active'));
+        rerenderMarket(market);
       });
+    });
+  });
+  document.querySelectorAll('[data-chart-style-group]').forEach((group) => {
+    const market = group.getAttribute('data-chart-style-group');
+    group.querySelectorAll('[data-style]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!window.activeChartOpts?.[market]) return;
+        window.activeChartOpts[market].style = btn.getAttribute('data-style');
+        group.querySelectorAll('[data-style]').forEach((b) => b.classList.toggle('active', b === btn));
+        rerenderMarket(market);
+      });
+    });
+  });
+  document.querySelectorAll('[data-chart-interval-group]').forEach((group) => {
+    const market = group.getAttribute('data-chart-interval-group');
+    group.querySelectorAll('[data-interval]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!window.activeChartOpts?.[market]) return;
+        const val = btn.getAttribute('data-interval');
+        const wasActive = btn.classList.contains('active');
+        window.activeChartOpts[market].interval = wasActive ? '' : val;
+        group.querySelectorAll('[data-interval]').forEach((b) => b.classList.toggle('active', !wasActive && b === btn));
+        rerenderMarket(market);
+      });
+    });
+  });
+  document.querySelectorAll('[data-chart-ma-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const market = btn.getAttribute('data-chart-ma-btn');
+      if (!window.activeChartOpts?.[market]) return;
+      const next = !window.activeChartOpts[market].ma;
+      window.activeChartOpts[market].ma = next;
+      btn.classList.toggle('active', next);
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      rerenderMarket(market);
     });
   });
 

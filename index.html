@@ -35,7 +35,7 @@
   <!-- CLASSIC BROADSHEET MASTHEAD (SIL OFL BLACKLETTER) + CENTERED MARKET CARDS + YAHOO PINNED TICKER BAR -->
   <header class="relative z-40 terminal-header">
     <!-- Row 1: Broadsheet Masthead -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
+    <div class="max-w-[1860px] mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
       <!-- Left: Edition Clock & Freshness -->
       <div class="flex md:flex-col items-center md:items-start justify-center gap-2 md:gap-1.5 text-[11px] font-mono txt-muted tabular-nums order-2 md:order-1">
         <span class="inline-flex items-center gap-1.5">
@@ -85,11 +85,11 @@
     </div>
 
     <!-- Authentic Broadsheet Double Rule -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
+    <div class="max-w-[1860px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
 
     <!-- Row 2: Centered Market Cards Navigation -->
     <nav class="py-2.5" aria-label="Briefing Modules">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex justify-center">
+      <div class="max-w-[1860px] mx-auto px-4 sm:px-6 flex justify-center">
         <div class="dd-tab-strip no-scrollbar" role="tablist">
           <button type="button" data-card-tab="us" role="tab" aria-selected="true" class="nav-tab dd-icon-tab active cursor-pointer">
             <svg class="w-4 h-3 rounded-[1px] border border-black/15 shrink-0" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="24" height="2.28" y="2.28" fill="#FFF"/><rect width="24" height="2.28" y="6.85" fill="#FFF"/><rect width="24" height="2.28" y="11.42" fill="#FFF"/><rect width="10.5" height="9.14" fill="#3C3B6E"/></svg>
@@ -121,15 +121,15 @@
 
     <!-- Row 3: Yahoo Finance-style Pinned Tickers Bar (Symbol + Price + %) -->
     <div id="header-ticker-bar" class="bg-[var(--bg-inner)]/65">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6">
+      <div class="max-w-[1860px] mx-auto px-4 sm:px-6"><div class="dd-double-rule"></div></div>
+      <div class="max-w-[1860px] mx-auto px-4 sm:px-6">
         <div id="header-pinned-tickers" class="yf-pinned-strip no-scrollbar"></div>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT — YAHOO FINANCE QUOTE PAGE ARCHITECTURE -->
-  <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 pb-10">
+  <main class="w-full max-w-[1860px] mx-auto px-4 sm:px-6 pt-4 pb-10">
 
     <!-- =================================================================== -->
     <!-- TAB 1: U.S. MARKETS                                                 -->
@@ -203,10 +203,9 @@
         </div>
       </div>
 
-      <!-- Symmetrical 3-Column Cockpit: Left (Sentiment + Scenarios) | Center (Chart) | Right (Options) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- LEFT 3 COLS: Sentiment & Vol + 1D Price Scenarios -->
-        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
+      <div class="dd-cockpit">
+        <!-- LEFT RAIL: Sentiment & Vol + 1D Price Scenarios -->
+        <aside class="dd-cockpit-left space-y-4 min-w-0">
           <!-- 1. Sentiment Dial + Expected Vol -->
           <div class="terminal-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
@@ -273,30 +272,45 @@
           </div>
         </aside>
 
-        <!-- CENTER 6 COLS: Interactive TradingView Chart -->
-        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+        <!-- CENTER: Interactive TradingView Chart with Native Controls -->
+        <div class="dd-cockpit-center min-w-0">
           <div class="terminal-card rounded-xl overflow-hidden">
             <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
-                <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2 min-w-0">
                   <span id="us-chart-label" class="font-bold text-sm txt-primary tracking-tight">AMEX:SPY</span>
-                  <span id="us-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                  <span id="us-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <div class="flex items-center gap-1" data-tf-group="us">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-style-group="us" role="group" aria-label="Chart style">
+                    <button type="button" data-style="1" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer active">Candles</button>
+                    <button type="button" data-style="2" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Line</button>
+                    <button type="button" data-style="3" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Area</button>
+                  </div>
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-interval-group="us" role="group" aria-label="Candle interval">
+                    <button type="button" data-interval="5" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">5m</button>
+                    <button type="button" data-interval="15" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">15m</button>
+                    <button type="button" data-interval="60" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">1H</button>
+                    <button type="button" data-interval="D" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">D</button>
+                    <button type="button" data-interval="W" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">W</button>
+                  </div>
+                  <button type="button" data-chart-ma-btn="us" aria-pressed="false" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer border-r divider-line mr-0.5">SMA</button>
+                  <div class="inline-flex items-center gap-0.5" data-tf-group="us" role="group" aria-label="Date range">
+                    <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1D</button>
+                    <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1W</button>
+                    <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1M</button>
+                    <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">3M</button>
+                    <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2 py-0.5 cursor-pointer">1Y</button>
+                  </div>
                 </div>
               </div>
-              <div id="us-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+              <div id="us-chart-container" class="w-full h-[460px] sm:h-[520px] relative"></div>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT 3 COLS: Dedicated Options Snapshot Card -->
-        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
+        <!-- RIGHT RAIL: Dedicated Options Snapshot Card -->
+        <aside class="dd-cockpit-right space-y-4 min-w-0">
           <div id="us-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
       </div>
@@ -379,8 +393,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
+      <div class="dd-cockpit">
+        <aside class="dd-cockpit-left space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Market Mood &amp; Vol</h3>
@@ -445,7 +459,7 @@
           </div>
         </aside>
 
-        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+        <div class="dd-cockpit-center min-w-0">
           <div class="terminal-card rounded-xl p-5 space-y-3">
             <div class="flex items-center justify-between border-b divider-line pb-2.5">
               <h3 class="text-sm font-bold txt-primary">India Market Drivers &amp; Catalysts<button type="button" class="dd-tip-btn" data-tip="Top 5 Indian market &amp; RBI macro catalysts ranked by market impact." aria-label="Info">i</button></h3>
@@ -455,7 +469,7 @@
           </div>
         </div>
 
-        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
+        <aside class="dd-cockpit-right space-y-4 min-w-0">
           <div id="india-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
       </div>
@@ -524,8 +538,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
+      <div class="dd-cockpit">
+        <aside class="dd-cockpit-left space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Fear &amp; Greed &amp; Vol</h3>
@@ -590,28 +604,43 @@
           </div>
         </aside>
 
-        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+        <div class="dd-cockpit-center min-w-0">
           <div class="terminal-card rounded-xl overflow-hidden">
             <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
-                <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2 min-w-0">
                   <span id="crypto-chart-label" class="font-bold text-sm txt-primary tracking-tight">BTC / USD</span>
-                  <span id="crypto-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                  <span id="crypto-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <div class="flex items-center gap-1" data-tf-group="crypto">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-style-group="crypto" role="group" aria-label="Chart style">
+                    <button type="button" data-style="1" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer active">Candles</button>
+                    <button type="button" data-style="2" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Line</button>
+                    <button type="button" data-style="3" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Area</button>
+                  </div>
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-interval-group="crypto" role="group" aria-label="Candle interval">
+                    <button type="button" data-interval="5" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">5m</button>
+                    <button type="button" data-interval="15" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">15m</button>
+                    <button type="button" data-interval="60" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">1H</button>
+                    <button type="button" data-interval="D" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">D</button>
+                    <button type="button" data-interval="W" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">W</button>
+                  </div>
+                  <button type="button" data-chart-ma-btn="crypto" aria-pressed="false" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer border-r divider-line mr-0.5">SMA</button>
+                  <div class="inline-flex items-center gap-0.5" data-tf-group="crypto" role="group" aria-label="Date range">
+                    <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1D</button>
+                    <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1W</button>
+                    <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1M</button>
+                    <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">3M</button>
+                    <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2 py-0.5 cursor-pointer">1Y</button>
+                  </div>
                 </div>
               </div>
-              <div id="crypto-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+              <div id="crypto-chart-container" class="w-full h-[460px] sm:h-[520px] relative"></div>
             </div>
           </div>
         </div>
 
-        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
+        <aside class="dd-cockpit-right space-y-4 min-w-0">
           <div id="crypto-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
       </div>
@@ -691,8 +720,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <aside class="lg:col-span-3 order-2 lg:order-1 space-y-4 min-w-0">
+      <div class="dd-cockpit">
+        <aside class="dd-cockpit-left space-y-4 min-w-0">
           <div class="terminal-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-1.5 border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary truncate">Vol Sentiment &amp; Vol</h3>
@@ -757,28 +786,43 @@
           </div>
         </aside>
 
-        <div class="lg:col-span-6 order-1 lg:order-2 min-w-0">
+        <div class="dd-cockpit-center min-w-0">
           <div class="terminal-card rounded-xl overflow-hidden">
             <div class="chart-box">
-              <div class="px-4 py-2.5 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
-                <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 border-b divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <div class="flex items-center gap-2 min-w-0">
                   <span id="comm-chart-label" class="font-bold text-sm txt-primary tracking-tight">XAU / USD</span>
-                  <span id="comm-chart-ohlc" class="txt-muted font-medium">1Y</span>
+                  <span id="comm-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <div class="flex items-center gap-1" data-tf-group="commodities">
-                  <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1D</button>
-                  <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1W</button>
-                  <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">1M</button>
-                  <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2.5 py-1 cursor-pointer">3M</button>
-                  <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2.5 py-1 cursor-pointer">1Y</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-style-group="commodities" role="group" aria-label="Chart style">
+                    <button type="button" data-style="1" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer active">Candles</button>
+                    <button type="button" data-style="2" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Line</button>
+                    <button type="button" data-style="3" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">Area</button>
+                  </div>
+                  <div class="inline-flex items-center gap-0.5 pr-2 border-r divider-line" data-chart-interval-group="commodities" role="group" aria-label="Candle interval">
+                    <button type="button" data-interval="5" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">5m</button>
+                    <button type="button" data-interval="15" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">15m</button>
+                    <button type="button" data-interval="60" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">1H</button>
+                    <button type="button" data-interval="D" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">D</button>
+                    <button type="button" data-interval="W" class="tf-btn seg-btn font-sans px-1.5 py-0.5 cursor-pointer">W</button>
+                  </div>
+                  <button type="button" data-chart-ma-btn="commodities" aria-pressed="false" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer border-r divider-line mr-0.5">SMA</button>
+                  <div class="inline-flex items-center gap-0.5" data-tf-group="commodities" role="group" aria-label="Date range">
+                    <button type="button" data-tf="1D" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1D</button>
+                    <button type="button" data-tf="1W" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1W</button>
+                    <button type="button" data-tf="1M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">1M</button>
+                    <button type="button" data-tf="3M" class="tf-btn seg-btn font-sans px-2 py-0.5 cursor-pointer">3M</button>
+                    <button type="button" data-tf="1Y" class="tf-btn seg-btn font-sans active px-2 py-0.5 cursor-pointer">1Y</button>
+                  </div>
                 </div>
               </div>
-              <div id="comm-chart-container" class="w-full h-[430px] sm:h-[490px] relative"></div>
+              <div id="comm-chart-container" class="w-full h-[460px] sm:h-[520px] relative"></div>
             </div>
           </div>
         </div>
 
-        <aside class="lg:col-span-3 order-3 space-y-4 min-w-0">
+        <aside class="dd-cockpit-right space-y-4 min-w-0">
           <div id="commodities-options-strip" class="terminal-card rounded-xl p-4 space-y-3"></div>
         </aside>
       </div>

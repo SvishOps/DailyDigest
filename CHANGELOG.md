@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.4.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Full native chart controls (`IBM Plex Sans`):** Replaced TradingView's hidden toolbar buttons with our own native **Style (`Candles | Line | Area`)**, **Interval (`5m | 15m | 1H | D | W`)**, **Indicator (`SMA`)**, and **Range (`1D | 1W | 1M | 3M | 1Y`)** controls wired live to the TradingView widget config.
+- **Full-width cockpit (`max-w-[1860px]` + `.dd-cockpit`):** Eliminated ~420px of dead outer margin on wide monitors; chart expands to `~1,080–1,140px` (`520px` tall) flanked by roomier `315–345px` side rails (`Sentiment & Scenarios` left, `Options Snapshot` right).
+
 ## [2.3.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
