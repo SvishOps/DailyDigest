@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.5.1-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Larger, readable pinned ticker bar:** Widened `#header-ticker-bar` (and its double rule) to `max-w-[1860px]` to match the cockpit below, scaling each tile up to `12px` bold symbol, `11.5px` price, `11px` `%`, generous `8px 14px` padding, and a crisp **`46×22px`** 20D sparkline with zero cutoff.
+
 ## [2.5.0-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed / Added

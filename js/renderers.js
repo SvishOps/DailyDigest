@@ -68,7 +68,7 @@ function getChipDeltaHtml(d) {
     : (typeof d.changePct === 'number' ? d.changePct : null);
   if (pct === null || !Number.isFinite(pct)) return '';
   const cls = pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : (pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted');
-  return `<span class="text-[10px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+  return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
 function renderMiniSparkline(candles, isPos, idSeed) {
@@ -79,8 +79,8 @@ function renderMiniSparkline(candles, isPos, idSeed) {
   const min = Math.min(...closes);
   const max = Math.max(...closes);
   const span = max - min || 1;
-  const w = 28;
-  const h = 16;
+  const w = 46;
+  const h = 22;
   const pad = 1.5;
   const pts = closes.map((v, i) => {
     const x = ((i / (closes.length - 1)) * w).toFixed(1);
@@ -120,11 +120,11 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
     const spark = renderMiniSparkline(asset?.candles, pct >= 0, `${containerId}-${k}`);
     return `<button type="button" data-chip="${k}" title="${k} · 20D trend" class="yf-pinned-item${isActive ? ' active' : ''}">
       <span class="flex flex-col items-start gap-0.5 min-w-0">
-        <span class="flex items-baseline gap-1 leading-tight">
-          <span class="text-[10.5px] font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${k}</span>
+        <span class="flex items-baseline gap-1.5 leading-tight">
+          <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${k}</span>
           ${deltaHtml}
         </span>
-        ${priceStr ? `<span class="text-[10px] font-mono txt-secondary tabular-nums leading-tight">${priceStr}</span>` : ''}
+        ${priceStr ? `<span class="text-[11.5px] font-mono txt-secondary tabular-nums leading-tight">${priceStr}</span>` : ''}
       </span>
       ${spark}
     </button>`;
