@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Clear 100% proportional probability bar in Price Scenarios (`cards/*.html`, `js/renderers.js`, `styles/main.css`):** Replaced the confusing rainbow `Prev Close → Now` slider and tiny disconnected micro-bars with a single proportional **3-segment probability bar (`Bear | Flat | Bull = 100%`)** showing bold `%` values right inside each segment, plus bold probability `%` badges in each scenario card header across all 4 market tabs.
+
 ## [2.8.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

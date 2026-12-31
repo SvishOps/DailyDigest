@@ -571,24 +571,29 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   if (prefix) {
     const subEl = document.getElementById(`${prefix}-scenarios-sub`);
     if (subEl) {
-      subEl.textContent = probs.skillActive ? 'Bear · Flat · Bull' : '±1σ Range';
+      subEl.textContent = probs.skillActive ? 'Model Odds' : '5Y Base Rate';
       subEl.title = probs.skillActive
-        ? 'Calibrated out-of-sample directional probabilities.'
-        : 'Range bar shows today’s move inside ±1σ; card %s show the 5Y historical base rate (no active directional edge).';
+        ? 'Calibrated out-of-sample directional probabilities (sum = 100%).'
+        : 'Historical 5-year daily odds — no statistically significant directional edge today (sum = 100%).';
     }
     const bearLbl = document.getElementById(`${prefix}-bear-label`);
     const baseLbl = document.getElementById(`${prefix}-base-label`);
     const bullLbl = document.getElementById(`${prefix}-bull-label`);
-    if (bearLbl) bearLbl.textContent = `▼ Bear ${probs.bearish}%`;
-    if (baseLbl) baseLbl.textContent = `◆ Flat ${probs.flat}%`;
-    if (bullLbl) bullLbl.textContent = `▲ Bull ${probs.bullish}%`;
-    const setBar = (id, p) => {
+    if (bearLbl) bearLbl.textContent = `${probs.bearish}%`;
+    if (baseLbl) baseLbl.textContent = `${probs.flat}%`;
+    if (bullLbl) bullLbl.textContent = `${probs.bullish}%`;
+    const setSeg = (id, p, name) => {
       const b = document.getElementById(id);
-      if (b) b.style.width = `${Math.max(6, Math.min(100, Math.round(p * 2)))}%`;
+      if (!b) return;
+      const pct = Math.max(0, Math.min(100, Number(p) || 0));
+      b.style.width = `${pct}%`;
+      b.title = `${name}: ${pct}% probability`;
+      const sp = b.querySelector('span');
+      if (sp) sp.textContent = pct >= 14 ? `${pct}%` : '';
     };
-    setBar(`${prefix}-bear-bar`, probs.bearish);
-    setBar(`${prefix}-base-bar`, probs.flat);
-    setBar(`${prefix}-bull-bar`, probs.bullish);
+    setSeg(`${prefix}-bear-bar`, probs.bearish, 'Bear');
+    setSeg(`${prefix}-base-bar`, probs.flat, 'Flat');
+    setSeg(`${prefix}-bull-bar`, probs.bullish, 'Bull');
   }
   const metaEl = document.getElementById(metaId);
   if (metaEl) metaEl.innerHTML = '';

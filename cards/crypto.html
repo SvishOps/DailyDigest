@@ -38,35 +38,40 @@
             </div>
           </div>
 
-          <div class="terminal-card rounded-xl p-3 space-y-2">
+          <div class="terminal-card rounded-xl p-3 space-y-2.5">
             <div class="flex items-center justify-between border-b divider-line pb-2">
               <h3 class="text-xs font-bold uppercase tracking-wider txt-primary">24H Price Scenarios</h3>
-              <span id="crypto-scenarios-sub" class="text-[10.5px] font-mono txt-muted">Bear · Flat · Bull</span>
+              <span id="crypto-scenarios-sub" class="text-[10.5px] font-mono txt-muted">5Y Base Rate</span>
             </div>
-            <div class="relative pt-6 pb-1 font-mono tabular-nums">
-              <div id="crypto-target-badge" class="yf-target-badge">Now —</div>
-              <div class="yf-target-track">
-                <div id="crypto-target-pin" class="yf-range-pin"></div>
-              </div>
+            <div class="dd-prob-track" role="img" aria-label="Scenario probabilities totaling 100%">
+              <div id="crypto-bear-bar" class="dd-prob-seg dd-prob-bear" style="width:29%"><span class="dd-num">29%</span></div>
+              <div id="crypto-base-bar" class="dd-prob-seg dd-prob-flat" style="width:38%"><span class="dd-num">38%</span></div>
+              <div id="crypto-bull-bar" class="dd-prob-seg dd-prob-bull" style="width:33%"><span class="dd-num">33%</span></div>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
-              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1 min-w-0">
-                <div id="crypto-bear-label" class="text-[10px] font-bold text-rose-700 dark:text-rose-400 truncate">▼ Bear</div>
-                <div id="crypto-bear" class="text-xs font-bold txt-primary truncate">—</div>
+            <div class="grid grid-cols-3 gap-1.5 min-w-0">
+              <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-0.5 min-w-0">
+                <div class="flex items-baseline justify-between gap-1">
+                  <span class="text-[10px] font-bold text-rose-700 dark:text-rose-400">▼ Bear</span>
+                  <span id="crypto-bear-label" class="dd-num text-xs font-bold text-rose-700 dark:text-rose-300">—</span>
+                </div>
+                <div id="crypto-bear" class="text-[13px] font-bold txt-primary truncate">—</div>
                 <div id="crypto-bear-pct" class="text-[10px] txt-muted truncate">—</div>
-                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bear-bar" class="h-full rounded-full bg-rose-500" style="width:33%"></div></div>
               </div>
-              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1 min-w-0">
-                <div id="crypto-base-label" class="text-[10px] font-bold text-amber-700 dark:text-amber-400 truncate">◆ Flat</div>
-                <div id="crypto-base" class="text-xs font-bold txt-primary truncate">—</div>
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-0.5 min-w-0">
+                <div class="flex items-baseline justify-between gap-1">
+                  <span class="text-[10px] font-bold text-amber-700 dark:text-amber-400">◆ Flat</span>
+                  <span id="crypto-base-label" class="dd-num text-xs font-bold text-amber-700 dark:text-amber-300">—</span>
+                </div>
+                <div id="crypto-base" class="text-[13px] font-bold txt-primary truncate">—</div>
                 <div id="crypto-base-pct" class="text-[10px] txt-muted truncate">—</div>
-                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-base-bar" class="h-full rounded-full bg-amber-500" style="width:34%"></div></div>
               </div>
-              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-1 min-w-0">
-                <div id="crypto-bull-label" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 truncate">▲ Bull</div>
-                <div id="crypto-bull" class="text-xs font-bold txt-primary truncate">—</div>
+              <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 space-y-0.5 min-w-0">
+                <div class="flex items-baseline justify-between gap-1">
+                  <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">▲ Bull</span>
+                  <span id="crypto-bull-label" class="dd-num text-xs font-bold text-emerald-700 dark:text-emerald-300">—</span>
+                </div>
+                <div id="crypto-bull" class="text-[13px] font-bold txt-primary truncate">—</div>
                 <div id="crypto-bull-pct" class="text-[10px] txt-muted truncate">—</div>
-                <div class="w-full h-1 rounded-full bg-black/15 dark:bg-white/10 overflow-hidden"><div id="crypto-bull-bar" class="h-full rounded-full bg-emerald-500" style="width:33%"></div></div>
               </div>
             </div>
           </div>

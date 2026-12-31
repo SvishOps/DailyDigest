@@ -704,4 +704,33 @@ input.search-input:focus, select.custom-select:focus {
   opacity: 0;
 }
 
+/* Proportional 3-part Probability Bar (Bear | Flat | Bull = 100%) */
+.dd-prob-track {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-inner);
+}
+.dd-prob-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  transition: width 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dd-prob-seg + .dd-prob-seg {
+  border-left: 1px solid color-mix(in srgb, var(--bg-card) 85%, transparent);
+}
+.dd-prob-bear { background-color: #e11d48; }
+.dd-prob-flat { background-color: #d97706; }
+.dd-prob-bull { background-color: #059669; }
+
 .water-ripple { display: none; }
