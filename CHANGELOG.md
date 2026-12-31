@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Renamed `views/` → `cards/`** (`us.html`, `india.html`, `crypto.html`, `commodities.html`, `astro.html`, `news.html`) and updated `data-view` → `data-card-src` / `loadCardViews()` → `loadCards()` to match the repo's existing card terminology.
+
 ## [2.8.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed / Removed
