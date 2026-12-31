@@ -814,14 +814,15 @@ function drawChart(st) {
         // For the very first visible bar, only show its month label if it's near the start of that month (day <= 10)
         if (i === 0 && Number(ds.slice(8, 10)) > 10) continue;
         const x = xOf(i);
-        if (x < padL + 16 || x > padL + plotW - 16) continue;
-        if (x - lastTickX < monthGap) continue;
+        if (x < padL || x > padL + plotW - 12) continue;
+        const clampedX = Math.max(padL + (isJan ? 18 : 12), Math.min(padL + plotW - 14, x));
+        if (clampedX - lastTickX < monthGap) continue;
         const dt = new Date(`${ds}T00:00:00Z`);
         const lbl = isJan
           ? dt.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' })
           : dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
-        xTicks.push({ x: Math.round(x) + 0.5, lbl, isMajor: isJan });
-        lastTickX = x;
+        xTicks.push({ x: Math.round(clampedX) + 0.5, lbl, isMajor: isJan });
+        lastTickX = clampedX;
       }
     }
   } else {

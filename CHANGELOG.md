@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Show `Jan '26` at left edge of `1Y` chart (`js/charts.js`):** Clamped opening month tick cleanly inside the left edge so all **12 months** (`Jan '26` through `Dec`) display together.
+
 ## [2.9.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
