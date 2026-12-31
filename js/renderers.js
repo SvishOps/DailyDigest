@@ -1110,9 +1110,34 @@ function renderHeaderPinnedNews(counts) {
   });
 }
 
+function renderMoonPhaseSvg(angleDeg) {
+  const a = ((Number(angleDeg) || 0) % 360 + 360) % 360;
+  const r = 10;
+  const cx = 12, cy = 12;
+  const rad = (a * Math.PI) / 180;
+  // Terminator horizontal radius (cos(0)=1 new, cos(90)=0 quarter, cos(180)=-1 full)
+  const rx = Math.abs(Math.cos(rad)) * r;
+  const waxing = a <= 180;
+  // Outer lit semicircle + inner elliptical terminator arc
+  const outerSweep = waxing ? 1 : 0;
+  const innerSweep = (a < 90 || (a > 180 && a < 270))
+    ? (waxing ? 0 : 1)
+    : (waxing ? 1 : 0);
+  const dPath = (a < 3 || a > 357)
+    ? ''
+    : ((a > 177 && a < 183)
+      ? `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r}`
+      : `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${outerSweep} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${innerSweep} ${cx} ${cy - r}`);
+  return `<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+    ${dPath ? `<path d="${dPath}" fill="#d97706" opacity="0.92"/>` : ''}
+  </svg>`;
+}
+
 function renderAstroCard() {
   const signObj = ASTRO_SIGNS.find((s) => s.key === activeAstroSign) || ASTRO_SIGNS[1];
   const data = getAstroContent(activeAstroSign, activeAstroSys, activeAstroDay);
+  const isVedic = activeAstroSys !== 'WESTERN';
 
   const glyphEl = document.getElementById('astro-glyph');
   if (glyphEl) glyphEl.textContent = signObj.glyph;
@@ -1120,6 +1145,13 @@ function renderAstroCard() {
   if (kickerEl) kickerEl.textContent = data.kicker;
   const titleEl = document.getElementById('astro-title');
   if (titleEl) titleEl.textContent = data.title;
+  const metaEl = document.getElementById('astro-sign-meta');
+  if (metaEl) {
+    const nakSpan = isVedic && Array.isArray(signObj.nakshatras)
+      ? ` · ${signObj.nakshatras.map((n) => `${n.name} P${n.padas[0]}–${n.padas[n.padas.length - 1]}`).join(', ')}`
+      : '';
+    metaEl.textContent = `${signObj.element} · Ruler: ${signObj.ruler}${nakSpan}`;
+  }
   const luckyNumEl = document.getElementById('astro-lucky-num');
   if (luckyNumEl) luckyNumEl.textContent = data.luckyNum ?? '—';
   const luckyColorEl = document.getElementById('astro-lucky-color');
@@ -1137,35 +1169,90 @@ function renderAstroCard() {
 
   const esc = DailyDigestMetrics.escapeHtml;
 
-  // Real astronomical ephemeris strip (from window.__panchang when available)
-  const pRaw = data.panchangRaw || (window.__panchang ? (activeAstroDay === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today) : null);
-  const sunriseIst = pRaw?.sunriseUtc
-    ? (() => {
-      try {
-        return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date(pRaw.sunriseUtc)).toUpperCase();
-      } catch (e) { return '—'; }
-    })()
-    : '—';
+  // Always prefer full Chennai Panchang + planetary positions (compute live if cached copy is older)
+  const rawStored = data.panchangRaw || (window.__panchang ? (activeAstroDay === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today) : null);
+  const pRaw = (rawStored && rawStored.planets && rawStored.sunsetUtc && /chennai/i.test(rawStored.location || ''))
+    ? rawStored
+    : (window.DailyDigestMetrics && typeof DailyDigestMetrics.computePanchang === 'function'
+      ? DailyDigestMetrics.computePanchang(new Date(Date.now() + (activeAstroDay === 'TOMORROW' ? 86400000 : 0)))
+      : rawStored);
+
+  const fmtIst = (iso) => {
+    if (!iso) return '—';
+    try {
+      return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date(iso)).toUpperCase();
+    } catch (e) { return '—'; }
+  };
+  const fmtIstShortDate = (iso) => {
+    if (!iso) return '';
+    try {
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  };
+
   const moonPhase = getMoonPhaseInfo(pRaw?.moonLongitude, pRaw?.sunLongitude);
-  const ephemItems = [
-    { label: 'Tithi', value: pRaw?.tithi || data.telemetry?.[1]?.value?.split('•')[0]?.trim() || '—', isNum: false },
-    { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : (data.telemetry?.[2]?.value || '—'), isNum: false },
-    { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—', isNum: false },
-    { label: 'Vara (Day Lord)', value: pRaw?.vara || '—', isNum: false },
-    { label: 'Moon Phase', value: moonPhase ? `${moonPhase.name} · ${moonPhase.illum}%` : '—', isNum: false },
-    { label: 'Sunrise (IST)', value: sunriseIst, isNum: false },
-    { label: 'Ayanamsha', value: Number.isFinite(pRaw?.ayanamsha) ? `${pRaw.ayanamsha.toFixed(2)}°` : '—', isNum: true },
-    { label: 'Sidereal Moon / Sun', value: (Number.isFinite(pRaw?.siderealMoon) && Number.isFinite(pRaw?.siderealSun)) ? `${pRaw.siderealMoon.toFixed(1)}° / ${pRaw.siderealSun.toFixed(1)}°` : '—', isNum: true }
+  const sunRiseStr = fmtIst(pRaw?.sunriseUtc);
+  const sunSetStr = fmtIst(pRaw?.sunsetUtc);
+  const dayLenStr = pRaw?.dayLengthMin ? `${Math.floor(pRaw.dayLengthMin / 60)}h ${pRaw.dayLengthMin % 60}m` : '—';
+  const rahuStr = pRaw?.rahuKalam ? `${fmtIst(pRaw.rahuKalam.startUtc).replace(' AM', '').replace(' PM', '')}–${fmtIst(pRaw.rahuKalam.endUtc)}` : '—';
+  const abhijitStr = pRaw?.abhijitMuhurat ? `${fmtIst(pRaw.abhijitMuhurat.startUtc).replace(' AM', '').replace(' PM', '')}–${fmtIst(pRaw.abhijitMuhurat.endUtc)}` : '—';
+  const nextNewStr = pRaw?.nextNewUtc ? `${fmtIstShortDate(pRaw.nextNewUtc)} (${pRaw.daysToNew}d)` : '—';
+  const nextFullStr = pRaw?.nextFullUtc ? `${fmtIstShortDate(pRaw.nextFullUtc)} (${pRaw.daysToFull}d)` : '—';
+  const moonPl = pRaw?.planets?.find((pl) => pl.key === 'moon');
+  const sunPl = pRaw?.planets?.find((pl) => pl.key === 'sun');
+
+  const moonPhaseCell = `
+    <div class="dd-astro-ephem-cell dd-moon-cell">
+      <span class="dd-astro-ephem-label">Moon Phase</span>
+      <div class="flex items-center gap-2 mt-0.5">
+        ${moonPhase ? renderMoonPhaseSvg(moonPhase.angle) : ''}
+        <div class="min-w-0 leading-tight">
+          <strong class="dd-astro-ephem-val block truncate">${esc(moonPhase ? moonPhase.name : '—')}</strong>
+          <span class="text-[10.5px] font-mono txt-muted"><span class="dd-num font-semibold txt-secondary">${moonPhase ? `${moonPhase.illum}%` : ''}</span>${pRaw?.elongation != null ? ` · ${pRaw.elongation.toFixed(0)}°` : ''}</span>
+        </div>
+      </div>
+    </div>`;
+
+  const cells = isVedic ? [
+    { label: 'Tithi / Paksha', value: pRaw?.tithi || '—' },
+    { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : '—' },
+    { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—' },
+    { label: 'Chennai Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
+    { label: 'Rahu Kalam', value: rahuStr, sub: `Abhijit ${abhijitStr}` },
+    { label: 'Next New / Full', value: `${nextNewStr}`, sub: `Full ${nextFullStr}` }
+  ] : [
+    { label: 'Sun Position', value: sunPl ? sunPl.tropPos.text : '—', sub: 'Tropical zodiac' },
+    { label: 'Moon Position', value: moonPl ? moonPl.tropPos.text : '—', sub: `Day Lord: ${(pRaw?.vara || '').split(' ')[0]}` },
+    { label: 'Chennai Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
+    { label: 'Solar Noon Window', value: abhijitStr, sub: 'IST local transit' },
+    { label: 'Next New Moon', value: nextNewStr, sub: 'Conjunction 0°' },
+    { label: 'Next Full Moon', value: nextFullStr, sub: 'Opposition 180°' }
   ];
 
   const telemEl = document.getElementById('astro-telemetry');
   if (telemEl) {
-    telemEl.innerHTML = ephemItems.map((t) => `
+    telemEl.innerHTML = moonPhaseCell + cells.map((t) => `
       <div class="dd-astro-ephem-cell">
         <span class="dd-astro-ephem-label">${esc(t.label)}</span>
-        <strong class="dd-astro-ephem-val${t.isNum ? ' dd-num' : ''}">${esc(t.value)}</strong>
+        <strong class="dd-astro-ephem-val">${esc(t.value)}</strong>
+        ${t.sub ? `<span class="text-[10px] font-mono txt-muted truncate">${esc(t.sub)}</span>` : ''}
       </div>
     `).join('');
+  }
+
+  // Single-row compact Planetary Transits ribbon
+  const planetsEl = document.getElementById('astro-planets');
+  if (planetsEl && Array.isArray(pRaw?.planets)) {
+    const modeTag = isVedic ? `SIDEREAL · LAHIRI ${pRaw.ayanamsha ? `${Number(pRaw.ayanamsha).toFixed(2)}°` : ''}` : 'TROPICAL';
+    planetsEl.innerHTML = `<span class="dd-planet-mode">${esc(modeTag)}</span>` + pRaw.planets.map((pl) => {
+      const pos = isVedic ? pl.sidPos : pl.tropPos;
+      const rx = pl.retrograde ? '<span class="dd-rx" title="Retrograde">℞</span>' : '';
+      return `<span class="dd-planet-chip" title="${esc(`${pl.name}: ${pos.text}${pl.retrograde ? ' (Retrograde)' : ''}`)}">
+        <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
+        <span class="font-semibold txt-secondary">${esc(pl.name)}</span>
+        <span class="dd-num font-bold txt-primary">${esc(pos.text)}</span>${rx}
+      </span>`;
+    }).join('');
   }
 
   const tagTone = {

@@ -2,6 +2,19 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.14.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Rich sky data & Chennai timezone (`shared/metrics.js`, `cards/astro.html`, `js/renderers.js`, `styles/main.css`, `data/digest.json`):**
+  - Switched Panchang reference coordinates from New Delhi to **Chennai (`13.0827°N, 80.2707°E`, IST)** with NOAA **Sunset**, **Daylight duration**, **Rahu Kalam**, and **Abhijit Muhurat**.
+  - Added pure-JS **Planetary Transits** (JPL J2000 orbital elements for Mercury, Venus, Mars, Jupiter, Saturn + Meeus Sun/Moon + Mean Rahu, with retrograde `℞` detection) in a slim single-row ribbon.
+  - Added **visual SVG Moon Phase disk**, exact elongation, and root-found **Next New / Full Moon** dates & countdowns.
+  - Surfaced sign **Element**, **Ruler**, and **Nakshatra/Pada spans** subtly beneath the heading.
+
+### Fixed
+- **`WESTERN` toggle sky data:** Switching `VEDIC` ↔ `WESTERN` now switches both the ephemeris cells and planetary ribbon between **Sidereal (Lahiri)** and **Tropical** longitudes instead of leaving sidereal values on screen.
+- **Minor prose typos:** Cleaned `Need more clue?.` → `Need more clues?` and `pray shower` → `shower` inside `sanitizeAstroText()`.
+
 ## [2.13.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

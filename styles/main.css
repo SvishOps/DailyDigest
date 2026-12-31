@@ -992,20 +992,23 @@ body.dd-chart-fs-open {
   letter-spacing: 0.03em;
 }
 .dd-sign-tab.active { border-bottom-color: #d97706; }
-.dd-astro-ephem {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1rem;
-  padding: 0.7rem 0.9rem;
+.dd-sky-panel {
   border-radius: 0.65rem;
   background-color: var(--bg-inner);
   border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.dd-astro-ephem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  padding: 0.7rem 0.95rem;
 }
 @media (min-width: 640px) {
   .dd-astro-ephem { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1150px) {
-  .dd-astro-ephem { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.5rem 0.75rem; }
+@media (min-width: 1180px) {
+  .dd-astro-ephem { grid-template-columns: 1.35fr repeat(6, minmax(0, 1fr)); gap: 0.5rem 0.85rem; align-items: start; }
 }
 .dd-astro-ephem-cell {
   display: flex;
@@ -1026,6 +1029,44 @@ body.dd-chart-fs-open {
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.25;
+}
+.dd-planet-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  overflow-x: auto;
+  padding: 0.45rem 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dd-planet-mode {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding-right: 0.65rem;
+  border-right: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.dd-planet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.dd-planet-glyph {
+  font-size: 12.5px;
+  line-height: 1;
+  color: #d97706;
+}
+.dd-rx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #e11d48;
+  margin-left: 1px;
 }
 .dd-astro-editorial {
   display: grid;

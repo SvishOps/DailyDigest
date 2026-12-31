@@ -265,6 +265,10 @@ function sanitizeAstroText(raw) {
 
   // Clean punctuation, spacing, and sentence-initial capitalization
   s = s
+    .replace(/\?\./g, '?')
+    .replace(/!\./g, '!')
+    .replace(/\bNeed more clue\?/gi, 'Need more clues?')
+    .replace(/\bpray shower\b/gi, 'shower')
     .replace(/\s+([.,!?;:])/g, '$1')
     .replace(/,\s*([.!?])/g, '$1')
     .replace(/\.\s*\./g, '.')
@@ -307,7 +311,7 @@ function getAstroContent(signKey, sys, day) {
       { title: 'Relationships', tag: 'LOVE', color: 'rose', body: relBody },
       { title: 'Health & Routine', tag: 'WELLNESS', color: 'emerald', body: healthBody }
     ],
-    footer: `Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada}) • Lahiri Sidereal`
+    footer: `Chennai (13.08°N, 80.27°E • IST) • ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
   };
 }
 

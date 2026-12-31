@@ -2700,11 +2700,13 @@
   }
 
   /**
-   * Approximate NOAA sunrise UTC timestamp for IST reference (New Delhi 28.6139N, 77.2090E).
+   * Approximate NOAA sunrise/sunset UTC timestamps for IST reference (Chennai 13.0827N, 80.2707E).
    */
-  function computeSunriseUtcMs(istYmd, latDeg, lonDeg) {
-    var lat = latDeg === undefined ? 28.6139 : latDeg;
-    var lon = lonDeg === undefined ? 77.2090 : lonDeg;
+  var REF_LOCATION = { name: 'Chennai, IN', lat: 13.0827, lon: 80.2707, tz: 'Asia/Kolkata' };
+
+  function computeSolarEventUtcMs(istYmd, latDeg, lonDeg, isSunset) {
+    var lat = latDeg === undefined ? REF_LOCATION.lat : latDeg;
+    var lon = lonDeg === undefined ? REF_LOCATION.lon : lonDeg;
     var parts = istYmd.split('-').map(Number);
     var noonUtc = Date.UTC(parts[0], parts[1] - 1, parts[2], 6, 30, 0); // ~12:00 IST
     var jd0 = Date.UTC(parts[0], 0, 1) / 86400000;
@@ -2720,9 +2722,165 @@
     var cosHa = (Math.cos(zenith) / (Math.cos(latR) * Math.cos(decl))) - Math.tan(latR) * Math.tan(decl);
     cosHa = Math.max(-1, Math.min(1, cosHa));
     var haDeg = (Math.acos(cosHa) * 180) / Math.PI;
-    var sunriseMinUtc = 720 - 4 * (lon + haDeg) - eqtime;
-    return Date.UTC(parts[0], parts[1] - 1, parts[2], 0, 0, 0) + sunriseMinUtc * 60000;
+    var minUtc = 720 - 4 * (lon + (isSunset ? -haDeg : haDeg)) - eqtime;
+    return Date.UTC(parts[0], parts[1] - 1, parts[2], 0, 0, 0) + minUtc * 60000;
   }
+
+  function computeSunriseUtcMs(istYmd, latDeg, lonDeg) {
+    return computeSolarEventUtcMs(istYmd, latDeg, lonDeg, false);
+  }
+
+  function computeSunsetUtcMs(istYmd, latDeg, lonDeg) {
+    return computeSolarEventUtcMs(istYmd, latDeg, lonDeg, true);
+  }
+
+  // JPL Standish J2000 low-precision Keplerian elements [a0,aDot,e0,eDot,I0,IDot,L0,LDot,wBar0,wBarDot,Om0,OmDot]
+  var ORBIT_ELEMENTS = {
+    mercury: [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081],
+    venus:   [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418],
+    earth:   [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0],
+    mars:    [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343],
+    jupiter: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
+    saturn:  [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794]
+  };
+
+  function helioXYZEcliptic(el, T) {
+    var a = el[0] + el[1] * T;
+    var e = el[2] + el[3] * T;
+    var I = degToRad(el[4] + el[5] * T);
+    var L = el[6] + el[7] * T;
+    var wBar = el[8] + el[9] * T;
+    var Om = degToRad(el[10] + el[11] * T);
+    var w = degToRad(wBar - (el[10] + el[11] * T));
+    var M = degMod360(L - wBar);
+    if (M > 180) M -= 360;
+    var Mr = degToRad(M);
+    // Solve Kepler's equation E - e*sin(E) = M via Newton-Raphson
+    var E = Mr + e * Math.sin(Mr);
+    for (var k = 0; k < 6; k += 1) {
+      E -= (E - e * Math.sin(E) - Mr) / (1 - e * Math.cos(E));
+    }
+    var xp = a * (Math.cos(E) - e);
+    var yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    var cw = Math.cos(w), sw = Math.sin(w);
+    var cO = Math.cos(Om), sO = Math.sin(Om);
+    var cI = Math.cos(I), sI = Math.sin(I);
+    return {
+      x: (cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
+      y: (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp,
+      z: (sw * sI) * xp + (cw * sI) * yp
+    };
+  }
+
+  function geocentricPlanetLon(key, jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var ePos = helioXYZEcliptic(ORBIT_ELEMENTS.earth, T);
+    var pPos = helioXYZEcliptic(ORBIT_ELEMENTS[key], T);
+    return degMod360((Math.atan2(pPos.y - ePos.y, pPos.x - ePos.x) * 180) / Math.PI);
+  }
+
+  function formatSignDegMin(lon) {
+    var norm = degMod360(lon);
+    var idx = Math.floor(norm / 30) % 12;
+    var inSign = norm - idx * 30;
+    var deg = Math.floor(inSign);
+    var min = Math.floor((inSign - deg) * 60);
+    var sign = ASTRO_SIGNS[idx];
+    return {
+      signKey: sign.key,
+      signName: sign.western,
+      signShort: sign.western.slice(0, 3),
+      vedicSign: sign.vedic.split(' (')[0],
+      deg: deg,
+      min: min,
+      text: sign.western.slice(0, 3) + ' ' + deg + '°' + (min < 10 ? '0' : '') + min + '′'
+    };
+  }
+
+  function computePlanetaryPositions(dateOrJd) {
+    var jd = typeof dateOrJd === 'number' && dateOrJd > 2000000 ? dateOrJd : julianDay(dateOrJd || new Date());
+    var ayan = lahiriAyanamsha(jd);
+    var T = (jd - 2451545.0) / 36525.0;
+    var rahuTrop = degMod360(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
+    var defs = [
+      { key: 'sun', name: 'Sun', glyph: '☉', fn: function (j) { return meeusSunLongitude(j); }, alwaysDirect: true },
+      { key: 'moon', name: 'Moon', glyph: '☽', fn: function (j) { return meeusMoonLongitude(j); }, alwaysDirect: true },
+      { key: 'mercury', name: 'Mercury', glyph: '☿', fn: function (j) { return geocentricPlanetLon('mercury', j); } },
+      { key: 'venus', name: 'Venus', glyph: '♀', fn: function (j) { return geocentricPlanetLon('venus', j); } },
+      { key: 'mars', name: 'Mars', glyph: '♂', fn: function (j) { return geocentricPlanetLon('mars', j); } },
+      { key: 'jupiter', name: 'Jupiter', glyph: '♃', fn: function (j) { return geocentricPlanetLon('jupiter', j); } },
+      { key: 'saturn', name: 'Saturn', glyph: '♄', fn: function (j) { return geocentricPlanetLon('saturn', j); } },
+      { key: 'rahu', name: 'Rahu', glyph: '☊', fn: function () { return rahuTrop; }, alwaysRetro: true }
+    ];
+    return defs.map(function (df) {
+      var trop = df.fn(jd);
+      var sid = degMod360(trop - ayan);
+      var speed = 0;
+      if (df.alwaysDirect) speed = 1;
+      else if (df.alwaysRetro) speed = -0.053;
+      else {
+        var next = df.fn(jd + 0.5);
+        var prev = df.fn(jd - 0.5);
+        var diff = next - prev;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        speed = diff;
+      }
+      return {
+        key: df.key,
+        name: df.name,
+        glyph: df.glyph,
+        tropical: roundNum(trop, 2),
+        sidereal: roundNum(sid, 2),
+        tropPos: formatSignDegMin(trop),
+        sidPos: formatSignDegMin(sid),
+        retrograde: !df.alwaysDirect && speed < 0
+      };
+    });
+  }
+
+  function findNextElongationUtc(startJd, targetDeg) {
+    var diffFn = function (j) {
+      var e = degMod360(meeusMoonLongitude(j) - meeusSunLongitude(j)) - targetDeg;
+      if (e > 180) e -= 360;
+      if (e < -180) e += 360;
+      return e;
+    };
+    var step = 0.5;
+    var j0 = startJd;
+    var v0 = diffFn(j0);
+    for (var i = 0; i < 68; i += 1) {
+      var j1 = j0 + step;
+      var v1 = diffFn(j1);
+      if (v0 < 0 && v1 >= 0) {
+        var lo = j0, hi = j1;
+        for (var b = 0; b < 16; b += 1) {
+          var mid = (lo + hi) * 0.5;
+          if (diffFn(mid) < 0) lo = mid; else hi = mid;
+        }
+        return new Date((((lo + hi) * 0.5) - 2440587.5) * 86400000).toISOString();
+      }
+      j0 = j1;
+      v0 = v1;
+    }
+    return null;
+  }
+
+  function computeNextLunarEvents(dateOrJd) {
+    var jd = typeof dateOrJd === 'number' && dateOrJd > 2000000 ? dateOrJd : julianDay(dateOrJd || new Date());
+    var nowMs = (jd - 2440587.5) * 86400000;
+    var nextNewUtc = findNextElongationUtc(jd, 0);
+    var nextFullUtc = findNextElongationUtc(jd, 180);
+    return {
+      nextNewUtc: nextNewUtc,
+      nextFullUtc: nextFullUtc,
+      daysToNew: nextNewUtc ? roundNum((Date.parse(nextNewUtc) - nowMs) / 86400000, 1) : null,
+      daysToFull: nextFullUtc ? roundNum((Date.parse(nextFullUtc) - nowMs) / 86400000, 1) : null
+    };
+  }
+
+  // Weekday (0=Sun..6=Sat) 1/8th-of-daylight segment indices (1-based) for Rahu Kalam
+  var RAHU_SEGMENT = [8, 2, 7, 5, 6, 4, 3];
 
   function getKaranaName(karanaIdx) {
     if (karanaIdx === 0) return 'Kimstughna';
@@ -2735,16 +2893,21 @@
   function computePanchang(date) {
     var dt = date instanceof Date ? date : (date ? new Date(date) : new Date());
     if (Number.isNaN(dt.getTime())) dt = new Date();
-    var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+    var iso = new Intl.DateTimeFormat('en-CA', { timeZone: REF_LOCATION.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
     var dayLabel = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      timeZone: REF_LOCATION.tz, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
     }).format(dt);
 
-    // Anchor Vara to local IST sunrise (before sunrise -> previous weekday)
-    var sunriseMs = computeSunriseUtcMs(iso, 28.6139, 77.2090);
+    // Anchor Vara & daylight windows to Chennai (13.0827N, 80.2707E) sunrise/sunset
+    var sunriseMs = computeSunriseUtcMs(iso, REF_LOCATION.lat, REF_LOCATION.lon);
+    var sunsetMs = computeSunsetUtcMs(iso, REF_LOCATION.lat, REF_LOCATION.lon);
+    var dayLenMs = Math.max(0, sunsetMs - sunriseMs);
     var p = iso.split('-').map(Number);
     var baseWd = new Date(Date.UTC(p[0], p[1] - 1, p[2], 12, 0, 0)).getUTCDay();
     var varaIdx = dt.getTime() < sunriseMs ? (baseWd + 6) % 7 : baseWd;
+    var segMs = dayLenMs / 8;
+    var rahuIdx = RAHU_SEGMENT[baseWd] - 1;
+    var solarNoonMs = sunriseMs + dayLenMs / 2;
 
     var jd = julianDay(dt);
     var ayan = lahiriAyanamsha(jd);
@@ -2762,18 +2925,35 @@
     var rashiIdx = Math.floor(moonSid / 30) % 12;
     var yogaIdx = Math.floor(degMod360(moonSid + sunSid) / nakSpan) % 27;
     var paksha = tithiIdx < 15 ? 'Shukla' : 'Krishna';
+    var lunarEvents = computeNextLunarEvents(jd);
+    var planets = computePlanetaryPositions(jd);
 
     return {
       iso: iso,
       dayLabel: dayLabel,
+      location: REF_LOCATION.name,
+      lat: REF_LOCATION.lat,
+      lon: REF_LOCATION.lon,
       sunriseUtc: new Date(sunriseMs).toISOString(),
+      sunsetUtc: new Date(sunsetMs).toISOString(),
+      dayLengthMin: Math.round(dayLenMs / 60000),
+      rahuKalam: {
+        startUtc: new Date(sunriseMs + rahuIdx * segMs).toISOString(),
+        endUtc: new Date(sunriseMs + (rahuIdx + 1) * segMs).toISOString()
+      },
+      abhijitMuhurat: {
+        startUtc: new Date(solarNoonMs - 24 * 60000).toISOString(),
+        endUtc: new Date(solarNoonMs + 24 * 60000).toISOString()
+      },
       moonLongitude: roundNum(lamMoon, 4),
       sunLongitude: roundNum(lamSun, 4),
       ayanamsha: roundNum(ayan, 4),
       siderealMoon: roundNum(moonSid, 4),
       siderealSun: roundNum(sunSid, 4),
+      elongation: roundNum(elong, 2),
       tithiIdx: tithiIdx,
       tithi: paksha + ' ' + TITHIS[tithiIdx],
+      paksha: paksha,
       nakshatraIdx: nakIdx,
       transitNakshatra: NAKSHATRAS[nakIdx],
       transitPada: pada,
@@ -2783,7 +2963,12 @@
       karanaIdx: karanaIdx,
       karana: getKaranaName(karanaIdx),
       varaIdx: varaIdx,
-      vara: VARA_LORDS[varaIdx]
+      vara: VARA_LORDS[varaIdx],
+      nextNewUtc: lunarEvents.nextNewUtc,
+      nextFullUtc: lunarEvents.nextFullUtc,
+      daysToNew: lunarEvents.daysToNew,
+      daysToFull: lunarEvents.daysToFull,
+      planets: planets
     };
   }
 
@@ -3177,6 +3362,9 @@
     meeusMoonLongitude: meeusMoonLongitude,
     meeusSunLongitude: meeusSunLongitude,
     computeSunriseUtcMs: computeSunriseUtcMs,
+    computeSunsetUtcMs: computeSunsetUtcMs,
+    computePlanetaryPositions: computePlanetaryPositions,
+    computeNextLunarEvents: computeNextLunarEvents,
     computePanchang: computePanchang,
     getAstroBrief: getAstroBrief,
     resolveAstroSwatch: resolveAstroSwatch,

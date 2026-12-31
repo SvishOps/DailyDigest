@@ -1,10 +1,11 @@
-<section id="panel-astro" class="card-panel terminal-card rounded-xl px-4 sm:px-5 py-4 space-y-4 max-w-[1440px] mx-auto relative overflow-hidden">
+<section id="panel-astro" class="card-panel terminal-card rounded-xl px-4 sm:px-5 py-4 space-y-3.5 max-w-[1440px] mx-auto relative overflow-hidden">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b divider-line pb-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="astro-glyph" class="w-10 h-10 rounded-lg bg-amber-500/12 border border-amber-500/35 flex items-center justify-center text-xl text-amber-700 dark:text-amber-300 shrink-0">♉</div>
           <div class="min-w-0">
-            <span id="astro-system-kicker" class="text-[10.5px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-semibold block">VEDIC MOON &bull; PANCHANG</span>
+            <span id="astro-system-kicker" class="text-[10.5px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-semibold block">VEDIC MOON &bull; CHENNAI</span>
             <h2 id="astro-title" class="dd-serif-head text-xl sm:text-2xl font-bold txt-primary leading-tight mt-0.5 truncate">Vrishabha (Taurus) Rashi</h2>
+            <p id="astro-sign-meta" class="text-[10.5px] font-mono txt-muted truncate mt-0.5">—</p>
           </div>
         </div>
 
@@ -23,7 +24,10 @@
         </div>
       </div>
 
-      <div id="astro-telemetry" class="dd-astro-ephem"></div>
+      <div id="astro-sky-panel" class="dd-sky-panel">
+        <div id="astro-telemetry" class="dd-astro-ephem"></div>
+        <div id="astro-planets" class="dd-planet-ribbon no-scrollbar" aria-label="Current planetary positions"></div>
+      </div>
 
       <div id="astro-blocks" class="dd-astro-editorial"></div>
 
