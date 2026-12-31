@@ -1,0 +1,23 @@
+<section id="panel-intel" class="card-panel terminal-card rounded-xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b divider-line">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Daily Briefing &bull; Live 24/7</span>
+          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights." aria-label="Info">i</button></h2>
+        </div>
+
+        <div class="inline-flex flex-wrap p-1 rounded-xl pill-track self-start md:self-auto" role="tablist" aria-label="News Category Filter">
+          <button type="button" data-news-cat="ALL" class="news-tab seg-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">ALL</button>
+          <button type="button" data-news-cat="WORLD" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">WORLD</button>
+          <button type="button" data-news-cat="US" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">U.S.</button>
+          <button type="button" data-news-cat="INDIA" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">INDIA</button>
+          <button type="button" data-news-cat="STEM" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">STEM</button>
+        </div>
+      </div>
+
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="pt-3 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
+        <span id="briefing-window-label">BRIEFING WINDOW: LIVE &bull; KEYS 1–6 SWITCH TABS</span>
+        <span id="news-count-label" class="txt-secondary font-semibold">Loading...</span>
+      </div>
+    </section>

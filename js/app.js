@@ -97,7 +97,24 @@ function updateClock() {
   } catch (e) { /* keep static fallback */ }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+async function loadCardViews() {
+  const slots = Array.from(document.querySelectorAll('[data-view]'));
+  if (!slots.length) return;
+  await Promise.all(slots.map(async (slot) => {
+    const url = slot.getAttribute('data-view');
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      slot.outerHTML = await res.text();
+    } catch (err) {
+      console.error(`[DailyDigest] Failed to load view ${url}:`, err);
+      slot.innerHTML = `<div class="terminal-card rounded-xl p-4 text-xs font-mono text-rose-600 dark:text-rose-400">Failed to load ${url}. Serve via Live Server / HTTP (not file://).</div>`;
+    }
+  }));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadCardViews();
   // Populate Astro sign dropdown (restoring saved Rashi from localStorage)
   const savedRashi = (() => { try { return localStorage.getItem('dd_astro_sign'); } catch (e) { return null; } })();
   if (savedRashi && ASTRO_SIGNS.some((s) => s.key === savedRashi)) {

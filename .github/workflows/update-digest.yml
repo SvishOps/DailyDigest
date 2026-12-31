@@ -36,10 +36,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet data/digest.json data/live-brief.json data/options.json data/forecast-log.json; then
+          if git diff --quiet data/digest.json data/options.json data/forecast-log.json; then
             echo "No changes in data files"
           else
-            git add data/digest.json data/live-brief.json data/options.json data/forecast-log.json
+            git add data/digest.json data/options.json data/forecast-log.json
             git commit -m "chore(data): refresh daily digest & options (v2)"
             git pull --rebase
             git push

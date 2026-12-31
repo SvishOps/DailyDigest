@@ -7,8 +7,7 @@
 async function tryLoadLiveBrief(forceBust = false) {
   try {
     const qs = `?t=${Date.now()}`;
-    let res = await fetch(`./data/live-brief.json${qs}`, { cache: 'no-store' });
-    if (!res.ok) res = await fetch(`./data/digest.json${qs}`, { cache: 'no-store' });
+    const res = await fetch(`./data/digest.json${qs}`, { cache: 'no-store' });
     if (!res.ok) return;
     const brief = await res.json();
     window.__digestData = brief;

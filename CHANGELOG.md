@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed / Removed
+- **Split each card panel into its own HTML partial (`views/*.html`):** Extracted `views/us.html`, `views/india.html`, `views/crypto.html`, `views/commodities.html`, `views/astro.html`, and `views/news.html`, trimming `index.html` from 776 lines down to a sleek ~140-line shell. Added `loadCardViews()` in `js/app.js` to fetch all 6 views in parallel before hydrating/binding events.
+- **Removed unused duplicates & legacy files:**
+  - Deleted unused `cards/` folder (`6 × .html` + `card-app.js`, ~109 KB).
+  - Deleted unused `js/institutional.js` (~17.5 KB).
+  - Deleted duplicate `data/live-brief.json` (3.7 MB exact copy of `data/digest.json`) and updated `js/data-loader.js`, `scripts/fetch-data.mjs`, and `.github/workflows/update-digest.yml` to use `data/digest.json` directly.
+
 ## [2.7.7-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

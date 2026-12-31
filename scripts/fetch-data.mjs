@@ -22,7 +22,6 @@ import metrics from '../shared/metrics.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_FILE = path.join(ROOT_DIR, 'data', 'digest.json');
-const LEGACY_FILE = path.join(ROOT_DIR, 'data', 'live-brief.json');
 const BACKTEST_FILE = path.join(ROOT_DIR, 'data', 'backtest-results.json');
 const FORECAST_LOG_FILE = path.join(ROOT_DIR, 'data', 'forecast-log.json');
 
@@ -1189,7 +1188,6 @@ async function main() {
   const jsonOut = JSON.stringify(payload, null, 2) + '\n';
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
   await writeFile(OUT_FILE, jsonOut, 'utf8');
-  await writeFile(LEGACY_FILE, jsonOut, 'utf8');
 
   console.log(`[fetch-data v2.0.0] Wrote ${OUT_FILE} — US: ${Object.keys(payload.us).length}, India: ${Object.keys(payload.india).length}, Comm: ${Object.keys(payload.commodities).length}, Crypto: ${Object.keys(payload.crypto.assets).length}, Corr nEff: ${payload.correlations.nEff}, AR1: ${payload.correlations.absorptionRatio1}`);
 }
