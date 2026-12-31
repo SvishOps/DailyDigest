@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **EB Garamond lining numerals for numbers (`index.html`, `styles/main.css`, `js/renderers.js`, `js/charts.js`):**
+  - Loaded **`EB Garamond`** (`400–700`) from Google Fonts with `font-variant-numeric: lining-nums tabular-nums` so serif numerals stay crisply aligned on the baseline across prices, deltas, FX rates, pinned tickers, macro ribbon, Options Snapshot, Vol Diagnostics, Fear & Greed dial, and custom chart axes/badges/legend (while UI micro-labels stay sharp sans/mono).
+  - Added `document.fonts.ready` redraw hook in `js/charts.js` so Canvas axes render in EB Garamond as soon as the font loads.
+
 ## [2.7.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
