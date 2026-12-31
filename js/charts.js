@@ -685,7 +685,28 @@ function buildChartShell(container, st) {
     drawChart(st);
   });
 
-  actGrp.append(drawBtn, clrBtn, resetBtn, modeBtn);
+  const fsBtn = document.createElement('button');
+  fsBtn.type = 'button';
+  fsBtn.className = 'dd-cc-btn dd-cc-fs';
+  fsBtn.dataset.ccFs = '1';
+  fsBtn.textContent = '⛶';
+  fsBtn.title = 'Toggle fullscreen chart (Esc to exit)';
+  fsBtn.setAttribute('aria-label', 'Toggle fullscreen chart');
+  const setFullscreen = (on) => {
+    st.isFullscreen = Boolean(on);
+    root.classList.toggle('is-fullscreen', st.isFullscreen);
+    document.body.classList.toggle('dd-chart-fs-open', st.isFullscreen);
+    fsBtn.textContent = st.isFullscreen ? '✕' : '⛶';
+    fsBtn.title = st.isFullscreen ? 'Exit fullscreen (Esc)' : 'Toggle fullscreen chart (Esc to exit)';
+    fsBtn.classList.toggle('active', st.isFullscreen);
+    if (st.canvas && st.stage && st.canvas.style.display !== 'none') {
+      requestAnimationFrame(() => drawChart(st));
+    }
+  };
+  st.setFullscreen = setFullscreen;
+  fsBtn.addEventListener('click', () => setFullscreen(!st.isFullscreen));
+
+  actGrp.append(drawBtn, clrBtn, resetBtn, modeBtn, fsBtn);
   bar.append(styleGrp, tfGrp, intGrp, tickGrp, indGrp, actGrp);
 
   const legend = document.createElement('div');
@@ -1515,6 +1536,15 @@ if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     __ddChartState.forEach((st) => {
       if (typeof activeTab !== 'undefined' && activeTab === st.marketKey) drawChart(st);
+    });
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    __ddChartState.forEach((st) => {
+      if (st.isFullscreen && typeof st.setFullscreen === 'function') st.setFullscreen(false);
     });
   });
 }

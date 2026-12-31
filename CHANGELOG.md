@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Fullscreen chart toggle (`js/charts.js`, `styles/main.css`):** Added a crisp **`⛶`** expand button at the far right of the chart toolbar (switches to **`✕`** while expanded; **`Esc`** exits) across **both Live TradingView and Native charts** on all 4 market tabs with zero iframe reload.
+
 ## [2.10.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added

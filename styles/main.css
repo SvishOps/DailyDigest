@@ -625,6 +625,23 @@ input.search-input:focus, select.custom-select:focus {
 .dd-cc-reset {
   border-color: var(--border-subtle);
 }
+.dd-cc-fs {
+  border-color: var(--border-subtle);
+  font-size: 12.5px;
+  padding: 0 7px;
+}
+.dd-cc-root.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  background-color: var(--bg-card);
+}
+body.dd-chart-fs-open {
+  overflow: hidden;
+}
 .dd-cc-legend {
   display: flex;
   flex-wrap: nowrap;
