@@ -2,6 +2,17 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added / Changed
+- **Pro custom chart upgrades (`js/charts.js`, `styles/main.css`):**
+  - Added **`Heikin-Ashi`**, **`Baseline`** (emerald above / rose below visible start close), and **`Step`** styles alongside `Candles`, `Hollow`, `Bars`, `Line`, and `Area` inside a compact style selector.
+  - Added **`2W`** and **`YTD`** timeframes alongside `1W`, `1M`, `3M`, `6M`, `ALL` (+ `D / W / M` OHLCV rollups).
+  - Added **`SMA`** (`20 / 50 / 100`), **`VWAP`**, **`RSI`** (14-period Wilder oscillator sub-pane with 30/70 guides), **`Log`** (logarithmic Y-scale), and **`+Line`** / **`Clr`** horizontal price marker drawing!
+- **Monochrome B&W nav symbols (`index.html`):** Restored crisp `currentColor` minimal SVG icons on all 6 market tabs.
+- **Yahoo-style Regular + Extended close slot (`index.html`, `js/data-loader.js`, `js/renderers.js`):** U.S. quote header shows both regular session and pre/after-hours quote when reported by the feed (clean `Ext / After-Hrs: —` otherwise).
+- **Meaningful `1D Price Scenarios` range bar (`js/renderers.js`, `styles/main.css`):** Plots actual `Prev Close → Now` excursion inside `[PrevClose - 1σ, PrevClose + 1σ]` with a shaded move fill, previous-close tick, and tooltip showing % of ±1σ range used; subtitle now reads **`±1σ Range`** (tooltip explains the 5Y base rate when `skillActive === false`).
+
 ## [2.7.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added / Changed

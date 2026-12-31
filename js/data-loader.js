@@ -111,8 +111,13 @@ async function tryLoadLiveBrief(forceBust = false) {
         // Never overwrite regular-session dayLow/dayHigh using extPrice
         d.price = displayPrice;
         d.regPrice = q.price;
-        d.extPrice = useExt ? q.extPrice : null;
-        d.extLabel = q.extLabel;
+        d.regChange = q.change ?? 0;
+        d.regChangePct = q.changePct ?? 0;
+        d.extPrice = typeof q.extPrice === 'number' ? q.extPrice : null;
+        d.extChange = typeof q.extChange === 'number' ? q.extChange : null;
+        d.extChangePct = typeof q.extChangePct === 'number' ? q.extChangePct : null;
+        d.extLabel = q.extLabel || null;
+        d.extTime = q.extTime || null;
         d.rawChange = displayChg;
         d.rawChangePct = displayChgPct;
         d.volDiagnostics = q.volDiagnostics || null;

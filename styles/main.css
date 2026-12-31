@@ -222,6 +222,25 @@ html, body {
   border-radius: 9999px;
   background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 50%, #10b981 100%);
 }
+.yf-target-fill {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  border-radius: 9999px;
+  opacity: 0.9;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg-card) 65%, transparent);
+  transition: left 0.25s ease, width 0.25s ease;
+}
+.yf-target-prev {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--text-primary);
+  opacity: 0.55;
+  border-radius: 1px;
+}
 .yf-target-badge {
   position: absolute;
   top: 0;
@@ -557,8 +576,29 @@ input.search-input:focus, select.custom-select:focus {
   border-color: color-mix(in srgb, var(--accent) 34%, transparent);
   font-weight: 700;
 }
-.dd-cc-reset {
+.dd-cc-select {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.dd-cc-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.dd-cc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   margin-left: auto;
+}
+.dd-cc-reset {
   border-color: var(--border-subtle);
 }
 .dd-cc-legend {

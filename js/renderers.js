@@ -209,18 +209,58 @@ function updateRangePin(pinId, cur, lo, hi) {
   el.style.opacity = '1';
 }
 
-function updateTargetPin(prefix, curFormatted, curNum, bearVal, bullVal) {
+function updateTargetPin(prefix, curFormatted, curNum, bearVal, bullVal, changePct) {
   const badge = document.getElementById(`${prefix}-target-badge`);
   const pin = document.getElementById(`${prefix}-target-pin`);
   if (badge) badge.textContent = curFormatted && curFormatted !== '—' ? `Now ${curFormatted}` : 'Now —';
   const c = parseNumericLevel(curNum);
   const l = parseNumericLevel(bearVal);
   const h = parseNumericLevel(bullVal);
+  const track = pin ? pin.parentElement : null;
   let pct = 50;
-  if (c !== null && l !== null && h !== null && h > l) {
-    pct = Math.max(12, Math.min(88, ((c - l) / (h - l)) * 100));
+  let prevPct = 50;
+  let fillEl = track ? track.querySelector('.yf-target-fill') : null;
+  let prevTick = track ? track.querySelector('.yf-target-prev') : null;
+  if (track && !fillEl) {
+    fillEl = document.createElement('span');
+    fillEl.className = 'yf-target-fill';
+    track.insertBefore(fillEl, pin);
   }
-  if (badge) badge.style.left = `${pct.toFixed(1)}%`;
+  if (track && !prevTick) {
+    prevTick = document.createElement('span');
+    prevTick.className = 'yf-target-prev';
+    prevTick.title = 'Previous close (0% move)';
+    track.insertBefore(prevTick, pin);
+  }
+  if (c !== null && l !== null && h !== null && h > l) {
+    const chg = typeof changePct === 'number' && Number.isFinite(changePct) ? changePct : null;
+    if (chg !== null && Math.abs(chg) < 40) {
+      // Plot Prev Close -> Now inside [PrevClose - 1σ, PrevClose + 1σ] so the pin shows actual daily excursion
+      const prevClose = c / (1 + chg / 100);
+      const halfSpan = (h - l) / 2;
+      const envLow = prevClose - halfSpan;
+      const envHigh = prevClose + halfSpan;
+      const rawPct = ((c - envLow) / (envHigh - envLow)) * 100;
+      pct = Math.max(8, Math.min(92, rawPct));
+      prevPct = 50;
+      if (track) {
+        const used = Math.round((Math.abs(c - prevClose) / (halfSpan || 1)) * 100);
+        track.title = `Today's move: ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (${used}% of ±1σ ${chg >= 0 ? 'upside' : 'downside'} range used)`;
+      }
+    } else {
+      pct = Math.max(10, Math.min(90, ((c - l) / (h - l)) * 100));
+    }
+  }
+  if (fillEl) {
+    const left = Math.min(prevPct, pct);
+    const width = Math.abs(pct - prevPct);
+    fillEl.style.left = `${left.toFixed(1)}%`;
+    fillEl.style.width = `${width.toFixed(1)}%`;
+    fillEl.style.background = pct >= prevPct ? '#10b981' : '#f43f5e';
+  }
+  if (prevTick) prevTick.style.left = `${prevPct}%`;
+  const badgePct = Math.max(15, Math.min(85, pct));
+  if (badge) badge.style.left = `${badgePct.toFixed(1)}%`;
   if (pin) pin.style.left = `${pct.toFixed(1)}%`;
 }
 
@@ -531,10 +571,10 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   if (prefix) {
     const subEl = document.getElementById(`${prefix}-scenarios-sub`);
     if (subEl) {
-      subEl.textContent = probs.skillActive ? 'Bear · Flat · Bull' : '5Y Base Rate';
+      subEl.textContent = probs.skillActive ? 'Bear · Flat · Bull' : '±1σ Range';
       subEl.title = probs.skillActive
         ? 'Calibrated out-of-sample directional probabilities.'
-        : 'Historical 5-year daily frequency (not a live directional call).';
+        : 'Range bar shows today’s move inside ±1σ; card %s show the 5Y historical base rate (no active directional edge).';
     }
     const bearLbl = document.getElementById(`${prefix}-bear-label`);
     const baseLbl = document.getElementById(`${prefix}-base-label`);
@@ -589,7 +629,7 @@ function renderIndiaCard(key) {
   const ind52Parts = String(d.w52Range || '').split(/[–-]/);
   updateRangePin('india-day-pin', d.price, d.rawLow ?? indDrParts[0], d.rawHigh ?? indDrParts[1]);
   updateRangePin('india-52w-pin', d.price, d.raw52Low ?? ind52Parts[0], d.raw52High ?? ind52Parts[1]);
-  updateTargetPin('india', document.getElementById('india-price').textContent, d.price, d.bear, d.bull);
+  updateTargetPin('india', document.getElementById('india-price').textContent, d.price, d.bear, d.bull, d.rawChangePct);
 
   document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('india');
@@ -632,6 +672,28 @@ function renderUSCard(key) {
   }
   chEl.className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums border ${d.isPositive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'}`;
 
+  const usExtEl = document.getElementById('us-ext-quote');
+  if (usExtEl) {
+    const regPx = typeof d.regPrice === 'number' ? d.regPrice : d.price;
+    const regChg = typeof d.regChange === 'number' ? d.regChange : (d.rawChange ?? 0);
+    const regPct = typeof d.regChangePct === 'number' ? d.regChangePct : (d.rawChangePct ?? 0);
+    const hasExtLive = typeof d.extPrice === 'number' && d.extPrice > 0;
+    if (hasExtLive) {
+      const eChg = typeof d.extChange === 'number' ? d.extChange : (d.extPrice - regPx);
+      const ePct = typeof d.extChangePct === 'number' ? d.extChangePct : (regPx > 0 ? ((d.extPrice - regPx) / regPx) * 100 : 0);
+      const eCls = eChg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+      const eSgn = eChg >= 0 ? '+' : '-';
+      const eLbl = d.extLabel || 'Extended';
+      usExtEl.innerHTML = `<span class="uppercase text-[10px]">${eLbl}:</span> <strong class="txt-primary">${formatTargetUsd(d.extPrice, 2)}</strong> <span class="${eCls} font-semibold">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span>`;
+      usExtEl.title = `Regular Close: ${formatTargetUsd(regPx, 2)} (${regChg >= 0 ? '+' : ''}${regPct.toFixed(2)}%)`;
+    } else {
+      usExtEl.innerHTML = `<span class="uppercase text-[10px]">${usSt.open ? 'Ext' : 'After-Hrs'}:</span> <span class="txt-muted">—</span>`;
+      usExtEl.title = usSt.open
+        ? `Regular session open — extended hours quote appears after close (Reg: ${formatTargetUsd(regPx, 2)})`
+        : 'No extended-hours print reported by the data feed.';
+    }
+  }
+
   renderRegimeBadge('us-regime-pill', 'us-regime-meta', d, d.isPositive ? 0.9 : -0.9, window.__usFgScore || 34, 'us');
 
   document.getElementById('us-subprice').textContent = d.subprice;
@@ -657,7 +719,7 @@ function renderUSCard(key) {
   renderExpectedPct('us', d.price, bearVal ?? d.bear, baseVal ?? d.base, bullVal ?? d.bull);
   updateRangePin('us-day-pin', d.price, d.rawLow, d.rawHigh);
   updateRangePin('us-52w-pin', d.price, d.raw52Low, d.raw52High);
-  updateTargetPin('us', document.getElementById('us-price').textContent, d.price, bearVal ?? d.bear, bullVal ?? d.bull);
+  updateTargetPin('us', document.getElementById('us-price').textContent, d.price, bearVal ?? d.bear, bullVal ?? d.bull, d.rawChangePct);
   const ucl = document.getElementById('us-chart-label');
   if (ucl) ucl.textContent = d.symbol;
 
@@ -713,7 +775,7 @@ function renderCryptoCard(key) {
   document.getElementById('crypto-bull').textContent = typeof d.bull === 'number' ? formatUsd(d.bull, d.decimals) : '—';
   renderExpectedPct('crypto', d.usdPrice, d.bear, d.base, d.bull);
   updateRangePin('crypto-day-pin', d.usdPrice, d.rawLow, d.rawHigh);
-  updateTargetPin('crypto', document.getElementById('crypto-price').textContent, d.usdPrice, d.bear, d.bull);
+  updateTargetPin('crypto', document.getElementById('crypto-price').textContent, d.usdPrice, d.bear, d.bull, d.changePct);
   const crcl = document.getElementById('crypto-chart-label');
   if (crcl) crcl.textContent = d.symbol;
 
@@ -776,7 +838,7 @@ function renderCommoditiesCard(key) {
   renderExpectedPct('comm', d.price, cBearVal ?? d.bear, cBaseVal ?? d.base, cBullVal ?? d.bull);
   updateRangePin('comm-day-pin', d.price, d.rawLow, d.rawHigh);
   updateRangePin('comm-52w-pin', d.price, d.raw52Low, d.raw52High);
-  updateTargetPin('comm', document.getElementById('comm-price').textContent, d.price, cBearVal ?? d.bear, cBullVal ?? d.bull);
+  updateTargetPin('comm', document.getElementById('comm-price').textContent, d.price, cBearVal ?? d.bear, cBullVal ?? d.bull, d.rawChangePct);
   const cmcl = document.getElementById('comm-chart-label');
   if (cmcl) cmcl.textContent = d.symbol;
 
