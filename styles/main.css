@@ -536,7 +536,7 @@ input.search-input:focus, select.custom-select:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px 6px;
   padding: 6px 10px;
   background-color: var(--bg-inner);
   border-bottom: 1px solid var(--border-subtle);
@@ -544,13 +544,12 @@ input.search-input:focus, select.custom-select:focus {
 .dd-cc-group {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding-right: 6px;
-  border-right: 1px solid var(--border-subtle);
-}
-.dd-cc-group:last-of-type {
-  border-right: 0;
-  padding-right: 0;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background-color: color-mix(in srgb, var(--bg-card) 80%, transparent);
+  flex-shrink: 0;
 }
 .dd-cc-btn {
   border: 1px solid transparent;
@@ -560,8 +559,12 @@ input.search-input:focus, select.custom-select:focus {
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
-  padding: 4px 7px;
+  height: 22px;
+  padding: 0 7px;
   border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
@@ -577,26 +580,37 @@ input.search-input:focus, select.custom-select:focus {
   font-weight: 700;
 }
 .dd-cc-select {
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b95a7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
   color: var(--text-primary);
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.2;
-  padding: 3px 6px;
+  line-height: 1;
+  height: 22px;
+  padding: 0 22px 0 8px;
   border-radius: 5px;
   cursor: pointer;
 }
+.dd-cc-select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
 .dd-cc-select:focus {
   outline: none;
-  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 .dd-cc-actions {
   display: inline-flex;
   align-items: center;
   gap: 3px;
   margin-left: auto;
+  flex-shrink: 0;
 }
 .dd-cc-reset {
   border-color: var(--border-subtle);
@@ -627,32 +641,47 @@ input.search-input:focus, select.custom-select:focus {
   touch-action: none;
 }
 
-/* Source Serif 4 oldstyle tabular numerals (rising 6/8, descending 3/4/5/7/9) */
-.tabular-nums,
+/* Source Serif 4 oldstyle tabular numerals — strictly on pure numeric readouts only */
+.dd-num,
 .yf-kv-val,
-.dd-cc-legend,
+.yf-pinned-num,
+.yf-ribbon-item > span:not(:first-child),
+.dd-cc-legend strong,
+.dd-cc-legend .dd-num,
 #us-price, #india-price, #crypto-price, #comm-price,
-#us-vol-1d, #us-vol-1w, #india-vol-1d, #india-vol-1w,
-#crypto-vol-1d, #crypto-vol-1w, #comm-vol-1d, #comm-vol-1w,
-#us-bear, #us-base, #us-bull, #india-bear, #india-base, #india-bull,
-#crypto-bear, #crypto-base, #crypto-bull, #comm-bear, #comm-base, #comm-bull,
-#fx-rate-value {
+#us-change, #india-change, #crypto-change, #comm-change,
+#us-vol-1d, #us-vol-1d-sub, #us-vol-1w, #us-vol-1w-sub, #us-vol-band,
+#india-vol-1d, #india-vol-1d-etf, #india-vol-1w, #india-vol-1w-pts, #india-vol-band,
+#crypto-vol-1d, #crypto-vol-1d-sub, #crypto-vol-1w, #crypto-vol-1w-sub, #crypto-vol-band,
+#comm-vol-1d, #comm-vol-1d-sub, #comm-vol-1w, #comm-vol-1w-sub, #comm-vol-band,
+#us-bear, #us-base, #us-bull, #us-bear-pct, #us-base-pct, #us-bull-pct,
+#india-bear, #india-base, #india-bull, #india-bear-pct, #india-base-pct, #india-bull-pct,
+#crypto-bear, #crypto-base, #crypto-bull, #crypto-bear-pct, #crypto-base-pct, #crypto-bull-pct,
+#comm-bear, #comm-base, #comm-bull, #comm-bear-pct, #comm-base-pct, #comm-bull-pct,
+#us-range, #us-52w-range, #india-day-range, #india-52w-range,
+#crypto-day-range, #crypto-52w-range, #comm-day-range, #comm-52w-range,
+#fx-rate-value, #astro-lucky-num {
   font-family: 'Source Serif 4', Georgia, serif !important;
   font-variant-numeric: oldstyle-nums tabular-nums !important;
   font-feature-settings: "onum" 1, "tnum" 1 !important;
   font-optical-sizing: auto;
 }
 #us-price, #india-price, #crypto-price, #comm-price {
-  font-size: 1.6rem !important;
+  font-size: 1.65rem !important;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
-.yf-pinned-item .tabular-nums {
-  font-size: 11.5px !important;
+.yf-pinned-num {
+  font-size: 12px !important;
   font-weight: 600;
 }
 .dd-cc-legend {
-  font-size: 11.5px !important;
+  font-size: 11px !important;
+  font-family: 'JetBrains Mono', monospace;
+}
+.dd-cc-legend strong,
+.dd-cc-legend .dd-num {
+  font-size: 12.5px !important;
 }
 
 /* Inline title-inside-searchbox combo (flag -> search icon -> title -> caret) */

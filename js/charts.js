@@ -545,7 +545,7 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
   if (!bar) { st.legend.textContent = 'No OHLCV data available for this ticker.'; return; }
   const chg = prevBar && prevBar.close > 0 ? ((bar.close - prevBar.close) / prevBar.close) * 100 : null;
   const cls = chg === null ? 'txt-muted' : (bar.close >= bar.open ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
-  const chgHtml = chg === null ? '' : `<span class="${cls} font-semibold">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+  const chgHtml = chg === null ? '' : `<span class="${cls} dd-num font-semibold">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
   const o = ensureChartOpts(st.marketKey);
   const fp = (v) => fmtChartPrice(v, st.currency, span);
   const parts = [

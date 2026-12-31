@@ -82,7 +82,7 @@ function getChipDeltaHtml(d) {
     : (typeof d.changePct === 'number' ? d.changePct : null);
   if (pct === null || !Number.isFinite(pct)) return '';
   const cls = pct > 0 ? 'text-emerald-600 dark:text-emerald-400' : (pct < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted');
-  return `<span class="text-[11px] font-mono font-semibold tabular-nums ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+  return `<span class="yf-pinned-num text-[11px] font-semibold ${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
 }
 
 function renderMiniSparkline(candles, isPos, idSeed) {
@@ -138,7 +138,7 @@ function renderChips(containerId, keys, activeKey, onSelect, assetsObj) {
           <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${k}</span>
           ${deltaHtml}
         </span>
-        ${priceStr ? `<span class="text-[11.5px] font-mono txt-secondary tabular-nums leading-tight">${priceStr}</span>` : ''}
+        ${priceStr ? `<span class="yf-pinned-num text-[11.5px] txt-secondary leading-tight">${priceStr}</span>` : ''}
       </span>
       ${spark}
     </button>`;
@@ -313,19 +313,19 @@ function renderOptionsStrip(marketKey, assetKey) {
             ${expTxt ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-mono inner-panel txt-muted shrink-0">${esc(expTxt)}</span>` : ''}
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 font-mono tabular-nums">
-            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">ATM IV</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPct(opt.atmIv, 1)}</div></div>
-            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Straddle</div><div class="text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">${opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—'}</div></div>
-            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">25Δ Skew</div><div class="text-sm font-bold ${skewCls} mt-0.5">${fmtPct(opt.skew25Delta, 1, true)}</div></div>
-            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">P/C OI</div><div class="text-sm font-bold txt-primary mt-0.5">${opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—'}</div></div>
-            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Max Pain</div><div class="text-sm font-bold txt-primary mt-0.5">${fmtPx(opt.maxPain, 0)}</div></div>
-            <div class="p-2 rounded-lg inner-panel" title="Variance Risk Premium = IV² − RV² in variance bps"><div class="text-[10px] uppercase txt-muted">VRP</div><div class="text-xs font-bold ${vrpCls} mt-1">${vrpTxt}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">ATM IV</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${fmtPct(opt.atmIv, 1)}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Straddle</div><div class="dd-num text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">${opt.straddleMovePct != null ? `±${(opt.straddleMovePct * 100).toFixed(2)}%` : '—'}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">25Δ Skew</div><div class="dd-num text-sm font-bold ${skewCls} mt-0.5">${fmtPct(opt.skew25Delta, 1, true)}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">P/C OI</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—'}</div></div>
+            <div class="p-2 rounded-lg inner-panel"><div class="text-[10px] uppercase txt-muted">Max Pain</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${fmtPx(opt.maxPain, 0)}</div></div>
+            <div class="p-2 rounded-lg inner-panel" title="Variance Risk Premium = IV² − RV² in variance bps"><div class="text-[10px] uppercase txt-muted">VRP</div><div class="dd-num text-xs font-bold ${vrpCls} mt-1">${vrpTxt}</div></div>
           </div>
           ${(pWall !== null && cWall !== null) ? `
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono tabular-nums text-[11px]">
-              <span class="txt-muted">Put Wall <strong class="txt-primary">${fmtPx(pWall, 0)}</strong></span>
+              <span class="txt-muted">Put Wall <strong class="dd-num txt-primary">${fmtPx(pWall, 0)}</strong></span>
               <span class="yf-range-track flex-1 min-w-[120px]" style="height:6px;background:linear-gradient(90deg,rgba(244,63,94,0.38),rgba(16,185,129,0.38));"><span class="yf-range-pin" style="left:${wallPct.toFixed(1)}%;"></span></span>
-              <span class="txt-muted">Call Wall <strong class="txt-primary">${fmtPx(cWall, 0)}</strong></span>
-              <span class="pl-3 border-l divider-line txt-muted">Net GEX <strong class="${gexCls}">${gexTxt}</strong></span>
+              <span class="txt-muted">Call Wall <strong class="dd-num txt-primary">${fmtPx(cWall, 0)}</strong></span>
+              <span class="pl-3 border-l divider-line txt-muted">Net GEX <strong class="dd-num ${gexCls}">${gexTxt}</strong></span>
             </div>` : `<div class="text-xs font-mono pt-1"><span class="txt-muted">Dealer Net GEX: </span><strong class="${gexCls}">${gexTxt}</strong></div>`}
         </div>
         <div class="lg:col-span-5 lg:border-l divider-line lg:pl-5">
@@ -687,7 +687,7 @@ function renderUSCard(key) {
         ? new Date(d.extTime).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' EST'
         : '';
       usExtEl.className = 'inline-flex items-baseline gap-1.5 pl-2.5 ml-0.5 border-l divider-line font-mono tabular-nums';
-      usExtEl.innerHTML = `<span class="text-lg sm:text-xl font-bold txt-primary leading-none">${formatTargetUsd(d.extPrice, 2)}</span><span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold border ${eBg}">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span><span class="text-[10px] txt-muted uppercase whitespace-nowrap">${eLbl}${tStr ? ` · ${tStr}` : ''}</span>`;
+      usExtEl.innerHTML = `<span class="dd-num text-lg sm:text-xl font-bold txt-primary leading-none">${formatTargetUsd(d.extPrice, 2)}</span><span class="dd-num px-1.5 py-0.5 rounded-md text-[11px] font-bold border ${eBg}">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span><span class="text-[10px] font-mono txt-muted uppercase whitespace-nowrap">${eLbl}${tStr ? ` · ${tStr}` : ''}</span>`;
       usExtEl.title = `${eLbl} close vs regular close (${formatTargetUsd(regPx, 2)})`;
     } else {
       usExtEl.className = 'hidden';

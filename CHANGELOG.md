@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.7-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Scoped `Source Serif 4` oldstyle numerals strictly to numbers (`styles/main.css`, `js/renderers.js`, `js/charts.js`):** Removed `.tabular-nums` / `.dd-cc-legend` from the global serif rule so text labels (`AFTER HOURS`, `DAY RANGE`, `S&P 500:`, `O/H/L/C/V`, `OPEN`, `CBOE VIX`, `Put Wall`, etc.) stay crisp in `IBM Plex Sans` / `JetBrains Mono` while prices, deltas, %s, yields, and stat values render in oldstyle `Source Serif 4`.
+- **Cleaner chart toolbar wrapping & dropdown (`styles/main.css`):** Replaced dangling right borders with neat pill-grouped button clusters, gave the chart-style `<select>` a custom chevron and matching `22px` height so every control aligns and wraps cleanly at all widths.
+
 ## [2.7.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
