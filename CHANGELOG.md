@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.13.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **News pinned labels & wording (`js/renderers.js`):** Replaced `"briefs"` / `"brief"` with `"stories"` / `"story"`, renamed `INDIA` subtitle from `"Domestic"` to `"Markets & policy"`, `ALL` to `"All stories"`, and `MARKETS` to `"Market news"`.
+- **Aligned News & Astrology width (`cards/news.html`, `cards/astro.html`):** Constrained both panels to `max-w-[1440px] mx-auto` to match the Masthead double rule instead of stretching full viewport width.
+
 ## [2.13.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

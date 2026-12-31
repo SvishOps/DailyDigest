@@ -1082,17 +1082,16 @@ function renderHeaderPinnedNews(counts) {
   const wrap = document.getElementById('header-pinned-tickers');
   if (!wrap) return;
   const defs = [
-    ['ALL', 'ALL', 'Front page'],
-    ['MARKETS', 'MARKETS', 'Catalysts'],
+    ['ALL', 'ALL', 'All stories'],
+    ['MARKETS', 'MARKETS', 'Market news'],
     ['WORLD', 'WORLD', 'Global'],
     ['US', 'U.S.', 'United States'],
-    ['INDIA', 'INDIA', 'Domestic'],
+    ['INDIA', 'INDIA', 'Markets & policy'],
     ['STEM', 'STEM', 'Science & tech']
   ];
   wrap.innerHTML = defs.map(([k, lbl, sub]) => {
     const isActive = activeNewsCat === k;
     const cnt = counts?.[k];
-    const subTxt = cnt !== undefined ? `${cnt} brief${cnt === 1 ? '' : 's'}` : sub;
     return `<button type="button" data-pinned-news-cat="${k}" class="yf-pinned-item yf-pinned-news${isActive ? ' active' : ''}">
       <span class="flex flex-col items-start gap-0.5 min-w-0">
         <span class="flex items-baseline gap-1.5 leading-tight">
@@ -1421,7 +1420,7 @@ function renderNewsCard() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
-      if (countEl) countEl.textContent = `Front page • ${counts.ALL} live briefs across 5 desks`;
+      if (countEl) countEl.textContent = `Front page • ${counts.ALL} live stories across 5 desks`;
       return;
     }
 
@@ -1438,7 +1437,7 @@ function renderNewsCard() {
     grid.innerHTML = list.length
       ? list.map(renderCompactRow).join('')
       : `<p class="text-sm font-mono txt-muted py-6">${activeNewsSearch ? `No headlines matching “${esc(activeNewsSearch)}”.` : 'Fetching live headlines...'}</p>`;
-    if (countEl) countEl.textContent = `Showing ${list.length} brief${list.length === 1 ? '' : 's'}${activeNewsSearch ? ` matching “${activeNewsSearch}”` : ''}`;
+    if (countEl) countEl.textContent = `Showing ${list.length} stor${list.length === 1 ? 'y' : 'ies'}${activeNewsSearch ? ` matching “${activeNewsSearch}”` : ''}`;
     return;
   }
 
@@ -1446,5 +1445,5 @@ function renderNewsCard() {
   const items = (activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat)).filter(matchesSearch);
   grid.className = 'dd-news-twocol';
   grid.innerHTML = items.length ? items.map(renderBriefRow).join('') : '<p class="text-sm font-mono txt-muted py-6">Fetching live headlines...</p>';
-  if (countEl) countEl.textContent = items.length ? `Showing ${items.length} brief${items.length === 1 ? '' : 's'}` : 'Loading live briefs...';
+  if (countEl) countEl.textContent = items.length ? `Showing ${items.length} stor${items.length === 1 ? 'y' : 'ies'}` : 'Loading live stories...';
 }
