@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Show all 12 months on `1Y` chart (`js/charts.js`):** Stopped skipping every other month on `1Y` (`monthStep: 1` whenever plot width `>= 540px`, `38px` min gap, consistent 3-letter `en-US` month labels `Jan–Dec`, and includes the opening month near the left edge).
+
 ## [2.9.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

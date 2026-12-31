@@ -798,26 +798,28 @@ function drawChart(st) {
       }
     }
   } else if (visCount > 40) {
-    // 3M / 6M / YTD / 1Y — clean month ticks (every N months when dense)
+    // 3M / 6M / YTD / 1Y — show ALL 12 months on desktop/tablet; step only on narrow phones
     let prevYm = '';
-    const monthStep = visCount > 210 ? 2 : 1;
+    const monthStep = plotW >= 540 ? 1 : 2;
+    const monthGap = plotW >= 540 ? 38 : 48;
     let mCount = 0;
     for (let i = 0; i < visCount; i++) {
       const ds = vis[i].date || '';
       const ym = ds.slice(0, 7);
       if (ym && ym !== prevYm) {
         prevYm = ym;
-        if (i === 0) continue;
         const isJan = ds.slice(5, 7) === '01';
         mCount += 1;
-        if (!isJan && mCount % monthStep !== 0) continue;
+        if (i > 0 && !isJan && mCount % monthStep !== 0) continue;
+        // For the very first visible bar, only show its month label if it's near the start of that month (day <= 10)
+        if (i === 0 && Number(ds.slice(8, 10)) > 10) continue;
         const x = xOf(i);
-        if (x < padL + 28 || x > padL + plotW - 28) continue;
-        if (x - lastTickX < minLabelGap) continue;
+        if (x < padL + 16 || x > padL + plotW - 16) continue;
+        if (x - lastTickX < monthGap) continue;
         const dt = new Date(`${ds}T00:00:00Z`);
         const lbl = isJan
-          ? dt.toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })
-          : dt.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+          ? dt.toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' })
+          : dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
         xTicks.push({ x: Math.round(x) + 0.5, lbl, isMajor: isJan });
         lastTickX = x;
       }
