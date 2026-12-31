@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.8-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Yahoo Finance header row proportions (`index.html`, `styles/main.css`):**
+  - **Row 1 (Masthead):** `76px` desktop height (`min-h-[72px]`), keeping centered `The Daily Digest` blackletter wordmark + kicker.
+  - **Row 2 (Markets nav):** `44px` height, centered horizontally & vertically (`14px` desktop font, active underline flush on bottom rule).
+  - **Row 3 (Pinned ticker bar):** `58px` min-height (`padding: 10px 9px` on `>=1440px`), keeping centered `safe center` alignment and zero cutoff.
+- **Single rule below markets nav:** Replaced the lower `.dd-double-rule` with a crisp `1px` `.dd-single-rule` while keeping the classic double rule under `The Daily Digest`.
+
 ## [2.6.7-yahoo] - 2026-12-30 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
