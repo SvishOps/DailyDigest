@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Yahoo Finance-style Regular Close + After-Market Close (`js/data-loader.js`, `js/renderers.js`, `index.html`):**
+  - Regular session close (`$729.61`, delta) always remains the **primary** quote — never overwritten by extended hours.
+  - After-hours / pre-market close (`$729.52`, delta, timestamp e.g. `AFTER HOURS · 7:59 PM EST`) renders **side-by-side** at full Yahoo-style visual weight right beside the regular close.
+  - Refreshed `data/digest.json` with live Dec 30 regular + after-market closes across U.S. tickers.
+
 ## [2.7.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added / Changed

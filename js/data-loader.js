@@ -105,11 +105,8 @@ async function tryLoadLiveBrief(forceBust = false) {
         if (!q || typeof q.price !== 'number') return;
         const d = US_ASSETS[k];
         const useExt = !usSt.open && typeof q.extPrice === 'number';
-        const displayPrice = useExt ? q.extPrice : q.price;
-        const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
-        const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
-        // Never overwrite regular-session dayLow/dayHigh using extPrice
-        d.price = displayPrice;
+        // Always show Regular Close as the primary quote; display Pre-Mkt/After-Hrs in its own side-by-side block like Yahoo Finance
+        d.price = q.price;
         d.regPrice = q.price;
         d.regChange = q.change ?? 0;
         d.regChangePct = q.changePct ?? 0;
@@ -118,8 +115,8 @@ async function tryLoadLiveBrief(forceBust = false) {
         d.extChangePct = typeof q.extChangePct === 'number' ? q.extChangePct : null;
         d.extLabel = q.extLabel || null;
         d.extTime = q.extTime || null;
-        d.rawChange = displayChg;
-        d.rawChangePct = displayChgPct;
+        d.rawChange = q.change ?? 0;
+        d.rawChangePct = q.changePct ?? 0;
         d.volDiagnostics = q.volDiagnostics || null;
         d.regimeType = q.regimeType || 'FLAT';
         d.regimeProbs = q.regimeProbs;
@@ -131,9 +128,9 @@ async function tryLoadLiveBrief(forceBust = false) {
           d.raw52High = q.w52High;
           d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`;
         }
-        const sign = displayChg >= 0 ? '+' : '-';
-        d.isPositive = displayChg >= 0;
-        d.changeStr = `${sign}$${Math.abs(displayChg).toFixed(2)} (${displayChgPct >= 0 ? '+' : ''}${displayChgPct.toFixed(2)}%)`;
+        const sign = (q.change ?? 0) >= 0 ? '+' : '-';
+        d.isPositive = (q.change ?? 0) >= 0;
+        d.changeStr = `${sign}$${Math.abs(q.change ?? 0).toFixed(2)} (${(q.changePct ?? 0) >= 0 ? '+' : ''}${Number(q.changePct ?? 0).toFixed(2)}%)`;
         d.range = (q.dayLow != null && q.dayHigh != null) ? `${fmtUsdVal(q.dayLow)} – ${fmtUsdVal(q.dayHigh)}` : '—';
         if (k === 'SPY' && sp500?.price) d.indexReadout = `S&amp;P 500: <strong class="txt-primary">${sp500.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}</strong>`;
         const vSrc = q.vol?.source;
@@ -162,10 +159,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         if (Array.isArray(q.resistance)) d.resistance = q.resistance;
         if (q.marketTime) {
           const dtStr = new Date(q.marketTime).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'America/New_York' });
-          const regLine = useExt
-            ? `Reg Close: $${q.price.toFixed(2)} (${q.change >= 0 ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%) • `
-            : '';
-          d.subprice = `${regLine}${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
+          d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
       });
@@ -501,17 +495,23 @@ function applyLiveQuoteToMarket(market, key, q) {
     const displayPrice = useExt ? q.extPrice : q.price;
     const displayChg = useExt ? (q.extChange ?? 0) : (q.change ?? 0);
     const displayChgPct = useExt ? (q.extChangePct ?? 0) : (q.changePct ?? 0);
+    const regChg = q.change ?? 0;
+    const regPct = q.changePct ?? 0;
     const computed = DailyDigestMetrics.computeAssetMetrics({
       market: 'us', symbol: d.symbol || key, regSpot: q.price,
       sessionLow: q.dayLow, sessionHigh: q.dayHigh, candles: d.candles,
       tradingDays: 252, currency: '$', decimals: 2
     });
-    d.price = displayPrice; d.regPrice = q.price; d.extPrice = useExt ? q.extPrice : null; d.extLabel = q.extLabel;
-    d.rawChange = displayChg; d.rawChangePct = displayChgPct; d.isPositive = displayChg >= 0;
+    d.price = q.price; d.regPrice = q.price; d.regChange = regChg; d.regChangePct = regPct;
+    d.extPrice = typeof q.extPrice === 'number' ? q.extPrice : null;
+    d.extChange = typeof q.extChange === 'number' ? q.extChange : null;
+    d.extChangePct = typeof q.extChangePct === 'number' ? q.extChangePct : null;
+    d.extLabel = q.extLabel || null; d.extTime = q.extTime || null;
+    d.rawChange = regChg; d.rawChangePct = regPct; d.isPositive = regChg >= 0;
     d.regimeType = computed.regimeType; d.regimeProbs = computed.regimeProbabilities?.regimeProbs; d.regimeProbabilities = computed.regimeProbabilities;
     d.rawLow = computed.sessionLow; d.rawHigh = computed.sessionHigh;
     if (q.w52Low && q.w52High) { d.raw52Low = q.w52Low; d.raw52High = q.w52High; d.w52Range = `${fmtUsdVal(q.w52Low)} – ${fmtUsdVal(q.w52High)}`; }
-    d.changeStr = `${displayChg >= 0 ? '+' : '-'}$${Math.abs(displayChg).toFixed(2)} (${displayChgPct >= 0 ? '+' : ''}${displayChgPct.toFixed(2)}%)`;
+    d.changeStr = `${regChg >= 0 ? '+' : '-'}$${Math.abs(regChg).toFixed(2)} (${regPct >= 0 ? '+' : ''}${regPct.toFixed(2)}%)`;
     d.range = `${fmtUsdVal(computed.sessionLow)} – ${fmtUsdVal(computed.sessionHigh)}`;
     if (computed.vol) {
       d.vol1d = computed.vol.vol1dStr; d.vol1dSub = computed.vol.vol1dSub; d.rawMove1d = computed.vol.move1d;

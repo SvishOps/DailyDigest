@@ -650,7 +650,7 @@ function renderUSCard(key) {
   const usSt = getMarketStatus('us');
   const hasExt = !usSt.open && typeof d.extPrice === 'number';
   const uqLbl = document.getElementById('us-quote-label');
-  if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : (hasExt ? `${d.extLabel || 'After-Hrs'} Quote` : (usSt.isPre ? 'Prev Regular Close' : 'Last Regular Close'));
+  if (uqLbl) uqLbl.textContent = usSt.open ? 'Live Quote' : 'Regular Close';
   const urLbl = document.getElementById('us-range-label');
   if (urLbl) urLbl.textContent = usSt.open ? 'Day Range' : 'Session Range';
   const u52 = document.getElementById('us-52w-range');
@@ -675,22 +675,23 @@ function renderUSCard(key) {
   const usExtEl = document.getElementById('us-ext-quote');
   if (usExtEl) {
     const regPx = typeof d.regPrice === 'number' ? d.regPrice : d.price;
-    const regChg = typeof d.regChange === 'number' ? d.regChange : (d.rawChange ?? 0);
-    const regPct = typeof d.regChangePct === 'number' ? d.regChangePct : (d.rawChangePct ?? 0);
     const hasExtLive = typeof d.extPrice === 'number' && d.extPrice > 0;
     if (hasExtLive) {
       const eChg = typeof d.extChange === 'number' ? d.extChange : (d.extPrice - regPx);
       const ePct = typeof d.extChangePct === 'number' ? d.extChangePct : (regPx > 0 ? ((d.extPrice - regPx) / regPx) * 100 : 0);
       const eCls = eChg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+      const eBg = eChg >= 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30';
       const eSgn = eChg >= 0 ? '+' : '-';
-      const eLbl = d.extLabel || 'Extended';
-      usExtEl.innerHTML = `<span class="uppercase text-[10px]">${eLbl}:</span> <strong class="txt-primary">${formatTargetUsd(d.extPrice, 2)}</strong> <span class="${eCls} font-semibold">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span>`;
-      usExtEl.title = `Regular Close: ${formatTargetUsd(regPx, 2)} (${regChg >= 0 ? '+' : ''}${regPct.toFixed(2)}%)`;
+      const eLbl = d.extLabel === 'Pre-Mkt' ? 'Pre-market' : 'After hours';
+      const tStr = d.extTime
+        ? new Date(d.extTime).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' EST'
+        : '';
+      usExtEl.className = 'inline-flex items-baseline gap-1.5 pl-2.5 ml-0.5 border-l divider-line font-mono tabular-nums';
+      usExtEl.innerHTML = `<span class="text-lg sm:text-xl font-bold txt-primary leading-none">${formatTargetUsd(d.extPrice, 2)}</span><span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold border ${eBg}">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span><span class="text-[10px] txt-muted uppercase whitespace-nowrap">${eLbl}${tStr ? ` · ${tStr}` : ''}</span>`;
+      usExtEl.title = `${eLbl} close vs regular close (${formatTargetUsd(regPx, 2)})`;
     } else {
-      usExtEl.innerHTML = `<span class="uppercase text-[10px]">${usSt.open ? 'Ext' : 'After-Hrs'}:</span> <span class="txt-muted">—</span>`;
-      usExtEl.title = usSt.open
-        ? `Regular session open — extended hours quote appears after close (Reg: ${formatTargetUsd(regPx, 2)})`
-        : 'No extended-hours print reported by the data feed.';
+      usExtEl.className = 'hidden';
+      usExtEl.innerHTML = '';
     }
   }
 
