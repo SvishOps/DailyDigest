@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.9-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Clarified `Candle` interval dropdown & zoomed `1 min` view (`js/charts.js`):** Renamed `OHLC` → **`Candle`** (`time per candle: 1m, 5m, 15m, 30m, 1h, D, W, M`) and defaulted **`1 min`** to the latest **90 bars** (~1.5 hrs, still zoomable/pannable across the full session) so candles are wide and scannable.
+
 ## [2.9.8-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added / Fixed
