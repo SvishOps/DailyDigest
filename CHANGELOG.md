@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Zero-empty-space chart zoom & pan (`js/charts.js`):**
+  - Reverted `v2.9.1-yahoo`'s empty left/right margin padding so candles always fill 100% of the chart width edge-to-edge.
+  - Fixed cursor-anchored wheel zooming strictly clamped inside `[0, total]`, added a minimum 1-bar nudge so gentle trackpad scrolls never stall, fixed toolbar highlight sync during zoom/pan, and fixed `D/W/M` clicks while on `1D`.
+  - Tightened `bodyW` floor (`1px`) so dense `5Y` (`1,254`-bar) candles stay sharp instead of overlapping.
+
 ## [2.9.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

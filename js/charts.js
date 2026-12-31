@@ -467,13 +467,12 @@ function buildChartShell(container, st) {
   st.canvas = canvas;
   st.ctx = canvas.getContext('2d');
 
-  const getVisIdxFromX = (x) => {
+  const getIdxFromX = (x) => {
     const lay = st.lastLayout;
-    if (!lay || !lay.barStep || !lay.visCount) return -1;
-    const gi = Math.floor((x - lay.padL) / lay.barStep + lay.viewStart);
-    const vi = gi - lay.startIdx;
-    if (vi < 0 || vi >= lay.visCount) return -1;
-    return vi;
+    if (!lay || !lay.visCount) return -1;
+    const rel = (x - lay.padL) / lay.plotW;
+    if (rel < 0 || rel > 1) return -1;
+    return Math.max(0, Math.min(lay.visCount - 1, Math.floor(rel * lay.visCount)));
   };
 
   canvas.addEventListener('pointermove', (e) => {
@@ -485,17 +484,19 @@ function buildChartShell(container, st) {
       const lay = st.lastLayout;
       if (lay && lay.barStep > 0) {
         const total = st.aggCandles.length;
-        const win = st.viewCount || total;
-        const minEnd = Math.min(total + win * 0.25, Math.max(3, win * 0.2));
-        const maxEnd = total + Math.max(4, win * 0.6);
-        const shift = dx / lay.barStep;
-        st.viewEnd = Math.max(minEnd, Math.min(maxEnd, st.drag.startEnd - shift));
-        st.customZoom = true;
+        const win = Math.min(total, st.viewCount || total);
+        const shift = Math.round(dx / lay.barStep);
+        // Strictly clamp within [win, total] — zero empty space on either edge
+        st.viewEnd = Math.max(win, Math.min(total, st.drag.startEnd - shift));
+        if (!st.customZoom && shift !== 0) {
+          st.customZoom = true;
+          syncToolbar(st);
+        }
         drawChart(st);
       }
       return;
     }
-    st.hover = { x, y, idx: getVisIdxFromX(x) };
+    st.hover = { x, y, idx: getIdxFromX(x) };
     drawChart(st);
   });
 
@@ -533,29 +534,33 @@ function buildChartShell(container, st) {
   canvas.addEventListener('pointerleave', () => { st.hover = null; drawChart(st); });
 
   canvas.addEventListener('wheel', (e) => {
-    if (!st.aggCandles.length) return;
+    if (!st.aggCandles.length || e.deltaY === 0) return;
     e.preventDefault();
+    const total = st.aggCandles.length;
+    const cur = Math.min(total, st.viewCount || Math.min(total, DD_TF_BARS[st.tf] || 126));
+    const curEnd = Math.max(cur, Math.min(total, st.viewEnd ?? total));
+    const curStart = curEnd - cur;
     const rect = canvas.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const lay = st.lastLayout;
-    const total = st.aggCandles.length;
-    const curWin = st.viewCount || Math.min(total, DD_TF_BARS[st.tf] || 126);
-    const curEnd = st.viewEnd ?? total;
-    const curStart = curEnd - curWin;
-    // Anchor zoom on the exact bar under the mouse cursor
-    const anchorFrac = lay && lay.plotW > 0 ? Math.max(0, Math.min(1, (mx - lay.padL) / lay.plotW)) : 0.85;
-    const anchorBar = curStart + anchorFrac * curWin;
-    // Smooth exponential zoom works well on both mouse wheels and trackpads
-    const factor = Math.exp(Math.max(-0.4, Math.min(0.4, e.deltaY * 0.0018)));
-    const minWin = Math.min(total, 5);
-    const maxWin = Math.max(total * 1.4, curWin);
-    const nextWin = Math.max(minWin, Math.min(maxWin, curWin * factor));
-    const nextEnd = anchorBar + (1 - anchorFrac) * nextWin;
-    const minEnd = Math.max(3, nextWin * 0.2);
-    const maxEnd = total + Math.max(4, nextWin * 0.6);
-    st.viewCount = nextWin;
-    st.viewEnd = Math.max(minEnd, Math.min(maxEnd, nextEnd));
-    st.customZoom = true;
+    const anchorFrac = lay && lay.plotW > 0 ? Math.max(0, Math.min(1, (mx - lay.padL) / lay.plotW)) : 1;
+    const anchorBar = curStart + anchorFrac * cur;
+
+    const minBars = Math.min(total, 5);
+    const factor = Math.exp(Math.max(-0.32, Math.min(0.32, e.deltaY * 0.0018)));
+    let next = Math.round(cur * factor);
+    // Guarantee at least 1-bar step on gentle trackpad scrolls so zoom never feels stuck
+    if (next === cur) next = cur + (e.deltaY > 0 ? 1 : -1);
+    next = Math.max(minBars, Math.min(total, next));
+
+    // Anchor on cursor while strictly clamping inside [0, total] (zero empty space)
+    let nextEnd = Math.round(anchorBar + (1 - anchorFrac) * next);
+    nextEnd = Math.max(next, Math.min(total, nextEnd));
+
+    st.viewCount = next;
+    st.viewEnd = nextEnd;
+    st.customZoom = next !== Math.min(total, DD_TF_BARS[st.tf] || 126) || nextEnd !== total;
+    syncToolbar(st);
     drawChart(st);
   }, { passive: false });
 
@@ -673,23 +678,17 @@ function drawChart(st) {
   const rsiArr = o.rsi ? calcRSI(closes, 14) : null;
 
   const tfBars = is1D ? agg.length : (st.tf === 'YTD' ? getYtdCount(rawAgg) : (DD_TF_BARS[st.tf] || 126));
-  const winDefault = Math.min(agg.length, is1D || st.tf === 'YTD' ? tfBars
+  const winDefault = is1D || st.tf === 'YTD' ? tfBars
     : o.interval === 'W' ? Math.ceil(tfBars / 5)
     : o.interval === 'M' ? Math.max(3, Math.ceil(tfBars / 21))
-    : tfBars);
-  const win = st.customZoom && Number.isFinite(st.viewCount)
-    ? Math.max(Math.min(agg.length, 5), Math.min(agg.length * 1.4, st.viewCount))
-    : winDefault;
-  const end = st.customZoom && Number.isFinite(st.viewEnd)
-    ? Math.max(Math.max(3, win * 0.2), Math.min(agg.length + Math.max(4, win * 0.6), st.viewEnd))
-    : agg.length;
-  const viewStart = end - win;
-  const start = Math.max(0, Math.floor(viewStart));
-  const sliceEnd = Math.min(agg.length, Math.ceil(end));
+    : tfBars;
+  const win = Math.max(1, Math.min(agg.length, st.viewCount || winDefault));
+  const end = Math.max(win, Math.min(agg.length, st.viewEnd ?? agg.length));
+  const start = Math.max(0, end - win);
   st.viewCount = win;
   st.viewEnd = end;
-  const vis = agg.slice(start, sliceEnd);
-  const visRaw = rawAgg.slice(start, sliceEnd);
+  const vis = agg.slice(start, end);
+  const visRaw = rawAgg.slice(start, end);
   const visCount = vis.length;
   const vwapVis = o.vwap ? calcAnchoredVWAP(visRaw) : null;
 
@@ -745,11 +744,11 @@ function drawChart(st) {
     ? Math.exp(Math.log(maxP) - ((y - padT) / priceH) * logSpan)
     : maxP - ((y - padT) / priceH) * span;
 
-  const barStep = plotW / win;
-  const xOf = (i) => padL + (start + i - viewStart + 0.5) * barStep;
-  const bodyW = Math.max(1.2, Math.min(18, barStep * 0.64));
+  const barStep = plotW / visCount;
+  const xOf = (i) => padL + (i + 0.5) * barStep;
+  const bodyW = Math.max(1, Math.min(18, barStep * 0.68));
 
-  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY, viewStart, startIdx: start };
+  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY };
 
   // Price Grid + Right Y-Axis
   ctx.font = '600 12px "Source Serif 4", Georgia, serif';
