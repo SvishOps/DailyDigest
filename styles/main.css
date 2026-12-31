@@ -655,4 +655,24 @@ input.search-input:focus, select.custom-select:focus {
   font-size: 11.5px !important;
 }
 
+/* Inline title-inside-searchbox combo (flag -> search icon -> title -> caret) */
+.dd-inline-search-title {
+  position: absolute;
+  left: 2rem;
+  right: 1.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.12s ease;
+}
+.dd-inline-search-input {
+  cursor: pointer;
+}
+.dd-inline-search-input:focus {
+  cursor: text;
+}
+.dd-inline-search:focus-within .dd-inline-search-title,
+.dd-inline-search:has(.dd-inline-search-input:not(:placeholder-shown)) .dd-inline-search-title {
+  opacity: 0;
+}
+
 .water-ripple { display: none; }

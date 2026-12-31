@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Compact inline U.S. title-inside-searchbox (`index.html`, `styles/main.css`):** Placed the search icon directly between the U.S. flag and **`SPDR S&P 500 ETF Trust`**, moving the heading cleanly inside the searchbox pill (hides smoothly on focus/typing and reappears with the newly picked ticker). Reclaims horizontal room so regular + after-hours closes sit neatly on one line.
+
 ## [2.7.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
