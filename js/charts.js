@@ -33,11 +33,6 @@ const DD_CHART_STYLES = [
 
 const DD_CHART_TFS = ['1D', '1W', '1M', '3M', '6M', 'YTD', '1Y', '2Y', '5Y'];
 const DD_CHART_INTERVALS = [
-  { id: '1m', label: '1 min', intraday: true, mins: 1 },
-  { id: '5m', label: '5 min', intraday: true, mins: 5 },
-  { id: '15m', label: '15 min', intraday: true, mins: 15 },
-  { id: '30m', label: '30 min', intraday: true, mins: 30 },
-  { id: '1H', label: '1 hour', intraday: true, mins: 60 },
   { id: 'D', label: 'Daily (D)', intraday: false },
   { id: 'W', label: 'Weekly (W)', intraday: false },
   { id: 'M', label: 'Monthly (M)', intraday: false }
@@ -386,7 +381,7 @@ function mountTradingViewIntoStage(st, tvSymbol) {
   const theme = (typeof isLightMode !== 'undefined' && isLightMode) ? 'light' : 'dark';
   const bg = theme === 'light' ? '#ffffff' : '#121821';
   const style = TV_STYLE_MAP[o.style] || '8';
-  const interval = TV_INTERVAL_MAP[o.interval] || 'D';
+  const interval = st.tf === '1D' ? '5' : (TV_INTERVAL_MAP[o.interval] || 'D');
   const range = TV_RANGE_MAP[st.tf] || '12M';
   const studies = [];
   if (o.ema) studies.push('STD;EMA');
@@ -544,15 +539,15 @@ function buildChartShell(container, st) {
     tfGrp.appendChild(b);
   }
 
-  // Labeled Candle Interval dropdown (time per candle: 1m, 5m, 15m, 30m, 1H, Daily, Weekly, Monthly)
+  // Labeled OHLC dropdown (Daily, Weekly, Monthly)
   const intGrp = makeGroup();
   const intLbl = document.createElement('span');
   intLbl.className = 'dd-cc-lbl';
-  intLbl.textContent = 'Candle';
-  intLbl.title = 'Time per candle (scalping & swing intervals: 1m–M)';
+  intLbl.textContent = 'OHLC';
+  intLbl.title = 'OHLC bar aggregation (Daily, Weekly, Monthly)';
   const intSel = document.createElement('select');
   intSel.className = 'dd-cc-select';
-  intSel.setAttribute('aria-label', 'Time per candle');
+  intSel.setAttribute('aria-label', 'OHLC interval');
   for (const iv of DD_CHART_INTERVALS) {
     const opt = document.createElement('option');
     opt.value = iv.id;
@@ -880,10 +875,10 @@ function drawChart(st) {
     return;
   }
   showNativeCanvasInStage(st);
-  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[5];
-  const is1D = st.tf === '1D' || Boolean(ivSpec.intraday);
+  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[0];
+  const is1D = st.tf === '1D';
   const rawAgg = is1D
-    ? (ivSpec.id === '1m' ? (st.intraday1mBars || []) : aggregateIntraday(st.intradayBars || [], ivSpec.intraday ? ivSpec.mins : 5))
+    ? (st.intradayBars || [])
     : aggregateCandles(st.dailyCandles || [], o.interval);
   const isHA = o.style === 'heikin';
   const agg = isHA ? toHeikinAshi(rawAgg) : rawAgg;
@@ -933,9 +928,7 @@ function drawChart(st) {
   const bb = o.bb ? calcBB(closes, 20, 2) : null;
   const rsiArr = o.rsi ? calcRSI(closes, 14) : null;
 
-  const tfBars = is1D
-    ? (ivSpec.id === '1m' ? Math.min(agg.length, 90) : agg.length)
-    : getBarsForCalendarTf(rawAgg, st.tf);
+  const tfBars = is1D ? agg.length : getBarsForCalendarTf(rawAgg, st.tf);
   const winDefault = Math.max(1, Math.min(agg.length, tfBars));
   const win = Math.max(1, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewCount) ? st.viewCount : winDefault));
   const end = Math.max(win, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewEnd) ? st.viewEnd : agg.length));

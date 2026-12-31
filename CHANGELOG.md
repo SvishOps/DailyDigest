@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Trimmed `OHLC` dropdown to `Daily (D) · Weekly (W) · Monthly (M)` (`js/charts.js`):** Removed `1 min`–`1 hour` from the dropdown and restored the **`OHLC`** label (`1D` range button still automatically displays intraday `5m` bars).
+
 ## [2.10.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
