@@ -61,6 +61,27 @@ function fmtIntradayLabel(ms, marketKey, withDate = false) {
   return dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
 }
 
+function getBarsForCalendarTf(rawAgg, tf) {
+  if (!rawAgg.length) return 0;
+  if (tf === '5Y') return rawAgg.length;
+  const lastMs = rawAgg[rawAgg.length - 1].time;
+  const lastDate = new Date(lastMs);
+  let cutoffMs = 0;
+  if (tf === '1W') cutoffMs = lastMs - 7 * 86400000;
+  else if (tf === '1M') { const d = new Date(lastDate); d.setUTCMonth(d.getUTCMonth() - 1); cutoffMs = d.getTime(); }
+  else if (tf === '3M') { const d = new Date(lastDate); d.setUTCMonth(d.getUTCMonth() - 3); cutoffMs = d.getTime(); }
+  else if (tf === '6M') { const d = new Date(lastDate); d.setUTCMonth(d.getUTCMonth() - 6); cutoffMs = d.getTime(); }
+  else if (tf === 'YTD') cutoffMs = Date.UTC(lastDate.getUTCFullYear(), 0, 1);
+  else if (tf === '1Y') { const d = new Date(lastDate); d.setUTCFullYear(d.getUTCFullYear() - 1); cutoffMs = d.getTime(); }
+  else if (tf === '2Y') { const d = new Date(lastDate); d.setUTCFullYear(d.getUTCFullYear() - 2); cutoffMs = d.getTime(); }
+  else return rawAgg.length;
+  let idx = 0;
+  for (let i = rawAgg.length - 1; i >= 0; i--) {
+    if (rawAgg[i].time < cutoffMs) { idx = i + 1; break; }
+  }
+  return Math.max(Math.min(rawAgg.length, 5), rawAgg.length - idx);
+}
+
 function getThemeColors() {
   const light = Boolean(typeof isLightMode !== 'undefined' && isLightMode);
   const cs = getComputedStyle(document.documentElement);
@@ -531,6 +552,7 @@ function buildChartShell(container, st) {
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  window.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointerleave', () => { st.hover = null; drawChart(st); });
 
   canvas.addEventListener('wheel', (e) => {
@@ -567,7 +589,11 @@ function buildChartShell(container, st) {
   canvas.addEventListener('dblclick', () => { resetZoom(st); drawChart(st); });
 
   if (typeof ResizeObserver !== 'undefined') {
-    st.ro = new ResizeObserver(() => drawChart(st));
+    let roRaf = 0;
+    st.ro = new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = requestAnimationFrame(() => { roRaf = 0; drawChart(st); });
+    });
     st.ro.observe(stage);
   }
 }
@@ -657,6 +683,7 @@ function drawChart(st) {
   if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${agg.length} bars${o.log ? ' · LOG' : ''}`;
 
   if (!agg.length) {
+    st.lastLayout = null;
     ctx.fillStyle = C.textMuted;
     ctx.font = '500 12px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'center';
@@ -677,13 +704,10 @@ function drawChart(st) {
   const bb = o.bb ? calcBB(closes, 20, 2) : null;
   const rsiArr = o.rsi ? calcRSI(closes, 14) : null;
 
-  const tfBars = is1D ? agg.length : (st.tf === 'YTD' ? getYtdCount(rawAgg) : (DD_TF_BARS[st.tf] || 126));
-  const winDefault = is1D || st.tf === 'YTD' ? tfBars
-    : o.interval === 'W' ? Math.ceil(tfBars / 5)
-    : o.interval === 'M' ? Math.max(3, Math.ceil(tfBars / 21))
-    : tfBars;
-  const win = Math.max(1, Math.min(agg.length, st.viewCount || winDefault));
-  const end = Math.max(win, Math.min(agg.length, st.viewEnd ?? agg.length));
+  const tfBars = is1D ? agg.length : getBarsForCalendarTf(rawAgg, st.tf);
+  const winDefault = Math.max(1, Math.min(agg.length, tfBars));
+  const win = Math.max(1, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewCount) ? st.viewCount : winDefault));
+  const end = Math.max(win, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewEnd) ? st.viewEnd : agg.length));
   const start = Math.max(0, end - win);
   st.viewCount = win;
   st.viewEnd = end;
@@ -691,6 +715,7 @@ function drawChart(st) {
   const visRaw = rawAgg.slice(start, end);
   const visCount = vis.length;
   const vwapVis = o.vwap ? calcAnchoredVWAP(visRaw) : null;
+  if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${visCount} bars${o.log ? ' · LOG' : ''}`;
 
   // Pane geometry
   const padL = 10;
@@ -725,7 +750,7 @@ function drawChart(st) {
   const bearLvl = parseChartLevel(st.levels?.bear);
   const baseLvl = parseChartLevel(st.levels?.base);
   const bullLvl = parseChartLevel(st.levels?.bull);
-  if (o.levels && st.tf !== 'ALL' && visCount <= 65) {
+  if (o.levels && visCount <= 65) {
     if (bearLvl != null && bearLvl > minP * 0.85 && bearLvl < maxP * 1.15) { minP = Math.min(minP, bearLvl); maxP = Math.max(maxP, bearLvl); }
     if (bullLvl != null && bullLvl > minP * 0.85 && bullLvl < maxP * 1.15) { minP = Math.min(minP, bullLvl); maxP = Math.max(maxP, bullLvl); }
   }
@@ -764,13 +789,14 @@ function drawChart(st) {
     ctx.fillText(fmtChartPrice(t, st.currency, span), padL + plotW + 6, y);
   }
 
-  // Time Grid + X-Axis (HH:MM on 1D, years on 2Y/5Y, months on 3M–1Y, dates on 1W/1M)
+  // Time Grid + X-Axis based on ACTUAL calendar span (works identically across Equities, India, Commodities & 24/7 Crypto)
   ctx.font = '500 10.5px "IBM Plex Sans", -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const xTicks = [];
   const minLabelGap = 62;
   let lastTickX = -999;
+  const spanDays = visCount >= 2 ? (vis[visCount - 1].time - vis[0].time) / 86400000 : 0;
   if (is1D) {
     const maxLabels = Math.max(3, Math.floor(plotW / 80));
     const step = Math.max(1, Math.ceil(visCount / maxLabels));
@@ -781,24 +807,26 @@ function drawChart(st) {
       xTicks.push({ x: Math.round(x) + 0.5, lbl: fmtIntradayLabel(vis[i].time, st.marketKey, false), isMajor: false });
       lastTickX = x;
     }
-  } else if (visCount > 360) {
-    // 2Y / 5Y — crisp year ticks
-    let prevYr = '';
+  } else if (spanDays > 430) {
+    // 2Y / 5Y — crisp year ticks (and Jul half-year ticks when wide enough on 2Y)
+    let prevYm = '';
+    const showHalfYr = spanDays <= 820 && plotW >= 640;
     for (let i = 0; i < visCount; i++) {
       const ds = vis[i].date || '';
-      const yr = ds.slice(0, 4);
-      if (yr && yr !== prevYr) {
-        prevYr = yr;
-        if (i === 0) continue;
-        const x = xOf(i);
-        if (x < padL + 28 || x > padL + plotW - 28) continue;
-        if (x - lastTickX < 58) continue;
-        xTicks.push({ x: Math.round(x) + 0.5, lbl: yr, isMajor: true });
-        lastTickX = x;
-      }
+      const ym = ds.slice(0, 7);
+      if (!ym || ym === prevYm) continue;
+      prevYm = ym;
+      const mo = ds.slice(5, 7);
+      const isJan = mo === '01';
+      if (!isJan && !(showHalfYr && mo === '07')) continue;
+      const x = xOf(i);
+      if (x < padL + 18 || x > padL + plotW - 18) continue;
+      if (x - lastTickX < 52) continue;
+      xTicks.push({ x: Math.round(x) + 0.5, lbl: isJan ? ds.slice(0, 4) : 'Jul', isMajor: isJan });
+      lastTickX = x;
     }
-  } else if (visCount > 40) {
-    // 3M / 6M / YTD / 1Y — show ALL 12 months on desktop/tablet; step only on narrow phones
+  } else if (spanDays > 45) {
+    // 3M / 6M / YTD / 1Y (including 365-day Crypto!) — show ALL 12 months on desktop/tablet
     let prevYm = '';
     const monthStep = plotW >= 540 ? 1 : 2;
     const monthGap = plotW >= 540 ? 38 : 48;
@@ -811,7 +839,6 @@ function drawChart(st) {
         const isJan = ds.slice(5, 7) === '01';
         mCount += 1;
         if (i > 0 && !isJan && mCount % monthStep !== 0) continue;
-        // For the very first visible bar, only show its month label if it's near the start of that month (day <= 10)
         if (i === 0 && Number(ds.slice(8, 10)) > 10) continue;
         const x = xOf(i);
         if (x < padL || x > padL + plotW - 12) continue;
@@ -830,7 +857,7 @@ function drawChart(st) {
     const step = Math.max(1, Math.ceil(visCount / maxLabels));
     for (let i = 0; i < visCount; i += step) {
       const x = xOf(i);
-      if (x < padL + 28 || x > padL + plotW - 28) continue;
+      if (x < padL + 24 || x > padL + plotW - 24) continue;
       if (x - lastTickX < minLabelGap) continue;
       xTicks.push({ x: Math.round(x) + 0.5, lbl: fmtChartDate(vis[i].date, true), isMajor: false });
       lastTickX = x;

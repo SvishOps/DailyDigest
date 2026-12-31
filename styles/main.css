@@ -617,16 +617,21 @@ input.search-input:focus, select.custom-select:focus {
 }
 .dd-cc-legend {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 10px;
-  min-height: 24px;
-  padding: 4px 12px;
+  height: 26px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  padding: 0 12px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
 }
+.dd-cc-legend::-webkit-scrollbar { display: none; }
 .dd-cc-stage {
   position: relative;
   flex: 1 1 auto;

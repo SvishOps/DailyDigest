@@ -2,6 +2,22 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Zero layout jump & live visible bar count (`js/charts.js`, `styles/main.css`):**
+  - Wrapped `ResizeObserver` redraw in `requestAnimationFrame` and locked `.dd-cc-legend` to a single scrollable `26px` line so toggling all indicators never triggers a `ResizeObserver` loop or shifts the chart height.
+  - Header readout now shows **visible bar count** (e.g., `1Y · D · 252 bars` instead of total `1254 bars`) so timeframe & zoom changes are immediately clear.
+
+## [2.9.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Full chart audit & fixes (`js/charts.js`):**
+  - Switched timeframe slicing from fixed bar counts (`252`/`504`) to **actual calendar dates** (`getBarsForCalendarTf`) so `1W/1M/3M/6M/YTD/1Y/2Y/5Y` match accurately across U.S., India, Commodities, 24/7 Crypto, AND `D/W/M` rollups.
+  - Switched X-axis tick mode from bar count (`> 360`) to **actual calendar span in days** — fixing 365-day **Crypto `1Y`** showing only `"2026"` instead of all 12 months, and adding clean `Jul` half-year ticks on `2Y`.
+  - Cleared stale `st.lastLayout` when a ticker has zero `1D` intraday bars (prevents phantom crosshair/+Line clicks on empty state).
+  - Added global `window.pointerup` drag release so dragging never sticks when released outside the canvas.
+
 ## [2.9.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
