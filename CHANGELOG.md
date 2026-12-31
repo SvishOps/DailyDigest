@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Live TradingView chart driven by our native toolbar (`js/charts.js`):**
+  - Defaulted **U.S., Crypto, and Commodities** to **live TradingView** (`hide_top_toolbar: true`, `hide_side_toolbar: true`) while keeping **our exact native-font toolbar** driving Style (`Heikin-Ashi`, `Candles`, `Hollow`, `Bars`, `Line`, `Area`, `Baseline`), Range (`1D–5Y`), **`Candle` interval** (`1m / 5m / 15m / 30m / 1H / Daily / Weekly / Monthly`), and Studies (`Vol`, `EMA`, `SMA`, `VWAP`, `BB`, `RSI`).
+  - Added a 1-click **`Native` / `Live TV`** toggle to flip back to our custom Canvas `±1σ` / `+Line` chart anytime (**Indian Markets** automatically uses the native chart because TradingView free embeds block NSE tickers).
+
 ## [2.9.9-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

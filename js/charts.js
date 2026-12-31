@@ -334,6 +334,139 @@ function niceTicks(min, max, targetCount = 5) {
   return ticks;
 }
 
+const TV_SYMBOL_MAP = {
+  us: {
+    SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ', DIA: 'AMEX:DIA', IWM: 'AMEX:IWM',
+    NVDA: 'NASDAQ:NVDA', AAPL: 'NASDAQ:AAPL', MSFT: 'NASDAQ:MSFT',
+    GOOGL: 'NASDAQ:GOOGL', AMZN: 'NASDAQ:AMZN', META: 'NASDAQ:META', TSLA: 'NASDAQ:TSLA'
+  },
+  crypto: {
+    BTC: 'BINANCE:BTCUSDT', ETH: 'BINANCE:ETHUSDT', SOL: 'BINANCE:SOLUSDT',
+    BNB: 'BINANCE:BNBUSDT', XRP: 'BINANCE:XRPUSDT', DOGE: 'BINANCE:DOGEUSDT',
+    ADA: 'BINANCE:ADAUSDT', LINK: 'BINANCE:LINKUSDT'
+  },
+  commodities: {
+    GOLD: 'TVC:GOLD', SILVER: 'TVC:SILVER', BRENT: 'TVC:UKOIL',
+    WTI: 'TVC:USOIL', NATGAS: 'NYMEX:NG1!', COPPER: 'COMEX:HG1!'
+  }
+};
+
+function getTvSymbol(marketKey, tickerKey) {
+  if (marketKey === 'india') return null; // TradingView free embeds block NSE symbols
+  const m = TV_SYMBOL_MAP[marketKey];
+  if (m && m[tickerKey]) return m[tickerKey];
+  if (marketKey === 'us' && tickerKey) return tickerKey;
+  if (marketKey === 'crypto' && tickerKey) return `BINANCE:${tickerKey}USDT`;
+  return null;
+}
+
+const TV_STYLE_MAP = {
+  bars: '0',
+  candles: '1',
+  line: '2',
+  area: '3',
+  heikin: '8',
+  hollow: '9',
+  baseline: '10',
+  step: '2'
+};
+
+const TV_INTERVAL_MAP = {
+  '1m': '1', '5m': '5', '15m': '15', '30m': '30', '1H': '60',
+  'D': 'D', 'W': 'W', 'M': 'M'
+};
+
+const TV_RANGE_MAP = {
+  '1D': '1D', '1W': '5D', '1M': '1M', '3M': '3M',
+  '6M': '6M', 'YTD': 'YTD', '1Y': '12M', '2Y': '24M', '5Y': '60M'
+};
+
+function mountTradingViewIntoStage(st, tvSymbol) {
+  const o = ensureChartOpts(st.marketKey);
+  const theme = (typeof isLightMode !== 'undefined' && isLightMode) ? 'light' : 'dark';
+  const bg = theme === 'light' ? '#ffffff' : '#121821';
+  const style = TV_STYLE_MAP[o.style] || '8';
+  const interval = TV_INTERVAL_MAP[o.interval] || 'D';
+  const range = TV_RANGE_MAP[st.tf] || '12M';
+  const studies = [];
+  if (o.ema) studies.push('STD;EMA');
+  if (o.sma) studies.push('STD;SMA');
+  if (o.vwap) studies.push('STD;VWAP');
+  if (o.bb) studies.push('STD;Bollinger_Bands');
+  if (o.rsi) studies.push('STD;RSI');
+  const nextKey = `${tvSymbol}|${st.tf}|${interval}|${style}|${studies.join(',')}|${o.vol ? 1 : 0}|${o.log ? 1 : 0}|${theme}`;
+
+  const ohlcEl = document.getElementById(st.ohlcId);
+  if (ohlcEl) ohlcEl.textContent = `${st.tf} · ${o.interval} · Live TV`;
+  const cardHdrSrc = st.root?.closest('.chart-box')?.querySelector('.justify-between > span:last-child');
+  if (cardHdrSrc) cardHdrSrc.textContent = 'TradingView · Live';
+
+  if (st.stage.dataset.tvKey === nextKey && st.stage.querySelector('.tradingview-widget-container')) {
+    return;
+  }
+  st.stage.dataset.tvKey = nextKey;
+  if (st.canvas) st.canvas.style.display = 'none';
+  if (st.legend) st.legend.style.display = 'none';
+  let tvHost = st.stage.querySelector('.dd-tv-host');
+  if (!tvHost) {
+    tvHost = document.createElement('div');
+    tvHost.className = 'dd-tv-host';
+    tvHost.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+    st.stage.appendChild(tvHost);
+  }
+  tvHost.style.display = 'block';
+  tvHost.innerHTML = '';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'tradingview-widget-container w-full h-full';
+  wrap.style.cssText = 'width:100%;height:100%;';
+  const widgetDiv = document.createElement('div');
+  widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+  widgetDiv.style.cssText = 'width:100%;height:100%;';
+  const script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  script.async = true;
+  script.textContent = JSON.stringify({
+    autosize: true,
+    width: '100%',
+    height: '100%',
+    symbol: tvSymbol,
+    interval,
+    range,
+    timezone: 'Asia/Kolkata',
+    theme,
+    style,
+    locale: 'en',
+    backgroundColor: bg,
+    gridColor: theme === 'light' ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
+    hide_top_toolbar: true,
+    hide_side_toolbar: true,
+    hide_legend: false,
+    hide_volume: !o.vol,
+    allow_symbol_change: false,
+    withdateranges: false,
+    studies,
+    save_image: false,
+    calendar: false,
+    support_host: 'https://www.tradingview.com'
+  });
+  wrap.appendChild(widgetDiv);
+  wrap.appendChild(script);
+  tvHost.appendChild(wrap);
+}
+
+function showNativeCanvasInStage(st) {
+  if (!st || !st.stage) return;
+  const tvHost = st.stage.querySelector('.dd-tv-host');
+  if (tvHost) { tvHost.innerHTML = ''; tvHost.style.display = 'none'; }
+  delete st.stage.dataset.tvKey;
+  if (st.canvas) st.canvas.style.display = 'block';
+  if (st.legend) st.legend.style.display = 'flex';
+  const cardHdrSrc = st.root?.closest('.chart-box')?.querySelector('.justify-between > span:last-child');
+  if (cardHdrSrc) cardHdrSrc.textContent = 'OHLCV · Native';
+}
+
 function ensureChartOpts(marketKey) {
   if (!window.activeChartOpts[marketKey]) {
     window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
@@ -474,11 +607,23 @@ function buildChartShell(container, st) {
   drawBtn.className = 'dd-cc-btn';
   drawBtn.dataset.ccDraw = 'hline';
   drawBtn.textContent = '+Line';
-  drawBtn.title = 'Click on chart to place a horizontal price line';
+  drawBtn.title = 'Click on Native chart to place a horizontal price line';
   drawBtn.addEventListener('click', () => {
     st.drawMode = st.drawMode === 'hline' ? null : 'hline';
     syncToolbar(st);
     canvas.style.cursor = st.drawMode ? 'cell' : 'crosshair';
+  });
+
+  const modeBtn = document.createElement('button');
+  modeBtn.type = 'button';
+  modeBtn.className = 'dd-cc-btn';
+  modeBtn.dataset.ccMode = '1';
+  modeBtn.title = 'Switch between Live TradingView and Native ±1σ chart';
+  modeBtn.addEventListener('click', () => {
+    const o = ensureChartOpts(st.marketKey);
+    o.engine = o.engine === 'native' ? 'tv' : 'native';
+    syncToolbar(st);
+    drawChart(st);
   });
 
   const clrBtn = document.createElement('button');
@@ -504,7 +649,7 @@ function buildChartShell(container, st) {
     drawChart(st);
   });
 
-  actGrp.append(drawBtn, clrBtn, resetBtn);
+  actGrp.append(drawBtn, clrBtn, resetBtn, modeBtn);
   bar.append(styleGrp, tfGrp, intGrp, indGrp, actGrp);
 
   const legend = document.createElement('div');
@@ -672,10 +817,24 @@ function syncToolbar(st) {
   if (st.intSel) st.intSel.value = o.interval;
   st.bar.querySelectorAll('[data-cc-tf]').forEach((b) => b.classList.toggle('active', !st.customZoom && b.dataset.ccTf === st.tf));
   st.bar.querySelectorAll('[data-cc-ind]').forEach((b) => b.classList.toggle('active', Boolean(o[b.dataset.ccInd])));
+  const modeBtn = st.bar.querySelector('[data-cc-mode]');
+  const tvSym = getTvSymbol(st.marketKey, st.ticker);
+  const usingTv = Boolean(tvSym && o.engine !== 'native');
+  if (modeBtn) {
+    modeBtn.classList.toggle('hidden', !tvSym);
+    modeBtn.textContent = usingTv ? 'Native' : 'Live TV';
+    modeBtn.classList.toggle('active', !usingTv && Boolean(tvSym));
+  }
   const drawBtn = st.bar.querySelector('[data-cc-draw]');
-  if (drawBtn) drawBtn.classList.toggle('active', st.drawMode === 'hline');
+  if (drawBtn) {
+    drawBtn.classList.toggle('hidden', usingTv);
+    drawBtn.classList.toggle('active', st.drawMode === 'hline');
+  }
   const clrBtn = st.bar.querySelector('[data-cc-clear]');
-  if (clrBtn) clrBtn.classList.toggle('hidden', !st.userLines || st.userLines.length === 0);
+  if (clrBtn) clrBtn.classList.toggle('hidden', usingTv || !st.userLines || st.userLines.length === 0);
+  const resetBtn = st.bar.querySelector('.dd-cc-reset');
+  if (resetBtn) resetBtn.classList.toggle('hidden', usingTv);
+  st.bar.querySelectorAll('[data-cc-ind="levels"], [data-cc-ind="log"]').forEach((b) => b.classList.toggle('hidden', usingTv));
 }
 
 function updateLegend(st, bar, prevBar, extras, span, isHA) {
@@ -715,6 +874,12 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
 function drawChart(st) {
   if (!st || !st.canvas || !st.stage) return;
   const o = ensureChartOpts(st.marketKey);
+  const tvSym = getTvSymbol(st.marketKey, st.ticker);
+  if (tvSym && o.engine !== 'native') {
+    mountTradingViewIntoStage(st, tvSym);
+    return;
+  }
+  showNativeCanvasInStage(st);
   const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[5];
   const is1D = st.tf === '1D' || Boolean(ivSpec.intraday);
   const rawAgg = is1D
