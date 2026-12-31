@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Smooth cursor-anchored chart zoom & drag-pan (`js/charts.js`):**
+  - Replaced integer-clamped right-pinned zooming with **floating-point cursor-anchored exponential zoom** (smooth on both mouse wheel and trackpads; zooms down to 5 bars or out past full 5Y history with breathing room).
+  - Enabled **continuous fractional drag-pan** past both left and right edges (no snapping/sticking on 5Y `1,254`-bar charts).
+  - Switching `D / W / M` while on `1D` now jumps cleanly to `6M` so interval buttons stay responsive.
+
 ## [2.9.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added / Changed
