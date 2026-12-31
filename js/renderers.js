@@ -599,6 +599,7 @@ function renderIndiaCard(key) {
   const indiaFgLbl = document.getElementById('india-fg-label');
   if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
   if (Number.isFinite(indiaFg)) renderFearGreedDial('india-fg-dial', indiaFg);
+  renderInteractiveChart('india', 'india-chart-container', 'india-chart-ohlc', d.symbol, d.price, activeTimeframes.india, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
 }
 
 function renderUSCard(key) {

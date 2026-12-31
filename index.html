@@ -245,7 +245,7 @@
                   <span id="us-chart-label" class="font-bold text-sm txt-primary tracking-tight">AMEX:SPY</span>
                   <span id="us-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <span class="text-[11px] txt-muted">TradingView</span>
+                <span class="text-[11px] txt-muted">OHLCV · Native</span>
               </div>
               <div id="us-chart-container" class="w-full h-[320px] sm:h-[420px] xl:h-[515px] relative"></div>
             </div>
@@ -375,7 +375,19 @@
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0"><span class="inline-flex items-center gap-1.5"><span class="uppercase font-semibold">Day</span><span id="india-day-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-14 align-middle"><span id="india-day-pin" class="yf-range-pin"></span></span></span><span class="inline-flex items-center gap-1.5"><span class="uppercase font-semibold">52W</span><span id="india-52w-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-14 align-middle"><span id="india-52w-pin" class="yf-range-pin"></span></span></span></div>
             </div>
           </div>
-          <div id="india-options-strip" class="terminal-card rounded-xl p-4"></div>
+
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="chart-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b divider-line text-xs font-mono">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="india-chart-label" class="font-bold text-sm txt-primary tracking-tight">NIFTYBEES</span>
+                  <span id="india-chart-ohlc" class="txt-muted font-medium">ALL · D</span>
+                </div>
+                <span class="text-[11px] txt-muted">OHLCV · Native</span>
+              </div>
+              <div id="india-chart-container" class="w-full h-[320px] sm:h-[420px] xl:h-[515px] relative"></div>
+            </div>
+          </div>
         </div>
 
         <aside class="dd-cockpit-right min-w-0">
@@ -388,6 +400,7 @@
           </div>
         </aside>
       </div>
+      <div id="india-options-strip" class="terminal-card rounded-xl p-4"></div>
     </section>
 
     <!-- =================================================================== -->
@@ -504,7 +517,7 @@
                   <span id="crypto-chart-label" class="font-bold text-sm txt-primary tracking-tight">BTC / USD</span>
                   <span id="crypto-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <span class="text-[11px] txt-muted">TradingView</span>
+                <span class="text-[11px] txt-muted">OHLCV · Native</span>
               </div>
               <div id="crypto-chart-container" class="w-full h-[320px] sm:h-[420px] xl:h-[515px] relative"></div>
             </div>
@@ -639,7 +652,7 @@
                   <span id="comm-chart-label" class="font-bold text-sm txt-primary tracking-tight">XAU / USD</span>
                   <span id="comm-chart-ohlc" class="txt-muted font-medium">1Y · D</span>
                 </div>
-                <span class="text-[11px] txt-muted">TradingView</span>
+                <span class="text-[11px] txt-muted">OHLCV · Native</span>
               </div>
               <div id="comm-chart-container" class="w-full h-[320px] sm:h-[420px] xl:h-[515px] relative"></div>
             </div>

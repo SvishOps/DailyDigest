@@ -2,6 +2,17 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added / Changed
+- **Custom native Canvas OHLCV chart engine (`js/charts.js`, `styles/main.css`):** Replaced the cross-origin TradingView iframe across **all 4 market tabs** (including **Indian Markets**!) with a fast, zero-dependency, theme- and font-native interactive chart (`IBM Plex Sans` + `JetBrains Mono`, dark & light-beige aware):
+  - **Timeframes:** `1W`, `1M`, `3M`, `6M`, `ALL` (~180D real daily OHLCV bars).
+  - **Intervals:** `D` (Daily), `W` (Weekly rollup), `M` (Monthly rollup).
+  - **Chart styles:** `Candles`, `Hollow`, `Bars`, `Line`, `Area`.
+  - **Overlays:** `Vol` (histogram), `EMA` (9 / 20 / 50), `BB` (Bollinger 20, 2σ), `±1σ` (Bear/Flat/Bull target lines).
+  - **Interactive:** Crosshair + live OHLCV/EMA/BB readout, right price badge, drag pan, mouse-wheel zoom, and double-click / `Reset` button.
+- **Brighter single divider below markets nav:** Raised `.dd-single-rule` contrast from `26%` to `42%`.
+
 ## [2.6.9-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
