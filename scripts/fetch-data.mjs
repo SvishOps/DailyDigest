@@ -543,8 +543,10 @@ const DRIVER_MARKET_FOCUS_RE = {
   crypto: /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|coinbase|binance|etf|inflow|outflow|sec|cftc|stablecoin|hack|stolen|halts?|reserve|treasury|yield|fed|court ruling)\b/gi,
   commodities: /\b(oil|crude|brent|wti|opec|gas|lng|energy|power grid|hormuz|tanker|iran|saudi|houthi|russia|ukraine|gold|silver|copper|iron ore|steel|metals?|wheat|corn|coffee|commodity|commodities|bpd)\b/gi
 };
+const DRIVER_US_MACRO_EVENT_RE = /\b(fomc|fed\b|federal reserve|powell|fed minutes|cpi|pce|ppi|core inflation|nonfarm|payrolls?|jobs report|jobless claims|unemployment|treasury yields?|bond yields?|stock futures|s&p 500|nasdaq|dow jones|wall street|tariffs?|recession|rate cut|rate hike|interest rate|gdp|earnings)\b/gi;
+const DRIVER_CRYPTO_ONLY_RE = /\b(crypto|bitcoin|btc|ethereum|eth|solana|binance|coinbase|defi|nft|altcoin)\b/i;
 const DRIVER_LOW_SIGNAL_RE = /\b(in six charts|what awaits .* in 20\d\d|boldest .* predictions|year in .* 20\d\d|newsletter|opinion|commentary|roundup|wrap-up)\b/i;
-const DRIVER_JUNK_RE = /\b(401\(k\)|retirement|retire\b|tax-loss harvesting|medicare|mutual funds?|financial adviser|forever home|life savings|credit card|mortgage tips|keeps me awake|buy or sell\?|personal finance|millionaire|shoppers|black friday|celebrity|horoscope|movie|football|cricket|air miles|frequent flyer|flights? for my|my partner|partner and me|my husband|my wife|work less|vacation|travel tips|free money|side hustle|student loan|wedding|divorce|renting|social security|budgeting|savings account|dating|parenting|credit score|gift guide|holiday shopping|who['’]s right|advice column|\bdear [a-z]+|here['’]s how to|\bquiz\b|podcast|newsletter|here['’]s what happened in crypto today|prediction markets?|top \d+ stocks?|stocks? to buy|stop loss|multibagger|penny stocks?|my top play|i['’]m buying .* stock|social media.*children|open or closed|markets? holiday|trading hours)\b/i;
+const DRIVER_JUNK_RE = /\b(401\(k\)|retirement|retire\b|tax-loss harvesting|medicare|mutual funds?|financial adviser|forever home|life savings|credit card|mortgage tips|keeps me awake|buy or sell\?|personal finance|millionaire|shoppers|black friday|celebrity|horoscope|movie|football|cricket|air miles|frequent flyer|flights? for my|my partner|partner and me|my husband|my wife|work less|vacation|travel tips|free money|side hustle|student loan|wedding|divorce|renting|social security|budgeting|savings account|dating|parenting|credit score|gift guide|holiday shopping|who['’]s right|advice column|\bdear [a-z]+|here['’]s how to|\bquiz\b|podcast|newsletter|here['’]s what happened in crypto today|prediction markets?|top \d+ stocks?|stocks? to buy|stock picks?|top buys?|stop loss|multibagger|penny stocks?|my top play|i['’]m buying .* stock|social media.*children|open or closed|markets? holiday|trading hours)\b/i;
 
 function scoreMarketDriver(item, market) {
   const title = item.title || '';
@@ -571,11 +573,16 @@ function scoreMarketDriver(item, market) {
   if (market === 'commodities' && uniqFocusTitle === 0 && !(focusRe && focusRe.test(txt))) return -30;
   if (market === 'crypto' && uniqFocusTitle === 0 && !(focusRe && focusRe.test(txt))) return -30;
 
+  // Keep crypto-specific stories in Crypto tab, not dominating U.S. equity/macro rail
+  if (market === 'us' && DRIVER_CRYPTO_ONLY_RE.test(title)) return -25;
+
   const ageHrs = item.pubTs ? Math.max(0, (Date.now() - item.pubTs) / 3600000) : 48;
   const stalePenalty = ageHrs > 72 ? 35 : ageHrs > 48 ? 14 : 0;
   const freshnessPenalty = Math.min(18, ageHrs * 0.25) + stalePenalty;
   const lowSignalPenalty = DRIVER_LOW_SIGNAL_RE.test(title) ? -8 : 0;
   const summaryScore = item.hasRealSummary ? 2 : -4;
+  const usMacroHits = market === 'us' ? (title.match(DRIVER_US_MACRO_EVENT_RE) || []).length : 0;
+  const usMacroBoost = Math.min(20, usMacroHits * 10);
 
   return (
     uniqHighTitle * 8 +
@@ -583,6 +590,7 @@ function scoreMarketDriver(item, market) {
     uniqMacroTitle * 4 +
     (uniqMacroFull - uniqMacroTitle) * 1.5 +
     uniqFocusTitle * 5 +
+    usMacroBoost +
     summaryScore +
     lowSignalPenalty -
     freshnessPenalty

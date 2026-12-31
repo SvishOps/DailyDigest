@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Sharper U.S. & India macro news ranking (`scripts/fetch-data.mjs`):**
+  - Kept crypto-specific headlines (`bitcoin`, `crypto`, `binance`, `coinbase`, etc.) in the **Crypto Markets** tab instead of outranking Fed/S&P/macro stories in **U.S. Markets**.
+  - Added strong priority boost for Fed/FOMC/CPI/PCE/Jobs/Treasury/S&P/Nasdaq/stock-futures headlines on U.S.
+  - Filtered retail `stock picks` / `top buys` columns out of India market drivers.
+  - Refreshed `data/digest.json`.
+
 ## [2.8.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
