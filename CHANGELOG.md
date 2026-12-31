@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.13.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Spacious Astrology pinned signs (`styles/main.css`):** Expanded `.yf-pinned-astro` to `flex: 1 0 116px; padding: 10px 14px; justify-content: center;` so the 12 zodiac cards fill the Row 3 strip evenly without cramping.
+- **Restored original market nav symbols in B&W (`index.html`, `styles/main.css`):** Brought back the original pre-`caa88a6` symbols (U.S. flag, `🛢️`, Bitcoin badge, `♉`, `🌐`, India flag) rendered monochrome via `.dd-mono-sym` (`grayscale(100%) contrast(1.12)`).
+
 ## [2.13.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
