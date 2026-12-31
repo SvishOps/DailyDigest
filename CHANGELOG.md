@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.8-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added / Fixed
+- **Real `1 min` intraday candles (`scripts/fetch-data.mjs`, `js/data-loader.js`, `js/renderers.js`, `js/charts.js`):** Added **`1 min`** to the labeled **`OHLC`** dropdown alongside **`5 min · 15 min · 30 min · 1 hour · Daily (D) · Weekly (W) · Monthly (M)`**, backed by real Yahoo 1m bars for U.S., India, and Crypto.
+- **Denser, draggable Y-axis (`js/charts.js`):** Increased price ticks from `~4–5` to **`8–10`** (`priceH / 38`), and enabled **click-and-drag directly on the right price axis** to stretch/compress the Y-scale (double-click chart or hit `Reset` to return to auto-scale).
+
 ## [2.9.7-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

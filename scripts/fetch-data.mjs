@@ -327,6 +327,33 @@ async function fetchYahooIntraday5m(symbol, decimals = 2) {
   } catch { return []; }
 }
 
+async function fetchYahooIntraday1m(symbol, decimals = 2, filterEtHours = false) {
+  try {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=1m`;
+    const data = await fetchJson(url, 7000);
+    const result = data?.chart?.result?.[0];
+    const ts = result?.timestamp || [];
+    const qObj = result?.indicators?.quote?.[0] || {};
+    const opens = qObj.open || [], highs = qObj.high || [], lows = qObj.low || [], closes = qObj.close || [], vols = qObj.volume || [];
+    const bars = [];
+    for (let i = 0; i < ts.length; i += 1) {
+      const c = closes[i];
+      if (typeof c !== 'number' || !Number.isFinite(c) || c <= 0) continue;
+      if (filterEtHours) {
+        const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ts[i] * 1000));
+        const etMins = (Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24) * 60 + Number(etParts.find((p) => p.type === 'minute')?.value || 0);
+        if (etMins < 570 || etMins > 965) continue;
+      }
+      const o = Number.isFinite(opens[i]) && opens[i] > 0 ? opens[i] : c;
+      const h = Number.isFinite(highs[i]) && highs[i] > 0 ? highs[i] : Math.max(o, c);
+      const l = Number.isFinite(lows[i]) && lows[i] > 0 ? lows[i] : Math.min(o, c);
+      const v = Number.isFinite(vols[i]) && vols[i] > 0 ? Math.round(vols[i]) : 0;
+      bars.push([ts[i], roundNum(o, decimals), roundNum(h, decimals), roundNum(l, decimals), roundNum(c, decimals), v]);
+    }
+    return bars;
+  } catch { return []; }
+}
+
 async function fetchYahooBatch(items, calendar, decimalsFn = () => 2, includeExtended = false) {
   const out = {};
   const results = await Promise.allSettled(
@@ -336,10 +363,17 @@ async function fetchYahooBatch(items, calendar, decimalsFn = () => 2, includeExt
       let extra = null;
       const isTradeable = !item.isIndex && item.assetClass !== 'rate' && item.assetClass !== 'fx';
       if (includeExtended && isTradeable && q?.price != null) {
-        extra = await fetchYahooExtendedQuote(item.symbol, q.price, q.marketTime, dec, true, calendar === 'XNYS');
+        const [ext, i1m] = await Promise.all([
+          fetchYahooExtendedQuote(item.symbol, q.price, q.marketTime, dec, true, calendar === 'XNYS'),
+          calendar === 'XNYS' ? fetchYahooIntraday1m(item.symbol, dec, true) : Promise.resolve([])
+        ]);
+        extra = { ...(ext || {}), ...(i1m.length ? { intraday1m: i1m } : {}) };
       } else if (isTradeable && q?.price != null) {
-        const intraday = await fetchYahooIntraday5m(item.symbol, dec);
-        if (intraday.length) extra = { intraday };
+        const [intraday, i1m] = await Promise.all([
+          fetchYahooIntraday5m(item.symbol, dec),
+          calendar === 'XNSE' ? fetchYahooIntraday1m(item.symbol, dec, false) : Promise.resolve([])
+        ]);
+        extra = { ...(intraday.length ? { intraday } : {}), ...(i1m.length ? { intraday1m: i1m } : {}) };
       }
       return { item, quote: extra ? { ...q, ...extra } : q };
     })
@@ -446,11 +480,12 @@ async function fetchCrypto() {
   const [candleSettled, btcDvol, ethDvol, btcPerp, ethPerp] = await Promise.all([
     Promise.allSettled(CRYPTO_COINS.map(async (coin) => {
       const dec = ['DOGE', 'ADA', 'XRP'].includes(coin.key) ? 4 : 2;
-      const [q, intraday] = await Promise.all([
+      const [q, intraday, intraday1m] = await Promise.all([
         fetchYahooChart5Y(coin.yahoo, '24x7', dec),
-        fetchYahooIntraday5m(coin.yahoo, dec)
+        fetchYahooIntraday5m(coin.yahoo, dec),
+        fetchYahooIntraday1m(coin.yahoo, dec, false)
       ]);
-      return { coin, q: { ...q, intraday } };
+      return { coin, q: { ...q, intraday, intraday1m } };
     })),
     fetchDeribitDvol('BTC'),
     fetchDeribitDvol('ETH'),
@@ -469,13 +504,13 @@ async function fetchCrypto() {
       result.assets[coin.key] = {
         id: coin.id, symbol: coin.yahoo, price: q.price, changePct: q.changePct,
         dayLow: q.dayLow, dayHigh: q.dayHigh, w52Low: q.w52Low, w52High: q.w52High,
-        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || []
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || [], intraday1m: q.intraday1m || []
       };
     } else {
       const cl = metrics.clampSessionRange(result.assets[coin.key].price, q.dayLow, q.dayHigh);
       Object.assign(result.assets[coin.key], {
         dayLow: roundNum(cl.low, 4), dayHigh: roundNum(cl.high, 4), w52Low: q.w52Low, w52High: q.w52High,
-        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || []
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || [], intraday1m: q.intraday1m || []
       });
     }
   }
@@ -892,6 +927,7 @@ function enrichAssetMap(assetMap, market, opts) {
       ivHistory: ivHist.slice(-60),
       candles: compactCandles,
       intraday: Array.isArray(q.intraday) ? q.intraday : [],
+      intraday1m: Array.isArray(q.intraday1m) ? q.intraday1m : [],
       drivers: newsDrivers
     };
   }

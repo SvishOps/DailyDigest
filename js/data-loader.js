@@ -90,6 +90,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
         if (Array.isArray(q.intraday)) d.intraday = q.intraday;
+        if (Array.isArray(q.intraday1m)) d.intraday1m = q.intraday1m;
       });
       }
     } catch (err) { console.warn('[DailyDigest] india hydration error:', err); }
@@ -163,6 +164,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
         if (Array.isArray(q.intraday)) d.intraday = q.intraday;
+        if (Array.isArray(q.intraday1m)) d.intraday1m = q.intraday1m;
       });
       }
     } catch (err) { console.warn('[DailyDigest] us hydration error:', err); }
@@ -210,6 +212,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           }
           if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
           if (Array.isArray(q.intraday)) d.intraday = q.intraday;
+          if (Array.isArray(q.intraday1m)) d.intraday1m = q.intraday1m;
         });
       }
       }
@@ -275,6 +278,7 @@ async function tryLoadLiveBrief(forceBust = false) {
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
         if (Array.isArray(q.intraday)) d.intraday = q.intraday;
+        if (Array.isArray(q.intraday1m)) d.intraday1m = q.intraday1m;
       });
       }
     } catch (err) { console.warn('[DailyDigest] commodities hydration error:', err); }

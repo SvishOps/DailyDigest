@@ -33,6 +33,7 @@ const DD_CHART_STYLES = [
 
 const DD_CHART_TFS = ['1D', '1W', '1M', '3M', '6M', 'YTD', '1Y', '2Y', '5Y'];
 const DD_CHART_INTERVALS = [
+  { id: '1m', label: '1 min', intraday: true, mins: 1 },
   { id: '5m', label: '5 min', intraday: true, mins: 5 },
   { id: '15m', label: '15 min', intraday: true, mins: 15 },
   { id: '30m', label: '30 min', intraday: true, mins: 30 },
@@ -539,6 +540,14 @@ function buildChartShell(container, st) {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    if (st.yDrag) {
+      const dy = y - st.yDrag.startY;
+      // Drag down on price axis compresses (zooms out Y); drag up stretches (zooms in Y)
+      const factor = Math.exp(Math.max(-2.2, Math.min(2.2, dy * 0.008)));
+      st.yScale = Math.max(0.2, Math.min(6, st.yDrag.startScale * factor));
+      drawChart(st);
+      return;
+    }
     if (st.drag) {
       const dx = x - st.drag.startX;
       const lay = st.lastLayout;
@@ -556,6 +565,10 @@ function buildChartShell(container, st) {
       }
       return;
     }
+    // Show ns-resize cursor when hovering over right Y-axis rail
+    const lay = st.lastLayout;
+    if (!st.drawMode && lay && x > lay.padL + lay.plotW) canvas.style.cursor = 'ns-resize';
+    else if (!st.drawMode) canvas.style.cursor = 'crosshair';
     st.hover = { x, y, idx: getIdxFromX(x) };
     drawChart(st);
   });
@@ -579,14 +592,22 @@ function buildChartShell(container, st) {
       }
       return;
     }
+    // Clicking/dragging inside right Y-axis stretches/compresses price scale
+    if (st.lastLayout && x > st.lastLayout.padL + st.lastLayout.plotW) {
+      st.yDrag = { startY: y, startScale: st.yScale || 1 };
+      canvas.setPointerCapture?.(e.pointerId);
+      canvas.style.cursor = 'ns-resize';
+      return;
+    }
     st.drag = { startX: x, startEnd: st.viewEnd ?? st.aggCandles.length };
     canvas.setPointerCapture?.(e.pointerId);
     canvas.style.cursor = 'grabbing';
   });
 
   const endDrag = () => {
-    if (!st.drag) return;
+    if (!st.drag && !st.yDrag) return;
     st.drag = null;
+    st.yDrag = null;
     canvas.style.cursor = st.drawMode ? 'cell' : 'crosshair';
   };
   canvas.addEventListener('pointerup', endDrag);
@@ -641,6 +662,7 @@ function resetZoom(st) {
   st.customZoom = false;
   st.viewCount = null;
   st.viewEnd = null;
+  st.yScale = 1;
 }
 
 function syncToolbar(st) {
@@ -693,10 +715,10 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
 function drawChart(st) {
   if (!st || !st.canvas || !st.stage) return;
   const o = ensureChartOpts(st.marketKey);
-  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[4];
+  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[5];
   const is1D = st.tf === '1D' || Boolean(ivSpec.intraday);
   const rawAgg = is1D
-    ? aggregateIntraday(st.intradayBars || [], ivSpec.intraday ? ivSpec.mins : 5)
+    ? (ivSpec.id === '1m' ? (st.intraday1mBars || []) : aggregateIntraday(st.intradayBars || [], ivSpec.intraday ? ivSpec.mins : 5))
     : aggregateCandles(st.dailyCandles || [], o.interval);
   const isHA = o.style === 'heikin';
   const agg = isHA ? toHeikinAshi(rawAgg) : rawAgg;
@@ -798,8 +820,18 @@ function drawChart(st) {
   }
   const useLog = Boolean(o.log && minP > 0);
   const rawSpan = maxP - minP || Math.max(1, maxP * 0.02);
-  minP = useLog ? minP * 0.985 : minP - rawSpan * 0.06;
-  maxP = useLog ? maxP * 1.015 : maxP + rawSpan * 0.06;
+  const yMid = (minP + maxP) / 2;
+  const yScale = Number.isFinite(st.yScale) && st.yScale > 0 ? st.yScale : 1;
+  if (useLog) {
+    const lHalf = ((Math.log(maxP) - Math.log(minP)) / 2) * 1.06 * yScale;
+    const lMid = (Math.log(maxP) + Math.log(minP)) / 2;
+    minP = Math.exp(lMid - lHalf);
+    maxP = Math.exp(lMid + lHalf);
+  } else {
+    const half = (rawSpan / 2) * 1.12 * yScale;
+    minP = yMid - half;
+    maxP = yMid + half;
+  }
   const span = maxP - minP;
   const logMin = useLog ? Math.log(minP) : 0;
   const logSpan = useLog ? Math.log(maxP) - logMin : 1;
@@ -821,7 +853,7 @@ function drawChart(st) {
   ctx.font = '600 12px "Source Serif 4", Georgia, serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
-  for (const t of niceTicks(minP, maxP, Math.max(3, Math.min(6, Math.round(priceH / 50))))) {
+  for (const t of niceTicks(minP, maxP, Math.max(5, Math.min(10, Math.round(priceH / 38))))) {
     const y = Math.round(yOf(t)) + 0.5;
     if (y < padT || y > padT + priceH) continue;
     ctx.strokeStyle = C.grid;
@@ -1225,6 +1257,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
   const cur = marketKey === 'india' ? '₹' : '$';
   const normalized = normalizeCandles(realCandles);
   const intradayNorm = normalizeIntraday(levels?.intraday);
+  const intraday1mNorm = normalizeIntraday(levels?.intraday1m);
 
   let st = __ddChartState.get(containerId);
   if (!st || !container.querySelector('.dd-cc-root')) {
@@ -1236,14 +1269,17 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
       tf: DD_CHART_TFS.includes(tf) ? tf : '6M',
       dailyCandles: normalized,
       intradayBars: intradayNorm,
+      intraday1mBars: intraday1mNorm,
       aggCandles: [],
       levels: levels || null,
       ticker: tickerKey || symbolLabel || '',
       viewCount: null,
       viewEnd: null,
+      yScale: 1,
       customZoom: false,
       hover: null,
       drag: null,
+      yDrag: null,
       drawMode: null,
       userLines: []
     };
@@ -1256,6 +1292,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
     st.currency = cur;
     st.dailyCandles = normalized;
     st.intradayBars = intradayNorm;
+    st.intraday1mBars = intraday1mNorm;
     st.levels = levels || null;
     st.ticker = tickerKey || symbolLabel || '';
     if (tickerChanged) {
