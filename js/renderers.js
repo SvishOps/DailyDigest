@@ -599,6 +599,156 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   if (metaEl) metaEl.innerHTML = '';
 }
 
+function renderQuoteStatsPanel(marketKey, assetKey, d) {
+  const prefix = marketKey === 'commodities' ? 'comm' : marketKey;
+  const el = document.getElementById(`${prefix}-stats-panel`);
+  if (!el) return;
+  const digest = window.__digestData || {};
+  const q = marketKey === 'crypto' ? digest.crypto?.assets?.[assetKey] : digest[marketKey]?.[assetKey];
+  const candles = Array.isArray(d?.candles) && d.candles.length ? d.candles : (q?.candles || []);
+  const rawSpot = Number.isFinite(q?.price) ? q.price : (Number.isFinite(d?.usdPrice) ? d.usdPrice : (Number.isFinite(d?.price) ? d.price : null));
+  const cur = marketKey === 'india' ? '₹' : '$';
+  const dec = Number.isFinite(d?.decimals) ? d.decimals : (rawSpot != null && rawSpot < 1 ? 4 : 2);
+  const locale = cur === '₹' ? 'en-IN' : 'en-US';
+  const fmtPx = (v, fd = dec) => (v == null || !Number.isFinite(Number(v))) ? '—' : `${cur}${Number(v).toLocaleString(locale, { minimumFractionDigits: fd, maximumFractionDigits: fd })}`;
+  const fmtRangePx = (v) => fmtPx(v, v != null && Math.abs(v) >= 1000 ? 0 : dec);
+  const fmtInt = (v) => (v == null || !Number.isFinite(Number(v)) || v <= 0) ? '—' : Math.round(v).toLocaleString(locale);
+  const fmtBig = (v) => {
+    if (v == null || !Number.isFinite(Number(v)) || v <= 0) return '—';
+    if (v >= 1e12) return `${cur}${(v / 1e12).toFixed(2)}T`;
+    if (v >= 1e9) return `${cur}${(v / 1e9).toFixed(2)}B`;
+    if (v >= 1e6) return `${cur}${(v / 1e6).toFixed(1)}M`;
+    return `${cur}${Math.round(v).toLocaleString(locale)}`;
+  };
+  const fmtRet = (v) => (v == null || !Number.isFinite(v)) ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`;
+  const retCls = (v) => (v == null || !Number.isFinite(v)) ? 'txt-muted' : (v > 0 ? 'text-emerald-600 dark:text-emerald-400' : (v < 0 ? 'text-rose-600 dark:text-rose-400' : 'txt-muted'));
+
+  const valid = candles.filter((c) => c && Number.isFinite(Number(c.close)) && Number(c.close) > 0 && c.date);
+  const lastC = valid.length ? valid[valid.length - 1] : null;
+  const spot = rawSpot != null ? rawSpot : (lastC ? Number(lastC.close) : null);
+
+  const retSinceCutoff = (cutoffMs) => {
+    if (!valid.length || !Number.isFinite(spot)) return null;
+    let base = null;
+    for (let i = valid.length - 1; i >= 0; i -= 1) {
+      const ms = Date.parse(`${valid[i].date.slice(0, 10)}T00:00:00Z`);
+      if (ms <= cutoffMs) { base = Number(valid[i].close); break; }
+    }
+    if (base == null || base <= 0) return null;
+    return ((spot - base) / base) * 100;
+  };
+  const lastMs = lastC ? Date.parse(`${lastC.date.slice(0, 10)}T00:00:00Z`) : Date.now();
+  const dtSub = (fn) => { const x = new Date(lastMs); fn(x); return x.getTime(); };
+  const ret1d = typeof q?.changePct === 'number' ? q.changePct : (typeof d?.rawChangePct === 'number' ? d.rawChangePct : null);
+  const ret5d = retSinceCutoff(lastMs - 7 * 86400000);
+  const ret1m = retSinceCutoff(dtSub((x) => x.setUTCMonth(x.getUTCMonth() - 1)));
+  const ret3m = retSinceCutoff(dtSub((x) => x.setUTCMonth(x.getUTCMonth() - 3)));
+  const ret6m = retSinceCutoff(dtSub((x) => x.setUTCMonth(x.getUTCMonth() - 6)));
+  const retYtd = retSinceCutoff(Date.UTC(new Date(lastMs).getUTCFullYear() - 1, 11, 31));
+  const ret1y = retSinceCutoff(dtSub((x) => x.setUTCFullYear(x.getUTCFullYear() - 1)));
+  const ret5y = valid.length >= 2 && Number.isFinite(spot) ? ((spot - Number(valid[0].close)) / Number(valid[0].close)) * 100 : null;
+  const years = valid.length >= 2 ? Math.max(0.25, (lastMs - Date.parse(`${valid[0].date.slice(0, 10)}T00:00:00Z`)) / (365.25 * 86400000)) : null;
+  const cagr = years && ret5y != null && valid[0].close > 0 ? (Math.pow(spot / Number(valid[0].close), 1 / years) - 1) * 100 : null;
+
+  const stripDefs = [
+    ['1D', '1D', ret1d],
+    ['5D', '1W', ret5d],
+    ['1M', '1M', ret1m],
+    ['3M', '3M', ret3m],
+    ['6M', '6M', ret6m],
+    ['YTD', 'YTD', retYtd],
+    ['1Y', '1Y', ret1y],
+    ['5Y', '5Y', ret5y]
+  ];
+  const curTf = typeof activeTimeframes !== 'undefined' ? activeTimeframes[marketKey] : '1Y';
+  const stripHtml = stripDefs.map(([lbl, tf, val]) => `
+    <button type="button" data-perf-tf="${tf}" class="yf-perf-btn${curTf === tf ? ' active' : ''}" title="Switch chart to ${tf}">
+      <span class="text-[11px] font-bold txt-primary">${lbl}</span>
+      <span class="dd-num text-[11.5px] font-semibold ${retCls(val)}">${fmtRet(val)}</span>
+    </button>
+  `).join('');
+
+  // Volume, Trend, and Risk Stats
+  const vols20 = valid.slice(-20).map((c) => Number(c.volume) || 0).filter((v) => v > 0);
+  const avgVol20 = vols20.length ? vols20.reduce((a, b) => a + b, 0) / vols20.length : null;
+  const dv20 = (marketKey === 'us' || marketKey === 'india') && avgVol20 && Number.isFinite(spot) ? avgVol20 * spot : null;
+  const tech = q?.tech || null;
+  const hi5y = valid.length ? Math.max(...valid.map((c) => Number(c.high) || Number(c.close))) : null;
+  const lo5y = valid.length ? Math.min(...valid.map((c) => Number(c.low) || Number(c.close))) : null;
+  // 1Y Max Drawdown
+  const yrCut = dtSub((x) => x.setUTCFullYear(x.getUTCFullYear() - 1));
+  const yrBars = valid.filter((c) => Date.parse(`${c.date.slice(0, 10)}T00:00:00Z`) >= yrCut);
+  let peak = 0, maxDd = 0;
+  for (const b of yrBars) {
+    const cl = Number(b.close);
+    if (cl > peak) peak = cl;
+    if (peak > 0) {
+      const dd = (cl - peak) / peak;
+      if (dd < maxDd) maxDd = dd;
+    }
+  }
+  const yz20 = q?.vol?.yz20 != null ? `${(q.vol.yz20 * 100).toFixed(1)}%` : '—';
+  const ewma = q?.vol?.ewma != null ? `${(q.vol.ewma * 100).toFixed(1)}%` : '—';
+  const sigAnn = q?.vol?.sigmaAnn != null ? `${(q.vol.sigmaAnn * 100).toFixed(1)}%` : '—';
+
+  const prevClose = q?.prevClose ?? (valid.length >= 2 ? valid[valid.length - 2].close : null);
+  const openPx = q?.regQuote?.open ?? lastC?.open ?? null;
+  const dayRangeTxt = (q?.dayLow != null && q?.dayHigh != null) ? `${fmtPx(q.dayLow)} – ${fmtPx(q.dayHigh)}` : '—';
+  const w52Txt = (q?.w52Low != null && q?.w52High != null) ? `${fmtPx(q.w52Low)} – ${fmtPx(q.w52High)}` : '—';
+  const volCur = q?.volume ?? q?.volume24h ?? lastC?.volume ?? null;
+  const volRowLabel = marketKey === 'crypto' ? 'Volume (24h)' : 'Volume';
+  const volRowVal = marketKey === 'crypto' ? fmtBig(volCur) : fmtInt(volCur);
+  const avgVolRowVal = marketKey === 'crypto' ? fmtBig(avgVol20) : fmtInt(avgVol20);
+  const col2Row3 = marketKey === 'crypto'
+    ? ['Market Cap', fmtBig(q?.marketCap)]
+    : (marketKey === 'commodities'
+      ? ['RVOL (20D)', tech?.rvol20 != null ? `${tech.rvol20.toFixed(2)}×` : '—']
+      : [marketKey === 'india' ? 'Turnover (20D)' : 'Dollar Vol (20D)', fmtBig(dv20)]);
+
+  const kv = (k, v, cls = 'txt-primary') => `<div class="yf-kv"><span class="yf-kv-label">${k}</span><span class="yf-kv-val ${cls}">${v}</span></div>`;
+
+  el.innerHTML = `
+    <div class="yf-perf-strip no-scrollbar" role="group" aria-label="Period returns">${stripHtml}</div>
+    <div class="yf-stats-grid">
+      <div class="yf-stats-col">
+        ${kv('Previous Close', fmtPx(prevClose))}
+        ${kv('Open', fmtPx(openPx))}
+        ${kv("Day's Range", dayRangeTxt)}
+        ${kv('52 Week Range', w52Txt)}
+      </div>
+      <div class="yf-stats-col">
+        ${kv(volRowLabel, volRowVal)}
+        ${kv('Avg. Vol (20D)', avgVolRowVal)}
+        ${kv(col2Row3[0], col2Row3[1])}
+        ${kv('RSI (14)', tech?.rsi14 != null ? tech.rsi14.toFixed(1) : '—', tech?.rsi14 >= 70 ? 'text-rose-600 dark:text-rose-400' : (tech?.rsi14 <= 30 ? 'text-emerald-600 dark:text-emerald-400' : 'txt-primary'))}
+      </div>
+      <div class="yf-stats-col">
+        ${kv('EMA 20', fmtPx(tech?.ema20))}
+        ${kv('EMA 50', fmtPx(tech?.ema50))}
+        ${kv('5Y Range', (lo5y != null && hi5y != null) ? `${fmtRangePx(lo5y)} – ${fmtRangePx(hi5y)}` : '—')}
+        ${kv('Annualized (CAGR)', fmtRet(cagr), retCls(cagr))}
+      </div>
+      <div class="yf-stats-col">
+        ${kv('Yang-Zhang 20D', yz20)}
+        ${kv('EWMA λ=0.94', ewma)}
+        ${kv('1Y Max Drawdown', yrBars.length > 5 ? `${(maxDd * 100).toFixed(2)}%` : '—', 'text-rose-600 dark:text-rose-400')}
+        ${kv('Fwd Ann. Vol', sigAnn)}
+      </div>
+    </div>`;
+
+  // Wire clickable performance boxes straight to the chart above
+  el.querySelectorAll('[data-perf-tf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tf = btn.getAttribute('data-perf-tf');
+      if (typeof activeTimeframes !== 'undefined') activeTimeframes[marketKey] = tf;
+      const chartTfBtn = Array.from(document.querySelectorAll(`#${prefix}-chart-container [data-cc-tf]`))
+        .find((b) => b.getAttribute('data-cc-tf') === tf);
+      if (chartTfBtn) chartTfBtn.click();
+      el.querySelectorAll('[data-perf-tf]').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+}
+
 function renderIndiaCard(key) {
   const d = INDIA_ASSETS[key] || INDIA_ASSETS.NIFTYBEES;
   activeTickers.india = key;
@@ -646,6 +796,7 @@ function renderIndiaCard(key) {
   if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
   if (Number.isFinite(indiaFg)) renderFearGreedDial('india-fg-dial', indiaFg);
   renderInteractiveChart('india', 'india-chart-container', 'india-chart-ohlc', d.symbol, d.price, activeTimeframes.india, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
+  renderQuoteStatsPanel('india', key, d);
 }
 
 function renderUSCard(key) {
@@ -740,6 +891,7 @@ function renderUSCard(key) {
   if (usFgLbl) usFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(usFg);
   if (Number.isFinite(usFg)) renderFearGreedDial('us-fg-dial', usFg);
   renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
+  renderQuoteStatsPanel('us', key, d);
 }
 
 function formatUsd(val, decimals) {
@@ -797,6 +949,7 @@ function renderCryptoCard(key) {
   if (cryptoFgLbl) cryptoFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(cryptoFg);
   if (Number.isFinite(cryptoFg)) renderFearGreedDial('crypto-fg-dial', cryptoFg);
   renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
+  renderQuoteStatsPanel('crypto', key, d);
 }
 
 function renderCommoditiesCard(key) {
@@ -858,6 +1011,7 @@ function renderCommoditiesCard(key) {
 
   if (Number.isFinite(d.fgScore)) renderFearGreedDial('comm-fg-dial', d.fgScore);
   renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
+  renderQuoteStatsPanel('commodities', key, d);
 }
 
 function renderAstroCard() {

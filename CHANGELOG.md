@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.11.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Yahoo-style Performance Strip & 4-Column Key-Value Stats Grid (`cards/*.html`, `js/renderers.js`, `styles/main.css`):**
+  - Clickable range-return boxes directly beneath the chart on all 4 markets: **`1D · 5D · 1M · 3M · 6M · YTD · 1Y · 5Y`** — computed live from 5Y `digest.json` candles; clicking any box switches the chart above to that timeframe.
+  - Responsive 4-column key-value grid below with **100% real data** (zero fake fundamentals): `Previous Close`, `Open`, `Day's Range`, `52 Week Range`, `Volume` (`Volume (24h)` on Crypto), `Avg. Vol (20D)`, `Dollar Vol (20D)` (`Turnover (20D)` on India, `Market Cap` on Crypto, `RVOL (20D)` on Commodities), `RSI (14)`, `EMA 20`, `EMA 50`, `5Y Range`, `Annualized (CAGR)`, `Yang-Zhang 20D`, `EWMA λ=0.94`, `1Y Max Drawdown`, and `Fwd Ann. Vol`.
+
 ## [2.10.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
