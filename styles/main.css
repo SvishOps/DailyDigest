@@ -632,6 +632,7 @@ input.search-input:focus, select.custom-select:focus {
   flex: 1 1 auto;
   min-height: 220px;
   width: 100%;
+  overflow: hidden;
 }
 .dd-cc-canvas {
   display: block;

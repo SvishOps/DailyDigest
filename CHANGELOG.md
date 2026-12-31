@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Clean, visible X-axis timestamps on custom chart (`js/charts.js`, `styles/main.css`, `cards/*.html`):**
+  - Replaced random uneven bar-step dates with **calendar-aligned month ticks** (`Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec` on `3M/6M/YTD/ALL`, and evenly spaced `15 Dec` dates on `1W/2W/1M`) with minimum `62px` spacing and edge-clip guards.
+  - Switched axis & hover-date pills to crisp **`IBM Plex Sans`** (`padB: 26px`) and tightened desktop chart height (`xl:h-[465px]`) so the entire bottom date axis stays clearly visible above the fold.
+  - Defaulted initial chart window to **`6M`** (instead of cramped `ALL` / mislabeled `1Y`).
+
 ## [2.8.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

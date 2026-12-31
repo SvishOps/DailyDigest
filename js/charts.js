@@ -639,10 +639,10 @@ function drawChart(st) {
   const vwapVis = o.vwap ? calcAnchoredVWAP(visRaw) : null;
 
   // Pane geometry
-  const padL = 8;
+  const padL = 10;
   const padR = W < 440 ? 60 : 74;
   const padT = 10;
-  const padB = 22;
+  const padB = 26;
   const plotW = W - padL - padR;
   const totalH = H - padT - padB;
   const hasRsi = Boolean(o.rsi && rsiArr && rsiArr.slice(start, end).some((v) => v != null));
@@ -710,17 +710,55 @@ function drawChart(st) {
     ctx.fillText(fmtChartPrice(t, st.currency, span), padL + plotW + 6, y);
   }
 
-  // Time Grid + X-Axis
-  const xStep = Math.max(1, Math.ceil(visCount / Math.max(3, Math.floor(plotW / 86))));
+  // Time Grid + X-Axis (clean calendar-aligned labels: months on long views, spaced dates on short views)
+  ctx.font = '500 10.5px "IBM Plex Sans", -apple-system, sans-serif';
   ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  for (let i = 0; i < visCount; i += xStep) {
-    const x = Math.round(xOf(i)) + 0.5;
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + totalH); ctx.stroke();
-    ctx.fillStyle = C.textMuted;
-    ctx.fillText(fmtChartDate(vis[i].date, true), x, padT + totalH + 5);
+  ctx.textBaseline = 'middle';
+  const xTicks = [];
+  const minLabelGap = 62;
+  let lastTickX = -999;
+  if (visCount > 40) {
+    let prevYm = '';
+    for (let i = 0; i < visCount; i++) {
+      const ds = vis[i].date || '';
+      const ym = ds.slice(0, 7);
+      if (ym && ym !== prevYm) {
+        prevYm = ym;
+        if (i === 0) continue; // skip clipped start edge
+        const x = xOf(i);
+        if (x < padL + 28 || x > padL + plotW - 28) continue;
+        if (x - lastTickX < minLabelGap) continue;
+        const dt = new Date(`${ds}T00:00:00Z`);
+        const isJan = ds.slice(5, 7) === '01';
+        const lbl = isJan
+          ? dt.toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })
+          : dt.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+        xTicks.push({ x: Math.round(x) + 0.5, lbl, isMajor: isJan });
+        lastTickX = x;
+      }
+    }
+  } else {
+    const maxLabels = Math.max(3, Math.floor(plotW / 84));
+    const step = Math.max(1, Math.ceil(visCount / maxLabels));
+    for (let i = 0; i < visCount; i += step) {
+      const x = xOf(i);
+      if (x < padL + 28 || x > padL + plotW - 28) continue;
+      if (x - lastTickX < minLabelGap) continue;
+      xTicks.push({ x: Math.round(x) + 0.5, lbl: fmtChartDate(vis[i].date, true), isMajor: false });
+      lastTickX = x;
+    }
   }
+  const axisY = padT + totalH + padB / 2;
+  for (const tk of xTicks) {
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tk.x, padT); ctx.lineTo(tk.x, padT + totalH); ctx.stroke();
+    ctx.fillStyle = tk.isMajor ? C.text : C.textMuted;
+    ctx.fillText(tk.lbl, tk.x, axisY);
+  }
+  // Subtle baseline strip under X-axis labels
+  ctx.fillStyle = C.border;
+  ctx.fillRect(padL, padT + totalH, plotW, 1);
 
   // Axis Borders
   ctx.strokeStyle = C.border;
@@ -989,13 +1027,13 @@ function drawChart(st) {
     }
 
     const dTxt = fmtChartDate(vis[activeIdx].date);
-    const pillW = Math.max(66, dTxt.length * 6.8 + 12);
+    const pillW = Math.max(70, dTxt.length * 6.5 + 14);
     const pillX = Math.max(padL, Math.min(padL + plotW - pillW, hx - pillW / 2));
     ctx.fillStyle = C.axisTagBg;
-    ctx.beginPath(); ctx.roundRect(pillX, padT + totalH + 2, pillW, 18, 4); ctx.fill();
-    ctx.fillStyle = C.axisTagText; ctx.font = '600 11.5px "Source Serif 4", Georgia, serif';
+    ctx.beginPath(); ctx.roundRect(pillX, padT + totalH + 4, pillW, 18, 4); ctx.fill();
+    ctx.fillStyle = C.axisTagText; ctx.font = '600 10.5px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(dTxt, pillX + pillW / 2, padT + totalH + 11);
+    ctx.fillText(dTxt, pillX + pillW / 2, padT + totalH + 13);
   }
 
   const gIdx = start + activeIdx;
@@ -1037,7 +1075,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
       containerId,
       ohlcId,
       currency: cur,
-      tf: DD_CHART_TFS.includes(tf) ? tf : (tf === '1Y' || tf === '2Y' ? 'ALL' : '6M'),
+      tf: DD_CHART_TFS.includes(tf) ? tf : '6M',
       dailyCandles: normalized,
       aggCandles: [],
       levels: levels || null,
