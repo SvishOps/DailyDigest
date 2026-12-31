@@ -21,7 +21,7 @@ function setActiveTab(tabKey) {
   }
   const tickerBar = document.getElementById('header-ticker-bar');
   if (tickerBar) {
-    tickerBar.classList.toggle('hidden', tabKey === 'astro' || tabKey === 'intel');
+    tickerBar.classList.remove('hidden');
   }
 
   document.querySelectorAll('[data-card-tab]').forEach((btn) => {

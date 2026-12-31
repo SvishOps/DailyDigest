@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.13.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Unified Row 3 pinned strip across all 6 tabs (`js/app.js`, `js/renderers.js`, `cards/astro.html`, `cards/news.html`, `styles/main.css`):** Kept `#header-ticker-bar` visible on `Astrology` and `News`, rendering the 12 zodiac signs (`♈ ARI / Mesha … ♓ PIS / Meena`) and 6 news categories (`ALL`, `MARKETS`, `WORLD`, `U.S.`, `INDIA`, `STEM` with live counts) in the exact same `.yf-pinned-item` style used for market tickers. Removed the duplicate inline sign/category strips inside both cards.
+- **Removed `GaneshaSpeaks` from UI & prose (`js/config.js`, `js/renderers.js`, `cards/astro.html`):** Removed the `#astro-source-badge` pill, cleared `sourceLabel`, and stripped any `ganeshaspeaks(.com)` mentions inside reading prose.
+
 ## [2.12.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

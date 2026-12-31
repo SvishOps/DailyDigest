@@ -235,7 +235,11 @@ function getAstroContent(signKey, sys, day) {
   const swatch = DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, base.swatch);
 
   const fixProse = (s) => (typeof s === 'string'
-    ? s.replace(/([.!?])([A-Z])/g, '$1 $2').replace(/\s{2,}/g, ' ').trim()
+    ? s
+      .replace(/ganeshaspeaks(\.com)?/gi, '')
+      .replace(/([.!?])([A-Z])/g, '$1 $2')
+      .replace(/\s{2,}/g, ' ')
+      .trim()
     : '');
   const relBody = fixProse(gs.relationships) || fixProse(gs.overall);
   const healthBody = fixProse(gs.health) || fixProse(gs.overall);
@@ -245,7 +249,7 @@ function getAstroContent(signKey, sys, day) {
     luckyNum: gs.luckyNumber ?? (day === 'TODAY' ? base.luckyNum : '—'),
     luckyColor: gs.luckyColor || (day === 'TODAY' ? base.luckyColor : '—'),
     swatch: gs.luckyColor ? swatch : (day === 'TODAY' ? base.swatch : 'transparent'),
-    sourceLabel: gs.source || '',
+    sourceLabel: '',
     stale: Boolean(gs.stale),
     readingDate: gs.date || '',
     panchangRaw: panchangOverride || base.panchang || null,

@@ -1045,6 +1045,72 @@ function getMoonPhaseInfo(moonLon, sunLon) {
   return { angle, illum, name };
 }
 
+function renderHeaderPinnedAstro() {
+  if (activeTab !== 'astro') return;
+  const wrap = document.getElementById('header-pinned-tickers');
+  if (!wrap) return;
+  const esc = DailyDigestMetrics.escapeHtml;
+  wrap.innerHTML = ASTRO_SIGNS.map((s) => {
+    const isActive = s.key === activeAstroSign;
+    const west = s.vedic.match(/\(([^)]+)\)/)?.[1] || s.key;
+    const shortCode = west.slice(0, 3).toUpperCase();
+    const subLabel = activeAstroSys === 'WESTERN' ? west : s.vedic.split(' (')[0];
+    return `<button type="button" data-astro-quick-sign="${s.key}" title="${esc(s.vedic)}" class="yf-pinned-item yf-pinned-astro${isActive ? ' active' : ''}">
+      <span class="flex items-center gap-2 min-w-0">
+        <span class="text-base leading-none ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-muted'}">${esc(s.glyph)}</span>
+        <span class="flex flex-col items-start gap-0.5 min-w-0">
+          <span class="text-xs font-mono font-bold tracking-tight leading-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${esc(shortCode)}</span>
+          <span class="text-[10.5px] txt-secondary leading-tight">${esc(subLabel)}</span>
+        </span>
+      </span>
+    </button>`;
+  }).join('');
+  wrap.querySelectorAll('[data-astro-quick-sign]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextSign = btn.getAttribute('data-astro-quick-sign');
+      if (!nextSign || nextSign === activeAstroSign) return;
+      activeAstroSign = nextSign;
+      try { localStorage.setItem('dd_astro_sign', activeAstroSign); } catch (err) {}
+      renderAstroCard();
+      if (typeof refreshLiveAstro === 'function') refreshLiveAstro(activeAstroSign, activeAstroDay);
+    });
+  });
+}
+
+function renderHeaderPinnedNews(counts) {
+  if (activeTab !== 'intel') return;
+  const wrap = document.getElementById('header-pinned-tickers');
+  if (!wrap) return;
+  const defs = [
+    ['ALL', 'ALL', 'Front page'],
+    ['MARKETS', 'MARKETS', 'Catalysts'],
+    ['WORLD', 'WORLD', 'Global'],
+    ['US', 'U.S.', 'United States'],
+    ['INDIA', 'INDIA', 'Domestic'],
+    ['STEM', 'STEM', 'Science & tech']
+  ];
+  wrap.innerHTML = defs.map(([k, lbl, sub]) => {
+    const isActive = activeNewsCat === k;
+    const cnt = counts?.[k];
+    const subTxt = cnt !== undefined ? `${cnt} brief${cnt === 1 ? '' : 's'}` : sub;
+    return `<button type="button" data-pinned-news-cat="${k}" class="yf-pinned-item yf-pinned-news${isActive ? ' active' : ''}">
+      <span class="flex flex-col items-start gap-0.5 min-w-0">
+        <span class="flex items-baseline gap-1.5 leading-tight">
+          <span class="text-xs font-mono font-bold tracking-tight ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-primary'}">${lbl}</span>
+          ${cnt !== undefined ? `<span class="dd-num text-[11px] font-semibold ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'txt-muted'}">${cnt}</span>` : ''}
+        </span>
+        <span class="text-[10.5px] txt-secondary leading-tight">${sub}</span>
+      </span>
+    </button>`;
+  }).join('');
+  wrap.querySelectorAll('[data-pinned-news-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeNewsCat = btn.getAttribute('data-pinned-news-cat');
+      renderNewsCard();
+    });
+  });
+}
+
 function renderAstroCard() {
   const signObj = ASTRO_SIGNS.find((s) => s.key === activeAstroSign) || ASTRO_SIGNS[1];
   const data = getAstroContent(activeAstroSign, activeAstroSys, activeAstroDay);
@@ -1064,38 +1130,13 @@ function renderAstroCard() {
     swatchEl.style.backgroundColor = data.swatch || 'transparent';
     swatchEl.classList.toggle('hidden', !data.luckyColor || data.luckyColor === '—');
   }
-  const srcBadge = document.getElementById('astro-source-badge');
-  if (srcBadge) {
-    srcBadge.textContent = data.sourceLabel || '';
-    srcBadge.classList.toggle('hidden', !data.sourceLabel);
-  }
   const signSelect = document.getElementById('astro-sign-select');
   if (signSelect) signSelect.value = activeAstroSign;
 
-  const esc = DailyDigestMetrics.escapeHtml;
+  // Populate Row 3 pinned strip with the 12 zodiac signs (matching Market cards)
+  renderHeaderPinnedAstro();
 
-  // Quick-select 12-sign horizontal strip
-  const stripEl = document.getElementById('astro-sign-strip');
-  if (stripEl) {
-    stripEl.innerHTML = ASTRO_SIGNS.map((s) => {
-      const label = activeAstroSys === 'WESTERN'
-        ? (s.western || s.vedic).split(' ')[0].slice(0, 3)
-        : (s.vedic.match(/\(([^)]+)\)/)?.[1] || s.key).slice(0, 3);
-      return `<button type="button" data-astro-quick-sign="${s.key}" class="dd-ed-tab dd-sign-tab${s.key === activeAstroSign ? ' active' : ''}" title="${esc(s.vedic)}">
-        <span class="opacity-80">${esc(s.glyph)}</span><span>${esc(label)}</span>
-      </button>`;
-    }).join('');
-    stripEl.querySelectorAll('[data-astro-quick-sign]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextSign = btn.getAttribute('data-astro-quick-sign');
-        if (!nextSign || nextSign === activeAstroSign) return;
-        activeAstroSign = nextSign;
-        try { localStorage.setItem('dd_astro_sign', activeAstroSign); } catch (err) {}
-        renderAstroCard();
-        if (typeof refreshLiveAstro === 'function') refreshLiveAstro(activeAstroSign, activeAstroDay);
-      });
-    });
-  }
+  const esc = DailyDigestMetrics.escapeHtml;
 
   // Real astronomical ephemeris strip (from window.__panchang when available)
   const pRaw = data.panchangRaw || (window.__panchang ? (activeAstroDay === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today) : null);
@@ -1342,13 +1383,7 @@ function renderNewsCard() {
       INDIA: iAll.length,
       STEM: sAll.length
     };
-    document.querySelectorAll('.news-tab').forEach((btn) => {
-      const k = btn.getAttribute('data-news-cat');
-      if (counts[k] !== undefined) {
-        const label = k === 'US' ? 'U.S.' : k;
-        btn.innerHTML = `${label} <span class="dd-ed-tab-cnt">${counts[k]}</span>`;
-      }
-    });
+    renderHeaderPinnedNews(counts);
 
     if (activeNewsCat === 'ALL' && !activeNewsSearch) {
       const lead = mAll[0] || wAll[0] || uAll[0] || null;
@@ -1381,9 +1416,9 @@ function renderNewsCard() {
         </div>`;
       grid.querySelectorAll('[data-jump-cat]').forEach((b) => {
         b.addEventListener('click', () => {
-          const cat = b.getAttribute('data-jump-cat');
-          const tab = document.querySelector(`.news-tab[data-news-cat="${cat}"]`);
-          if (tab) tab.click();
+          activeNewsCat = b.getAttribute('data-jump-cat');
+          renderNewsCard();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
       if (countEl) countEl.textContent = `Front page • ${counts.ALL} live briefs across 5 desks`;
@@ -1407,6 +1442,7 @@ function renderNewsCard() {
     return;
   }
 
+  renderHeaderPinnedNews(null);
   const items = (activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat)).filter(matchesSearch);
   grid.className = 'dd-news-twocol';
   grid.innerHTML = items.length ? items.map(renderBriefRow).join('') : '<p class="text-sm font-mono txt-muted py-6">Fetching live headlines...</p>';

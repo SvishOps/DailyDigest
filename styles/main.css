@@ -410,6 +410,17 @@ html, body {
 .yf-pinned-item:hover {
   background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
+.yf-pinned-astro {
+  padding: 9px 11px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.yf-pinned-news {
+  padding: 9px 18px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  min-width: 118px;
+}
 .yf-pinned-item.active {
   background-color: var(--bg-card);
   box-shadow: inset 0 -2px 0 var(--accent);
