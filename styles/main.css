@@ -579,6 +579,16 @@ input.search-input:focus, select.custom-select:focus {
   border-color: color-mix(in srgb, var(--accent) 34%, transparent);
   font-weight: 700;
 }
+.dd-cc-lbl {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0 2px 0 6px;
+  user-select: none;
+}
 .dd-cc-select {
   appearance: none;
   -webkit-appearance: none;

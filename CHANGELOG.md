@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.7-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Labeled `OHLC` Interval dropdown (`js/charts.js`, `styles/main.css`):** Replaced mystery `D / W / M` buttons with a clearly labeled **`OHLC`** dropdown offering **`5 min`**, **`15 min`**, **`30 min`**, **`1 hour`** (real OHLCV rollups from saved 5m intraday bars), **`Daily (D)`**, **`Weekly (W)`**, and **`Monthly (M)`**.
+- **Full legend labels:** Expanded `O / H / L / C / V` → **`Open · High · Low · Close · Vol`**.
+- **Moved market driver news to the `News` card (`cards/*.html`, `js/renderers.js`):** Added a **`MARKETS`** filter tab inside `cards/news.html` (also shown under `ALL`) displaying all live U.S., India, Crypto, and Commodity catalysts, and left the right rail empty on all 4 market tabs while keeping the centered chart geometry intact.
+
 ## [2.9.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed

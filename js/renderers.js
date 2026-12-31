@@ -636,7 +636,8 @@ function renderIndiaCard(key) {
   updateRangePin('india-52w-pin', d.price, d.raw52Low ?? ind52Parts[0], d.raw52High ?? ind52Parts[1]);
   updateTargetPin('india', document.getElementById('india-price').textContent, d.price, d.bear, d.bull, d.rawChangePct);
 
-  document.getElementById('india-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  const indiaCatEl = document.getElementById('india-catalysts');
+  if (indiaCatEl) indiaCatEl.innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('india');
   renderOptionsStrip('india', key);
 
@@ -729,7 +730,8 @@ function renderUSCard(key) {
   const ucl = document.getElementById('us-chart-label');
   if (ucl) ucl.textContent = d.symbol;
 
-  document.getElementById('us-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  const usCatEl = document.getElementById('us-catalysts');
+  if (usCatEl) usCatEl.innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('us');
   renderOptionsStrip('us', key);
 
@@ -785,7 +787,8 @@ function renderCryptoCard(key) {
   const crcl = document.getElementById('crypto-chart-label');
   if (crcl) crcl.textContent = d.symbol;
 
-  document.getElementById('crypto-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  const cryptoCatEl = document.getElementById('crypto-catalysts');
+  if (cryptoCatEl) cryptoCatEl.innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('crypto');
   renderOptionsStrip('crypto', key);
 
@@ -848,7 +851,8 @@ function renderCommoditiesCard(key) {
   const cmcl = document.getElementById('comm-chart-label');
   if (cmcl) cmcl.textContent = d.symbol;
 
-  document.getElementById('comm-catalysts').innerHTML = renderDriversHtml(d.catalysts);
+  const commCatEl = document.getElementById('comm-catalysts');
+  if (commCatEl) commCatEl.innerHTML = renderDriversHtml(d.catalysts);
   renderCueStrip('comm');
   renderOptionsStrip('commodities', key);
 
@@ -901,6 +905,7 @@ function renderAstroCard() {
 
 function renderNewsCard() {
   const catColors = {
+    MARKETS: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30',
     WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
     US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
     INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
@@ -921,10 +926,26 @@ function renderNewsCard() {
     </article>
   `;
 
+  // Gather live market catalysts moved from the 4 market tabs into the News card
+  const md = window.__digestData?.marketDrivers || {};
+  const marketItems = [
+    ['U.S. MARKETS', md.us || []],
+    ['INDIA MARKETS', md.india || []],
+    ['CRYPTO', md.crypto || []],
+    ['COMMODITIES', md.commodities || []]
+  ].flatMap(([tag, list]) => list.map((d) => ({
+    cat: 'MARKETS',
+    tag,
+    time: d.time || '',
+    title: d.title || '',
+    summary: d.summary || '',
+    link: d.link || ''
+  })));
+
   const buckets = window.__newsBuckets;
   if (buckets && !Array.isArray(buckets)) {
-    const allCount = (buckets.world?.length || 0) + (buckets.us?.length || 0) + (buckets.india?.length || 0) + (buckets.stem?.length || 0);
-    const bucketCounts = { ALL: allCount, WORLD: buckets.world?.length || 0, US: buckets.us?.length || 0, INDIA: buckets.india?.length || 0, STEM: buckets.stem?.length || 0 };
+    const allCount = marketItems.length + (buckets.world?.length || 0) + (buckets.us?.length || 0) + (buckets.india?.length || 0) + (buckets.stem?.length || 0);
+    const bucketCounts = { ALL: allCount, MARKETS: marketItems.length, WORLD: buckets.world?.length || 0, US: buckets.us?.length || 0, INDIA: buckets.india?.length || 0, STEM: buckets.stem?.length || 0 };
     document.querySelectorAll('.news-tab').forEach((btn) => {
       const k = btn.getAttribute('data-news-cat');
       if (bucketCounts[k] !== undefined) {
@@ -936,6 +957,7 @@ function renderNewsCard() {
     const grid = document.getElementById('news-grid');
     if (activeNewsCat === 'ALL') {
       const sections = [
+        { title: 'Market Catalysts (U.S. · India · Crypto · Commodities)', list: marketItems },
         { title: 'World', list: buckets.world || [] },
         { title: 'U.S.', list: buckets.us || [] },
         { title: 'India', list: buckets.india || [] },
@@ -950,7 +972,13 @@ function renderNewsCard() {
           </div>
         `).join('')
         : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
-      document.getElementById('news-count-label').textContent = `Showing ${allCount} briefs across 4 buckets`;
+      document.getElementById('news-count-label').textContent = `Showing ${allCount} briefs across 5 buckets`;
+      return;
+    }
+    if (activeNewsCat === 'MARKETS') {
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      grid.innerHTML = marketItems.map(renderItem).join('');
+      document.getElementById('news-count-label').textContent = `Showing ${marketItems.length} market catalysts`;
       return;
     }
     const keyMap = { WORLD: 'world', US: 'us', INDIA: 'india', STEM: 'stem' };

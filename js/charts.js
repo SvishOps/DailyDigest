@@ -32,7 +32,34 @@ const DD_CHART_STYLES = [
 ];
 
 const DD_CHART_TFS = ['1D', '1W', '1M', '3M', '6M', 'YTD', '1Y', '2Y', '5Y'];
-const DD_CHART_INTERVALS = ['D', 'W', 'M'];
+const DD_CHART_INTERVALS = [
+  { id: '5m', label: '5 min', intraday: true, mins: 5 },
+  { id: '15m', label: '15 min', intraday: true, mins: 15 },
+  { id: '30m', label: '30 min', intraday: true, mins: 30 },
+  { id: '1H', label: '1 hour', intraday: true, mins: 60 },
+  { id: 'D', label: 'Daily (D)', intraday: false },
+  { id: 'W', label: 'Weekly (W)', intraday: false },
+  { id: 'M', label: 'Monthly (M)', intraday: false }
+];
+
+function aggregateIntraday(bars5m, mins) {
+  if (!Array.isArray(bars5m) || !bars5m.length || mins <= 5) return bars5m || [];
+  const stepMs = mins * 60000;
+  const buckets = new Map();
+  for (const b of bars5m) {
+    const key = Math.floor(b.time / stepMs) * stepMs;
+    const cur = buckets.get(key);
+    if (!cur) {
+      buckets.set(key, { ...b, time: key, date: new Date(key).toISOString() });
+    } else {
+      cur.high = Math.max(cur.high, b.high);
+      cur.low = Math.min(cur.low, b.low);
+      cur.close = b.close;
+      cur.volume += b.volume;
+    }
+  }
+  return Array.from(buckets.values());
+}
 
 function getMarketTz(marketKey) {
   if (marketKey === 'us') return 'America/New_York';
@@ -312,7 +339,7 @@ function ensureChartOpts(marketKey) {
   }
   const o = window.activeChartOpts[marketKey];
   if (!DD_CHART_STYLES.some((s) => s.id === o.style)) o.style = 'heikin';
-  if (!DD_CHART_INTERVALS.includes(o.interval)) o.interval = 'D';
+  if (!DD_CHART_INTERVALS.some((iv) => iv.id === o.interval)) o.interval = 'D';
   for (const k of ['vol', 'levels']) if (typeof o[k] !== 'boolean') o[k] = true;
   for (const k of ['ema', 'sma', 'vwap', 'bb', 'rsi', 'log']) if (typeof o[k] !== 'boolean') o[k] = false;
   return o;
@@ -360,7 +387,7 @@ function buildChartShell(container, st) {
   });
   styleGrp.appendChild(styleSel);
 
-  // Timeframes
+  // Timeframes (Range)
   const tfGrp = makeGroup();
   for (const tf of DD_CHART_TFS) {
     const b = document.createElement('button');
@@ -368,9 +395,13 @@ function buildChartShell(container, st) {
     b.className = 'dd-cc-btn';
     b.dataset.ccTf = tf;
     b.textContent = tf;
-    b.title = tf === 'ALL' ? 'All available (~180D)' : tf === 'YTD' ? 'Year to date' : `${tf} window`;
+    b.title = tf === 'YTD' ? 'Year to date' : tf === '1D' ? 'Last session (intraday)' : `${tf} range`;
     b.addEventListener('click', () => {
       st.tf = tf;
+      const o = ensureChartOpts(st.marketKey);
+      const curSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval);
+      if (tf === '1D' && !curSpec?.intraday) o.interval = '5m';
+      else if (tf !== '1D' && curSpec?.intraday) o.interval = 'D';
       if (typeof activeTimeframes !== 'undefined') activeTimeframes[st.marketKey] = tf;
       resetZoom(st);
       syncToolbar(st);
@@ -379,24 +410,31 @@ function buildChartShell(container, st) {
     tfGrp.appendChild(b);
   }
 
-  // Intervals (D / W / M)
+  // Labeled Interval dropdown (5m, 15m, 30m, 1H, Daily, Weekly, Monthly)
   const intGrp = makeGroup();
+  const intLbl = document.createElement('span');
+  intLbl.className = 'dd-cc-lbl';
+  intLbl.textContent = 'OHLC';
+  intLbl.title = 'Bar interval (candlestick aggregation period)';
+  const intSel = document.createElement('select');
+  intSel.className = 'dd-cc-select';
+  intSel.setAttribute('aria-label', 'Bar interval');
   for (const iv of DD_CHART_INTERVALS) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dd-cc-btn';
-    b.dataset.ccIv = iv;
-    b.textContent = iv;
-    b.title = iv === 'D' ? 'Daily bars' : iv === 'W' ? 'Weekly aggregated OHLCV' : 'Monthly aggregated OHLCV';
-    b.addEventListener('click', () => {
-      ensureChartOpts(st.marketKey).interval = iv;
-      if (st.tf === '1D') st.tf = '6M';
-      resetZoom(st);
-      syncToolbar(st);
-      drawChart(st);
-    });
-    intGrp.appendChild(b);
+    const opt = document.createElement('option');
+    opt.value = iv.id;
+    opt.textContent = iv.label;
+    intSel.appendChild(opt);
   }
+  intSel.addEventListener('change', () => {
+    const spec = DD_CHART_INTERVALS.find((iv) => iv.id === intSel.value);
+    ensureChartOpts(st.marketKey).interval = intSel.value;
+    if (spec?.intraday) st.tf = '1D';
+    else if (st.tf === '1D') st.tf = '6M';
+    resetZoom(st);
+    syncToolbar(st);
+    drawChart(st);
+  });
+  intGrp.append(intLbl, intSel);
 
   // Indicators / Overlays / Scale
   const indGrp = makeGroup();
@@ -483,6 +521,7 @@ function buildChartShell(container, st) {
   st.root = root;
   st.bar = bar;
   st.styleSel = styleSel;
+  st.intSel = intSel;
   st.legend = legend;
   st.stage = stage;
   st.canvas = canvas;
@@ -608,8 +647,8 @@ function syncToolbar(st) {
   if (!st.bar) return;
   const o = ensureChartOpts(st.marketKey);
   if (st.styleSel) st.styleSel.value = o.style;
+  if (st.intSel) st.intSel.value = o.interval;
   st.bar.querySelectorAll('[data-cc-tf]').forEach((b) => b.classList.toggle('active', !st.customZoom && b.dataset.ccTf === st.tf));
-  st.bar.querySelectorAll('[data-cc-iv]').forEach((b) => b.classList.toggle('active', b.dataset.ccIv === o.interval));
   st.bar.querySelectorAll('[data-cc-ind]').forEach((b) => b.classList.toggle('active', Boolean(o[b.dataset.ccInd])));
   const drawBtn = st.bar.querySelector('[data-cc-draw]');
   if (drawBtn) drawBtn.classList.toggle('active', st.drawMode === 'hline');
@@ -628,12 +667,12 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
   const dateLbl = bar.isIntraday ? fmtIntradayLabel(bar.time, st.marketKey, true) : fmtChartDate(bar.date);
   const parts = [
     `<span class="txt-muted">${dateLbl}${isHA ? ' HA' : ''}</span>`,
-    `<span><span class="txt-muted">O</span> <strong class="txt-primary">${fp(bar.open)}</strong></span>`,
-    `<span><span class="txt-muted">H</span> <strong class="txt-primary">${fp(bar.high)}</strong></span>`,
-    `<span><span class="txt-muted">L</span> <strong class="txt-primary">${fp(bar.low)}</strong></span>`,
-    `<span><span class="txt-muted">C</span> <strong class="${cls}">${fp(bar.close)}</strong></span>`,
+    `<span><span class="txt-muted">Open</span> <strong class="txt-primary">${fp(bar.open)}</strong></span>`,
+    `<span><span class="txt-muted">High</span> <strong class="txt-primary">${fp(bar.high)}</strong></span>`,
+    `<span><span class="txt-muted">Low</span> <strong class="txt-primary">${fp(bar.low)}</strong></span>`,
+    `<span><span class="txt-muted">Close</span> <strong class="${cls}">${fp(bar.close)}</strong></span>`,
     chgHtml,
-    bar.volume > 0 ? `<span><span class="txt-muted">V</span> <strong class="txt-secondary">${fmtChartVol(bar.volume)}</strong></span>` : ''
+    bar.volume > 0 ? `<span><span class="txt-muted">Vol</span> <strong class="txt-secondary">${fmtChartVol(bar.volume)}</strong></span>` : ''
   ];
   if (o.ema && extras.ema) {
     if (extras.ema.e9 != null) parts.push(`<span style="color:#0ea5e9">E9 ${fp(extras.ema.e9)}</span>`);
@@ -654,8 +693,11 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
 function drawChart(st) {
   if (!st || !st.canvas || !st.stage) return;
   const o = ensureChartOpts(st.marketKey);
-  const is1D = st.tf === '1D';
-  const rawAgg = is1D ? (st.intradayBars || []) : aggregateCandles(st.dailyCandles || [], o.interval);
+  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[4];
+  const is1D = st.tf === '1D' || Boolean(ivSpec.intraday);
+  const rawAgg = is1D
+    ? aggregateIntraday(st.intradayBars || [], ivSpec.intraday ? ivSpec.mins : 5)
+    : aggregateCandles(st.dailyCandles || [], o.interval);
   const isHA = o.style === 'heikin';
   const agg = isHA ? toHeikinAshi(rawAgg) : rawAgg;
   st.aggCandles = agg;
@@ -679,7 +721,7 @@ function drawChart(st) {
   ctx.fillRect(0, 0, W, H);
 
   const ohlcEl = document.getElementById(st.ohlcId);
-  const ivLabel = is1D ? '5m' : o.interval;
+  const ivLabel = is1D ? (ivSpec.intraday ? ivSpec.id : '5m') : o.interval;
   if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${agg.length} bars${o.log ? ' · LOG' : ''}`;
 
   if (!agg.length) {
