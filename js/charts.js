@@ -1,10 +1,10 @@
 // DailyDigest — Native custom Canvas OHLCV chart engine (zero iframe, theme- & font-native)
 
 window.activeChartOpts = window.activeChartOpts || {
-  us: { style: 'candles', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  india: { style: 'candles', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  crypto: { style: 'candles', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  commodities: { style: 'candles', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false }
+  us: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
+  india: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
+  crypto: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
+  commodities: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false }
 };
 
 const __ddChartState = new Map();
@@ -261,10 +261,10 @@ function niceTicks(min, max, targetCount = 5) {
 
 function ensureChartOpts(marketKey) {
   if (!window.activeChartOpts[marketKey]) {
-    window.activeChartOpts[marketKey] = { style: 'candles', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
+    window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
   }
   const o = window.activeChartOpts[marketKey];
-  if (!DD_CHART_STYLES.some((s) => s.id === o.style)) o.style = 'candles';
+  if (!DD_CHART_STYLES.some((s) => s.id === o.style)) o.style = 'heikin';
   if (!DD_CHART_INTERVALS.includes(o.interval)) o.interval = 'D';
   for (const k of ['vol', 'levels']) if (typeof o[k] !== 'boolean') o[k] = true;
   for (const k of ['ema', 'sma', 'vwap', 'bb', 'rsi', 'log']) if (typeof o[k] !== 'boolean') o[k] = false;

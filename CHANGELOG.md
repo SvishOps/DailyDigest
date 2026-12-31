@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Default chart style set to `Heikin-Ashi`** across all 4 markets (`js/charts.js`).
+- **Important-catalyst ranking across all 4 markets (`scripts/fetch-data.mjs`):** Expanded the major-event priority boost (`DRIVER_IMPORTANT_EVENT_RE`) to U.S., India, Crypto, and Commodities, tightened retail tip/SEO fluff filters (`stop-loss`, `check target`, `check 24 carat`, `what investors should know`), and refreshed `data/digest.json`.
+
 ## [2.8.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
