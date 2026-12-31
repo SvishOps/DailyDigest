@@ -756,6 +756,44 @@ async function fetchMarketDrivers() {
 const ASTRO_SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const getIstYmd = (off = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 86400000));
 const stripClean = (raw = '') => decodeXmlEntities(raw.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' '));
+function sanitizeAstroText(raw) {
+  if (typeof raw !== 'string') return '';
+  let s = raw
+    .replace(/ganeshaspeaks(\.com)?/gi, '')
+    .replace(/([.!?])([A-Z])/g, '$1 $2');
+  s = s.replace(/Only Ganesha,\s*and he[’']s smiling an impish grin!/gi, 'Only time will tell!');
+  s = s.replace(/,?\s*and Ganesha gives a pat on your back for that\./gi, ' — you have earned it.');
+  s = s.replace(/The Grace of Ganesha/gi, 'Good fortune');
+  s = s.replace(/,?\s*as per Ganesha[’']s view/gi, '');
+  s = s.replace(/(^|[.!?]\s+)According to Ganesha,\s*/gi, '$1');
+  s = s.replace(/(^|[.!?]\s+)So,\s*Ganesha hopes you are prepared\./gi, '$1Be prepared.');
+  s = s.replace(/(^|[.!?]\s+)Ganesha says to\s+/gi, '$1');
+  s = s.replace(/\bGanesha\s+warns\s+you\s+against\s+/gi, 'Avoid ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices)\s+you\s+against\s+/gi, 'Be wary of ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests)\s*,?\s*you\s+not\s+to\s+/gi, 'Do not ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests|wants)\s*,?\s*(?:that\s+)?you\s+to\s+/gi, '');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests|insists)\s*,?\s*that\s+you\s+(must|should)\s+/gi, 'You $1 ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests)\s*,?\s*that\s+you\s+/gi, 'You should ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|wants)\s+you\s+(?=be\b|remain\b|try\b|avoid\b|keep\b)/gi, '');
+  s = s.replace(/\bGanesha\s+does\s+not\s+foresee\s+you\s+facing\s+/gi, 'You are unlikely to face ');
+  s = s.replace(/\bGanesha\s+does\s+not\s+foresee\s+/gi, 'Do not expect ');
+  s = s.replace(/\bGanesha\s+finds\s+you\s+/gi, 'You may feel ');
+  s = s.replace(/\bGanesha\s+finds\s+this\s+/gi, 'This ');
+  s = s.replace(/\bGanesha\s+finds\s+your\s+/gi, 'Your ');
+  s = s.replace(/\bGanesha\s+foresees\s+the\s+day\s+as\s+/gi, 'The day looks like ');
+  s = s.replace(/\bGanesha\s+(?:also\s+|strongly\s+)?(?:says|feels|foresees|predicts|foretells|assures|hopes|finds|observes|tips|warns)\s*,?\s*(?:that\s+)?/gi, '');
+  s = s.replace(/,?\s*(?:says|feels|tips|foresees|warns|suggests|observes|advises|advices|predicts|assures|foretells|insists)\s+Ganesha(?=[.,!?;:\s]|$)/gi, '');
+  s = s.replace(/\bGanesha[’']?s?\b/gi, '');
+  s = s
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .replace(/,\s*([.!?])/g, '$1')
+    .replace(/\.\s*\./g, '.')
+    .replace(/,\s+because\b/gi, ' because')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return s.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
+}
+
 function parseGaneshaHtml(html, targetDate) {
   const clean = html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
   const text = stripClean(clean);
@@ -775,10 +813,14 @@ function parseGaneshaHtml(html, targetDate) {
   if (!overall && !area.career && !area.finance) return null;
   const base = overall || area.career || area.finance;
   return {
-    source: 'GaneshaSpeaks', date: targetDate, stale: false, fetchedAt: new Date().toISOString(),
+    source: '', date: targetDate, stale: false, fetchedAt: new Date().toISOString(),
     luckyNumber: luckyNumM ? parseInt(luckyNumM[1], 10) : null,
     luckyColor: luckyColM ? stripClean(luckyColM[1]) || null : null,
-    overall: base, career: area.career || base, finance: area.finance || base, relationships: area.relationships || base, health: area.health || base
+    overall: sanitizeAstroText(base),
+    career: sanitizeAstroText(area.career || base),
+    finance: sanitizeAstroText(area.finance || base),
+    relationships: sanitizeAstroText(area.relationships || base),
+    health: sanitizeAstroText(area.health || base)
   };
 }
 async function fetchAllAstro() {

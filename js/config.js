@@ -222,6 +222,59 @@ let activeAstroSys = 'VEDIC';
 let activeAstroSign = 'TAURUS';
 let activeAstroDay = 'TODAY';
 
+function sanitizeAstroText(raw) {
+  if (typeof raw !== 'string') return '';
+  let s = raw
+    .replace(/ganeshaspeaks(\.com)?/gi, '')
+    .replace(/([.!?])([A-Z])/g, '$1 $2');
+
+  // Specific idiomatic phrases
+  s = s.replace(/Only Ganesha,\s*and he[’']s smiling an impish grin!/gi, 'Only time will tell!');
+  s = s.replace(/,?\s*and Ganesha gives a pat on your back for that\./gi, ' — you have earned it.');
+  s = s.replace(/The Grace of Ganesha/gi, 'Good fortune');
+  s = s.replace(/,?\s*as per Ganesha[’']s view/gi, '');
+  s = s.replace(/(^|[.!?]\s+)According to Ganesha,\s*/gi, '$1');
+  s = s.replace(/(^|[.!?]\s+)So,\s*Ganesha hopes you are prepared\./gi, '$1Be prepared.');
+  s = s.replace(/(^|[.!?]\s+)Ganesha says to\s+/gi, '$1');
+
+  // Advice / warning lead-ins
+  s = s.replace(/\bGanesha\s+warns\s+you\s+against\s+/gi, 'Avoid ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices)\s+you\s+against\s+/gi, 'Be wary of ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests)\s*,?\s*you\s+not\s+to\s+/gi, 'Do not ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests|wants)\s*,?\s*(?:that\s+)?you\s+to\s+/gi, '');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests|insists)\s*,?\s*that\s+you\s+(must|should)\s+/gi, 'You $1 ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|suggests)\s*,?\s*that\s+you\s+/gi, 'You should ');
+  s = s.replace(/\bGanesha\s+(?:advises|advices|wants)\s+you\s+(?=be\b|remain\b|try\b|avoid\b|keep\b)/gi, '');
+
+  // Negative / observational lead-ins
+  s = s.replace(/\bGanesha\s+does\s+not\s+foresee\s+you\s+facing\s+/gi, 'You are unlikely to face ');
+  s = s.replace(/\bGanesha\s+does\s+not\s+foresee\s+/gi, 'Do not expect ');
+  s = s.replace(/\bGanesha\s+finds\s+you\s+/gi, 'You may feel ');
+  s = s.replace(/\bGanesha\s+finds\s+this\s+/gi, 'This ');
+  s = s.replace(/\bGanesha\s+finds\s+your\s+/gi, 'Your ');
+  s = s.replace(/\bGanesha\s+foresees\s+the\s+day\s+as\s+/gi, 'The day looks like ');
+
+  // Leading declarative clauses
+  s = s.replace(/\bGanesha\s+(?:also\s+|strongly\s+)?(?:says|feels|foresees|predicts|foretells|assures|hopes|finds|observes|tips|warns)\s*,?\s*(?:that\s+)?/gi, '');
+
+  // Trailing / mid attribution clauses (e.g. ', says Ganesha.' or ', advises Ganesha because...')
+  s = s.replace(/,?\s*(?:says|feels|tips|foresees|warns|suggests|observes|advises|advices|predicts|assures|foretells|insists)\s+Ganesha(?=[.,!?;:\s]|$)/gi, '');
+
+  // Hard fallback in case any unexpected form appears
+  s = s.replace(/\bGanesha[’']?s?\b/gi, '');
+
+  // Clean punctuation, spacing, and sentence-initial capitalization
+  s = s
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .replace(/,\s*([.!?])/g, '$1')
+    .replace(/\.\s*\./g, '.')
+    .replace(/,\s+because\b/gi, ' because')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  s = s.replace(/(^|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  return s;
+}
+
 function getAstroContent(signKey, sys, day) {
   const panchangOverride = window.__panchang
     ? (day === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today)
@@ -234,13 +287,7 @@ function getAstroContent(signKey, sys, day) {
 
   const swatch = DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, base.swatch);
 
-  const fixProse = (s) => (typeof s === 'string'
-    ? s
-      .replace(/ganeshaspeaks(\.com)?/gi, '')
-      .replace(/([.!?])([A-Z])/g, '$1 $2')
-      .replace(/\s{2,}/g, ' ')
-      .trim()
-    : '');
+  const fixProse = sanitizeAstroText;
   const relBody = fixProse(gs.relationships) || fixProse(gs.overall);
   const healthBody = fixProse(gs.health) || fixProse(gs.overall);
 

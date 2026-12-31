@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.13.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Removed all `Ganesha` mentions from Astrology (`js/config.js`, `scripts/fetch-data.mjs`, `data/digest.json`):** Added `sanitizeAstroText()` to rewrite attribution/advice phrases cleanly (`"says Ganesha"`, `"feels Ganesha"`, `"Ganesha suggests you to..."`, `"Only Ganesha..."`, `"The Grace of Ganesha"`, etc.) with proper punctuation and capitalization, cleared `source`, and cleaned all 98 affected fields in `data/digest.json` (`0` remaining matches).
+
 ## [2.13.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
