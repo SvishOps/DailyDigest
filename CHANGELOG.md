@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.11.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Left rail stretching (`styles/main.css`):** Changed `.dd-cockpit` from `align-items: stretch` to `align-items: start`, stopped left/right rail cards from flex-growing (`flex: 0 0 auto`), and removed the stale `.dd-cockpit-center > .terminal-card:last-child` stretch rule (which targeted the new stats panel). The 3 left cards now stay compact at their natural height.
+
 ## [2.11.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added
