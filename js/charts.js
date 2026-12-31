@@ -10,15 +10,14 @@ window.activeChartOpts = window.activeChartOpts || {
 const __ddChartState = new Map();
 
 const DD_TF_BARS = {
-  '1D': 5,
+  '1D': 9999,
   '1W': 5,
-  '2W': 10,
   '1M': 22,
   '3M': 63,
   '6M': 126,
-  '1Y': 180,
-  '2Y': 180,
-  'ALL': 9999
+  '1Y': 252,
+  '2Y': 504,
+  '5Y': 9999
 };
 
 const DD_CHART_STYLES = [
@@ -32,8 +31,35 @@ const DD_CHART_STYLES = [
   { id: 'step', label: 'Step Line' }
 ];
 
-const DD_CHART_TFS = ['1W', '2W', '1M', '3M', '6M', 'YTD', 'ALL'];
+const DD_CHART_TFS = ['1D', '1W', '1M', '3M', '6M', 'YTD', '1Y', '2Y', '5Y'];
 const DD_CHART_INTERVALS = ['D', 'W', 'M'];
+
+function getMarketTz(marketKey) {
+  if (marketKey === 'us') return 'America/New_York';
+  if (marketKey === 'india') return 'Asia/Kolkata';
+  return 'UTC';
+}
+
+function normalizeIntraday(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((b) => {
+      if (!Array.isArray(b) || b.length < 5) return null;
+      const [tsSec, open, high, low, close, volume] = b;
+      if (!Number.isFinite(tsSec) || !Number.isFinite(open) || !Number.isFinite(close)) return null;
+      return { date: new Date(tsSec * 1000).toISOString(), time: tsSec * 1000, isIntraday: true, open, high: Number.isFinite(high) ? high : Math.max(open, close), low: Number.isFinite(low) ? low : Math.min(open, close), close, volume: Number.isFinite(volume) ? Math.max(0, volume) : 0 };
+    })
+    .filter(Boolean);
+}
+
+function fmtIntradayLabel(ms, marketKey, withDate = false) {
+  const dt = new Date(ms);
+  const tz = getMarketTz(marketKey);
+  if (withDate) {
+    return dt.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+  }
+  return dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+}
 
 function getThemeColors() {
   const light = Boolean(typeof isLightMode !== 'undefined' && isLightMode);
@@ -548,8 +574,9 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
   const chgHtml = chg === null ? '' : `<span class="${cls} dd-num font-semibold">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
   const o = ensureChartOpts(st.marketKey);
   const fp = (v) => fmtChartPrice(v, st.currency, span);
+  const dateLbl = bar.isIntraday ? fmtIntradayLabel(bar.time, st.marketKey, true) : fmtChartDate(bar.date);
   const parts = [
-    `<span class="txt-muted">${fmtChartDate(bar.date)}${isHA ? ' HA' : ''}</span>`,
+    `<span class="txt-muted">${dateLbl}${isHA ? ' HA' : ''}</span>`,
     `<span><span class="txt-muted">O</span> <strong class="txt-primary">${fp(bar.open)}</strong></span>`,
     `<span><span class="txt-muted">H</span> <strong class="txt-primary">${fp(bar.high)}</strong></span>`,
     `<span><span class="txt-muted">L</span> <strong class="txt-primary">${fp(bar.low)}</strong></span>`,
@@ -576,7 +603,8 @@ function updateLegend(st, bar, prevBar, extras, span, isHA) {
 function drawChart(st) {
   if (!st || !st.canvas || !st.stage) return;
   const o = ensureChartOpts(st.marketKey);
-  const rawAgg = aggregateCandles(st.dailyCandles || [], o.interval);
+  const is1D = st.tf === '1D';
+  const rawAgg = is1D ? (st.intradayBars || []) : aggregateCandles(st.dailyCandles || [], o.interval);
   const isHA = o.style === 'heikin';
   const agg = isHA ? toHeikinAshi(rawAgg) : rawAgg;
   st.aggCandles = agg;
@@ -600,14 +628,15 @@ function drawChart(st) {
   ctx.fillRect(0, 0, W, H);
 
   const ohlcEl = document.getElementById(st.ohlcId);
-  if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${o.interval} · ${agg.length} bars${o.log ? ' · LOG' : ''}`;
+  const ivLabel = is1D ? '5m' : o.interval;
+  if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${agg.length} bars${o.log ? ' · LOG' : ''}`;
 
   if (!agg.length) {
     ctx.fillStyle = C.textMuted;
     ctx.font = '500 12px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('No OHLCV candle data available yet for this ticker.', W / 2, H / 2);
+    ctx.fillText(is1D ? '5m intraday bars unavailable for this ticker right now — try 1W or 1M.' : 'No OHLCV candle data available yet for this ticker.', W / 2, H / 2);
     updateLegend(st, null, null, {}, 1, false);
     return;
   }
@@ -623,8 +652,8 @@ function drawChart(st) {
   const bb = o.bb ? calcBB(closes, 20, 2) : null;
   const rsiArr = o.rsi ? calcRSI(closes, 14) : null;
 
-  const tfBars = st.tf === 'YTD' ? getYtdCount(rawAgg) : (DD_TF_BARS[st.tf] || 63);
-  const winDefault = st.tf === 'YTD' ? tfBars
+  const tfBars = is1D ? agg.length : (st.tf === 'YTD' ? getYtdCount(rawAgg) : (DD_TF_BARS[st.tf] || 126));
+  const winDefault = is1D || st.tf === 'YTD' ? tfBars
     : o.interval === 'W' ? Math.ceil(tfBars / 5)
     : o.interval === 'M' ? Math.max(3, Math.ceil(tfBars / 21))
     : tfBars;
@@ -710,26 +739,57 @@ function drawChart(st) {
     ctx.fillText(fmtChartPrice(t, st.currency, span), padL + plotW + 6, y);
   }
 
-  // Time Grid + X-Axis (clean calendar-aligned labels: months on long views, spaced dates on short views)
+  // Time Grid + X-Axis (HH:MM on 1D, years on 2Y/5Y, months on 3M–1Y, dates on 1W/1M)
   ctx.font = '500 10.5px "IBM Plex Sans", -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const xTicks = [];
   const minLabelGap = 62;
   let lastTickX = -999;
-  if (visCount > 40) {
+  if (is1D) {
+    const maxLabels = Math.max(3, Math.floor(plotW / 80));
+    const step = Math.max(1, Math.ceil(visCount / maxLabels));
+    for (let i = 0; i < visCount; i += step) {
+      const x = xOf(i);
+      if (x < padL + 26 || x > padL + plotW - 26) continue;
+      if (x - lastTickX < minLabelGap) continue;
+      xTicks.push({ x: Math.round(x) + 0.5, lbl: fmtIntradayLabel(vis[i].time, st.marketKey, false), isMajor: false });
+      lastTickX = x;
+    }
+  } else if (visCount > 360) {
+    // 2Y / 5Y — crisp year ticks
+    let prevYr = '';
+    for (let i = 0; i < visCount; i++) {
+      const ds = vis[i].date || '';
+      const yr = ds.slice(0, 4);
+      if (yr && yr !== prevYr) {
+        prevYr = yr;
+        if (i === 0) continue;
+        const x = xOf(i);
+        if (x < padL + 28 || x > padL + plotW - 28) continue;
+        if (x - lastTickX < 58) continue;
+        xTicks.push({ x: Math.round(x) + 0.5, lbl: yr, isMajor: true });
+        lastTickX = x;
+      }
+    }
+  } else if (visCount > 40) {
+    // 3M / 6M / YTD / 1Y — clean month ticks (every N months when dense)
     let prevYm = '';
+    const monthStep = visCount > 210 ? 2 : 1;
+    let mCount = 0;
     for (let i = 0; i < visCount; i++) {
       const ds = vis[i].date || '';
       const ym = ds.slice(0, 7);
       if (ym && ym !== prevYm) {
         prevYm = ym;
-        if (i === 0) continue; // skip clipped start edge
+        if (i === 0) continue;
+        const isJan = ds.slice(5, 7) === '01';
+        mCount += 1;
+        if (!isJan && mCount % monthStep !== 0) continue;
         const x = xOf(i);
         if (x < padL + 28 || x > padL + plotW - 28) continue;
         if (x - lastTickX < minLabelGap) continue;
         const dt = new Date(`${ds}T00:00:00Z`);
-        const isJan = ds.slice(5, 7) === '01';
         const lbl = isJan
           ? dt.toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })
           : dt.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
@@ -1026,8 +1086,8 @@ function drawChart(st) {
       ctx.fillText(fmtChartPrice(hp, st.currency, span), padL + plotW + padR / 2, hy + 0.5);
     }
 
-    const dTxt = fmtChartDate(vis[activeIdx].date);
-    const pillW = Math.max(70, dTxt.length * 6.5 + 14);
+    const dTxt = is1D ? fmtIntradayLabel(vis[activeIdx].time, st.marketKey, true) : fmtChartDate(vis[activeIdx].date);
+    const pillW = Math.max(is1D ? 96 : 70, dTxt.length * 6.5 + 14);
     const pillX = Math.max(padL, Math.min(padL + plotW - pillW, hx - pillW / 2));
     ctx.fillStyle = C.axisTagBg;
     ctx.beginPath(); ctx.roundRect(pillX, padT + totalH + 4, pillW, 18, 4); ctx.fill();
@@ -1067,6 +1127,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
 
   const cur = marketKey === 'india' ? '₹' : '$';
   const normalized = normalizeCandles(realCandles);
+  const intradayNorm = normalizeIntraday(levels?.intraday);
 
   let st = __ddChartState.get(containerId);
   if (!st || !container.querySelector('.dd-cc-root')) {
@@ -1077,6 +1138,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
       currency: cur,
       tf: DD_CHART_TFS.includes(tf) ? tf : '6M',
       dailyCandles: normalized,
+      intradayBars: intradayNorm,
       aggCandles: [],
       levels: levels || null,
       ticker: tickerKey || symbolLabel || '',
@@ -1096,6 +1158,7 @@ function renderInteractiveChart(marketKey, containerId, ohlcId, symbolLabel, bas
     st.ohlcId = ohlcId;
     st.currency = cur;
     st.dailyCandles = normalized;
+    st.intradayBars = intradayNorm;
     st.levels = levels || null;
     st.ticker = tickerKey || symbolLabel || '';
     if (tickerChanged) {

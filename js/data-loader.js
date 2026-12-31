@@ -89,6 +89,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
+        if (Array.isArray(q.intraday)) d.intraday = q.intraday;
       });
       }
     } catch (err) { console.warn('[DailyDigest] india hydration error:', err); }
@@ -161,6 +162,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
+        if (Array.isArray(q.intraday)) d.intraday = q.intraday;
       });
       }
     } catch (err) { console.warn('[DailyDigest] us hydration error:', err); }
@@ -207,6 +209,7 @@ async function tryLoadLiveBrief(forceBust = false) {
             d.novPerf = `${dtStr} Spot${q.volume24h ? ` • 24h Vol: $${(q.volume24h / 1e9).toFixed(2)}B` : ''}`;
           }
           if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
+          if (Array.isArray(q.intraday)) d.intraday = q.intraday;
         });
       }
       }
@@ -271,6 +274,7 @@ async function tryLoadLiveBrief(forceBust = false) {
           d.subprice = `${dtStr} Close${q.volume ? ` • Vol: ${(q.volume / 1e6).toFixed(2)}M` : ''}`;
         }
         if (Array.isArray(q.candles) && q.candles.length) d.candles = q.candles;
+        if (Array.isArray(q.intraday)) d.intraday = q.intraday;
       });
       }
     } catch (err) { console.warn('[DailyDigest] commodities hydration error:', err); }

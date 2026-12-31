@@ -236,7 +236,7 @@ async function fetchYahooChart5Y(symbol, calendar = 'XNYS', decimals = 2) {
   };
 }
 
-async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIso, decimals = 2) {
+async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIso, decimals = 2, needIntraday = false, filterEtHours = false) {
   if (!regularMarketTimeIso || !(regularPrice > 0)) return null;
   const regSec = Math.floor(Date.parse(regularMarketTimeIso) / 1000);
   if (!Number.isFinite(regSec) || regSec <= 0) return null;
@@ -245,26 +245,86 @@ async function fetchYahooExtendedQuote(symbol, regularPrice, regularMarketTimeIs
     const data = await fetchJson(url, 7000);
     const result = data?.chart?.result?.[0];
     const ts = result?.timestamp || [];
-    const closes = result?.indicators?.quote?.[0]?.close || [];
+    const qObj = result?.indicators?.quote?.[0] || {};
+    const opens = qObj.open || [], highs = qObj.high || [], lows = qObj.low || [], closes = qObj.close || [], vols = qObj.volume || [];
+    const regPeriod = result?.meta?.currentTradingPeriod?.regular;
+    const regStart = regPeriod?.start || 0;
+    const regEnd = regPeriod?.end || regSec;
+
+    // Extract latest trading session's 5m OHLCV tuples: [unixSec, o, h, l, c, v]
+    const intraday = [];
+    if (needIntraday && ts.length) {
+      const regBars = [];
+      for (let i = 0; i < ts.length; i += 1) {
+        const c = closes[i];
+        if (typeof c !== 'number' || !Number.isFinite(c) || c <= 0) continue;
+        if (filterEtHours) {
+          // Filter U.S. equities strictly to regular session hours (9:30–16:00 ET)
+          const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ts[i] * 1000));
+          const etMins = (Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24) * 60 + Number(etParts.find((p) => p.type === 'minute')?.value || 0);
+          if (etMins < 570 || etMins > 965) continue;
+        }
+        const o = Number.isFinite(opens[i]) && opens[i] > 0 ? opens[i] : c;
+        const h = Number.isFinite(highs[i]) && highs[i] > 0 ? highs[i] : Math.max(o, c);
+        const l = Number.isFinite(lows[i]) && lows[i] > 0 ? lows[i] : Math.min(o, c);
+        const v = Number.isFinite(vols[i]) && vols[i] > 0 ? Math.round(vols[i]) : 0;
+        regBars.push([ts[i], roundNum(o, decimals), roundNum(h, decimals), roundNum(l, decimals), roundNum(c, decimals), v]);
+      }
+      if (regBars.length) {
+        const lastDay = new Date(regBars[regBars.length - 1][0] * 1000).toISOString().slice(0, 10);
+        const dayBars = regBars.filter((b) => new Date(b[0] * 1000).toISOString().slice(0, 10) === lastDay);
+        intraday.push(...(dayBars.length >= 6 ? dayBars : regBars.slice(-96)));
+      }
+    }
+
     let lastExtPrice = null, lastExtTs = 0;
     for (let i = ts.length - 1; i >= 0; i -= 1) {
       if (typeof closes[i] === 'number' && Number.isFinite(closes[i]) && closes[i] > 0 && ts[i] > regSec + 60) {
         lastExtPrice = closes[i]; lastExtTs = ts[i]; break;
       }
     }
-    if (lastExtPrice === null) return null;
-    const extPrice = roundNum(lastExtPrice, decimals);
-    const extChange = roundNum(extPrice - regularPrice, decimals);
-    const extChangePct = roundNum(((extPrice - regularPrice) / regularPrice) * 100, 2);
-    const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(lastExtTs * 1000));
-    const etMins = (Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24) * 60 + Number(etParts.find((p) => p.type === 'minute')?.value || 0);
-    const extLabel = etMins >= 240 && etMins < 570 ? 'Pre-Mkt' : 'After-Hrs';
-    const timeUtc = new Date(lastExtTs * 1000).toISOString();
-    return {
-      extPrice, extChange, extChangePct, extLabel, extTime: timeUtc,
-      extQuote: { price: extPrice, change: extChange, changePct: extChangePct, label: extLabel, timeUtc }
-    };
+    const out = {};
+    if (intraday.length) out.intraday = intraday;
+    if (lastExtPrice !== null) {
+      const extPrice = roundNum(lastExtPrice, decimals);
+      const extChange = roundNum(extPrice - regularPrice, decimals);
+      const extChangePct = roundNum(((extPrice - regularPrice) / regularPrice) * 100, 2);
+      const etParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(lastExtTs * 1000));
+      const etMins = (Number(etParts.find((p) => p.type === 'hour')?.value || 0) % 24) * 60 + Number(etParts.find((p) => p.type === 'minute')?.value || 0);
+      const extLabel = etMins >= 240 && etMins < 570 ? 'Pre-Mkt' : 'After-Hrs';
+      const timeUtc = new Date(lastExtTs * 1000).toISOString();
+      Object.assign(out, {
+        extPrice, extChange, extChangePct, extLabel, extTime: timeUtc,
+        extQuote: { price: extPrice, change: extChange, changePct: extChangePct, label: extLabel, timeUtc }
+      });
+    }
+    return Object.keys(out).length ? out : null;
   } catch { return null; }
+}
+
+async function fetchYahooIntraday5m(symbol, decimals = 2) {
+  try {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=5m`;
+    const data = await fetchJson(url, 7000);
+    const result = data?.chart?.result?.[0];
+    const ts = result?.timestamp || [];
+    const qObj = result?.indicators?.quote?.[0] || {};
+    const opens = qObj.open || [], highs = qObj.high || [], lows = qObj.low || [], closes = qObj.close || [], vols = qObj.volume || [];
+    const bars = [];
+    for (let i = 0; i < ts.length; i += 1) {
+      const c = closes[i];
+      if (typeof c !== 'number' || !Number.isFinite(c) || c <= 0) continue;
+      const o = Number.isFinite(opens[i]) && opens[i] > 0 ? opens[i] : c;
+      const h = Number.isFinite(highs[i]) && highs[i] > 0 ? highs[i] : Math.max(o, c);
+      const l = Number.isFinite(lows[i]) && lows[i] > 0 ? lows[i] : Math.min(o, c);
+      const v = Number.isFinite(vols[i]) && vols[i] > 0 ? Math.round(vols[i]) : 0;
+      bars.push([ts[i], roundNum(o, decimals), roundNum(h, decimals), roundNum(l, decimals), roundNum(c, decimals), v]);
+    }
+    if (!bars.length) return [];
+    const lastDay = new Date(bars[bars.length - 1][0] * 1000).toISOString().slice(0, 10);
+    const dayBars = bars.filter((b) => new Date(b[0] * 1000).toISOString().slice(0, 10) === lastDay);
+    return dayBars.length >= 6 ? dayBars : bars.slice(-96);
+  } catch { return []; }
 }
 
 async function fetchYahooBatch(items, calendar, decimalsFn = () => 2, includeExtended = false) {
@@ -273,11 +333,15 @@ async function fetchYahooBatch(items, calendar, decimalsFn = () => 2, includeExt
     items.map(async (item) => {
       const dec = decimalsFn(item.key);
       const q = await fetchYahooChart5Y(item.symbol, calendar, dec);
-      let ext = null;
-      if (includeExtended && !item.isIndex && q?.price != null && item.assetClass !== 'rate') {
-        ext = await fetchYahooExtendedQuote(item.symbol, q.price, q.marketTime, dec);
+      let extra = null;
+      const isTradeable = !item.isIndex && item.assetClass !== 'rate' && item.assetClass !== 'fx';
+      if (includeExtended && isTradeable && q?.price != null) {
+        extra = await fetchYahooExtendedQuote(item.symbol, q.price, q.marketTime, dec, true, calendar === 'XNYS');
+      } else if (isTradeable && q?.price != null) {
+        const intraday = await fetchYahooIntraday5m(item.symbol, dec);
+        if (intraday.length) extra = { intraday };
       }
-      return { item, quote: ext ? { ...q, ...ext } : q };
+      return { item, quote: extra ? { ...q, ...extra } : q };
     })
   );
   for (const r of results) {
@@ -382,7 +446,11 @@ async function fetchCrypto() {
   const [candleSettled, btcDvol, ethDvol, btcPerp, ethPerp] = await Promise.all([
     Promise.allSettled(CRYPTO_COINS.map(async (coin) => {
       const dec = ['DOGE', 'ADA', 'XRP'].includes(coin.key) ? 4 : 2;
-      return { coin, q: await fetchYahooChart5Y(coin.yahoo, '24x7', dec) };
+      const [q, intraday] = await Promise.all([
+        fetchYahooChart5Y(coin.yahoo, '24x7', dec),
+        fetchYahooIntraday5m(coin.yahoo, dec)
+      ]);
+      return { coin, q: { ...q, intraday } };
     })),
     fetchDeribitDvol('BTC'),
     fetchDeribitDvol('ETH'),
@@ -401,13 +469,13 @@ async function fetchCrypto() {
       result.assets[coin.key] = {
         id: coin.id, symbol: coin.yahoo, price: q.price, changePct: q.changePct,
         dayLow: q.dayLow, dayHigh: q.dayHigh, w52Low: q.w52Low, w52High: q.w52High,
-        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || []
       };
     } else {
       const cl = metrics.clampSessionRange(result.assets[coin.key].price, q.dayLow, q.dayHigh);
       Object.assign(result.assets[coin.key], {
         dayLow: roundNum(cl.low, 4), dayHigh: roundNum(cl.high, 4), w52Low: q.w52Low, w52High: q.w52High,
-        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles
+        marketTime: q.marketTime, regQuote: q.regQuote, extQuote: null, fullCandles: q.fullCandles, intraday: q.intraday || []
       });
     }
   }
@@ -765,9 +833,12 @@ function enrichAssetMap(assetMap, market, opts) {
       vix3m: market === 'us' && key === 'SPY' ? ivLookup.VIX3M : null
     });
 
-    const compactCandles = full.slice(-180).map((c) => ({
-      date: c.date, time: c.date, open: c.open, high: c.high, low: c.low, close: c.close, adjClose: c.adjClose, volume: c.volume, dataQualityFlag: c.dataQualityFlag
-    }));
+    // Save full 5Y daily OHLCV history compactly (no redundant time/flag fields)
+    const compactCandles = full.slice(-1300).map((c) => {
+      const o = { date: c.date, open: c.open, high: c.high, low: c.low, close: c.close, volume: c.volume };
+      if (c.adjClose != null && c.adjClose !== c.close) o.adjClose = c.adjClose;
+      return o;
+    });
 
     // Compact summary of tech & bands (avoid sending giant histogram arrays)
     const techSummary = computed.tech ? { ...computed.tech } : null;
@@ -820,6 +891,7 @@ function enrichAssetMap(assetMap, market, opts) {
       newsSentiment: roundNum(newsSentiment, 3),
       ivHistory: ivHist.slice(-60),
       candles: compactCandles,
+      intraday: Array.isArray(q.intraday) ? q.intraday : [],
       drivers: newsDrivers
     };
   }
@@ -1200,7 +1272,7 @@ async function main() {
 
   payload.scorecard = await updateForecastLog(payload);
 
-  const jsonOut = JSON.stringify(payload, null, 2) + '\n';
+  const jsonOut = JSON.stringify(payload) + '\n';
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
   await writeFile(OUT_FILE, jsonOut, 'utf8');
 

@@ -644,7 +644,7 @@ function renderIndiaCard(key) {
   const indiaFgLbl = document.getElementById('india-fg-label');
   if (indiaFgLbl) indiaFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(indiaFg);
   if (Number.isFinite(indiaFg)) renderFearGreedDial('india-fg-dial', indiaFg);
-  renderInteractiveChart('india', 'india-chart-container', 'india-chart-ohlc', d.symbol, d.price, activeTimeframes.india, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  renderInteractiveChart('india', 'india-chart-container', 'india-chart-ohlc', d.symbol, d.price, activeTimeframes.india, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday }, key);
 }
 
 function renderUSCard(key) {
@@ -737,7 +737,7 @@ function renderUSCard(key) {
   const usFgLbl = document.getElementById('us-fg-label');
   if (usFgLbl) usFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(usFg);
   if (Number.isFinite(usFg)) renderFearGreedDial('us-fg-dial', usFg);
-  renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday }, key);
 }
 
 function formatUsd(val, decimals) {
@@ -793,7 +793,7 @@ function renderCryptoCard(key) {
   const cryptoFgLbl = document.getElementById('crypto-fg-label');
   if (cryptoFgLbl) cryptoFgLbl.textContent = DailyDigestMetrics.getSentimentLabel(cryptoFg);
   if (Number.isFinite(cryptoFg)) renderFearGreedDial('crypto-fg-dial', cryptoFg);
-  renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday }, key);
 }
 
 function renderCommoditiesCard(key) {
@@ -853,7 +853,7 @@ function renderCommoditiesCard(key) {
   renderOptionsStrip('commodities', key);
 
   if (Number.isFinite(d.fgScore)) renderFearGreedDial('comm-fg-dial', d.fgScore);
-  renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull }, key);
+  renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday }, key);
 }
 
 function renderAstroCard() {

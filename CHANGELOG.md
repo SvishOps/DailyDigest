@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.9.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added / Changed
+- **Full 5-year daily history (`1Y`, `2Y`, `5Y`) + real `1D` 5-minute intraday candles (`scripts/fetch-data.mjs`, `js/data-loader.js`, `js/renderers.js`, `js/charts.js`):**
+  - Removed the `.slice(-180)` cap (which stopped the chart in late April/May!) — saved compact **full 5Y daily OHLCV** (~1,260–1,300 bars per asset, stripped redundant `time`/`dataQualityFlag` keys and minified `digest.json` so it stays fast & lean).
+  - Fetched real **5-minute intraday bars** (`intraday: [[unixSec, o, h, l, c, v], ...]`) for U.S. (reusing the existing extended-hours fetch), India, Commodities, and Crypto.
+  - Updated chart timeframes to **`1D · 1W · 1M · 3M · 6M · YTD · 1Y · 2Y · 5Y`** with smart calendar X-axis ticks (`HH:MM` on `1D`, dates on `1W/1M`, months on `3M/6M/YTD/1Y`, years on `2Y/5Y`).
+
 ## [2.8.6-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
