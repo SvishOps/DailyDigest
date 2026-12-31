@@ -105,7 +105,12 @@ async function loadCards() {
     try {
       const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      slot.outerHTML = await res.text();
+      const raw = await res.text();
+      // Live Server injects its reload <script> right before </svg> in HTML partials, breaking SVG/DOM parsing
+      const clean = raw
+        .replace(/<!--\s*Code injected by live-server\s*-->[\s\S]*?<\/script>\s*/gi, '')
+        .replace(/<!--\s*Code injected by live-server\s*-->/gi, '');
+      slot.outerHTML = clean;
     } catch (err) {
       console.error(`[DailyDigest] Failed to load card ${url}:`, err);
       slot.innerHTML = `<div class="terminal-card rounded-xl p-4 text-xs font-mono text-rose-600 dark:text-rose-400">Failed to load ${url}. Serve via Live Server / HTTP (not file://).</div>`;

@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.8.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Fixed
+- **Live Server `</svg>` truncation bug in card HTML partials (`cards/*.html`, `js/app.js`):** `ritwickdey.LiveServer` injects a 1,493-byte reload `<script>` before *every* `</svg>` inside `.html` files without updating `Content-Length` properly for multiple injections — truncating the tail of `cards/us.html`, `india.html`, `crypto.html`, and `commodities.html` on the wire (removing the quote row, chart, news rail, and options panel and causing `TypeError: Cannot set properties of null`). Replaced inline `<svg>` tags inside `cards/*.html` with crisp `<img src="data:image/svg+xml,...">` icons (zero `</svg>` tags → Live Server serves all 6 files byte-for-byte intact with `diff: 0`) and kept a defensive live-server script strip in `loadCards()`.
+
 ## [2.8.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
