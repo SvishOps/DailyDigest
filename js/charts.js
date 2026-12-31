@@ -1,10 +1,10 @@
 // DailyDigest — Native custom Canvas OHLCV chart engine (zero iframe, theme- & font-native)
 
 window.activeChartOpts = window.activeChartOpts || {
-  us: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  india: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  crypto: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  commodities: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false }
+  us: { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: false, log: false },
+  india: { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: false, log: false },
+  crypto: { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: false, log: false },
+  commodities: { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: false, log: false }
 };
 
 const __ddChartState = new Map();
@@ -441,7 +441,7 @@ function mountTradingViewIntoStage(st, tvSymbol) {
     gridColor: theme === 'light' ? 'rgba(61, 56, 50, 0.08)' : 'rgba(148, 163, 184, 0.08)',
     hide_top_toolbar: true,
     hide_side_toolbar: true,
-    hide_legend: false,
+    hide_legend: true,
     hide_volume: !o.vol,
     allow_symbol_change: false,
     withdateranges: false,
@@ -477,14 +477,14 @@ const DD_TICK_OPTIONS = [
 
 function ensureChartOpts(marketKey) {
   if (!window.activeChartOpts[marketKey]) {
-    window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
+    window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: false, log: false };
   }
   const o = window.activeChartOpts[marketKey];
   if (!DD_CHART_STYLES.some((s) => s.id === o.style)) o.style = 'heikin';
   if (!DD_CHART_INTERVALS.some((iv) => iv.id === o.interval)) o.interval = 'D';
   if (!DD_TICK_OPTIONS.some((t) => t.id === o.tick)) o.tick = 'auto';
-  for (const k of ['vol', 'levels']) if (typeof o[k] !== 'boolean') o[k] = true;
-  for (const k of ['ema', 'sma', 'vwap', 'bb', 'rsi', 'log']) if (typeof o[k] !== 'boolean') o[k] = false;
+  if (typeof o.vol !== 'boolean') o.vol = true;
+  for (const k of ['ema', 'sma', 'vwap', 'bb', 'rsi', 'levels', 'log']) if (typeof o[k] !== 'boolean') o[k] = false;
   return o;
 }
 

@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Clean chart canvas (`js/charts.js`):**
+  - Set `hide_legend: true` on TradingView to hide the cluttered in-chart `Symbol · Indicative data · O H L C · Vol` label overlay, leaving the live latest price tag on the right axis.
+  - Defaulted `levels: false` (`±1σ` Bear/Flat/Bull dashed lines) on the native chart so only the latest price pill shows on load (still toggleable via the `±1σ` button).
+
 ## [2.10.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added
