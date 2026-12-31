@@ -1001,72 +1001,140 @@ body.dd-chart-fs-open {
 .dd-astro-ephem {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem 1rem;
-  padding: 0.7rem 0.95rem;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
 }
 @media (min-width: 640px) {
   .dd-astro-ephem { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 1180px) {
-  .dd-astro-ephem { grid-template-columns: 1.35fr repeat(6, minmax(0, 1fr)); gap: 0.5rem 0.85rem; align-items: start; }
+  .dd-astro-ephem { grid-template-columns: 1.35fr repeat(6, minmax(0, 1fr)); gap: 0.65rem 0.9rem; align-items: start; }
 }
 .dd-astro-ephem-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .dd-astro-ephem-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
   white-space: nowrap;
 }
 .dd-astro-ephem-val {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.25;
+  line-height: 1.28;
 }
 .dd-planet-ribbon {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.85rem;
-  overflow-x: auto;
-  padding: 0.45rem 0.95rem;
+  justify-content: space-between;
+  gap: 0.45rem 0.9rem;
+  padding: 0.6rem 1rem;
   border-top: 1px solid var(--border-subtle);
-  font-size: 11px;
-  white-space: nowrap;
+  font-size: 12.5px;
 }
 .dd-planet-mode {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  padding-right: 0.65rem;
+  padding-right: 0.75rem;
   border-right: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 .dd-planet-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-shrink: 0;
+  line-height: 1.2;
 }
 .dd-planet-glyph {
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1;
   color: #d97706;
 }
 .dd-rx {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   color: #e11d48;
   margin-left: 1px;
+}
+
+/* Right Rail — Institutional Options Flow & Positioning */
+.opt-rail-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.opt-rail-kpi {
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg-inner);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.opt-ladder-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 2px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  padding: 2px 0;
+}
+.opt-ladder-row.is-spot {
+  background-color: color-mix(in srgb, #f59e0b 11%, transparent);
+  border-radius: 4px;
+  padding: 3px 4px;
+  margin: 1px -4px;
+}
+.opt-bar-wrap-l { display: flex; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
+.opt-bar-wrap-r { display: flex; justify-content: flex-start; align-items: center; gap: 3px; min-width: 0; }
+.opt-bar-put { height: 7px; border-radius: 2px 0 0 2px; background: #e11d48; opacity: 0.85; min-width: 2px; }
+.opt-bar-call { height: 7px; border-radius: 0 2px 2px 0; background: #059669; opacity: 0.85; min-width: 2px; }
+.opt-bar-axis { width: 1.5px; height: 14px; background: color-mix(in srgb, var(--text-primary) 28%, transparent); }
+.opt-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.opt-term-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+  padding-top: 6px;
+}
+.opt-term-col {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.opt-term-bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--accent) 72%, transparent);
+  min-height: 4px;
 }
 .dd-astro-editorial {
   display: grid;

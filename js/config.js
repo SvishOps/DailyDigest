@@ -311,7 +311,7 @@ function getAstroContent(signKey, sys, day) {
       { title: 'Relationships', tag: 'LOVE', color: 'rose', body: relBody },
       { title: 'Health & Routine', tag: 'WELLNESS', color: 'emerald', body: healthBody }
     ],
-    footer: `Chennai (13.08°N, 80.27°E • IST) • ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
+    footer: `IST Reference • ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
   };
 }
 

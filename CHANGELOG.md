@@ -2,11 +2,20 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.15.0-yahoo] - 2026-12-31 (branch: `main`)
+
+### Added
+- **Institutional Options Analysis right rail (`cards/*.html`, `js/renderers.js`, `styles/main.css`):** Populated the empty right rail on all 4 market tabs with real `data/options.json` dealer positioning — **Dealer Gamma Regime** (`LONG GAMMA` / `SHORT GAMMA`, `Net GEX`, `Gamma Flip`, `P/C OI`, `P/C Vol`, `25Δ Skew`, `PW / MP / CW` wall strip), **Strike OI Walls** Put-vs-Call orderbook ladder around spot, **Top Dealer Gamma** strike bars, and **IV Term Curve** (`Contango` / `Backwardation`). India and Commodities show an honest no-chain **Options & Vol Context** + **Expected Move Envelope** card.
+
+### Changed
+- **Privacy (`shared/metrics.js`, `js/config.js`, `js/renderers.js`, `cards/astro.html`, `data/digest.json`):** Removed city name and exact coordinates from all visible Astrology UI labels, footer, and `digest.json` `panchang` payload (labeled **`IST`** / **`Sun (IST)`**).
+- **Readability & alignment (`styles/main.css`, `cards/astro.html`, `js/renderers.js`):** Increased micro-font sizes across the Astrology sky panel (`9.5px–10.5px` → `11px–13px`), switched planetary ribbon to crisp wrapped flex alignment, and balanced spacing.
+
 ## [2.14.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added
-- **Rich sky data & Chennai timezone (`shared/metrics.js`, `cards/astro.html`, `js/renderers.js`, `styles/main.css`, `data/digest.json`):**
-  - Switched Panchang reference coordinates from New Delhi to **Chennai (`13.0827°N, 80.2707°E`, IST)** with NOAA **Sunset**, **Daylight duration**, **Rahu Kalam**, and **Abhijit Muhurat**.
+- **Rich sky data & IST solar/muhurat panel (`shared/metrics.js`, `cards/astro.html`, `js/renderers.js`, `styles/main.css`, `data/digest.json`):**
+  - Switched Panchang reference to **IST** with NOAA **Sunset**, **Daylight duration**, **Rahu Kalam**, and **Abhijit Muhurat**.
   - Added pure-JS **Planetary Transits** (JPL J2000 orbital elements for Mercury, Venus, Mars, Jupiter, Saturn + Meeus Sun/Moon + Mean Rahu, with retrograde `℞` detection) in a slim single-row ribbon.
   - Added **visual SVG Moon Phase disk**, exact elongation, and root-found **Next New / Full Moon** dates & countdowns.
   - Surfaced sign **Element**, **Ruler**, and **Nakshatra/Pada spans** subtly beneath the heading.

@@ -2700,9 +2700,9 @@
   }
 
   /**
-   * Approximate NOAA sunrise/sunset UTC timestamps for IST reference (Chennai 13.0827N, 80.2707E).
+   * Approximate NOAA sunrise/sunset UTC timestamps for IST reference.
    */
-  var REF_LOCATION = { name: 'Chennai, IN', lat: 13.0827, lon: 80.2707, tz: 'Asia/Kolkata' };
+  var REF_LOCATION = { name: 'IST', lat: 13.0827, lon: 80.2707, tz: 'Asia/Kolkata' };
 
   function computeSolarEventUtcMs(istYmd, latDeg, lonDeg, isSunset) {
     var lat = latDeg === undefined ? REF_LOCATION.lat : latDeg;
@@ -2898,7 +2898,7 @@
       timeZone: REF_LOCATION.tz, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
     }).format(dt);
 
-    // Anchor Vara & daylight windows to Chennai (13.0827N, 80.2707E) sunrise/sunset
+    // Anchor Vara & daylight windows to IST sunrise/sunset
     var sunriseMs = computeSunriseUtcMs(iso, REF_LOCATION.lat, REF_LOCATION.lon);
     var sunsetMs = computeSunsetUtcMs(iso, REF_LOCATION.lat, REF_LOCATION.lon);
     var dayLenMs = Math.max(0, sunsetMs - sunriseMs);
@@ -2932,8 +2932,6 @@
       iso: iso,
       dayLabel: dayLabel,
       location: REF_LOCATION.name,
-      lat: REF_LOCATION.lat,
-      lon: REF_LOCATION.lon,
       sunriseUtc: new Date(sunriseMs).toISOString(),
       sunsetUtc: new Date(sunsetMs).toISOString(),
       dayLengthMin: Math.round(dayLenMs / 60000),

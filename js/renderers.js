@@ -599,6 +599,212 @@ function renderRegimeBadge(pillId, metaId, d, fallbackPct, fearGreed, prefix) {
   if (metaEl) metaEl.innerHTML = '';
 }
 
+function renderOptionsRightRail(marketKey, assetKey) {
+  const prefix = marketKey === 'commodities' ? 'comm' : marketKey;
+  const el = document.getElementById(`${prefix}-options-rail`);
+  if (!el) return;
+  const esc = DailyDigestMetrics.escapeHtml;
+  const opt = window.__optionsData?.[marketKey]?.[assetKey] || null;
+  const digest = window.__digestData || {};
+  const q = marketKey === 'crypto' ? digest.crypto?.assets?.[assetKey] : digest[marketKey]?.[assetKey];
+  const cur = opt?.currency || (marketKey === 'india' ? '₹' : '$');
+  const spot = Number.isFinite(opt?.spot) ? opt.spot : (Number.isFinite(q?.price) ? q.price : null);
+
+  const fmtPx = (v, d = 0) => (v == null || !Number.isFinite(Number(v)))
+    ? '—'
+    : `${cur}${Number(v).toLocaleString(cur === '₹' ? 'en-IN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+  const fmtCnt = (v) => {
+    if (v == null || !Number.isFinite(Number(v))) return '0';
+    const a = Math.abs(v);
+    if (a >= 1e6) return `${(a / 1e6).toFixed(2)}M`;
+    if (a >= 1e3) return `${(a / 1e3).toFixed(a >= 1e4 ? 0 : 1)}K`;
+    return `${Math.round(a)}`;
+  };
+  const fmtGex = (v) => {
+    if (v == null || !Number.isFinite(Number(v))) return '—';
+    const a = Math.abs(v), s = v < 0 ? '-' : '+';
+    if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`;
+    if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(1)}M`;
+    if (a >= 1e3) return `${s}$${(a / 1e3).toFixed(0)}K`;
+    return `${s}$${Math.round(a)}`;
+  };
+
+  if (opt && opt.chainAvailable && Array.isArray(opt.smile) && opt.smile.length) {
+    const netGex = Number(opt.netGex);
+    const isLongGamma = Number.isFinite(netGex) && netGex >= 0;
+    const regimePill = Number.isFinite(netGex)
+      ? (isLongGamma
+        ? '<span class="px-2 py-0.5 rounded text-[10.5px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Long Gamma</span>'
+        : '<span class="px-2 py-0.5 rounded text-[10.5px] font-mono font-bold uppercase bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30">Short Gamma</span>')
+      : '';
+    const regimeHint = Number.isFinite(netGex)
+      ? (isLongGamma
+        ? 'Dealers dampen swings (buy dips, sell rallies).'
+        : 'Dealers amplify swings (hedge into momentum).')
+      : '';
+    const gexCls = isLongGamma ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+    const skewVal = opt.skew25Delta;
+    const skewTxt = Number.isFinite(skewVal) ? `${skewVal > 0 ? '+' : ''}${(skewVal * 100).toFixed(1)}%` : '—';
+    const skewCls = skewVal > 0.02 ? 'text-rose-600 dark:text-rose-400' : (skewVal < -0.02 ? 'text-emerald-600 dark:text-emerald-400' : 'txt-primary');
+    const pWall = parseNumericLevel(opt.putWall);
+    const cWall = parseNumericLevel(opt.callWall);
+    const wallPct = (spot != null && pWall != null && cWall != null && cWall > pWall)
+      ? Math.max(4, Math.min(96, ((spot - pWall) / (cWall - pWall)) * 100))
+      : 50;
+    const expTxt = opt.primaryExpiry ? `${opt.primaryExpiry}${opt.dte != null ? ` · ${Math.round(opt.dte)}d` : ''}` : '';
+    const decStrike = spot != null && spot < 10 ? 2 : 0;
+
+    // Pick nearest 9 active strikes around spot for the OI Ladder
+    const withOi = opt.smile.filter((s) => (Number(s.callOi) || 0) + (Number(s.putOi) || 0) > 0);
+    const sortedByDist = [...withOi].sort((a, b) => Math.abs(a.strike - (spot || 0)) - Math.abs(b.strike - (spot || 0)));
+    const ladder = sortedByDist.slice(0, 9).sort((a, b) => b.strike - a.strike);
+    const maxOi = Math.max(1, ...ladder.map((s) => Math.max(Number(s.putOi) || 0, Number(s.callOi) || 0)));
+    const spotStrike = spot != null && ladder.length
+      ? ladder.reduce((best, s) => Math.abs(s.strike - spot) < Math.abs(best.strike - spot) ? s : best, ladder[0]).strike
+      : null;
+
+    const ladderHtml = ladder.map((s) => {
+      const pOi = Number(s.putOi) || 0;
+      const cOi = Number(s.callOi) || 0;
+      const pPct = Math.round((pOi / maxOi) * 100);
+      const cPct = Math.round((cOi / maxOi) * 100);
+      const isSpot = s.strike === spotStrike;
+      const badges = [];
+      if (s.strike === opt.putWall) badges.push('<span class="opt-tag bg-rose-500/15 text-rose-700 dark:text-rose-300">PW</span>');
+      if (s.strike === opt.callWall) badges.push('<span class="opt-tag bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">CW</span>');
+      if (s.strike === opt.maxPain && badges.length < 1) badges.push('<span class="opt-tag bg-amber-500/15 text-amber-700 dark:text-amber-300">MP</span>');
+      return `<div class="opt-ladder-row${isSpot ? ' is-spot' : ''}" title="Strike ${fmtPx(s.strike, decStrike)}: Put OI ${fmtCnt(pOi)} · Call OI ${fmtCnt(cOi)} · GEX ${fmtGex(s.netGex)}">
+        <span class="dd-num font-bold txt-primary whitespace-nowrap">${fmtPx(s.strike, decStrike)} ${badges.join('')}</span>
+        <span class="opt-bar-wrap-l"><span class="opt-bar-put" style="width:${pPct}%"></span></span>
+        <span class="opt-bar-axis"></span>
+        <span class="opt-bar-wrap-r"><span class="opt-bar-call" style="width:${cPct}%"></span></span>
+        <span class="dd-num text-[11px] font-semibold text-right ${pOi >= cOi ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${pOi >= cOi ? `${fmtCnt(pOi)} P` : `${fmtCnt(cOi)} C`}</span>
+      </div>`;
+    }).join('');
+
+    // Top 5 strikes by |netGex|
+    const topGex = [...opt.smile]
+      .filter((s) => Number.isFinite(Number(s.netGex)) && Number(s.netGex) !== 0)
+      .sort((a, b) => Math.abs(b.netGex) - Math.abs(a.netGex))
+      .slice(0, 5);
+    const maxAbsGex = Math.max(1, ...topGex.map((s) => Math.abs(s.netGex)));
+    const gexRowsHtml = topGex.map((s) => {
+      const g = Number(s.netGex);
+      const pos = g >= 0;
+      const pct = Math.max(8, Math.round((Math.abs(g) / maxAbsGex) * 100));
+      return `<div class="flex items-center gap-2 text-[11.5px]">
+        <span class="dd-num font-bold txt-primary w-14 shrink-0">${fmtPx(s.strike, decStrike)}</span>
+        <span class="flex-1 h-2 rounded-full bg-[var(--bg-inner)] overflow-hidden">
+          <span class="block h-full rounded-full ${pos ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${pct}%"></span>
+        </span>
+        <span class="dd-num font-semibold w-16 text-right shrink-0 ${pos ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${fmtGex(g)}</span>
+      </div>`;
+    }).join('');
+
+    // Term structure mini bars
+    const ts = Array.isArray(opt.termStructure) ? opt.termStructure.slice(0, 8) : [];
+    const tsMin = ts.length ? Math.min(...ts.map((t) => Number(t.atmIv) || 0)) : 0;
+    const tsMax = ts.length ? Math.max(...ts.map((t) => Number(t.atmIv) || 0)) : 1;
+    const tsBack = ts.length >= 2 && ts[0].atmIv > ts[ts.length - 1].atmIv + 0.005;
+    const tsHtml = ts.length ? `
+      <div class="pt-2.5 border-t divider-line">
+        <div class="flex items-center justify-between text-[11px] font-mono mb-1">
+          <span class="uppercase font-semibold txt-muted">IV Term Curve</span>
+          <span class="${tsBack ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'} font-semibold">${tsBack ? 'Backwardation' : 'Contango'}</span>
+        </div>
+        <div class="opt-term-bars">
+          ${ts.map((t) => {
+            const iv = Number(t.atmIv) || 0;
+            const hPct = tsMax > tsMin ? Math.max(18, Math.round(((iv - tsMin) / (tsMax - tsMin)) * 100)) : 60;
+            const dLbl = `${Math.round(t.dte)}d`;
+            return `<div class="opt-term-col" title="${esc(`${t.expiry} (${dLbl}): ${(iv * 100).toFixed(1)}% IV`)}">
+              <div class="opt-term-bar${tsBack ? ' !bg-rose-500/75' : ''}" style="height:${hPct}%"></div>
+              <span class="dd-num text-[10px] txt-muted leading-none">${dLbl}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+    el.innerHTML = `
+      <div class="terminal-card rounded-xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Options Positioning</h3>
+          ${regimePill}
+        </div>
+        ${regimeHint ? `<p class="text-[11.5px] txt-secondary leading-snug">${regimeHint}</p>` : ''}
+        <div class="opt-rail-kpi-grid">
+          <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">Net GEX</div><div class="dd-num text-sm font-bold ${gexCls} mt-0.5">${fmtGex(netGex)}</div></div>
+          <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">Gamma Flip</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${fmtPx(opt.gammaFlip, decStrike)}</div></div>
+          <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">P/C OI Ratio</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${opt.putCallOiRatio != null ? opt.putCallOiRatio.toFixed(2) : '—'}</div><div class="text-[10.5px] font-mono txt-muted">${fmtCnt(opt.totalPutOi)}P / ${fmtCnt(opt.totalCallOi)}C</div></div>
+          <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">25Δ Skew</div><div class="dd-num text-sm font-bold ${skewCls} mt-0.5">${skewTxt}</div><div class="text-[10.5px] font-mono txt-muted">P/C Vol ${opt.putCallVolRatio != null ? opt.putCallVolRatio.toFixed(2) : '—'}</div></div>
+        </div>
+        ${(pWall != null && cWall != null) ? `
+          <div class="pt-1.5 border-t divider-line space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-rose-600 dark:text-rose-400 font-semibold">PW ${fmtPx(pWall, decStrike)}</span>
+              <span class="txt-muted">MP <strong class="dd-num txt-primary">${fmtPx(opt.maxPain, decStrike)}</strong></span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-semibold">CW ${fmtPx(cWall, decStrike)}</span>
+            </div>
+            <div class="yf-range-track" style="height:6px;background:linear-gradient(90deg,rgba(244,63,94,0.38),rgba(16,185,129,0.38));"><span class="yf-range-pin" style="left:${wallPct.toFixed(1)}%;"></span></div>
+          </div>` : ''}
+      </div>
+
+      <div class="terminal-card rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Strike OI Walls</h3>
+          <span class="text-[10.5px] font-mono txt-muted">${esc(expTxt)}</span>
+        </div>
+        <div class="flex items-center justify-between text-[10.5px] font-mono txt-muted pb-1 border-b divider-line">
+          <span>Strike</span>
+          <span class="flex items-center gap-2"><span class="text-rose-600 dark:text-rose-400">◀ Put OI</span><span class="text-emerald-600 dark:text-emerald-400">Call OI ▶</span></span>
+          <span>Dom</span>
+        </div>
+        <div class="space-y-0.5">${ladderHtml || '<p class="text-xs txt-muted py-2">No active strikes near spot.</p>'}</div>
+      </div>
+
+      <div class="terminal-card rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Top Dealer Gamma</h3>
+          <span class="text-[10.5px] font-mono txt-muted">${esc(opt.source || '')}</span>
+        </div>
+        <div class="space-y-1.5">${gexRowsHtml || '<p class="text-xs txt-muted">No GEX data available.</p>'}</div>
+        ${tsHtml}
+      </div>`;
+    return;
+  }
+
+  // Honest fallback when no free public strike chain exists (India / Commodities)
+  const b1 = q?.bands?.d1;
+  const bw = q?.bands?.w1;
+  const bm = q?.bands?.m1;
+  const ivAnn = opt?.atmIv ?? q?.vol?.sigmaAnn ?? null;
+  const vrp = opt?.vrp ?? q?.volDiagnostics?.vrp ?? null;
+  const ivRank = q?.volDiagnostics?.ivRank252 ?? null;
+  const reason = marketKey === 'india'
+    ? 'Live NSE strike-level chain is blocked from remote hosts. Showing realized/factor vol & move envelope instead.'
+    : 'No free public strike-level options chain for this market. Showing implied vol & risk envelope instead.';
+  el.innerHTML = `
+    <div class="terminal-card rounded-xl p-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Options &amp; Vol Context</h3>
+        <span class="px-2 py-0.5 rounded text-[10.5px] font-mono uppercase inner-panel txt-muted">No Chain</span>
+      </div>
+      <p class="text-[11.5px] txt-secondary leading-snug">${reason}</p>
+      <div class="opt-rail-kpi-grid">
+        <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">Ann. Vol / IV</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${ivAnn != null ? `${(ivAnn * 100).toFixed(1)}%` : '—'}</div></div>
+        <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">VRP</div><div class="dd-num text-sm font-bold ${vrp != null ? (vrp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'txt-primary'} mt-0.5">${vrp != null ? `${vrp >= 0 ? '+' : ''}${Math.round(vrp * 10000)} bps` : '—'}</div></div>
+        <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">IV Rank (1Y)</div><div class="dd-num text-sm font-bold txt-primary mt-0.5">${ivRank != null ? `${Math.round(ivRank * 100)}%` : '—'}</div></div>
+        <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">95% 1D VaR</div><div class="dd-num text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">${b1?.var95Pct != null ? `-${(b1.var95Pct * 100).toFixed(2)}%` : '—'}</div></div>
+      </div>
+    </div>
+    <div class="terminal-card rounded-xl p-3 space-y-1.5">
+      <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary pb-1 border-b divider-line">Expected Move Envelope</h3>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">1D (±1σ)</span><span class="yf-kv-val text-xs">${b1 ? `${fmtPx(b1.low68, 0)} – ${fmtPx(b1.high68, 0)}` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">1W (±1σ)</span><span class="yf-kv-val text-xs">${bw ? `${fmtPx(bw.low68, 0)} – ${fmtPx(bw.high68, 0)}` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">1M (±1σ)</span><span class="yf-kv-val text-xs">${bm ? `${fmtPx(bm.low68, 0)} – ${fmtPx(bm.high68, 0)}` : '—'}</span></div>
+    </div>`;
+}
+
 function renderQuoteStatsPanel(marketKey, assetKey, d) {
   const prefix = marketKey === 'commodities' ? 'comm' : marketKey;
   const el = document.getElementById(`${prefix}-stats-panel`);
@@ -797,6 +1003,7 @@ function renderIndiaCard(key) {
   if (Number.isFinite(indiaFg)) renderFearGreedDial('india-fg-dial', indiaFg);
   renderInteractiveChart('india', 'india-chart-container', 'india-chart-ohlc', d.symbol, d.price, activeTimeframes.india, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
   renderQuoteStatsPanel('india', key, d);
+  renderOptionsRightRail('india', key);
 }
 
 function renderUSCard(key) {
@@ -892,6 +1099,7 @@ function renderUSCard(key) {
   if (Number.isFinite(usFg)) renderFearGreedDial('us-fg-dial', usFg);
   renderInteractiveChart('us', 'us-chart-container', 'us-chart-ohlc', d.symbol, d.price, activeTimeframes.us, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
   renderQuoteStatsPanel('us', key, d);
+  renderOptionsRightRail('us', key);
 }
 
 function formatUsd(val, decimals) {
@@ -950,6 +1158,7 @@ function renderCryptoCard(key) {
   if (Number.isFinite(cryptoFg)) renderFearGreedDial('crypto-fg-dial', cryptoFg);
   renderInteractiveChart('crypto', 'crypto-chart-container', 'crypto-chart-ohlc', d.symbol, d.usdPrice, activeTimeframes.crypto, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
   renderQuoteStatsPanel('crypto', key, d);
+  renderOptionsRightRail('crypto', key);
 }
 
 function renderCommoditiesCard(key) {
@@ -1012,6 +1221,7 @@ function renderCommoditiesCard(key) {
   if (Number.isFinite(d.fgScore)) renderFearGreedDial('comm-fg-dial', d.fgScore);
   renderInteractiveChart('commodities', 'comm-chart-container', 'comm-chart-ohlc', d.symbol, d.price, activeTimeframes.commodities, d.candles, { bear: d.bear, base: d.base, bull: d.bull, intraday: d.intraday, intraday1m: d.intraday1m }, key);
   renderQuoteStatsPanel('commodities', key, d);
+  renderOptionsRightRail('commodities', key);
 }
 
 function decodeHtmlEntities(str) {
@@ -1169,9 +1379,9 @@ function renderAstroCard() {
 
   const esc = DailyDigestMetrics.escapeHtml;
 
-  // Always prefer full Chennai Panchang + planetary positions (compute live if cached copy is older)
+  // Always prefer full IST Panchang + planetary positions (compute live if cached copy is older)
   const rawStored = data.panchangRaw || (window.__panchang ? (activeAstroDay === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today) : null);
-  const pRaw = (rawStored && rawStored.planets && rawStored.sunsetUtc && /chennai/i.test(rawStored.location || ''))
+  const pRaw = (rawStored && rawStored.planets && rawStored.sunsetUtc && rawStored.location === 'IST')
     ? rawStored
     : (window.DailyDigestMetrics && typeof DailyDigestMetrics.computePanchang === 'function'
       ? DailyDigestMetrics.computePanchang(new Date(Date.now() + (activeAstroDay === 'TOMORROW' ? 86400000 : 0)))
@@ -1208,7 +1418,7 @@ function renderAstroCard() {
         ${moonPhase ? renderMoonPhaseSvg(moonPhase.angle) : ''}
         <div class="min-w-0 leading-tight">
           <strong class="dd-astro-ephem-val block truncate">${esc(moonPhase ? moonPhase.name : '—')}</strong>
-          <span class="text-[10.5px] font-mono txt-muted"><span class="dd-num font-semibold txt-secondary">${moonPhase ? `${moonPhase.illum}%` : ''}</span>${pRaw?.elongation != null ? ` · ${pRaw.elongation.toFixed(0)}°` : ''}</span>
+          <span class="text-[11.5px] font-mono txt-muted"><span class="dd-num font-semibold txt-secondary">${moonPhase ? `${moonPhase.illum}%` : ''}</span>${pRaw?.elongation != null ? ` · ${pRaw.elongation.toFixed(0)}°` : ''}</span>
         </div>
       </div>
     </div>`;
@@ -1217,13 +1427,13 @@ function renderAstroCard() {
     { label: 'Tithi / Paksha', value: pRaw?.tithi || '—' },
     { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : '—' },
     { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—' },
-    { label: 'Chennai Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
+    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
     { label: 'Rahu Kalam', value: rahuStr, sub: `Abhijit ${abhijitStr}` },
     { label: 'Next New / Full', value: `${nextNewStr}`, sub: `Full ${nextFullStr}` }
   ] : [
     { label: 'Sun Position', value: sunPl ? sunPl.tropPos.text : '—', sub: 'Tropical zodiac' },
     { label: 'Moon Position', value: moonPl ? moonPl.tropPos.text : '—', sub: `Day Lord: ${(pRaw?.vara || '').split(' ')[0]}` },
-    { label: 'Chennai Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
+    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
     { label: 'Solar Noon Window', value: abhijitStr, sub: 'IST local transit' },
     { label: 'Next New Moon', value: nextNewStr, sub: 'Conjunction 0°' },
     { label: 'Next Full Moon', value: nextFullStr, sub: 'Opposition 180°' }
@@ -1235,7 +1445,7 @@ function renderAstroCard() {
       <div class="dd-astro-ephem-cell">
         <span class="dd-astro-ephem-label">${esc(t.label)}</span>
         <strong class="dd-astro-ephem-val">${esc(t.value)}</strong>
-        ${t.sub ? `<span class="text-[10px] font-mono txt-muted truncate">${esc(t.sub)}</span>` : ''}
+        ${t.sub ? `<span class="text-[11px] font-mono txt-muted truncate">${esc(t.sub)}</span>` : ''}
       </div>
     `).join('');
   }

@@ -1,24 +1,24 @@
-<section id="panel-astro" class="card-panel terminal-card rounded-xl px-4 sm:px-5 py-4 space-y-3.5 max-w-[1440px] mx-auto relative overflow-hidden">
+<section id="panel-astro" class="card-panel terminal-card rounded-xl px-4 sm:px-5 py-4 space-y-4 max-w-[1440px] mx-auto relative overflow-hidden">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b divider-line pb-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="astro-glyph" class="w-10 h-10 rounded-lg bg-amber-500/12 border border-amber-500/35 flex items-center justify-center text-xl text-amber-700 dark:text-amber-300 shrink-0">♉</div>
+          <div id="astro-glyph" class="w-11 h-11 rounded-lg bg-amber-500/12 border border-amber-500/35 flex items-center justify-center text-2xl text-amber-700 dark:text-amber-300 shrink-0">♉</div>
           <div class="min-w-0">
-            <span id="astro-system-kicker" class="text-[10.5px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-semibold block">VEDIC MOON &bull; CHENNAI</span>
+            <span id="astro-system-kicker" class="text-[11px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-semibold block">VEDIC MOON &bull; IST</span>
             <h2 id="astro-title" class="dd-serif-head text-xl sm:text-2xl font-bold txt-primary leading-tight mt-0.5 truncate">Vrishabha (Taurus) Rashi</h2>
-            <p id="astro-sign-meta" class="text-[10.5px] font-mono txt-muted truncate mt-0.5">—</p>
+            <p id="astro-sign-meta" class="text-xs font-mono txt-muted truncate mt-0.5">—</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div class="inline-flex p-0.5 rounded-lg pill-track" role="tablist" aria-label="Astrology System">
-            <button type="button" data-astro-sys="VEDIC" class="astro-sys-tab seg-btn active py-1 px-2.5 rounded-md text-[11px] font-mono font-bold cursor-pointer">VEDIC</button>
-            <button type="button" data-astro-sys="WESTERN" class="astro-sys-tab seg-btn py-1 px-2.5 rounded-md text-[11px] font-mono font-bold cursor-pointer">WESTERN</button>
+            <button type="button" data-astro-sys="VEDIC" class="astro-sys-tab seg-btn active py-1.5 px-3 rounded-md text-xs font-mono font-bold cursor-pointer">VEDIC</button>
+            <button type="button" data-astro-sys="WESTERN" class="astro-sys-tab seg-btn py-1.5 px-3 rounded-md text-xs font-mono font-bold cursor-pointer">WESTERN</button>
           </div>
           <div class="inline-flex p-0.5 rounded-lg pill-track" role="tablist" aria-label="Forecast Day">
-            <button type="button" data-astro-day="TODAY" class="astro-day-tab seg-btn active py-1 px-2.5 rounded-md text-[11px] font-mono font-bold cursor-pointer">TODAY</button>
-            <button type="button" data-astro-day="TOMORROW" class="astro-day-tab seg-btn py-1 px-2.5 rounded-md text-[11px] font-mono font-bold cursor-pointer">TOMORROW</button>
+            <button type="button" data-astro-day="TODAY" class="astro-day-tab seg-btn active py-1.5 px-3 rounded-md text-xs font-mono font-bold cursor-pointer">TODAY</button>
+            <button type="button" data-astro-day="TOMORROW" class="astro-day-tab seg-btn py-1.5 px-3 rounded-md text-xs font-mono font-bold cursor-pointer">TOMORROW</button>
           </div>
-          <button type="button" id="astro-refresh-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer" title="Refresh astro readings">&#8635;</button>
+          <button type="button" id="astro-refresh-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold inner-panel txt-primary hover:opacity-80 cursor-pointer" title="Refresh astro readings">&#8635;</button>
           <label for="astro-sign-select" class="sr-only">Choose Zodiac Sign</label>
           <select id="astro-sign-select" class="sr-only" aria-hidden="true" tabindex="-1"></select>
         </div>
@@ -31,11 +31,11 @@
 
       <div id="astro-blocks" class="dd-astro-editorial"></div>
 
-      <div class="pt-2.5 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono txt-muted">
+      <div class="pt-2.5 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
         <span id="astro-footer">—</span>
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5"><span>Lucky No:</span><strong id="astro-lucky-num" class="dd-num txt-primary font-bold">—</strong></span>
-          <span class="inline-flex items-center gap-1.5"><span id="astro-color-swatch" class="w-2.5 h-2.5 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span><strong id="astro-lucky-color" class="txt-primary font-semibold">—</strong></span>
+          <span class="inline-flex items-center gap-1.5"><span id="astro-color-swatch" class="w-3 h-3 rounded-full border border-stone-400/60 shrink-0" style="background-color: #f5f0dc;"></span><strong id="astro-lucky-color" class="txt-primary font-semibold">—</strong></span>
         </div>
       </div>
     </section>
