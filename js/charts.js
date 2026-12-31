@@ -697,7 +697,7 @@ function drawChart(st) {
   st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY };
 
   // Price Grid + Right Y-Axis
-  ctx.font = '600 12px "EB Garamond", Georgia, serif';
+  ctx.font = '600 12px "Source Serif 4", Georgia, serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   for (const t of niceTicks(minP, maxP, Math.max(3, Math.min(6, Math.round(priceH / 50))))) {
@@ -746,7 +746,7 @@ function drawChart(st) {
       ctx.strokeStyle = color; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = color; ctx.font = '600 11px "EB Garamond", Georgia, serif';
+      ctx.fillStyle = color; ctx.font = '600 11px "Source Serif 4", Georgia, serif';
       ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
       ctx.fillText(label, padL + 4, y - 2);
       ctx.restore();
@@ -766,7 +766,7 @@ function drawChart(st) {
       ctx.strokeStyle = C.userLine; ctx.lineWidth = 1.25;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = C.userLine; ctx.font = '600 11px "EB Garamond", Georgia, serif';
+      ctx.fillStyle = C.userLine; ctx.font = '600 11px "Source Serif 4", Georgia, serif';
       ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
       ctx.fillText(fmtChartPrice(ul, st.currency, span), padL + plotW - 4, y - 2);
       ctx.restore();
@@ -933,12 +933,12 @@ function drawChart(st) {
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       ctx.restore();
       if (lv !== 50) {
-        ctx.fillStyle = C.textMuted; ctx.font = '600 11px "EB Garamond", Georgia, serif';
+        ctx.fillStyle = C.textMuted; ctx.font = '600 11px "Source Serif 4", Georgia, serif';
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         ctx.fillText(String(lv), padL + plotW + 6, y);
       }
     }
-    ctx.fillStyle = C.rsiLine; ctx.font = '600 11px "EB Garamond", Georgia, serif';
+    ctx.fillStyle = C.rsiLine; ctx.font = '600 11px "Source Serif 4", Georgia, serif';
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('RSI(14)', padL + 4, rsiTop + 2);
     ctx.strokeStyle = C.rsiLine; ctx.lineWidth = 1.4;
@@ -963,7 +963,7 @@ function drawChart(st) {
 
   ctx.fillStyle = lastCol;
   ctx.beginPath(); ctx.roundRect(padL + plotW + 2, lastY - 9, padR - 4, 18, 4); ctx.fill();
-  ctx.fillStyle = '#ffffff'; ctx.font = '700 11.5px "EB Garamond", Georgia, serif';
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 11.5px "Source Serif 4", Georgia, serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(fmtChartPrice(lastBar.close, st.currency, span), padL + plotW + padR / 2, lastY + 0.5);
 
@@ -983,7 +983,7 @@ function drawChart(st) {
       const hp = priceOfY(hy);
       ctx.fillStyle = C.axisTagBg;
       ctx.beginPath(); ctx.roundRect(padL + plotW + 2, hy - 9, padR - 4, 18, 4); ctx.fill();
-      ctx.fillStyle = C.axisTagText; ctx.font = '600 11.5px "EB Garamond", Georgia, serif';
+      ctx.fillStyle = C.axisTagText; ctx.font = '600 11.5px "Source Serif 4", Georgia, serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(fmtChartPrice(hp, st.currency, span), padL + plotW + padR / 2, hy + 0.5);
     }
@@ -993,7 +993,7 @@ function drawChart(st) {
     const pillX = Math.max(padL, Math.min(padL + plotW - pillW, hx - pillW / 2));
     ctx.fillStyle = C.axisTagBg;
     ctx.beginPath(); ctx.roundRect(pillX, padT + totalH + 2, pillW, 18, 4); ctx.fill();
-    ctx.fillStyle = C.axisTagText; ctx.font = '600 11.5px "EB Garamond", Georgia, serif';
+    ctx.fillStyle = C.axisTagText; ctx.font = '600 11.5px "Source Serif 4", Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(dTxt, pillX + pillW / 2, padT + totalH + 11);
   }

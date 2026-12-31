@@ -627,7 +627,7 @@ input.search-input:focus, select.custom-select:focus {
   touch-action: none;
 }
 
-/* EB Garamond lining tabular numerals across all numeric readouts */
+/* Source Serif 4 lining tabular numerals across all numeric readouts */
 .tabular-nums,
 .yf-kv-val,
 .dd-cc-legend,
@@ -637,19 +637,21 @@ input.search-input:focus, select.custom-select:focus {
 #us-bear, #us-base, #us-bull, #india-bear, #india-base, #india-bull,
 #crypto-bear, #crypto-base, #crypto-bull, #comm-bear, #comm-base, #comm-bull,
 #fx-rate-value {
-  font-family: 'EB Garamond', Georgia, serif !important;
+  font-family: 'Source Serif 4', Georgia, serif !important;
   font-variant-numeric: lining-nums tabular-nums !important;
+  font-optical-sizing: auto;
 }
 #us-price, #india-price, #crypto-price, #comm-price {
-  font-size: 1.75rem !important;
-  letter-spacing: -0.01em;
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 .yf-pinned-item .tabular-nums {
-  font-size: 12.5px !important;
+  font-size: 11.5px !important;
   font-weight: 600;
 }
 .dd-cc-legend {
-  font-size: 12.5px !important;
+  font-size: 11.5px !important;
 }
 
 .water-ripple { display: none; }

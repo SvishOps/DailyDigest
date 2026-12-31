@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Switched numeric font to `Source Serif 4` (`opsz 8..60, 500–700`):** Replaced thin/slanted `EB Garamond` with upright, optically-sized, thicker **`Source Serif 4`** (`lining-nums tabular-nums`) across all prices, deltas, tables, dial score, and custom chart axes for crisp financial-broadsheet readability.
+
 ## [2.7.3-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
