@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.2-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Separate `Tick` time dropdown (`js/charts.js`):** Kept **`OHLC`** strictly for `Daily (D) / Weekly (W) / Monthly (M)` and added a dedicated **`Tick`** dropdown (`Auto · 1m · 5m · 15m · 30m · 1h`) to control intraday candle time independently on both live TradingView and the native chart.
+
 ## [2.10.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

@@ -381,7 +381,10 @@ function mountTradingViewIntoStage(st, tvSymbol) {
   const theme = (typeof isLightMode !== 'undefined' && isLightMode) ? 'light' : 'dark';
   const bg = theme === 'light' ? '#ffffff' : '#121821';
   const style = TV_STYLE_MAP[o.style] || '8';
-  const interval = st.tf === '1D' ? '5' : (TV_INTERVAL_MAP[o.interval] || 'D');
+  const tickActive = o.tick && o.tick !== 'auto';
+  const interval = tickActive
+    ? (TV_INTERVAL_MAP[o.tick] || '5')
+    : (st.tf === '1D' ? '5' : (TV_INTERVAL_MAP[o.interval] || 'D'));
   const range = TV_RANGE_MAP[st.tf] || '12M';
   const studies = [];
   if (o.ema) studies.push('STD;EMA');
@@ -392,7 +395,8 @@ function mountTradingViewIntoStage(st, tvSymbol) {
   const nextKey = `${tvSymbol}|${st.tf}|${interval}|${style}|${studies.join(',')}|${o.vol ? 1 : 0}|${o.log ? 1 : 0}|${theme}`;
 
   const ohlcEl = document.getElementById(st.ohlcId);
-  if (ohlcEl) ohlcEl.textContent = `${st.tf} · ${o.interval} · Live TV`;
+  const shownIv = tickActive ? o.tick : (st.tf === '1D' ? '5m' : o.interval);
+  if (ohlcEl) ohlcEl.textContent = `${st.tf} · ${shownIv} · Live TV`;
   const cardHdrSrc = st.root?.closest('.chart-box')?.querySelector('.justify-between > span:last-child');
   if (cardHdrSrc) cardHdrSrc.textContent = 'TradingView · Live';
 
@@ -462,13 +466,23 @@ function showNativeCanvasInStage(st) {
   if (cardHdrSrc) cardHdrSrc.textContent = 'OHLCV · Native';
 }
 
+const DD_TICK_OPTIONS = [
+  { id: 'auto', label: 'Auto', mins: 0 },
+  { id: '1m', label: '1m', mins: 1 },
+  { id: '5m', label: '5m', mins: 5 },
+  { id: '15m', label: '15m', mins: 15 },
+  { id: '30m', label: '30m', mins: 30 },
+  { id: '1H', label: '1h', mins: 60 }
+];
+
 function ensureChartOpts(marketKey) {
   if (!window.activeChartOpts[marketKey]) {
-    window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
+    window.activeChartOpts[marketKey] = { style: 'heikin', interval: 'D', tick: 'auto', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false };
   }
   const o = window.activeChartOpts[marketKey];
   if (!DD_CHART_STYLES.some((s) => s.id === o.style)) o.style = 'heikin';
   if (!DD_CHART_INTERVALS.some((iv) => iv.id === o.interval)) o.interval = 'D';
+  if (!DD_TICK_OPTIONS.some((t) => t.id === o.tick)) o.tick = 'auto';
   for (const k of ['vol', 'levels']) if (typeof o[k] !== 'boolean') o[k] = true;
   for (const k of ['ema', 'sma', 'vwap', 'bb', 'rsi', 'log']) if (typeof o[k] !== 'boolean') o[k] = false;
   return o;
@@ -528,9 +542,11 @@ function buildChartShell(container, st) {
     b.addEventListener('click', () => {
       st.tf = tf;
       const o = ensureChartOpts(st.marketKey);
-      const curSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval);
-      if (tf === '1D' && !curSpec?.intraday) o.interval = '5m';
-      else if (tf !== '1D' && curSpec?.intraday) o.interval = 'D';
+      if (tf === '1D') {
+        if (!o.tick || o.tick === 'auto') o.tick = '5m';
+      } else {
+        o.tick = 'auto';
+      }
       if (typeof activeTimeframes !== 'undefined') activeTimeframes[st.marketKey] = tf;
       resetZoom(st);
       syncToolbar(st);
@@ -555,15 +571,40 @@ function buildChartShell(container, st) {
     intSel.appendChild(opt);
   }
   intSel.addEventListener('change', () => {
-    const spec = DD_CHART_INTERVALS.find((iv) => iv.id === intSel.value);
-    ensureChartOpts(st.marketKey).interval = intSel.value;
-    if (spec?.intraday) st.tf = '1D';
-    else if (st.tf === '1D') st.tf = '6M';
+    const o = ensureChartOpts(st.marketKey);
+    o.interval = intSel.value;
+    o.tick = 'auto';
+    if (st.tf === '1D') st.tf = '6M';
     resetZoom(st);
     syncToolbar(st);
     drawChart(st);
   });
   intGrp.append(intLbl, intSel);
+
+  // Separate Tick Time dropdown (1m, 5m, 15m, 30m, 1h intraday candle period)
+  const tickGrp = makeGroup();
+  const tickLbl = document.createElement('span');
+  tickLbl.className = 'dd-cc-lbl';
+  tickLbl.textContent = 'Tick';
+  tickLbl.title = 'Intraday candle / ticker time (1m–1h)';
+  const tickSel = document.createElement('select');
+  tickSel.className = 'dd-cc-select';
+  tickSel.setAttribute('aria-label', 'Ticker candle time');
+  for (const tk of DD_TICK_OPTIONS) {
+    const opt = document.createElement('option');
+    opt.value = tk.id;
+    opt.textContent = tk.label;
+    tickSel.appendChild(opt);
+  }
+  tickSel.addEventListener('change', () => {
+    const o = ensureChartOpts(st.marketKey);
+    o.tick = tickSel.value;
+    if (o.tick !== 'auto') st.tf = '1D';
+    resetZoom(st);
+    syncToolbar(st);
+    drawChart(st);
+  });
+  tickGrp.append(tickLbl, tickSel);
 
   // Indicators / Overlays / Scale
   const indGrp = makeGroup();
@@ -645,7 +686,7 @@ function buildChartShell(container, st) {
   });
 
   actGrp.append(drawBtn, clrBtn, resetBtn, modeBtn);
-  bar.append(styleGrp, tfGrp, intGrp, indGrp, actGrp);
+  bar.append(styleGrp, tfGrp, intGrp, tickGrp, indGrp, actGrp);
 
   const legend = document.createElement('div');
   legend.className = 'dd-cc-legend';
@@ -663,6 +704,7 @@ function buildChartShell(container, st) {
   st.bar = bar;
   st.styleSel = styleSel;
   st.intSel = intSel;
+  st.tickSel = tickSel;
   st.legend = legend;
   st.stage = stage;
   st.canvas = canvas;
@@ -810,6 +852,7 @@ function syncToolbar(st) {
   const o = ensureChartOpts(st.marketKey);
   if (st.styleSel) st.styleSel.value = o.style;
   if (st.intSel) st.intSel.value = o.interval;
+  if (st.tickSel) st.tickSel.value = o.tick || 'auto';
   st.bar.querySelectorAll('[data-cc-tf]').forEach((b) => b.classList.toggle('active', !st.customZoom && b.dataset.ccTf === st.tf));
   st.bar.querySelectorAll('[data-cc-ind]').forEach((b) => b.classList.toggle('active', Boolean(o[b.dataset.ccInd])));
   const modeBtn = st.bar.querySelector('[data-cc-mode]');
@@ -875,10 +918,11 @@ function drawChart(st) {
     return;
   }
   showNativeCanvasInStage(st);
-  const ivSpec = DD_CHART_INTERVALS.find((iv) => iv.id === o.interval) || DD_CHART_INTERVALS[0];
-  const is1D = st.tf === '1D';
+  const tickActive = o.tick && o.tick !== 'auto';
+  const tickSpec = DD_TICK_OPTIONS.find((t) => t.id === o.tick) || DD_TICK_OPTIONS[0];
+  const is1D = st.tf === '1D' || tickActive;
   const rawAgg = is1D
-    ? (st.intradayBars || [])
+    ? (tickSpec.id === '1m' ? (st.intraday1mBars || []) : aggregateIntraday(st.intradayBars || [], tickSpec.mins >= 5 ? tickSpec.mins : 5))
     : aggregateCandles(st.dailyCandles || [], o.interval);
   const isHA = o.style === 'heikin';
   const agg = isHA ? toHeikinAshi(rawAgg) : rawAgg;
@@ -903,7 +947,7 @@ function drawChart(st) {
   ctx.fillRect(0, 0, W, H);
 
   const ohlcEl = document.getElementById(st.ohlcId);
-  const ivLabel = is1D ? (ivSpec.intraday ? ivSpec.id : '5m') : o.interval;
+  const ivLabel = is1D ? (tickActive ? tickSpec.id : '5m') : o.interval;
   if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${agg.length} bars${o.log ? ' · LOG' : ''}`;
 
   if (!agg.length) {
