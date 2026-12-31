@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.7.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Oldstyle tabular numerals (`Source Serif 4`):** Switched `lining-nums` → **`oldstyle-nums tabular-nums`** (`font-feature-settings: "onum" 1, "tnum" 1`) so `6`/`8` rise tall and `3`/`4`/`5`/`7`/`9` descend cleanly below the baseline while keeping upright, sturdy strokes and aligned columns.
+
 ## [2.7.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed

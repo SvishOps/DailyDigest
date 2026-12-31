@@ -42,7 +42,7 @@ function renderFearGreedDial(containerId, score) {
       <path d="M 20 96 A 80 80 0 0 1 180 96" fill="none" stroke="url(#fgGrad-${containerId})" stroke-width="14" stroke-linecap="round" />
       <line x1="100" y1="96" x2="${tipX}" y2="${(Number(tipY) - 4).toFixed(2)}" stroke="${scoreColor}" stroke-width="3.5" stroke-linecap="round" />
       <circle cx="100" cy="96" r="6" fill="var(--bg-card)" stroke="${scoreColor}" stroke-width="3" />
-      <text x="100" y="121" text-anchor="middle" fill="${scoreColor}" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="24" style="font-variant-numeric:lining-nums tabular-nums">${clamped}</text>
+      <text x="100" y="121" text-anchor="middle" fill="${scoreColor}" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="24" style="font-variant-numeric:oldstyle-nums tabular-nums;font-feature-settings:'onum' 1,'tnum' 1">${clamped}</text>
       <text x="18" y="114" text-anchor="start" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="10.5">FEAR</text>
       <text x="182" y="114" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="10.5">GREED</text>
     </svg>
