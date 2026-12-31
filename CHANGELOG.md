@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.6.9-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Brighter single divider below markets nav:** Updated `.dd-single-rule` from `var(--border-subtle)` to `color-mix(in srgb, var(--text-primary) 26%, transparent)` so it reads clearly in both dark and light themes while remaining a clean single line.
+
 ## [2.6.8-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Changed
