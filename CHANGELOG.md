@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.10.5-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **Stronger chart gridlines (`js/charts.js`):** Increased grid opacity from `0.08–0.11` → **`0.18–0.22`** on both Live TradingView and Native charts in dark & light themes so price/time intersections read clearly.
+
 ## [2.10.4-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Added
