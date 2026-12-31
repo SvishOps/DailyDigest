@@ -234,20 +234,29 @@ function getAstroContent(signKey, sys, day) {
 
   const swatch = DailyDigestMetrics.resolveAstroSwatch(gs.luckyColor, base.swatch);
 
+  const fixProse = (s) => (typeof s === 'string'
+    ? s.replace(/([.!?])([A-Z])/g, '$1 $2').replace(/\s{2,}/g, ' ').trim()
+    : '');
+  const relBody = fixProse(gs.relationships) || fixProse(gs.overall);
+  const healthBody = fixProse(gs.health) || fixProse(gs.overall);
+
   return {
     ...base,
-    luckyNum: gs.luckyNumber ?? base.luckyNum,
-    luckyColor: gs.luckyColor || base.luckyColor,
-    swatch,
-    sourceLabel: '',
+    luckyNum: gs.luckyNumber ?? (day === 'TODAY' ? base.luckyNum : '—'),
+    luckyColor: gs.luckyColor || (day === 'TODAY' ? base.luckyColor : '—'),
+    swatch: gs.luckyColor ? swatch : (day === 'TODAY' ? base.swatch : 'transparent'),
+    sourceLabel: gs.source || '',
     stale: Boolean(gs.stale),
+    readingDate: gs.date || '',
+    panchangRaw: panchangOverride || base.panchang || null,
+    overallBlock: { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: fixProse(gs.overall) },
     blocks: [
-      { title: 'Overall Outlook', tag: gs.date || 'DAILY', color: 'emerald', body: gs.overall },
-      { title: 'Career & Work', tag: 'CAREER', color: 'emerald', body: gs.career || gs.overall },
-      { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: gs.finance || gs.overall },
-      { title: 'Relationships & Health', tag: 'WELLNESS', color: 'emerald', body: [gs.relationships, gs.health].filter(Boolean).join(' ') || gs.overall }
+      { title: 'Career & Work', tag: 'CAREER', color: 'sky', body: fixProse(gs.career) || fixProse(gs.overall) },
+      { title: 'Finance & Markets', tag: 'FINANCE', color: 'amber', body: fixProse(gs.finance) || fixProse(gs.overall) },
+      { title: 'Relationships', tag: 'LOVE', color: 'rose', body: relBody },
+      { title: 'Health & Routine', tag: 'WELLNESS', color: 'emerald', body: healthBody }
     ],
-    footer: `Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada})`
+    footer: `Panchang: ${base.panchang.tithi} • ${base.panchang.transitNakshatra} (P${base.panchang.transitPada}) • Lahiri Sidereal`
   };
 }
 

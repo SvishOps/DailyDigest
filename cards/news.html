@@ -1,23 +1,34 @@
-<section id="panel-intel" class="card-panel terminal-card rounded-xl p-5 sm:p-6 space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b divider-line">
-        <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Daily Briefing &bull; Live 24/7</span>
-          <h2 class="text-xl sm:text-2xl font-bold txt-primary mt-0.5">World News, U.S., India &amp; STEM<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into World, U.S., India, and STEM Highlights." aria-label="Info">i</button></h2>
+<section id="panel-intel" class="card-panel terminal-card rounded-xl px-4 sm:px-5 py-4 space-y-4">
+      <div class="space-y-3 border-b divider-line pb-2.5">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10.5px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Daily Briefing &bull; Live 24/7</span>
+            <h2 class="dd-serif-head text-xl sm:text-2xl font-bold txt-primary leading-tight mt-0.5">Front Page &amp; Market Catalysts<button type="button" class="dd-tip-btn" data-tip="Deduplicated past-24h headlines grouped into Market Catalysts, World, U.S., India, and STEM Highlights." aria-label="Info">i</button></h2>
+          </div>
+
+          <div class="flex items-center gap-2 w-full lg:w-auto">
+            <div class="relative flex-1 lg:w-60">
+              <input id="news-search-input" type="search" placeholder="Filter headlines…" aria-label="Filter headlines" class="dd-news-search w-full pl-3 pr-3 py-1.5 rounded-lg text-xs font-sans inner-panel txt-primary focus:outline-none" />
+            </div>
+          </div>
         </div>
 
-        <div class="inline-flex flex-wrap p-1 rounded-xl pill-track self-start md:self-auto" role="tablist" aria-label="News Category Filter">
-          <button type="button" data-news-cat="ALL" class="news-tab seg-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">ALL</button>
-          <button type="button" data-news-cat="MARKETS" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">MARKETS</button>
-          <button type="button" data-news-cat="WORLD" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">WORLD</button>
-          <button type="button" data-news-cat="US" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">U.S.</button>
-          <button type="button" data-news-cat="INDIA" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">INDIA</button>
-          <button type="button" data-news-cat="STEM" class="news-tab seg-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer">STEM</button>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-0.5 overflow-x-auto no-scrollbar -mb-[11px]" role="tablist" aria-label="News Category Filter">
+            <button type="button" data-news-cat="ALL" class="news-tab dd-ed-tab active">ALL</button>
+            <button type="button" data-news-cat="MARKETS" class="news-tab dd-ed-tab">MARKETS</button>
+            <button type="button" data-news-cat="WORLD" class="news-tab dd-ed-tab">WORLD</button>
+            <button type="button" data-news-cat="US" class="news-tab dd-ed-tab">U.S.</button>
+            <button type="button" data-news-cat="INDIA" class="news-tab dd-ed-tab">INDIA</button>
+            <button type="button" data-news-cat="STEM" class="news-tab dd-ed-tab">STEM</button>
+          </div>
+          <div id="news-market-subfilter" class="hidden flex items-center gap-1 flex-wrap" role="group" aria-label="Market desk filter"></div>
         </div>
       </div>
 
-      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="news-grid"></div>
 
-      <div class="pt-3 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-xs font-mono txt-muted">
+      <div class="pt-2.5 border-t divider-line flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono txt-muted">
         <span id="briefing-window-label">BRIEFING WINDOW: LIVE &bull; KEYS 1–6 SWITCH TABS</span>
         <span id="news-count-label" class="txt-secondary font-semibold">Loading...</span>
       </div>

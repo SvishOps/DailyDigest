@@ -2,10 +2,23 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.12.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Changed
+- **News front-page redesign (`cards/news.html`, `js/renderers.js`, `styles/main.css`):** Replaced uniform boxed cards with a Broadsheet editorial layout — `Source Serif 4` headlines, `ALL` hero lead + Market Catalysts rail, 4-column desk grid (`World | U.S. | India | STEM`) with hairline rules, underline tabs with counts, live headline search filter, Market desk sub-filters (`All · U.S. · India · Crypto · Commodities`), `delta` badges (`-0.8%`), `↗` external links, deduplication, and HTML entity decoding (`S&amp;P 500` → `S&P 500`).
+- **Astrology almanac redesign (`cards/astro.html`, `js/config.js`, `js/renderers.js`, `styles/main.css`):** Added quick-select 12-sign horizontal strip, 8-field live Astronomical Ephemeris bar (`Tithi`, `Moon Transit`, `Yoga/Karana`, `Vara`, computed `Moon Phase %`, `Sunrise IST`, `Lahiri Ayanamsha`, `Sidereal Moon/Sun`), asymmetric editorial reading layout (`Overall Outlook` featured lead + separated `Career`, `Finance`, `Relationships`, `Health` hairline grid), sentence-spacing cleanup (`exercise.You` → `exercise. You`), honest `—` fallback when tomorrow's lucky values are absent, and compact footer strip with Lucky No / Color.
+
 ## [2.11.1-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 
 ### Fixed
 - **Left rail stretching (`styles/main.css`):** Changed `.dd-cockpit` from `align-items: stretch` to `align-items: start`, stopped left/right rail cards from flex-growing (`flex: 0 0 auto`), and removed the stale `.dd-cockpit-center > .terminal-card:last-child` stretch rule (which targeted the new stats panel). The 3 left cards now stay compact at their natural height.
+
+## [2.11.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
+
+### Added
+- **Yahoo-style Performance Strip & 4-Column Key-Value Stats Grid (`cards/*.html`, `js/renderers.js`, `styles/main.css`):**
+  - Clickable range-return boxes directly beneath the chart on all 4 markets: **`1D · 5D · 1M · 3M · 6M · YTD · 1Y · 5Y`** — computed live from 5Y `digest.json` candles; clicking any box switches the chart above to that timeframe.
+  - Responsive 4-column key-value grid below with **100% real data** (zero fake fundamentals): `Previous Close`, `Open`, `Day's Range`, `52 Week Range`, `Volume` (`Volume (24h)` on Crypto), `Avg. Vol (20D)`, `Dollar Vol (20D)` (`Turnover (20D)` on India, `Market Cap` on Crypto, `RVOL (20D)` on Commodities), `RSI (14)`, `EMA 20`, `EMA 50`, `5Y Range`, `Annualized (CAGR)`, `Yang-Zhang 20D`, `EWMA λ=0.94`, `1Y Max Drawdown`, and `Fwd Ann. Vol`.
 
 ## [2.11.0-yahoo] - 2026-12-31 (branch: `feat/v2-yahoo-ui`)
 

@@ -1014,138 +1014,401 @@ function renderCommoditiesCard(key) {
   renderQuoteStatsPanel('commodities', key, d);
 }
 
+function decodeHtmlEntities(str) {
+  if (typeof str !== 'string' || !str.includes('&')) return str || '';
+  return str
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      return Number.isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : _;
+    });
+}
+
+function getMoonPhaseInfo(moonLon, sunLon) {
+  if (!Number.isFinite(moonLon) || !Number.isFinite(sunLon)) return null;
+  const angle = ((moonLon - sunLon) % 360 + 360) % 360;
+  const illum = Math.round(((1 - Math.cos((angle * Math.PI) / 180)) / 2) * 100);
+  let name = 'New Moon';
+  if (angle < 22.5 || angle >= 337.5) name = 'New Moon';
+  else if (angle < 67.5) name = 'Waxing Crescent';
+  else if (angle < 112.5) name = 'First Quarter';
+  else if (angle < 157.5) name = 'Waxing Gibbous';
+  else if (angle < 202.5) name = 'Full Moon';
+  else if (angle < 247.5) name = 'Waning Gibbous';
+  else if (angle < 292.5) name = 'Last Quarter';
+  else name = 'Waning Crescent';
+  return { angle, illum, name };
+}
+
 function renderAstroCard() {
   const signObj = ASTRO_SIGNS.find((s) => s.key === activeAstroSign) || ASTRO_SIGNS[1];
   const data = getAstroContent(activeAstroSign, activeAstroSys, activeAstroDay);
 
-  document.getElementById('astro-glyph').textContent = signObj.glyph;
-  document.getElementById('astro-system-kicker').textContent = data.kicker;
-  document.getElementById('astro-title').textContent = data.title;
-  document.getElementById('astro-lucky-num').textContent = data.luckyNum;
-  document.getElementById('astro-lucky-color').textContent = data.luckyColor;
-  document.getElementById('astro-color-swatch').style.backgroundColor = data.swatch;
+  const glyphEl = document.getElementById('astro-glyph');
+  if (glyphEl) glyphEl.textContent = signObj.glyph;
+  const kickerEl = document.getElementById('astro-system-kicker');
+  if (kickerEl) kickerEl.textContent = data.kicker;
+  const titleEl = document.getElementById('astro-title');
+  if (titleEl) titleEl.textContent = data.title;
+  const luckyNumEl = document.getElementById('astro-lucky-num');
+  if (luckyNumEl) luckyNumEl.textContent = data.luckyNum ?? '—';
+  const luckyColorEl = document.getElementById('astro-lucky-color');
+  if (luckyColorEl) luckyColorEl.textContent = data.luckyColor || '—';
+  const swatchEl = document.getElementById('astro-color-swatch');
+  if (swatchEl) {
+    swatchEl.style.backgroundColor = data.swatch || 'transparent';
+    swatchEl.classList.toggle('hidden', !data.luckyColor || data.luckyColor === '—');
+  }
   const srcBadge = document.getElementById('astro-source-badge');
   if (srcBadge) {
     srcBadge.textContent = data.sourceLabel || '';
     srcBadge.classList.toggle('hidden', !data.sourceLabel);
   }
+  const signSelect = document.getElementById('astro-sign-select');
+  if (signSelect) signSelect.value = activeAstroSign;
 
   const esc = DailyDigestMetrics.escapeHtml;
-  document.getElementById('astro-telemetry').innerHTML = data.telemetry.map((t) => `
-    <div>
-      <span class="block text-[12px] uppercase txt-muted">${esc(t.label)}</span>
-      <strong class="txt-primary mt-0.5 block">${esc(t.value)}</strong>
-    </div>
-  `).join('');
 
-  const badgeMap = {
-    emerald: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-    amber: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-    rose: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+  // Quick-select 12-sign horizontal strip
+  const stripEl = document.getElementById('astro-sign-strip');
+  if (stripEl) {
+    stripEl.innerHTML = ASTRO_SIGNS.map((s) => {
+      const label = activeAstroSys === 'WESTERN'
+        ? (s.western || s.vedic).split(' ')[0].slice(0, 3)
+        : (s.vedic.match(/\(([^)]+)\)/)?.[1] || s.key).slice(0, 3);
+      return `<button type="button" data-astro-quick-sign="${s.key}" class="dd-ed-tab dd-sign-tab${s.key === activeAstroSign ? ' active' : ''}" title="${esc(s.vedic)}">
+        <span class="opacity-80">${esc(s.glyph)}</span><span>${esc(label)}</span>
+      </button>`;
+    }).join('');
+    stripEl.querySelectorAll('[data-astro-quick-sign]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSign = btn.getAttribute('data-astro-quick-sign');
+        if (!nextSign || nextSign === activeAstroSign) return;
+        activeAstroSign = nextSign;
+        try { localStorage.setItem('dd_astro_sign', activeAstroSign); } catch (err) {}
+        renderAstroCard();
+        if (typeof refreshLiveAstro === 'function') refreshLiveAstro(activeAstroSign, activeAstroDay);
+      });
+    });
+  }
+
+  // Real astronomical ephemeris strip (from window.__panchang when available)
+  const pRaw = data.panchangRaw || (window.__panchang ? (activeAstroDay === 'TOMORROW' ? window.__panchang.tomorrow : window.__panchang.today) : null);
+  const sunriseIst = pRaw?.sunriseUtc
+    ? (() => {
+      try {
+        return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date(pRaw.sunriseUtc)).toUpperCase();
+      } catch (e) { return '—'; }
+    })()
+    : '—';
+  const moonPhase = getMoonPhaseInfo(pRaw?.moonLongitude, pRaw?.sunLongitude);
+  const ephemItems = [
+    { label: 'Tithi', value: pRaw?.tithi || data.telemetry?.[1]?.value?.split('•')[0]?.trim() || '—', isNum: false },
+    { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : (data.telemetry?.[2]?.value || '—'), isNum: false },
+    { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—', isNum: false },
+    { label: 'Vara (Day Lord)', value: pRaw?.vara || '—', isNum: false },
+    { label: 'Moon Phase', value: moonPhase ? `${moonPhase.name} · ${moonPhase.illum}%` : '—', isNum: false },
+    { label: 'Sunrise (IST)', value: sunriseIst, isNum: false },
+    { label: 'Ayanamsha', value: Number.isFinite(pRaw?.ayanamsha) ? `${pRaw.ayanamsha.toFixed(2)}°` : '—', isNum: true },
+    { label: 'Sidereal Moon / Sun', value: (Number.isFinite(pRaw?.siderealMoon) && Number.isFinite(pRaw?.siderealSun)) ? `${pRaw.siderealMoon.toFixed(1)}° / ${pRaw.siderealSun.toFixed(1)}°` : '—', isNum: true }
+  ];
+
+  const telemEl = document.getElementById('astro-telemetry');
+  if (telemEl) {
+    telemEl.innerHTML = ephemItems.map((t) => `
+      <div class="dd-astro-ephem-cell">
+        <span class="dd-astro-ephem-label">${esc(t.label)}</span>
+        <strong class="dd-astro-ephem-val${t.isNum ? ' dd-num' : ''}">${esc(t.value)}</strong>
+      </div>
+    `).join('');
+  }
+
+  const tagTone = {
+    emerald: 'text-emerald-700 dark:text-emerald-400',
+    sky: 'text-sky-700 dark:text-sky-400',
+    amber: 'text-amber-700 dark:text-amber-400',
+    rose: 'text-rose-700 dark:text-rose-400'
   };
 
-  document.getElementById('astro-blocks').innerHTML = data.blocks.map((b) => `
-    <div class="p-5 rounded-2xl inner-panel space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base font-bold txt-primary">${esc(b.title)}</h3>
-        <span class="px-2 py-0.5 rounded-md text-[12px] font-mono font-bold border ${badgeMap[b.color] || badgeMap.amber}">${esc(b.tag)}</span>
-      </div>
-      <p class="text-sm txt-secondary leading-relaxed">${esc(b.body)}</p>
-    </div>
-  `).join('');
+  // Asymmetric broadsheet reading layout: featured Overall Outlook + 2x2 hairline aspect grid
+  const blocksEl = document.getElementById('astro-blocks');
+  if (blocksEl) {
+    const overall = data.overallBlock || data.blocks?.[0];
+    const aspects = data.overallBlock ? (data.blocks || []) : (data.blocks || []).slice(1);
+    const overallHtml = overall ? `
+      <article class="dd-astro-lead">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b divider-line">
+          <span class="text-[10.5px] font-mono font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">${esc(overall.title)}</span>
+          <span class="dd-num text-[11px] font-semibold txt-muted">${esc(data.readingDate || overall.tag || '')}</span>
+        </div>
+        <p class="dd-serif-body text-[15px] sm:text-[15.5px] txt-primary leading-[1.68] mt-3">${esc(overall.body)}</p>
+        ${data.stale ? '<p class="text-[11px] font-mono text-amber-700 dark:text-amber-400 mt-3">Cached reading — live source delayed.</p>' : ''}
+      </article>
+    ` : '';
 
-  document.getElementById('astro-footer').textContent = data.footer;
+    const aspectsHtml = `
+      <div class="dd-astro-aspects">
+        ${aspects.map((b) => `
+          <article class="dd-astro-aspect">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="dd-serif-head text-[15px] font-bold txt-primary">${esc(b.title)}</h3>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${tagTone[b.color] || 'txt-muted'}">${esc(b.tag)}</span>
+            </div>
+            <p class="text-[13px] txt-secondary leading-[1.6]">${esc(b.body)}</p>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    blocksEl.innerHTML = `${overallHtml}${aspectsHtml}`;
+  }
+
+  const footerEl = document.getElementById('astro-footer');
+  if (footerEl) footerEl.textContent = data.footer;
 }
 
+let activeNewsSearch = '';
+let activeNewsMarketDesk = 'ALL';
+
 function renderNewsCard() {
-  const catColors = {
-    MARKETS: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30',
-    WORLD: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
-    US: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-    INDIA: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-    STEM: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-  };
   const esc = DailyDigestMetrics.escapeHtml;
   const safeUrl = DailyDigestMetrics.safeHttpUrl;
-  const renderItem = (n) => `
-    <article class="p-5 rounded-2xl inner-panel flex flex-col justify-between gap-3">
-      <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2 text-[12px] font-mono">
-          <span class="px-2 py-0.5 rounded-md font-bold border ${catColors[n.cat] || ''}">${esc(n.cat)} &bull; ${esc(n.tag)}</span>
-          <span class="txt-muted">${esc(n.time)}</span>
+  const clean = (s) => decodeHtmlEntities(String(s || '')).replace(/\s{2,}/g, ' ').trim();
+  const deskLabel = (cat, tag) => {
+    const t = clean(tag);
+    if (!t || t.toUpperCase() === cat) return cat;
+    return t;
+  };
+  const deltaBadge = (delta) => {
+    if (!delta || !delta.label) return '';
+    const cls = delta.direction === 'up'
+      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/12 border-emerald-500/25'
+      : (delta.direction === 'down'
+        ? 'text-rose-700 dark:text-rose-400 bg-rose-500/12 border-rose-500/25'
+        : 'txt-secondary inner-panel');
+    return `<span class="dd-num px-1.5 py-0.5 rounded text-[10.5px] font-semibold border shrink-0 ${cls}">${esc(delta.label)}</span>`;
+  };
+  const linkWrap = (url, title, cls = '') => url
+    ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer" class="dd-news-link ${cls}">${esc(title)}<span class="dd-ext-arrow" aria-hidden="true">↗</span></a>`
+    : esc(title);
+
+  // Wire search input once
+  const searchEl = document.getElementById('news-search-input');
+  if (searchEl && !searchEl.dataset.wired) {
+    searchEl.dataset.wired = '1';
+    searchEl.addEventListener('input', (e) => {
+      activeNewsSearch = String(e.target.value || '').trim().toLowerCase();
+      renderNewsCard();
+    });
+  }
+
+  // Gather live market catalysts with delta badges & desk key
+  const md = window.__digestData?.marketDrivers || {};
+  const marketItems = [
+    ['US', 'U.S. MARKETS', md.us || []],
+    ['INDIA', 'INDIA MARKETS', md.india || []],
+    ['CRYPTO', 'CRYPTO', md.crypto || []],
+    ['COMMODITIES', 'COMMODITIES', md.commodities || []]
+  ].flatMap(([desk, tag, list]) => list.map((d) => ({
+    cat: 'MARKETS',
+    desk,
+    tag,
+    time: clean(d.time),
+    title: clean(d.title),
+    summary: clean(d.summary),
+    link: d.link || '',
+    delta: d.delta || null
+  })));
+
+  // Deduplicate by normalized title
+  const dedup = (arr) => {
+    const seen = new Set();
+    return arr.filter((n) => {
+      const k = clean(n.title).toLowerCase().slice(0, 72);
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  };
+  const matchesSearch = (n) => {
+    if (!activeNewsSearch) return true;
+    return `${n.title} ${n.summary} ${n.tag} ${n.cat}`.toLowerCase().includes(activeNewsSearch);
+  };
+
+  const isDupSummary = (n) => {
+    const s = (n.summary || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const meta = `${n.tag || ''}${n.time || ''}`.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return !s || s === meta;
+  };
+  const renderLead = (n, subLeads = []) => `
+    <div class="dd-news-lead">
+      <div class="dd-desk-head"><span>Lead Briefing</span><span class="txt-muted font-normal normal-case tracking-normal">${esc(n.time)}</span></div>
+      <article class="mt-2">
+        <div class="flex items-center gap-2 text-[10.5px] font-mono">
+          <span class="font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 truncate">${esc(deskLabel(n.cat, n.tag))}</span>
+          ${deltaBadge(n.delta)}
         </div>
-        <h3 class="text-base font-bold txt-primary leading-snug">${n.link ? `<a href="${esc(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer" class="hover:underline">${esc(n.title)}</a>` : esc(n.title)}</h3>
-        <p class="text-sm txt-secondary leading-relaxed">${esc(n.summary)}</p>
+        <h3 class="dd-serif-head text-2xl sm:text-[28px] font-bold txt-primary leading-[1.18] mt-1.5">${linkWrap(n.link, n.title)}</h3>
+        ${!isDupSummary(n) ? `<p class="text-[14px] txt-secondary leading-[1.62] mt-2.5">${esc(n.summary)}</p>` : ''}
+      </article>
+      ${subLeads.length ? `<div class="dd-news-subleads">${subLeads.map((s) => `
+        <article class="min-w-0">
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-semibold uppercase tracking-wider txt-muted truncate">${esc(deskLabel(s.cat, s.tag))}</span>
+              ${deltaBadge(s.delta)}
+            </div>
+            <span class="txt-muted shrink-0">${esc(s.time)}</span>
+          </div>
+          <h4 class="dd-serif-head text-[15px] font-bold txt-primary leading-[1.3] mt-1">${linkWrap(s.link, s.title)}</h4>
+          ${!isDupSummary(s) ? `<p class="text-[12px] txt-secondary leading-[1.5] mt-1 line-clamp-2">${esc(s.summary)}</p>` : ''}
+        </article>`).join('')}</div>` : ''}
+    </div>
+  `;
+
+  const renderCompactRow = (n) => `
+    <article class="dd-news-row">
+      <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="font-semibold uppercase tracking-wider txt-muted truncate">${esc(deskLabel(n.cat, n.tag))}</span>
+          ${deltaBadge(n.delta)}
+        </div>
+        <span class="txt-muted shrink-0">${esc(n.time)}</span>
       </div>
+      <h4 class="dd-serif-head text-[14.5px] font-bold txt-primary leading-[1.32] mt-1">${linkWrap(n.link, n.title)}</h4>
+      ${!isDupSummary(n) ? `<p class="text-[12px] txt-secondary leading-[1.5] mt-1 line-clamp-2">${esc(n.summary)}</p>` : ''}
     </article>
   `;
 
-  // Gather live market catalysts moved from the 4 market tabs into the News card
-  const md = window.__digestData?.marketDrivers || {};
-  const marketItems = [
-    ['U.S. MARKETS', md.us || []],
-    ['INDIA MARKETS', md.india || []],
-    ['CRYPTO', md.crypto || []],
-    ['COMMODITIES', md.commodities || []]
-  ].flatMap(([tag, list]) => list.map((d) => ({
-    cat: 'MARKETS',
-    tag,
-    time: d.time || '',
-    title: d.title || '',
-    summary: d.summary || '',
-    link: d.link || ''
-  })));
+  const renderBriefRow = (n) => `
+    <article class="dd-news-row">
+      <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+        <span class="font-semibold uppercase tracking-wider txt-muted truncate">${esc(deskLabel(n.cat, n.tag))}</span>
+        <span class="txt-muted shrink-0">${esc(n.time)}</span>
+      </div>
+      <h4 class="dd-serif-head text-[14px] font-bold txt-primary leading-[1.32] mt-0.5">${linkWrap(n.link, n.title)}</h4>
+      ${!isDupSummary(n) ? `<p class="text-[12px] txt-secondary leading-[1.48] mt-1 line-clamp-2">${esc(n.summary)}</p>` : ''}
+    </article>
+  `;
+
+  // Market desk sub-filter toggle
+  const subEl = document.getElementById('news-market-subfilter');
+  if (subEl) {
+    subEl.classList.toggle('hidden', activeNewsCat !== 'MARKETS');
+    if (activeNewsCat === 'MARKETS') {
+      const desks = [['ALL', 'All'], ['US', 'U.S.'], ['INDIA', 'India'], ['CRYPTO', 'Crypto'], ['COMMODITIES', 'Commodities']];
+      subEl.innerHTML = desks.map(([k, lbl]) => {
+        const cnt = k === 'ALL' ? marketItems.length : marketItems.filter((i) => i.desk === k).length;
+        return `<button type="button" data-market-desk="${k}" class="dd-sub-pill${activeNewsMarketDesk === k ? ' active' : ''}">${lbl} <span class="opacity-70">${cnt}</span></button>`;
+      }).join('');
+      subEl.querySelectorAll('[data-market-desk]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeNewsMarketDesk = b.getAttribute('data-market-desk');
+          renderNewsCard();
+        });
+      });
+    }
+  }
 
   const buckets = window.__newsBuckets;
+  const grid = document.getElementById('news-grid');
+  const countEl = document.getElementById('news-count-label');
+  if (!grid) return;
+
   if (buckets && !Array.isArray(buckets)) {
-    const allCount = marketItems.length + (buckets.world?.length || 0) + (buckets.us?.length || 0) + (buckets.india?.length || 0) + (buckets.stem?.length || 0);
-    const bucketCounts = { ALL: allCount, MARKETS: marketItems.length, WORLD: buckets.world?.length || 0, US: buckets.us?.length || 0, INDIA: buckets.india?.length || 0, STEM: buckets.stem?.length || 0 };
+    const normalizeBucket = (arr, cat) => dedup((arr || []).map((n) => ({
+      cat,
+      tag: clean(n.tag),
+      time: clean(n.time),
+      title: clean(n.title),
+      summary: clean(n.summary),
+      link: n.link || ''
+    })));
+    const mAll = dedup(marketItems);
+    const wAll = normalizeBucket(buckets.world, 'WORLD');
+    const uAll = normalizeBucket(buckets.us, 'US');
+    const iAll = normalizeBucket(buckets.india, 'INDIA');
+    const sAll = normalizeBucket(buckets.stem, 'STEM');
+
+    const counts = {
+      ALL: mAll.length + wAll.length + uAll.length + iAll.length + sAll.length,
+      MARKETS: mAll.length,
+      WORLD: wAll.length,
+      US: uAll.length,
+      INDIA: iAll.length,
+      STEM: sAll.length
+    };
     document.querySelectorAll('.news-tab').forEach((btn) => {
       const k = btn.getAttribute('data-news-cat');
-      if (bucketCounts[k] !== undefined) {
+      if (counts[k] !== undefined) {
         const label = k === 'US' ? 'U.S.' : k;
-        btn.textContent = `${label} (${bucketCounts[k]})`;
+        btn.innerHTML = `${label} <span class="dd-ed-tab-cnt">${counts[k]}</span>`;
       }
     });
 
-    const grid = document.getElementById('news-grid');
-    if (activeNewsCat === 'ALL') {
-      const sections = [
-        { title: 'Market Catalysts (U.S. · India · Crypto · Commodities)', list: marketItems },
-        { title: 'World', list: buckets.world || [] },
-        { title: 'U.S.', list: buckets.us || [] },
-        { title: 'India', list: buckets.india || [] },
-        { title: 'STEM Highlights', list: buckets.stem || [] }
-      ].filter((s) => s.list.length > 0);
+    if (activeNewsCat === 'ALL' && !activeNewsSearch) {
+      const lead = mAll[0] || wAll[0] || uAll[0] || null;
+      const pickDeskLead = (desk) => mAll.find((i) => i.desk === desk && i !== lead);
+      const subLeads = [pickDeskLead('INDIA'), pickDeskLead('COMMODITIES'), pickDeskLead('CRYPTO')].filter(Boolean).slice(0, 2);
+      const usedSet = new Set([lead, ...subLeads]);
+      const sideCatalysts = mAll.filter((i) => !usedSet.has(i)).slice(0, 4);
+      const desks = [
+        { key: 'WORLD', title: 'World', list: wAll },
+        { key: 'US', title: 'U.S.', list: uAll },
+        { key: 'INDIA', title: 'India', list: iAll },
+        { key: 'STEM', title: 'STEM', list: sAll }
+      ];
       grid.className = 'space-y-5';
-      grid.innerHTML = sections.length
-        ? sections.map((sec) => `
-          <div class="space-y-2.5">
-            <div class="text-xs font-mono uppercase tracking-wider txt-muted font-bold">${sec.title} (${sec.list.length})</div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sec.list.map(renderItem).join('')}</div>
+      grid.innerHTML = `
+        <div class="dd-news-hero">
+          ${lead ? renderLead(lead, subLeads) : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>'}
+          <div class="dd-news-side">
+            <div class="dd-desk-head"><span>Market Catalysts</span><button type="button" data-jump-cat="MARKETS" class="dd-desk-more">All ${mAll.length} →</button></div>
+            <div class="dd-news-stack">${sideCatalysts.map(renderCompactRow).join('') || '<p class="text-xs txt-muted py-2">No market catalysts right now.</p>'}</div>
           </div>
-        `).join('')
-        : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
-      document.getElementById('news-count-label').textContent = `Showing ${allCount} briefs across 5 buckets`;
+        </div>
+        <div class="dd-news-desks">
+          ${desks.map((d) => `
+            <section class="dd-news-desk">
+              <div class="dd-desk-head"><span>${d.title}</span><button type="button" data-jump-cat="${d.key}" class="dd-desk-more">${d.list.length} →</button></div>
+              <div class="dd-news-stack">${d.list.slice(0, 4).map(renderBriefRow).join('') || '<p class="text-xs txt-muted py-2">No stories yet.</p>'}</div>
+            </section>
+          `).join('')}
+        </div>`;
+      grid.querySelectorAll('[data-jump-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const cat = b.getAttribute('data-jump-cat');
+          const tab = document.querySelector(`.news-tab[data-news-cat="${cat}"]`);
+          if (tab) tab.click();
+        });
+      });
+      if (countEl) countEl.textContent = `Front page • ${counts.ALL} live briefs across 5 desks`;
       return;
     }
-    if (activeNewsCat === 'MARKETS') {
-      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-      grid.innerHTML = marketItems.map(renderItem).join('');
-      document.getElementById('news-count-label').textContent = `Showing ${marketItems.length} market catalysts`;
-      return;
-    }
-    const keyMap = { WORLD: 'world', US: 'us', INDIA: 'india', STEM: 'stem' };
-    const filtered = buckets[keyMap[activeNewsCat]] || [];
-    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-    grid.innerHTML = filtered.map(renderItem).join('');
-    document.getElementById('news-count-label').textContent = `Showing ${filtered.length} brief${filtered.length === 1 ? '' : 's'}`;
+
+    let list = [];
+    if (activeNewsCat === 'ALL') list = [...mAll, ...wAll, ...uAll, ...iAll, ...sAll];
+    else if (activeNewsCat === 'MARKETS') list = activeNewsMarketDesk === 'ALL' ? mAll : mAll.filter((i) => i.desk === activeNewsMarketDesk);
+    else if (activeNewsCat === 'WORLD') list = wAll;
+    else if (activeNewsCat === 'US') list = uAll;
+    else if (activeNewsCat === 'INDIA') list = iAll;
+    else if (activeNewsCat === 'STEM') list = sAll;
+    list = list.filter(matchesSearch);
+
+    grid.className = 'dd-news-twocol';
+    grid.innerHTML = list.length
+      ? list.map(renderCompactRow).join('')
+      : `<p class="text-sm font-mono txt-muted py-6">${activeNewsSearch ? `No headlines matching “${esc(activeNewsSearch)}”.` : 'Fetching live headlines...'}</p>`;
+    if (countEl) countEl.textContent = `Showing ${list.length} brief${list.length === 1 ? '' : 's'}${activeNewsSearch ? ` matching “${activeNewsSearch}”` : ''}`;
     return;
   }
 
-  const items = activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat);
-  const grid = document.getElementById('news-grid');
-  grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-  grid.innerHTML = items.length ? items.map(renderItem).join('') : '<p class="text-sm font-mono txt-muted">Fetching live headlines...</p>';
-  document.getElementById('news-count-label').textContent = items.length ? `Showing ${items.length} brief${items.length === 1 ? '' : 's'}` : 'Loading live briefs...';
+  const items = (activeNewsCat === 'ALL' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.cat === activeNewsCat)).filter(matchesSearch);
+  grid.className = 'dd-news-twocol';
+  grid.innerHTML = items.length ? items.map(renderBriefRow).join('') : '<p class="text-sm font-mono txt-muted py-6">Fetching live headlines...</p>';
+  if (countEl) countEl.textContent = items.length ? `Showing ${items.length} brief${items.length === 1 ? '' : 's'}` : 'Loading live briefs...';
 }
