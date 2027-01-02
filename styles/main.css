@@ -586,6 +586,22 @@ input.search-input:focus, select.custom-select:focus {
     position: sticky;
     top: 12px;
   }
+  /* Match left rail 3 cards flush with top-to-bottom of the Chart Box (~612px) */
+  #panel-us .dd-cockpit-left > .terminal-card,
+  #panel-india .dd-cockpit-left > .terminal-card,
+  #panel-crypto .dd-cockpit-left > .terminal-card,
+  #panel-commodities .dd-cockpit-left > .terminal-card {
+    min-height: 196px;
+    padding: 0.9rem 1rem;
+    justify-content: space-between;
+  }
+  /* Keep no-chain right rails (India/Comm) flush with Left Rail & Chart Box bottom */
+  #panel-india .dd-cockpit-right .terminal-card,
+  #panel-commodities .dd-cockpit-right .terminal-card {
+    min-height: 196px;
+    padding: 0.9rem 1rem;
+    justify-content: space-between;
+  }
   .opt-ladder-row { padding: 1.5px 0; }
   .dd-wheel-svg { max-width: 244px; }
   #panel-astro .dd-cockpit {

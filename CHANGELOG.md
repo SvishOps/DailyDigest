@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.8-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Side-rail cards flush with Chart Box bottom (`styles/main.css`):** Set desktop `min-height: 196px` and balanced padding on the 3 market left-rail cards (and India/Commodities right-rail cards) so they align flush with the bottom edge of the merged quote header + chart box (`~612px`).
+
 ## [2.17.7-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed
