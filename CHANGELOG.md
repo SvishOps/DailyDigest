@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.3-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Unified `OHLC` dropdown (`js/charts.js`):** Removed the separate `OHLC` toggle chip and baked **`Off / Daily (D) / Weekly (W) / Monthly (M)`** directly into the `OHLC` dropdown.
+- **Left-side non-overlapping OHLC pill bubbles (`js/charts.js`):** Rendered all 4 `O/H/L/C` labels as rounded pill bubbles along the left edge with a vertical collision-separation pass (`minGap = 19px`), removing the right-side text from those lines.
+- **Smooth wheel zoom (`js/charts.js`):** Switched wheel zoom to floating-point accumulators (`_zoomF`, `_endF`), `deltaMode` normalization, `rAF` throttling, conditional `syncToolbar()`, and removed the duplicate `dblclick` listener.
+
 ## [2.17.2-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Added

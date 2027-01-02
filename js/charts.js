@@ -551,15 +551,19 @@ function buildChartShell(container, st) {
     tfGrp.appendChild(b);
   }
 
-  // Labeled OHLC dropdown (Daily, Weekly, Monthly)
+  // Labeled OHLC dropdown (Off / Daily / Weekly / Monthly)
   const intGrp = makeGroup();
   const intLbl = document.createElement('span');
   intLbl.className = 'dd-cc-lbl';
   intLbl.textContent = 'OHLC';
-  intLbl.title = 'Bar timeframe (Daily, Weekly, Monthly). For OHLC bar style, pick "OHLC Bars" in the style dropdown on the left.';
+  intLbl.title = 'Show/hide dotted Open / High / Low / Close lines for Daily, Weekly, or Monthly bars';
   const intSel = document.createElement('select');
   intSel.className = 'dd-cc-select';
-  intSel.setAttribute('aria-label', 'OHLC interval');
+  intSel.setAttribute('aria-label', 'OHLC interval and lines');
+  const offOpt = document.createElement('option');
+  offOpt.value = 'off';
+  offOpt.textContent = 'Off';
+  intSel.appendChild(offOpt);
   for (const iv of DD_CHART_INTERVALS) {
     const opt = document.createElement('option');
     opt.value = iv.id;
@@ -568,12 +572,16 @@ function buildChartShell(container, st) {
   }
   intSel.addEventListener('change', () => {
     const o = ensureChartOpts(st.marketKey);
-    o.interval = intSel.value;
-    o.tick = 'auto';
-    o.ohlcLines = true;
-    o.engine = 'native';
-    if (st.tf === '1D') st.tf = '6M';
-    resetZoom(st);
+    if (intSel.value === 'off') {
+      o.ohlcLines = false;
+    } else {
+      o.interval = intSel.value;
+      o.tick = 'auto';
+      o.ohlcLines = true;
+      o.engine = 'native';
+      if (st.tf === '1D') st.tf = '6M';
+      resetZoom(st);
+    }
     syncToolbar(st);
     drawChart(st);
   });
@@ -614,7 +622,6 @@ function buildChartShell(container, st) {
     { key: 'bb', label: 'BB', title: 'Bollinger Bands (20, 2σ)' },
     { key: 'rsi', label: 'RSI', title: 'RSI (14) sub-pane' },
     { key: 'levels', label: '±1σ', title: 'Bear / Flat / Bull lines' },
-    { key: 'ohlcLines', label: 'OHLC', title: 'Dotted Open / High / Low / Close lines for the selected OHLC timeframe' },
     { key: 'log', label: 'Log', title: 'Logarithmic price scale' }
   ];
   for (const ind of indDefs) {
@@ -760,6 +767,8 @@ function buildChartShell(container, st) {
         const shift = Math.round(dx / lay.barStep);
         // Strictly clamp horizontal bars within [win, total]
         st.viewEnd = Math.max(win, Math.min(total, st.drag.startEnd - shift));
+        st._zoomF = win;
+        st._endF = st.viewEnd;
         // Free vertical pan (drag up lifts chart, drag down lowers chart)
         if (lay.priceH > 0) {
           st.yOffset = st.drag.startYOffset + (dy / lay.priceH) * (st.drag.startSpan || 0);
@@ -833,34 +842,39 @@ function buildChartShell(container, st) {
     if (!st.aggCandles.length || e.deltaY === 0) return;
     e.preventDefault();
     const total = st.aggCandles.length;
-    const cur = Math.min(total, st.viewCount || Math.min(total, DD_TF_BARS[st.tf] || 126));
-    const curEnd = Math.max(cur, Math.min(total, st.viewEnd ?? total));
-    const curStart = curEnd - cur;
+    const rawDy = e.deltaMode === 1 ? e.deltaY * 16 : (e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY);
+    const dy = Math.max(-180, Math.min(180, rawDy));
+    const defWin = Math.min(total, DD_TF_BARS[st.tf] || 126);
+    const curF = Number.isFinite(st._zoomF) ? st._zoomF : Math.min(total, st.viewCount || defWin);
+    const curEndF = Number.isFinite(st._endF) ? st._endF : Math.max(curF, Math.min(total, st.viewEnd ?? total));
+    const curStartF = curEndF - curF;
+
     const rect = canvas.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const lay = st.lastLayout;
     const anchorFrac = lay && lay.plotW > 0 ? Math.max(0, Math.min(1, (mx - lay.padL) / lay.plotW)) : 1;
-    const anchorBar = curStart + anchorFrac * cur;
+    const anchorBar = curStartF + anchorFrac * curF;
 
     const minBars = Math.min(total, 5);
-    const factor = Math.exp(Math.max(-0.32, Math.min(0.32, e.deltaY * 0.0018)));
-    let next = Math.round(cur * factor);
-    // Guarantee at least 1-bar step on gentle trackpad scrolls so zoom never feels stuck
-    if (next === cur) next = cur + (e.deltaY > 0 ? 1 : -1);
-    next = Math.max(minBars, Math.min(total, next));
+    const nextF = Math.max(minBars, Math.min(total, curF * Math.exp(dy * 0.0014)));
+    const nextEndF = Math.max(nextF, Math.min(total, anchorBar + (1 - anchorFrac) * nextF));
 
-    // Anchor on cursor while strictly clamping inside [0, total] (zero empty space)
-    let nextEnd = Math.round(anchorBar + (1 - anchorFrac) * next);
-    nextEnd = Math.max(next, Math.min(total, nextEnd));
-
-    st.viewCount = next;
-    st.viewEnd = nextEnd;
-    st.customZoom = next !== Math.min(total, DD_TF_BARS[st.tf] || 126) || nextEnd !== total;
-    syncToolbar(st);
-    drawChart(st);
+    st._zoomF = nextF;
+    st._endF = nextEndF;
+    st.viewCount = Math.max(minBars, Math.min(total, Math.round(nextF)));
+    st.viewEnd = Math.max(st.viewCount, Math.min(total, Math.round(nextEndF)));
+    const nextCustom = st.viewCount !== defWin || st.viewEnd !== total;
+    if (nextCustom !== st.customZoom) {
+      st.customZoom = nextCustom;
+      syncToolbar(st);
+    }
+    if (!st._wheelRaf) {
+      st._wheelRaf = requestAnimationFrame(() => {
+        st._wheelRaf = 0;
+        drawChart(st);
+      });
+    }
   }, { passive: false });
-
-  canvas.addEventListener('dblclick', () => { resetZoom(st); drawChart(st); });
 
   if (typeof ResizeObserver !== 'undefined') {
     let roRaf = 0;
@@ -876,6 +890,8 @@ function resetZoom(st) {
   st.customZoom = false;
   st.viewCount = null;
   st.viewEnd = null;
+  st._zoomF = null;
+  st._endF = null;
   st.yScale = 1;
   st.yOffset = 0;
 }
@@ -884,7 +900,7 @@ function syncToolbar(st) {
   if (!st.bar) return;
   const o = ensureChartOpts(st.marketKey);
   if (st.styleSel) st.styleSel.value = o.style;
-  if (st.intSel) st.intSel.value = o.interval;
+  if (st.intSel) st.intSel.value = o.ohlcLines === false ? 'off' : o.interval;
   if (st.tickSel) st.tickSel.value = o.tick || 'auto';
   st.bar.querySelectorAll('[data-cc-tf]').forEach((b) => b.classList.toggle('active', !st.customZoom && b.dataset.ccTf === st.tf));
   st.bar.querySelectorAll('[data-cc-ind]').forEach((b) => b.classList.toggle('active', Boolean(o[b.dataset.ccInd])));
@@ -905,7 +921,7 @@ function syncToolbar(st) {
   if (clrBtn) clrBtn.classList.toggle('hidden', usingTv || !st.userLines || st.userLines.length === 0);
   const resetBtn = st.bar.querySelector('.dd-cc-reset');
   if (resetBtn) resetBtn.classList.toggle('hidden', usingTv);
-  st.bar.querySelectorAll('[data-cc-ind="levels"], [data-cc-ind="ohlcLines"], [data-cc-ind="log"]').forEach((b) => b.classList.toggle('hidden', usingTv));
+  st.bar.querySelectorAll('[data-cc-ind="levels"], [data-cc-ind="log"]').forEach((b) => b.classList.toggle('hidden', usingTv));
 }
 
 function updateLegend(st, bar, prevBar, extras, span, isHA) {
@@ -1201,38 +1217,79 @@ function drawChart(st) {
   ctx.rect(padL, padT, plotW, mainH);
   ctx.clip();
 
-  // Dotted OHLC reference lines for the latest bar of the selected timeframe (D / W / M / intraday)
-  if (o.ohlcLines && rawAgg.length) {
+  // Dotted OHLC reference lines for the latest bar of the selected timeframe — left-side non-overlapping pill bubbles only
+  if (o.ohlcLines !== false && rawAgg.length) {
     const isDark = document.documentElement.classList.contains('dark');
     const refBar = rawAgg[rawAgg.length - 1];
     const tfTag = is1D ? (tickActive ? tickSpec.id : '5m') : o.interval;
-    const drawOhlcLine = (val, color, label, offsetSide = 'left') => {
-      if (!Number.isFinite(val) || val < minP || val > maxP) return;
-      const y = Math.round(yOf(val)) + 0.5;
+    const entries = [
+      { key: 'H', val: refBar.high, line: isDark ? '#34d399' : '#059669', bg: isDark ? '#064e3b' : '#d1fae5', fg: isDark ? '#6ee7b7' : '#065f46' },
+      { key: 'O', val: refBar.open, line: isDark ? '#fbbf24' : '#d97706', bg: isDark ? '#78350f' : '#fef3c7', fg: isDark ? '#fde68a' : '#92400e' },
+      { key: 'C', val: refBar.close, line: isDark ? '#60a5fa' : '#2563eb', bg: isDark ? '#1e3a8a' : '#dbeafe', fg: isDark ? '#bfdbfe' : '#1e40af' },
+      { key: 'L', val: refBar.low, line: isDark ? '#fb7185' : '#e11d48', bg: isDark ? '#881337' : '#ffe4e6', fg: isDark ? '#fecdd3' : '#9f1239' }
+    ].filter((it) => Number.isFinite(it.val) && it.val >= minP && it.val <= maxP)
+      .map((it) => ({ ...it, y: Math.round(yOf(it.val)) + 0.5, label: `${tfTag} ${it.key} ${fmtChartPrice(it.val, st.currency, span)}` }))
+      .sort((a, b) => a.y - b.y);
+
+    // Draw exact dotted lines first (no text on right edge)
+    for (const it of entries) {
       ctx.save();
       ctx.setLineDash([2, 3]);
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = it.line;
       ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(padL, y);
-      ctx.lineTo(padL + plotW, y);
+      ctx.moveTo(padL, it.y);
+      ctx.lineTo(padL + plotW, it.y);
       ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.font = '600 10.5px "JetBrains Mono", monospace';
-      const txtW = ctx.measureText(label).width;
-      const bx = offsetSide === 'right' ? padL + plotW - txtW - 10 : padL + 6;
-      ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.82)' : 'rgba(255, 255, 255, 0.86)';
-      ctx.fillRect(bx - 3, y - 14, txtW + 6, 13);
-      ctx.fillStyle = color;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText(label, bx, y - 2);
       ctx.restore();
-    };
-    drawOhlcLine(refBar.high, isDark ? '#34d399' : '#059669', `${tfTag} H ${fmtChartPrice(refBar.high, st.currency, span)}`, 'right');
-    drawOhlcLine(refBar.open, isDark ? '#fbbf24' : '#b45309', `${tfTag} O ${fmtChartPrice(refBar.open, st.currency, span)}`, 'left');
-    drawOhlcLine(refBar.low, isDark ? '#fb7185' : '#e11d48', `${tfTag} L ${fmtChartPrice(refBar.low, st.currency, span)}`, 'right');
-    drawOhlcLine(refBar.close, isDark ? '#60a5fa' : '#2563eb', `${tfTag} C ${fmtChartPrice(refBar.close, st.currency, span)}`, 'left');
+    }
+
+    // Separate bubble Y positions vertically so bubbles never overlap
+    const bubbleH = 17;
+    const minGap = 19;
+    const minY = padT + 2 + bubbleH / 2;
+    const maxY = padT + priceH - 2 - bubbleH / 2;
+    const placed = entries.map((it) => ({ ...it, by: Math.max(minY, Math.min(maxY, it.y)) }));
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 1; i < placed.length; i++) {
+        if (placed[i].by - placed[i - 1].by < minGap) {
+          const mid = (placed[i].by + placed[i - 1].by) / 2;
+          placed[i - 1].by = mid - minGap / 2;
+          placed[i].by = mid + minGap / 2;
+        }
+      }
+      if (placed.length && placed[0].by < minY) {
+        const shift = minY - placed[0].by;
+        placed.forEach((p) => { p.by += shift; });
+      }
+      if (placed.length && placed[placed.length - 1].by > maxY) {
+        const shift = placed[placed.length - 1].by - maxY;
+        placed.forEach((p) => { p.by -= shift; });
+      }
+    }
+
+    // Draw rounded pill bubbles cleanly along left edge
+    ctx.save();
+    ctx.font = '700 10.5px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const p of placed) {
+      const tw = ctx.measureText(p.label).width;
+      const bw = tw + 12;
+      const bx = padL + 6;
+      const top = p.by - bubbleH / 2;
+      const r = 8.5;
+      ctx.beginPath();
+      ctx.roundRect(bx, top, bw, bubbleH, r);
+      ctx.fillStyle = p.bg;
+      ctx.fill();
+      ctx.strokeStyle = p.line;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = p.fg;
+      ctx.fillText(p.label, bx + 6, p.by + 0.5);
+    }
+    ctx.restore();
   }
 
   // ±1σ target lines
