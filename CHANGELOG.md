@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.2-yahoo] - 2027-01-02 (branch: `main`)
+
+### Added
+- **Free 2D grab-and-drag chart panning (`js/charts.js`, `styles/main.css`):** Added vertical `yOffset` panning (linear & log scale) alongside horizontal bar panning, `touch-action: none` for smooth touch dragging on mobile, `grab`/`grabbing` cursors, and double-click auto-fit reset.
+
 ## [2.17.1-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed

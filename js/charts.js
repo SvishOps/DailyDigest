@@ -752,14 +752,19 @@ function buildChartShell(container, st) {
     }
     if (st.drag) {
       const dx = x - st.drag.startX;
+      const dy = y - st.drag.startY;
       const lay = st.lastLayout;
       if (lay && lay.barStep > 0) {
         const total = st.aggCandles.length;
         const win = Math.min(total, st.viewCount || total);
         const shift = Math.round(dx / lay.barStep);
-        // Strictly clamp within [win, total] — zero empty space on either edge
+        // Strictly clamp horizontal bars within [win, total]
         st.viewEnd = Math.max(win, Math.min(total, st.drag.startEnd - shift));
-        if (!st.customZoom && shift !== 0) {
+        // Free vertical pan (drag up lifts chart, drag down lowers chart)
+        if (lay.priceH > 0) {
+          st.yOffset = st.drag.startYOffset + (dy / lay.priceH) * (st.drag.startSpan || 0);
+        }
+        if (!st.customZoom && (shift !== 0 || Math.abs(dy) > 3)) {
           st.customZoom = true;
           syncToolbar(st);
         }
@@ -767,16 +772,16 @@ function buildChartShell(container, st) {
       }
       return;
     }
-    // Show ns-resize cursor when hovering over right Y-axis rail
+    // Show ns-resize on right Y-axis rail; grab anywhere inside plot
     const lay = st.lastLayout;
     if (!st.drawMode && lay && x > lay.padL + lay.plotW) canvas.style.cursor = 'ns-resize';
-    else if (!st.drawMode) canvas.style.cursor = 'crosshair';
+    else if (!st.drawMode) canvas.style.cursor = 'grab';
     st.hover = { x, y, idx: getIdxFromX(x) };
     drawChart(st);
   });
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -787,7 +792,7 @@ function buildChartShell(container, st) {
         if (Number.isFinite(price)) {
           st.userLines.push(price);
           st.drawMode = null;
-          canvas.style.cursor = 'crosshair';
+          canvas.style.cursor = 'grab';
           syncToolbar(st);
           drawChart(st);
         }
@@ -801,16 +806,23 @@ function buildChartShell(container, st) {
       canvas.style.cursor = 'ns-resize';
       return;
     }
-    st.drag = { startX: x, startEnd: st.viewEnd ?? st.aggCandles.length };
+    const curSpan = st.lastLayout?.span || 0;
+    st.drag = { startX: x, startY: y, startEnd: st.viewEnd ?? st.aggCandles.length, startYOffset: st.yOffset || 0, startSpan: curSpan };
     canvas.setPointerCapture?.(e.pointerId);
     canvas.style.cursor = 'grabbing';
+  });
+
+  canvas.addEventListener('dblclick', () => {
+    resetZoom(st);
+    syncToolbar(st);
+    drawChart(st);
   });
 
   const endDrag = () => {
     if (!st.drag && !st.yDrag) return;
     st.drag = null;
     st.yDrag = null;
-    canvas.style.cursor = st.drawMode ? 'cell' : 'crosshair';
+    canvas.style.cursor = st.drawMode ? 'cell' : 'grab';
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
@@ -865,6 +877,7 @@ function resetZoom(st) {
   st.viewCount = null;
   st.viewEnd = null;
   st.yScale = 1;
+  st.yOffset = 0;
 }
 
 function syncToolbar(st) {
@@ -1046,15 +1059,16 @@ function drawChart(st) {
   const rawSpan = maxP - minP || Math.max(1, maxP * 0.02);
   const yMid = (minP + maxP) / 2;
   const yScale = Number.isFinite(st.yScale) && st.yScale > 0 ? st.yScale : 1;
+  const yOff = Number.isFinite(st.yOffset) ? st.yOffset : 0;
   if (useLog) {
     const lHalf = ((Math.log(maxP) - Math.log(minP)) / 2) * 1.06 * yScale;
-    const lMid = (Math.log(maxP) + Math.log(minP)) / 2;
+    const lMid = (Math.log(maxP) + Math.log(minP)) / 2 + (yOff / Math.max(1e-6, rawSpan)) * (lHalf * 2);
     minP = Math.exp(lMid - lHalf);
     maxP = Math.exp(lMid + lHalf);
   } else {
     const half = (rawSpan / 2) * 1.12 * yScale;
-    minP = yMid - half;
-    maxP = yMid + half;
+    minP = yMid + yOff - half;
+    maxP = yMid + yOff + half;
   }
   const span = maxP - minP;
   const logMin = useLog ? Math.log(minP) : 0;
@@ -1071,7 +1085,7 @@ function drawChart(st) {
   const xOf = (i) => padL + (i + 0.5) * barStep;
   const bodyW = Math.max(1, Math.min(18, barStep * 0.68));
 
-  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY };
+  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY, span: useLog ? rawSpan : span };
 
   // Price Grid + Right Y-Axis
   ctx.font = '600 12px "Source Serif 4", Georgia, serif';
