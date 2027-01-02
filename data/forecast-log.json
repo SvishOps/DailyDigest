@@ -571,7 +571,11 @@
         "bearish": 29
       },
       "skillActive": false,
-      "graded": false
+      "graded": true,
+      "realizedPrice": 46859.79,
+      "realizedDate": "2027-01-02",
+      "in68": false,
+      "in95": true
     },
     {
       "asOfDate": "2027-01-01",
@@ -591,16 +595,200 @@
         "bearish": 29
       },
       "skillActive": false,
+      "graded": true,
+      "realizedPrice": 1536.39,
+      "realizedDate": "2027-01-02",
+      "in68": false,
+      "in95": true
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "us",
+      "key": "SPY",
+      "horizonBars": 1,
+      "spotAtForecast": 723.41,
+      "volSource": "direct_iv_har_rv",
+      "low68": 717.49,
+      "high68": 729.32,
+      "low95": 710.19,
+      "high95": 736.82,
+      "var95Pct": 0.01454,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "us",
+      "key": "QQQ",
+      "horizonBars": 1,
+      "spotAtForecast": 662.52,
+      "volSource": "direct_iv",
+      "low68": 653.66,
+      "high68": 671.35,
+      "low95": 643.05,
+      "high95": 682.42,
+      "var95Pct": 0.02351,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "us",
+      "key": "NVDA",
+      "horizonBars": 1,
+      "spotAtForecast": 134.85,
+      "volSource": "factor_decomposed",
+      "low68": 130.61,
+      "high68": 139.05,
+      "low95": 125.42,
+      "high95": 144.8,
+      "var95Pct": 0.0556,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "india",
+      "key": "NIFTYBEES",
+      "horizonBars": 1,
+      "spotAtForecast": 289.26,
+      "volSource": "direct_iv",
+      "low68": 287.07,
+      "high68": 291.45,
+      "low95": 284.35,
+      "high95": 294.31,
+      "var95Pct": 0.01352,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "india",
+      "key": "RELIANCE",
+      "horizonBars": 1,
+      "spotAtForecast": 1230.7,
+      "volSource": "factor_decomposed",
+      "low68": 1216.48,
+      "high68": 1244.86,
+      "low95": 1198.17,
+      "high95": 1263.89,
+      "var95Pct": 0.0208,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "commodities",
+      "key": "GOLD",
+      "horizonBars": 1,
+      "spotAtForecast": 3588.9,
+      "volSource": "direct_iv",
+      "low68": 3533.6,
+      "high68": 3643.9,
+      "low95": 3462.88,
+      "high95": 3718.32,
+      "var95Pct": 0.02766,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "commodities",
+      "key": "BRENT",
+      "horizonBars": 1,
+      "spotAtForecast": 90.26,
+      "volSource": "direct_iv",
+      "low68": 88.01,
+      "high68": 92.49,
+      "low95": 85.28,
+      "high95": 95.46,
+      "var95Pct": 0.04399,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "crypto",
+      "key": "BTC",
+      "horizonBars": 1,
+      "spotAtForecast": 46893,
+      "volSource": "realized_blend",
+      "low68": 45497.66,
+      "high68": 48274.87,
+      "low95": 43783.14,
+      "high95": 50165.29,
+      "var95Pct": 0.05266,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
+      "graded": false
+    },
+    {
+      "asOfDate": "2027-01-02",
+      "market": "crypto",
+      "key": "ETH",
+      "horizonBars": 1,
+      "spotAtForecast": 1537.85,
+      "volSource": "realized_blend",
+      "low68": 1491.71,
+      "high68": 1583.51,
+      "low95": 1434.26,
+      "high95": 1646.94,
+      "var95Pct": 0.05332,
+      "dirProbs": {
+        "bullish": 33,
+        "flat": 38,
+        "bearish": 29
+      },
+      "skillActive": false,
       "graded": false
     }
   ],
   "scorecard": {
-    "totalLogged": 27,
-    "totalGraded": 13,
-    "hit68Pct": 84.6,
+    "totalLogged": 36,
+    "totalGraded": 15,
+    "hit68Pct": 73.3,
     "hit95Pct": 100,
     "nominal68Pct": 68.3,
     "nominal95Pct": 95,
-    "updatedAt": "2027-01-01T23:47:15.065Z"
+    "updatedAt": "2027-01-02T00:19:17.558Z"
   }
 }
