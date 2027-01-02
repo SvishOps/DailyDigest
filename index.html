@@ -161,19 +161,19 @@
       </div>
     </nav>
 
-    <!-- Row 3: Yahoo Finance-style Pinned Tickers Bar (Symbol + Price + %) -->
+    <!-- Row 3: Yahoo Finance-style Pinned Tickers Bar (wider than 1440px masthead rule, narrower than cockpit) -->
     <div id="header-ticker-bar" class="bg-[var(--bg-inner)]/65">
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-6">
+      <div class="max-w-[1620px] mx-auto px-3 sm:px-4">
         <div class="dd-single-rule"></div>
       </div>
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-6">
+      <div class="max-w-[1620px] mx-auto px-3 sm:px-4">
         <div id="header-pinned-tickers" class="yf-pinned-strip no-scrollbar"></div>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT — Slightly wider than pinned strip on desktop -->
-  <main class="w-full max-w-[1680px] mx-auto px-3 sm:px-4 pt-2.5 pb-6">
+  <main class="w-full max-w-[1780px] mx-auto px-3 sm:px-4 pt-2.5 pb-6">
     <!-- Each card panel lives in its own HTML partial under ./cards/ -->
     <div data-card-src="./cards/us.html"></div>
     <div data-card-src="./cards/india.html"></div>

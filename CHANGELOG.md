@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.9-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Restored stepped broadsheet widths (`index.html`):** Widened Row 3 pinned tickers & single rule back to `max-w-[1620px]` (fixing `TSLA` cutoff and keeping it visibly wider than the `1440px` masthead double rule), and set `<main>` cockpit to `max-w-[1780px]` so the bottom chart + side rails stay wider than the pinned tickers.
+
 ## [2.17.8-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed
