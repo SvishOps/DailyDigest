@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.0-yahoo] - 2027-01-02 (branch: `main`)
+
+### Added
+- **Interactive Astrology Zodiac Wheel & Plain-English Transits (`cards/astro.html`, `js/renderers.js`, `styles/main.css`):** Replaced the flat planetary text ribbon with a 360° SVG transit wheel (12 signs, house numbers anchored to selected sign, major aspect lines: trine/sextile/square/opp, retrograde flags) paired with an 8-row plain-English table explaining each planet's house meaning and retrograde effect. Auto-switches Sidereal ↔ Tropical.
+
+### Changed
+- **Merged chart header bar into top quote header (`cards/us.html`, `cards/india.html`, `cards/crypto.html`, `cards/commodities.html`, `js/charts.js`):** Removed the duplicate `SPY 1Y · D · Live TV / TradingView · Live` row above the chart and placed ticker + timeframe metadata neatly into the top quote header.
+- **Mobile polish (`styles/main.css`):** Tightened masthead, pinned bars, single-row horizontally scrollable chart toolbar, 2-column mobile stats grid, full-width inline search, and scaled Astro wheel/ephemeris padding below `640px`.
+
 ## [2.15.0-yahoo] - 2026-12-31 (branch: `main`)
 
 ### Added
