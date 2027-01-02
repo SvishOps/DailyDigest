@@ -571,7 +571,7 @@ input.search-input:focus, select.custom-select:focus {
     grid-template-columns: 340px minmax(0, 1fr) 340px;
   }
 }
-/* Consistent header alignment across all side-rail cards */
+/* Consistent horizontal alignment & balanced heights on desktop rails */
 .dd-cockpit-left > .terminal-card > div:first-child,
 .dd-cockpit-right > .terminal-card > div:first-child {
   align-items: center;
@@ -579,6 +579,26 @@ input.search-input:focus, select.custom-select:focus {
 .dd-cockpit-left h3,
 .dd-cockpit-right h3 {
   line-height: 1.2;
+}
+@media (min-width: 1280px) {
+  .dd-cockpit-left,
+  .dd-cockpit-right {
+    position: sticky;
+    top: 12px;
+  }
+  .opt-ladder-row { padding: 1.5px 0; }
+  .dd-wheel-svg { max-width: 244px; }
+  #panel-astro .dd-cockpit {
+    align-items: stretch;
+  }
+  #panel-astro .dd-cockpit-center > .terminal-card:last-child,
+  #panel-astro .dd-cockpit-right > .terminal-card {
+    flex: 1 1 auto;
+  }
+  #panel-astro .dd-cockpit-left > .terminal-card:last-child {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
 }
 
 /* Custom Native Canvas Chart Engine */

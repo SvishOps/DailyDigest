@@ -777,12 +777,15 @@ function renderOptionsRightRail(marketKey, assetKey) {
   const b1 = q?.bands?.d1;
   const bw = q?.bands?.w1;
   const bm = q?.bands?.m1;
+  const bq = q?.bands?.q1;
   const ivAnn = opt?.atmIv ?? q?.vol?.sigmaAnn ?? null;
   const vrp = opt?.vrp ?? q?.volDiagnostics?.vrp ?? null;
   const ivRank = q?.volDiagnostics?.ivRank252 ?? null;
+  const dd1y = q?.tech?.risk252?.maxDrawdown ?? null;
+  const sharpe = q?.tech?.risk252?.sharpe ?? null;
   const reason = marketKey === 'india'
-    ? 'Live NSE strike-level chain is blocked from remote hosts. Showing realized/factor vol & move envelope instead.'
-    : 'No free public strike-level options chain for this market. Showing implied vol & risk envelope instead.';
+    ? 'Live NSE strike-level chain is blocked from remote hosts. Showing implied/factor vol & risk envelope.'
+    : 'No free public strike-level options chain for this market. Showing implied vol & risk envelope.';
   el.innerHTML = `
     <div class="terminal-card rounded-xl p-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
@@ -797,11 +800,19 @@ function renderOptionsRightRail(marketKey, assetKey) {
         <div class="opt-rail-kpi"><div class="text-[10.5px] font-mono uppercase txt-muted">95% 1D VaR</div><div class="dd-num text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">${b1?.var95Pct != null ? `-${(b1.var95Pct * 100).toFixed(2)}%` : '—'}</div></div>
       </div>
     </div>
-    <div class="terminal-card rounded-xl p-3 space-y-1.5">
-      <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary pb-1 border-b divider-line">Expected Move Envelope</h3>
+    <div class="terminal-card rounded-xl p-3 space-y-1">
+      <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary pb-1.5 border-b divider-line">Expected Move Envelope</h3>
       <div class="yf-kv"><span class="yf-kv-label text-xs">1D (±1σ)</span><span class="yf-kv-val text-xs">${b1 ? `${fmtPx(b1.low68, 0)} – ${fmtPx(b1.high68, 0)}` : '—'}</span></div>
       <div class="yf-kv"><span class="yf-kv-label text-xs">1W (±1σ)</span><span class="yf-kv-val text-xs">${bw ? `${fmtPx(bw.low68, 0)} – ${fmtPx(bw.high68, 0)}` : '—'}</span></div>
       <div class="yf-kv"><span class="yf-kv-label text-xs">1M (±1σ)</span><span class="yf-kv-val text-xs">${bm ? `${fmtPx(bm.low68, 0)} – ${fmtPx(bm.high68, 0)}` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">3M (±1σ)</span><span class="yf-kv-val text-xs">${bq ? `${fmtPx(bq.low68, 0)} – ${fmtPx(bq.high68, 0)}` : '—'}</span></div>
+    </div>
+    <div class="terminal-card rounded-xl p-3 space-y-1">
+      <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary pb-1.5 border-b divider-line">Tail Risk &amp; Return</h3>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">95% 1D ES (CVaR)</span><span class="yf-kv-val text-xs text-rose-600 dark:text-rose-400">${b1?.es95Pct != null ? `-${(b1.es95Pct * 100).toFixed(2)}%` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">99% 1D VaR</span><span class="yf-kv-val text-xs text-rose-600 dark:text-rose-400">${b1?.var99Pct != null ? `-${(b1.var99Pct * 100).toFixed(2)}%` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">1Y Max Drawdown</span><span class="yf-kv-val text-xs text-rose-600 dark:text-rose-400">${dd1y != null ? `${(dd1y * 100).toFixed(2)}%` : '—'}</span></div>
+      <div class="yf-kv"><span class="yf-kv-label text-xs">1Y Sharpe Ratio</span><span class="yf-kv-val text-xs">${sharpe != null ? sharpe.toFixed(2) : '—'}</span></div>
     </div>`;
 }
 
@@ -1490,7 +1501,7 @@ function renderAstroTransitSection(pRaw, activeSignKey, isVedic) {
     const theme = PLANET_THEMES[pl.key] || '';
     const houseMeaning = HOUSE_MEANINGS[house - 1] || '';
     const rxNote = pl.retrograde ? ' · <span class="text-rose-600 dark:text-rose-400 font-semibold">℞ review</span>' : '';
-    return `<div class="py-1.5 space-y-0.5">
+    return `<div class="py-1 space-y-0.5">
       <div class="flex items-center justify-between gap-1.5">
         <span class="flex items-center gap-1.5 min-w-0">
           <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
@@ -1499,7 +1510,7 @@ function renderAstroTransitSection(pRaw, activeSignKey, isVedic) {
         </span>
         <span class="text-[10.5px] font-mono px-1.5 py-0.5 rounded inner-panel txt-muted shrink-0">${ordSuffix(house)}</span>
       </div>
-      <div class="text-[11.5px] txt-secondary leading-snug"><strong class="txt-primary font-medium">${esc(theme)}:</strong> ${esc(houseMeaning)}${rxNote}</div>
+      <div class="text-[11px] txt-secondary leading-tight"><strong class="txt-primary font-medium">${esc(theme)}:</strong> ${esc(houseMeaning)}${rxNote}</div>
     </div>`;
   }).join('');
 

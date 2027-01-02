@@ -2,6 +2,14 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.7-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Aligned left/center/right rail heights across all 5 cockpit tabs (`styles/main.css`, `js/renderers.js`):**
+  - Added a **Tail Risk & Return** card (`95% ES`, `99% VaR`, `1Y Max Drawdown`, `1Y Sharpe`) and `3M (±1σ)` row to the India & Commodities right rails so they align cleanly with the left rail (`~522px`).
+  - Added sticky desktop positioning on market side rails so scrolling stays balanced beside tall charts.
+  - Matched all 3 **Astrology** columns to the exact same height (`align-items: stretch`, tighter wheel/transit padding so zero column hangs below the others).
+
 ## [2.17.6-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed
