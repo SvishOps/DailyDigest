@@ -1344,6 +1344,164 @@ function renderMoonPhaseSvg(angleDeg) {
   </svg>`;
 }
 
+const HOUSE_MEANINGS = [
+  'self, energy & personal direction',
+  'finances, values & stability',
+  'communication, learning & short trips',
+  'home, family & emotional base',
+  'creativity, romance & risk-taking',
+  'work routine, health & problem-solving',
+  'partnerships, contracts & others',
+  'shared money, change & deep focus',
+  'big picture, travel & study',
+  'career, reputation & leadership',
+  'networks, goals & teamwork',
+  'rest, reflection & letting go'
+];
+
+const PLANET_THEMES = {
+  sun: 'Focus & drive',
+  moon: 'Mood & instincts',
+  mercury: 'Thinking & talks',
+  venus: 'Love & spending',
+  mars: 'Action & energy',
+  jupiter: 'Growth & luck',
+  saturn: 'Discipline & limits',
+  rahu: 'Ambition & pull'
+};
+
+function ordSuffix(n) {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+}
+
+function renderZodiacWheelSvg(planets, activeSignKey, isVedic) {
+  const size = 280, cx = 140, cy = 140;
+  const rOuter = 128, rSignIn = 100, rPlanet = 80, rAspect = 62;
+  const activeIdx = Math.max(0, ASTRO_SIGNS.findIndex((s) => s.key === activeSignKey));
+  const rotOffset = 180 - activeIdx * 30;
+  const toXY = (lonDeg, r) => {
+    const rad = ((lonDeg + rotOffset) * Math.PI) / 180;
+    return [cx + r * Math.cos(rad), cy - r * Math.sin(rad)];
+  };
+
+  let sectors = '';
+  for (let i = 0; i < 12; i++) {
+    const sign = ASTRO_SIGNS[i];
+    const a0 = i * 30, a1 = (i + 1) * 30;
+    const [x1, y1] = toXY(a0, rOuter);
+    const [x2, y2] = toXY(a1, rOuter);
+    const [x3, y3] = toXY(a1, rSignIn);
+    const [x4, y4] = toXY(a0, rSignIn);
+    const isSel = i === activeIdx;
+    const fill = isSel ? 'rgba(217,119,6,0.22)' : (i % 2 === 0 ? 'rgba(148,163,184,0.06)' : 'transparent');
+    sectors += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${rOuter},${rOuter} 0 0,0 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${rSignIn},${rSignIn} 0 0,1 ${x4.toFixed(1)},${y4.toFixed(1)} Z" fill="${fill}" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.9"/>`;
+    const [gx, gy] = toXY(a0 + 15, (rOuter + rSignIn) / 2);
+    const [hx, hy] = toXY(a0 + 15, rSignIn - 9);
+    const houseNum = ((i - activeIdx + 12) % 12) + 1;
+    sectors += `<text x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" fill="${isSel ? '#d97706' : 'currentColor'}" opacity="${isSel ? '1' : '0.78'}">${sign.glyph}</text>`;
+    sectors += `<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-family="JetBrains Mono,monospace" fill="currentColor" opacity="0.42">${houseNum}</text>`;
+  }
+
+  let aspects = '';
+  const plLons = planets.map((p) => ({ p, lon: isVedic ? Number(p.sidereal) : Number(p.tropical) }));
+  for (let i = 0; i < plLons.length; i++) {
+    for (let j = i + 1; j < plLons.length; j++) {
+      let diff = Math.abs(plLons[i].lon - plLons[j].lon);
+      if (diff > 180) diff = 360 - diff;
+      const hit = [
+        [180, '#e11d48', '0.5'],
+        [90, '#e11d48', '0.42'],
+        [120, '#10b981', '0.5'],
+        [60, '#0ea5e9', '0.42']
+      ].find(([deg]) => Math.abs(diff - deg) <= 6);
+      if (!hit) continue;
+      const [ax, ay] = toXY(plLons[i].lon, rAspect);
+      const [bx, by] = toXY(plLons[j].lon, rAspect);
+      aspects += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${hit[1]}" stroke-opacity="${hit[2]}" stroke-width="1"/>`;
+    }
+  }
+
+  const sorted = [...plLons].sort((a, b) => a.lon - b.lon);
+  const placed = sorted.map((item) => ({ ...item, drawLon: item.lon }));
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < placed.length; i++) {
+      const next = placed[(i + 1) % placed.length];
+      let gap = next.drawLon - placed[i].drawLon;
+      if (gap < 0) gap += 360;
+      if (gap < 15) {
+        const push = (15 - gap) * 0.5;
+        placed[i].drawLon = (placed[i].drawLon - push + 360) % 360;
+        next.drawLon = (next.drawLon + push) % 360;
+      }
+    }
+  }
+
+  let glyphs = '';
+  for (const item of placed) {
+    const [tx, ty] = toXY(item.lon, rSignIn);
+    const [px, py] = toXY(item.drawLon, rPlanet);
+    const [dx, dy] = toXY(item.lon, rAspect);
+    const pos = isVedic ? item.p.sidPos : item.p.tropPos;
+    const tip = `${item.p.name}: ${pos.text}${item.p.retrograde ? ' (Retrograde)' : ''}`;
+    glyphs += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2" fill="${item.p.retrograde ? '#e11d48' : '#d97706'}"/>`;
+    glyphs += `<line x1="${dx.toFixed(1)}" y1="${dy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.7"/>`;
+    glyphs += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13.5" font-weight="700" fill="${item.p.retrograde ? '#e11d48' : '#d97706'}"><title>${DailyDigestMetrics.escapeHtml(tip)}</title>${item.p.glyph}</text>`;
+  }
+
+  const modeLbl = isVedic ? 'SIDEREAL' : 'TROPICAL';
+  return `<svg viewBox="0 0 ${size} ${size}" class="dd-wheel-svg" role="img" aria-label="Zodiac planetary transit wheel">
+    ${sectors}
+    <circle cx="${cx}" cy="${cy}" r="${rAspect}" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+    ${aspects}
+    ${glyphs}
+    <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="currentColor" opacity="0.55">${modeLbl}</text>
+    <text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="9" font-family="IBM Plex Sans,sans-serif" fill="currentColor" opacity="0.45">H1 = ${ASTRO_SIGNS[activeIdx].western.slice(0, 3).toUpperCase()}</text>
+  </svg>`;
+}
+
+function renderAstroTransitSection(pRaw, activeSignKey, isVedic) {
+  const wheelEl = document.getElementById('astro-wheel');
+  const listEl = document.getElementById('astro-transit-list');
+  if (!wheelEl || !listEl || !Array.isArray(pRaw?.planets)) return;
+  const esc = DailyDigestMetrics.escapeHtml;
+  const activeIdx = Math.max(0, ASTRO_SIGNS.findIndex((s) => s.key === activeSignKey));
+
+  wheelEl.innerHTML = `${renderZodiacWheelSvg(pRaw.planets, activeSignKey, isVedic)}
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] font-mono txt-muted mt-1.5">
+      <span><span class="inline-block w-2 h-0.5 bg-emerald-500 mr-1 align-middle"></span>Trine</span>
+      <span><span class="inline-block w-2 h-0.5 bg-sky-500 mr-1 align-middle"></span>Sextile</span>
+      <span><span class="inline-block w-2 h-0.5 bg-rose-500 mr-1 align-middle"></span>Square/Opp</span>
+      <span class="text-rose-600 dark:text-rose-400 font-bold">℞ Retro</span>
+    </div>`;
+
+  const hdr = `<div class="flex items-center justify-between gap-2 pb-1.5 border-b divider-line mb-1">
+    <span class="text-[11px] font-mono font-bold uppercase tracking-wider txt-primary">Planetary Transits for ${esc(ASTRO_SIGNS[activeIdx].western)}</span>
+    <span class="text-[11px] font-mono txt-muted">${isVedic ? `Sidereal · Lahiri ${pRaw.ayanamsha ? `${Number(pRaw.ayanamsha).toFixed(2)}°` : ''}` : 'Tropical'}</span>
+  </div>`;
+
+  const rows = pRaw.planets.map((pl) => {
+    const pos = isVedic ? pl.sidPos : pl.tropPos;
+    const pIdx = Math.max(0, ASTRO_SIGNS.findIndex((s) => s.key === pos.signKey));
+    const house = ((pIdx - activeIdx + 12) % 12) + 1;
+    const theme = PLANET_THEMES[pl.key] || '';
+    const houseMeaning = HOUSE_MEANINGS[house - 1] || '';
+    const rxNote = pl.retrograde ? ' · <span class="text-rose-600 dark:text-rose-400 font-semibold">℞ review/delay</span>' : '';
+    return `<div class="dd-transit-row">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
+        <span class="text-xs font-bold txt-primary">${esc(pl.name)}</span>
+        <span class="dd-num text-xs font-semibold txt-secondary">${esc(pos.text)}</span>
+        <span class="text-[11px] font-mono px-1.5 py-0.5 rounded inner-panel txt-muted shrink-0">${ordSuffix(house)}</span>
+      </div>
+      <div class="text-xs txt-secondary leading-snug"><strong class="txt-primary font-medium">${esc(theme)}:</strong> ${esc(houseMeaning)}${rxNote}</div>
+    </div>`;
+  }).join('');
+
+  listEl.innerHTML = hdr + `<div class="divide-y divide-[var(--border-subtle)]">${rows}</div>`;
+}
+
 function renderAstroCard() {
   const signObj = ASTRO_SIGNS.find((s) => s.key === activeAstroSign) || ASTRO_SIGNS[1];
   const data = getAstroContent(activeAstroSign, activeAstroSys, activeAstroDay);
@@ -1450,20 +1608,7 @@ function renderAstroCard() {
     `).join('');
   }
 
-  // Single-row compact Planetary Transits ribbon
-  const planetsEl = document.getElementById('astro-planets');
-  if (planetsEl && Array.isArray(pRaw?.planets)) {
-    const modeTag = isVedic ? `SIDEREAL · LAHIRI ${pRaw.ayanamsha ? `${Number(pRaw.ayanamsha).toFixed(2)}°` : ''}` : 'TROPICAL';
-    planetsEl.innerHTML = `<span class="dd-planet-mode">${esc(modeTag)}</span>` + pRaw.planets.map((pl) => {
-      const pos = isVedic ? pl.sidPos : pl.tropPos;
-      const rx = pl.retrograde ? '<span class="dd-rx" title="Retrograde">℞</span>' : '';
-      return `<span class="dd-planet-chip" title="${esc(`${pl.name}: ${pos.text}${pl.retrograde ? ' (Retrograde)' : ''}`)}">
-        <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
-        <span class="font-semibold txt-secondary">${esc(pl.name)}</span>
-        <span class="dd-num font-bold txt-primary">${esc(pos.text)}</span>${rx}
-      </span>`;
-    }).join('');
-  }
+  renderAstroTransitSection(pRaw, activeAstroSign, isVedic);
 
   const tagTone = {
     emerald: 'text-emerald-700 dark:text-emerald-400',

@@ -397,8 +397,6 @@ function mountTradingViewIntoStage(st, tvSymbol) {
   const ohlcEl = document.getElementById(st.ohlcId);
   const shownIv = tickActive ? o.tick : (st.tf === '1D' ? '5m' : o.interval);
   if (ohlcEl) ohlcEl.textContent = `${st.tf} · ${shownIv} · Live TV`;
-  const cardHdrSrc = st.root?.closest('.chart-box')?.querySelector('.justify-between > span:last-child');
-  if (cardHdrSrc) cardHdrSrc.textContent = 'TradingView · Live';
 
   if (st.stage.dataset.tvKey === nextKey && st.stage.querySelector('.tradingview-widget-container')) {
     return;
@@ -462,8 +460,6 @@ function showNativeCanvasInStage(st) {
   delete st.stage.dataset.tvKey;
   if (st.canvas) st.canvas.style.display = 'block';
   if (st.legend) st.legend.style.display = 'flex';
-  const cardHdrSrc = st.root?.closest('.chart-box')?.querySelector('.justify-between > span:last-child');
-  if (cardHdrSrc) cardHdrSrc.textContent = 'OHLCV · Native';
 }
 
 const DD_TICK_OPTIONS = [
@@ -560,7 +556,7 @@ function buildChartShell(container, st) {
   const intLbl = document.createElement('span');
   intLbl.className = 'dd-cc-lbl';
   intLbl.textContent = 'OHLC';
-  intLbl.title = 'OHLC bar aggregation (Daily, Weekly, Monthly)';
+  intLbl.title = 'Bar timeframe (Daily, Weekly, Monthly). For OHLC bar style, pick "OHLC Bars" in the style dropdown on the left.';
   const intSel = document.createElement('select');
   intSel.className = 'dd-cc-select';
   intSel.setAttribute('aria-label', 'OHLC interval');
