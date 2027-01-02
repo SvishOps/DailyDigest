@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.0-yahoo] - 2027-01-02 (branch: `main`)
+
+### Added
+- **Dotted `O / H / L / C` timeframe lines (`js/charts.js`):** Added an **`OHLC`** overlay toggle (on by default on the Native chart) that draws crisp dotted horizontal lines + compact labels for the selected timeframe's real **Open** (amber), **High** (emerald), **Low** (rose), and **Close** (blue). Changing the `OHLC` dropdown (`Daily` / `Weekly` / `Monthly`) automatically switches to Native mode so the dotted lines appear immediately (click `Live TV` anytime to return to TradingView).
+
 ## [2.16.5-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed

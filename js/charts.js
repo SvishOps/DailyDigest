@@ -1,10 +1,10 @@
 // DailyDigest — Native custom Canvas OHLCV chart engine (zero iframe, theme- & font-native)
 
 window.activeChartOpts = window.activeChartOpts || {
-  us: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  india: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  crypto: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false },
-  commodities: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, log: false }
+  us: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, ohlcLines: true, log: false },
+  india: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, ohlcLines: true, log: false },
+  crypto: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, ohlcLines: true, log: false },
+  commodities: { style: 'heikin', interval: 'D', vol: true, ema: false, sma: false, vwap: false, bb: false, rsi: false, levels: true, ohlcLines: true, log: false }
 };
 
 const __ddChartState = new Map();
@@ -570,6 +570,8 @@ function buildChartShell(container, st) {
     const o = ensureChartOpts(st.marketKey);
     o.interval = intSel.value;
     o.tick = 'auto';
+    o.ohlcLines = true;
+    o.engine = 'native';
     if (st.tf === '1D') st.tf = '6M';
     resetZoom(st);
     syncToolbar(st);
@@ -612,6 +614,7 @@ function buildChartShell(container, st) {
     { key: 'bb', label: 'BB', title: 'Bollinger Bands (20, 2σ)' },
     { key: 'rsi', label: 'RSI', title: 'RSI (14) sub-pane' },
     { key: 'levels', label: '±1σ', title: 'Bear / Flat / Bull lines' },
+    { key: 'ohlcLines', label: 'OHLC', title: 'Dotted Open / High / Low / Close lines for the selected OHLC timeframe' },
     { key: 'log', label: 'Log', title: 'Logarithmic price scale' }
   ];
   for (const ind of indDefs) {
@@ -889,7 +892,7 @@ function syncToolbar(st) {
   if (clrBtn) clrBtn.classList.toggle('hidden', usingTv || !st.userLines || st.userLines.length === 0);
   const resetBtn = st.bar.querySelector('.dd-cc-reset');
   if (resetBtn) resetBtn.classList.toggle('hidden', usingTv);
-  st.bar.querySelectorAll('[data-cc-ind="levels"], [data-cc-ind="log"]').forEach((b) => b.classList.toggle('hidden', usingTv));
+  st.bar.querySelectorAll('[data-cc-ind="levels"], [data-cc-ind="ohlcLines"], [data-cc-ind="log"]').forEach((b) => b.classList.toggle('hidden', usingTv));
 }
 
 function updateLegend(st, bar, prevBar, extras, span, isHA) {
@@ -1183,6 +1186,40 @@ function drawChart(st) {
   ctx.beginPath();
   ctx.rect(padL, padT, plotW, mainH);
   ctx.clip();
+
+  // Dotted OHLC reference lines for the latest bar of the selected timeframe (D / W / M / intraday)
+  if (o.ohlcLines && rawAgg.length) {
+    const isDark = document.documentElement.classList.contains('dark');
+    const refBar = rawAgg[rawAgg.length - 1];
+    const tfTag = is1D ? (tickActive ? tickSpec.id : '5m') : o.interval;
+    const drawOhlcLine = (val, color, label, offsetSide = 'left') => {
+      if (!Number.isFinite(val) || val < minP || val > maxP) return;
+      const y = Math.round(yOf(val)) + 0.5;
+      ctx.save();
+      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(padL + plotW, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      const txtW = ctx.measureText(label).width;
+      const bx = offsetSide === 'right' ? padL + plotW - txtW - 10 : padL + 6;
+      ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.82)' : 'rgba(255, 255, 255, 0.86)';
+      ctx.fillRect(bx - 3, y - 14, txtW + 6, 13);
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(label, bx, y - 2);
+      ctx.restore();
+    };
+    drawOhlcLine(refBar.high, isDark ? '#34d399' : '#059669', `${tfTag} H ${fmtChartPrice(refBar.high, st.currency, span)}`, 'right');
+    drawOhlcLine(refBar.open, isDark ? '#fbbf24' : '#b45309', `${tfTag} O ${fmtChartPrice(refBar.open, st.currency, span)}`, 'left');
+    drawOhlcLine(refBar.low, isDark ? '#fb7185' : '#e11d48', `${tfTag} L ${fmtChartPrice(refBar.low, st.currency, span)}`, 'right');
+    drawOhlcLine(refBar.close, isDark ? '#60a5fa' : '#2563eb', `${tfTag} C ${fmtChartPrice(refBar.close, st.currency, span)}`, 'left');
+  }
 
   // ±1σ target lines
   if (o.levels) {
