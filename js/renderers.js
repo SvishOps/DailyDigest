@@ -1476,10 +1476,12 @@ function renderAstroTransitSection(pRaw, activeSignKey, isVedic) {
       <span class="text-rose-600 dark:text-rose-400 font-bold">℞ Retro</span>
     </div>`;
 
-  const hdr = `<div class="flex items-center justify-between gap-2 pb-1.5 border-b divider-line mb-1">
-    <span class="text-[11px] font-mono font-bold uppercase tracking-wider txt-primary">Planetary Transits for ${esc(ASTRO_SIGNS[activeIdx].western)}</span>
-    <span class="text-[11px] font-mono txt-muted">${isVedic ? `Sidereal · Lahiri ${pRaw.ayanamsha ? `${Number(pRaw.ayanamsha).toFixed(2)}°` : ''}` : 'Tropical'}</span>
+  const hdr = `<div class="flex items-center justify-between gap-2 pb-1.5 border-b divider-line mb-0.5">
+    <h3 class="text-[11px] font-bold uppercase tracking-wider txt-primary">Planetary Transits</h3>
+    <span class="text-[10.5px] font-mono txt-muted">${isVedic ? `Lahiri ${pRaw.ayanamsha ? `${Number(pRaw.ayanamsha).toFixed(2)}°` : ''}` : 'Tropical'}</span>
   </div>`;
+  const wheelModeEl = document.getElementById('astro-wheel-mode');
+  if (wheelModeEl) wheelModeEl.textContent = isVedic ? `Sidereal · ${ASTRO_SIGNS[activeIdx].western.slice(0, 3)}` : `Tropical · ${ASTRO_SIGNS[activeIdx].western.slice(0, 3)}`;
 
   const rows = pRaw.planets.map((pl) => {
     const pos = isVedic ? pl.sidPos : pl.tropPos;
@@ -1487,15 +1489,17 @@ function renderAstroTransitSection(pRaw, activeSignKey, isVedic) {
     const house = ((pIdx - activeIdx + 12) % 12) + 1;
     const theme = PLANET_THEMES[pl.key] || '';
     const houseMeaning = HOUSE_MEANINGS[house - 1] || '';
-    const rxNote = pl.retrograde ? ' · <span class="text-rose-600 dark:text-rose-400 font-semibold">℞ review/delay</span>' : '';
-    return `<div class="dd-transit-row">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
-        <span class="text-xs font-bold txt-primary">${esc(pl.name)}</span>
-        <span class="dd-num text-xs font-semibold txt-secondary">${esc(pos.text)}</span>
-        <span class="text-[11px] font-mono px-1.5 py-0.5 rounded inner-panel txt-muted shrink-0">${ordSuffix(house)}</span>
+    const rxNote = pl.retrograde ? ' · <span class="text-rose-600 dark:text-rose-400 font-semibold">℞ review</span>' : '';
+    return `<div class="py-1.5 space-y-0.5">
+      <div class="flex items-center justify-between gap-1.5">
+        <span class="flex items-center gap-1.5 min-w-0">
+          <span class="dd-planet-glyph">${esc(pl.glyph)}</span>
+          <span class="text-xs font-bold txt-primary">${esc(pl.name)}</span>
+          <span class="dd-num text-xs font-semibold txt-secondary">${esc(pos.text)}</span>
+        </span>
+        <span class="text-[10.5px] font-mono px-1.5 py-0.5 rounded inner-panel txt-muted shrink-0">${ordSuffix(house)}</span>
       </div>
-      <div class="text-xs txt-secondary leading-snug"><strong class="txt-primary font-medium">${esc(theme)}:</strong> ${esc(houseMeaning)}${rxNote}</div>
+      <div class="text-[11.5px] txt-secondary leading-snug"><strong class="txt-primary font-medium">${esc(theme)}:</strong> ${esc(houseMeaning)}${rxNote}</div>
     </div>`;
   }).join('');
 
@@ -1569,41 +1573,51 @@ function renderAstroCard() {
   const moonPl = pRaw?.planets?.find((pl) => pl.key === 'moon');
   const sunPl = pRaw?.planets?.find((pl) => pl.key === 'sun');
 
+  const moonPhaseMean = moonPhase
+    ? (moonPhase.name === 'New Moon' ? 'Fresh starts & setting intentions.'
+      : (moonPhase.name === 'Full Moon' ? 'Peak clarity, culmination & release.'
+        : (moonPhase.angle < 180 ? 'Waxing phase — build momentum & act.' : 'Waning phase — finish, trim & reflect.')))
+    : '';
+  const tithiMean = pRaw?.paksha === 'Shukla'
+    ? 'Bright fortnight (waxing) — favors new starts & growth.'
+    : 'Dark fortnight (waning) — favors clearing backlog & rest.';
   const moonPhaseCell = `
-    <div class="dd-astro-ephem-cell dd-moon-cell">
-      <span class="dd-astro-ephem-label">Moon Phase</span>
-      <div class="flex items-center gap-2 mt-0.5">
+    <div class="py-2 first:pt-0 space-y-1">
+      <span class="dd-astro-ephem-label block">Moon Phase</span>
+      <div class="flex items-center gap-2.5">
         ${moonPhase ? renderMoonPhaseSvg(moonPhase.angle) : ''}
         <div class="min-w-0 leading-tight">
-          <strong class="dd-astro-ephem-val block truncate">${esc(moonPhase ? moonPhase.name : '—')}</strong>
+          <strong class="dd-astro-ephem-val block">${esc(moonPhase ? moonPhase.name : '—')}</strong>
           <span class="text-[11.5px] font-mono txt-muted"><span class="dd-num font-semibold txt-secondary">${moonPhase ? `${moonPhase.illum}%` : ''}</span>${pRaw?.elongation != null ? ` · ${pRaw.elongation.toFixed(0)}°` : ''}</span>
         </div>
       </div>
+      ${moonPhaseMean ? `<p class="text-[11.5px] txt-secondary leading-snug">${esc(moonPhaseMean)}</p>` : ''}
     </div>`;
 
   const cells = isVedic ? [
-    { label: 'Tithi / Paksha', value: pRaw?.tithi || '—' },
-    { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : '—' },
-    { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—' },
-    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
-    { label: 'Rahu Kalam', value: rahuStr, sub: `Abhijit ${abhijitStr}` },
-    { label: 'Next New / Full', value: `${nextNewStr}`, sub: `Full ${nextFullStr}` }
+    { label: 'Tithi / Paksha', value: pRaw?.tithi || '—', meaning: tithiMean },
+    { label: 'Moon Transit', value: pRaw?.transitNakshatra ? `${pRaw.transitNakshatra} (P${pRaw.transitPada}) · ${(pRaw.transitRashi || '').split(' ')[0]}` : '—', meaning: 'Lunar mansion shaping today’s emotional tone & focus.' },
+    { label: 'Yoga / Karana', value: pRaw?.yoga && pRaw?.karana ? `${pRaw.yoga} · ${pRaw.karana}` : '—', meaning: 'Sun–Moon energy blend (Yoga) & half-tithi action window (Karana).' },
+    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}`, meaning: 'Vedic day begins at local sunrise.' },
+    { label: 'Rahu Kalam', value: rahuStr, sub: `Abhijit ${abhijitStr}`, meaning: 'Avoid starting big ventures in Rahu Kalam; Abhijit is the auspicious midday window.' },
+    { label: 'Next New / Full', value: nextNewStr, sub: `Full ${nextFullStr}`, meaning: 'Upcoming lunar reset (New Moon) and peak (Full Moon).' }
   ] : [
-    { label: 'Sun Position', value: sunPl ? sunPl.tropPos.text : '—', sub: 'Tropical zodiac' },
-    { label: 'Moon Position', value: moonPl ? moonPl.tropPos.text : '—', sub: `Day Lord: ${(pRaw?.vara || '').split(' ')[0]}` },
-    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}` },
-    { label: 'Solar Noon Window', value: abhijitStr, sub: 'IST local transit' },
-    { label: 'Next New Moon', value: nextNewStr, sub: 'Conjunction 0°' },
-    { label: 'Next Full Moon', value: nextFullStr, sub: 'Opposition 180°' }
+    { label: 'Sun Position', value: sunPl ? sunPl.tropPos.text : '—', meaning: 'Core seasonal energy & outer focus in tropical zodiac.' },
+    { label: 'Moon Position', value: moonPl ? moonPl.tropPos.text : '—', sub: `Day Lord: ${(pRaw?.vara || '').split(' ')[0]}`, meaning: 'Day’s emotional weather & intuitive tone.' },
+    { label: 'Sun (IST)', value: `${sunRiseStr} / ${sunSetStr}`, sub: `Daylight ${dayLenStr}`, meaning: 'Local sunrise to sunset daylight span.' },
+    { label: 'Solar Noon Window', value: abhijitStr, meaning: 'Midday window when the Sun peaks locally.' },
+    { label: 'Next New Moon', value: nextNewStr, meaning: 'Conjunction (0°) — start of a new lunar cycle.' },
+    { label: 'Next Full Moon', value: nextFullStr, meaning: 'Opposition (180°) — emotional peak & wrap-up.' }
   ];
 
   const telemEl = document.getElementById('astro-telemetry');
   if (telemEl) {
     telemEl.innerHTML = moonPhaseCell + cells.map((t) => `
-      <div class="dd-astro-ephem-cell">
-        <span class="dd-astro-ephem-label">${esc(t.label)}</span>
-        <strong class="dd-astro-ephem-val">${esc(t.value)}</strong>
-        ${t.sub ? `<span class="text-[11px] font-mono txt-muted truncate">${esc(t.sub)}</span>` : ''}
+      <div class="py-2 last:pb-0 space-y-0.5">
+        <span class="dd-astro-ephem-label block">${esc(t.label)}</span>
+        <strong class="dd-astro-ephem-val block">${esc(t.value)}</strong>
+        ${t.sub ? `<span class="text-[11px] font-mono txt-muted block">${esc(t.sub)}</span>` : ''}
+        ${t.meaning ? `<p class="text-[11.5px] txt-secondary leading-snug pt-0.5">${esc(t.meaning)}</p>` : ''}
       </div>
     `).join('');
   }

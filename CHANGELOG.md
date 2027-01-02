@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.1-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Astrology 3-column cockpit layout (`cards/astro.html`, `js/renderers.js`, `styles/main.css`):** Matched the Market cards' `.dd-cockpit` layout — **Left rail:** Transit Wheel + Planetary Transits with house meanings; **Center:** Sign header + Overall Outlook + 2×2 aspect readings; **Right rail:** Sky Almanac (`Moon Phase`, `Tithi / Paksha`, `Moon Transit`, `Yoga / Karana`, `Sun (IST)`, `Rahu Kalam / Abhijit`, `Next New / Full`) with concise plain-English explanations.
+
 ## [2.16.0-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Added
