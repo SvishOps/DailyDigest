@@ -131,9 +131,15 @@ html, body {
   height: 0;
   border-top: 1px solid color-mix(in srgb, var(--text-primary) 42%, transparent);
 }
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
 .terminal-header {
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-subtle);
+  max-width: 100%;
+  overflow-x: clip;
 }
 .terminal-card {
   background-color: var(--bg-card);
@@ -297,33 +303,44 @@ html, body {
 }
 .yf-ribbon-item:last-child { border-right: 0; }
 
-/* Navigation Bar — Centered Market Cards */
+/* Navigation Bar — Play Store-style Scrollable on Mobile, Centered on Desktop */
 .dd-tab-strip {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
-  justify-content: safe center;
-  gap: 6px;
-  padding: 0 2px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
   max-width: 100%;
+  gap: 2px;
+  padding: 0 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 12px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
 }
-@media (min-width: 640px) {
+.dd-tab-strip::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
   .dd-tab-strip {
-    flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
+    padding: 0 2px;
     overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 .dd-splash-indicator {
   display: none;
 }
 .nav-tab {
-  transition: color 0.16s ease, border-color 0.16s ease;
+  transition: color 0.16s ease, background-color 0.16s ease;
   color: var(--text-muted);
 }
 .nav-tab:hover {
@@ -336,20 +353,37 @@ html, body {
 .dd-icon-tab {
   position: relative;
   border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  padding: 10px 12px 8px;
-  min-height: 44px;
+  border-radius: 8px 8px 0 0;
+  padding: 11px 14px 10px;
+  min-height: 46px;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   flex: 0 0 auto;
   background: transparent;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+.dd-icon-tab:active {
+  background-color: color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+.dd-icon-tab::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (min-width: 640px) {
   .dd-icon-tab {
@@ -360,11 +394,14 @@ html, body {
   }
 }
 .dd-icon-tab.active {
-  color: var(--text-primary) !important;
+  color: var(--accent) !important;
   font-weight: 700;
   background: transparent !important;
-  border-bottom: 2px solid var(--accent) !important;
+  border-bottom: 0 !important;
   box-shadow: none !important;
+}
+.dd-icon-tab.active::after {
+  transform: scaleX(1);
 }
 
 /* Yahoo Finance Row-3 Pinned Ticker Strip (Yahoo Finance height: ~58px) */
@@ -372,11 +409,21 @@ html, body {
   display: flex;
   align-items: stretch;
   justify-content: flex-start;
-  justify-content: safe center;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
   min-height: 58px;
   padding: 0;
+  scrollbar-width: none;
+}
+.yf-pinned-strip::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) {
+  .yf-pinned-strip { justify-content: safe center; }
 }
 .yf-pinned-item {
   position: relative;
@@ -385,11 +432,13 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 9px 8px;
+  padding: 9px 10px;
   border-right: 1px solid var(--border-subtle);
   background: transparent;
   white-space: nowrap;
-  flex: 1 0 auto;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   transition: background-color 0.14s ease;
 }

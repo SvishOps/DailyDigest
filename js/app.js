@@ -31,6 +31,9 @@ function setActiveTab(tabKey) {
     if (match && typeof updateDdSplashIndicator === 'function') {
       updateDdSplashIndicator(btn);
     }
+    if (match && window.innerWidth < 768 && typeof btn.scrollIntoView === 'function') {
+      try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
   });
 
   document.querySelectorAll('.card-panel').forEach((panel) => {

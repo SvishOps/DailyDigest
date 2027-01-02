@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.4-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Play Store-style scrollable markets nav & root overflow kill (`index.html`, `styles/main.css`, `js/app.js`):**
+  - Fixed the trapped `flex justify-center` nav wrapper that prevented horizontal scrolling on mobile — now scrolls smoothly with momentum (`touch-action: pan-x`, `scroll-snap-type: x proximity`), subtle right-edge fade hint, rounded Play Store active underline indicator (`scaleX` transition), tap feedback, and auto-centering of the active tab.
+  - Added `overflow-x: clip` on `html, body` and `.terminal-header`, plus `justify-content: flex-start` + snap scrolling on Row 3 pinned tickers on mobile.
+
 ## [2.16.3-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed
