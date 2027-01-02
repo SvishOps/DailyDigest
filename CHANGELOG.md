@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.1-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Removed cluttered header metadata line (`cards/us.html`, `cards/india.html`, `cards/crypto.html`, `cards/commodities.html`):** Hid redundant `SPY 1Y · W · Live TV • REGULAR CLOSE • S&P 500: ...` labels (and duplicate chart ticker/interval tags on India, Crypto, Commodities) so the quote header stays ultra-clean.
+
 ## [2.17.0-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Added
