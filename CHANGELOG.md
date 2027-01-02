@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.3-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Full-page mobile overhaul (`index.html`, `styles/main.css`):**
+  - Tightened mobile masthead to 2 clean rows (wordmark top, freshness + FX + theme toggle together underneath — no orphaned moon button).
+  - Changed mobile `.yf-stats-grid` from colliding 2 columns (`52 Week Range ...RSI (14)`) to a clean, divider-separated 1-column stack at `12px`.
+  - Changed mobile `.yf-perf-strip` to a crisp `4×2` grid so all 8 period returns (`1D–5Y`) are visible at once without clipping.
+  - Fixed `#india-ext-quote` / `#comm-ext-quote` / `#crypto-ext-quote` clipping on `390px` (`0` clipped elements across all tabs).
+
 ## [2.16.2-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed

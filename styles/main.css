@@ -1209,10 +1209,10 @@ body.dd-chart-fs-open {
 
 /* Mobile View Polish */
 @media (max-width: 639px) {
-  .dd-masthead { padding-top: 6px; padding-bottom: 6px; gap: 4px; }
-  .dd-masthead-title { font-size: 1.65rem !important; line-height: 1.08; }
-  .yf-pinned-strip { min-height: 50px; }
-  .yf-pinned-item { padding: 7px 8px; }
+  .dd-brand-wordmark { font-size: 1.85rem !important; }
+  .dd-brand-kicker { font-size: 8.5px !important; letter-spacing: 0.14em !important; }
+  .yf-pinned-strip { min-height: 48px; }
+  .yf-pinned-item { padding: 7px 9px; }
   .yf-pinned-astro { flex: 0 0 92px; padding: 7px 8px; }
   .yf-pinned-news { min-width: 98px; padding: 7px 11px; }
   .dd-cc-toolbar {
@@ -1225,27 +1225,49 @@ body.dd-chart-fs-open {
   }
   .dd-cc-toolbar::-webkit-scrollbar { display: none; }
   .dd-cc-toolbar > *, .dd-cc-group { flex-shrink: 0 !important; white-space: nowrap; }
-  #us-ext-quote {
-    flex-wrap: wrap;
+  #us-ext-quote, #india-ext-quote, #crypto-ext-quote, #comm-ext-quote {
+    flex-wrap: wrap !important;
     border-left: 0 !important;
     padding-left: 0 !important;
     margin-left: 0 !important;
     width: 100%;
+    max-width: 100%;
+  }
+  #us-ext-quote > *, #india-ext-quote > *, #crypto-ext-quote > *, #comm-ext-quote > * {
     white-space: nowrap;
+    flex-shrink: 0;
   }
-  #us-ext-quote > * { white-space: nowrap; flex-shrink: 0; }
-  #us-price, #us-change { white-space: nowrap; flex-shrink: 0; }
+  #us-price, #us-change, #india-price, #india-change, #crypto-price, #crypto-change, #comm-price, #comm-change {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .yf-perf-strip {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: visible !important;
+  }
+  .yf-perf-btn {
+    padding: 7px 4px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .yf-perf-btn:nth-child(4n) { border-right: 0; }
+  .yf-perf-btn:nth-child(n+5) { border-bottom: 0; }
   .yf-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 0.85rem;
-    padding: 0.45rem 0.75rem 0.6rem;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    padding: 0.35rem 0.85rem 0.55rem !important;
   }
-  .yf-kv-label, .yf-kv-val { font-size: 11px; }
-  .yf-perf-btn { padding: 7px 9px; min-width: 58px; }
-  .dd-wheel-svg { max-width: 240px; }
+  .yf-stats-col + .yf-stats-col {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .yf-kv-label, .yf-kv-val { font-size: 12px; }
+  .yf-kv { padding: 0.38rem 0; gap: 0.5rem; }
+  .dd-wheel-svg { max-width: 248px; }
   .dd-astro-ephem { padding: 0.65rem 0.75rem; gap: 0.55rem 0.75rem; }
   .dd-astro-chart-wrap { padding: 0.75rem; }
   .dd-astro-lead { padding-left: 0.75rem; }
+  #panel-intel { padding: 0.85rem !important; }
+  .dd-news-row { padding: 0.6rem 0; }
 }
 
 .water-ripple { display: none; }
