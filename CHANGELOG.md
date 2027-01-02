@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.5-yahoo] - 2027-01-02 (branch: `main`)
+
+### Changed
+- **Merged quote header + chart into one singular block (`cards/us.html`, `cards/india.html`, `cards/crypto.html`, `cards/commodities.html`):** Removed the separate card split/gap between the ticker price header and the chart across all 4 market tabs, separated cleanly by a single `border-b divider-line`.
+
 ## [2.16.4-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed

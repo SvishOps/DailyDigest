@@ -78,7 +78,8 @@
         </aside>
 
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2 space-y-1.5 border-b divider-line">
             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2 min-w-0">
                 <div id="crypto-coin-icon" class="w-6 h-6 rounded-full bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0"></div>
@@ -106,8 +107,7 @@
               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0"><span id="crypto-chart-label" class="font-bold txt-primary tracking-tight">BTC / USD</span><span id="crypto-chart-ohlc" class="txt-muted">1Y · D</span><span>&bull;</span><span id="crypto-subprice">—</span><span>&bull;</span><span>24H Reset 00:00 UTC</span><span>&bull;</span><span>MCap <strong id="crypto-dominance" class="text-amber-600 dark:text-amber-300">—</strong></span></div>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0"><span class="inline-flex items-center gap-1.5"><span class="uppercase font-semibold">24H</span><span id="crypto-band" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-16 align-middle"><span id="crypto-day-pin" class="yf-range-pin"></span></span></span></div>
             </div>
-          </div>
-          <div class="terminal-card rounded-xl overflow-hidden">
+            </div>
             <div class="chart-box">
               <div id="crypto-chart-container" class="w-full h-[320px] sm:h-[400px] xl:h-[465px] relative"></div>
             </div>

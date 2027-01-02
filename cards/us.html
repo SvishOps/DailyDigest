@@ -84,7 +84,8 @@
 
         <!-- CENTER: Interactive TradingView Chart with Native Controls -->
         <div class="dd-cockpit-center min-w-0">
-          <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
+          <div class="terminal-card rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2 space-y-1.5 border-b divider-line">
             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2 min-w-0 w-full">
                 <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
@@ -115,8 +116,7 @@
               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0"><span id="us-chart-label" class="font-bold txt-primary tracking-tight">AMEX:SPY</span><span id="us-chart-ohlc" class="txt-muted">1Y · D</span><span>&bull;</span><span id="us-quote-label" class="uppercase">Last Regular Close</span><span>&bull;</span><span id="us-index-readout" class="txt-secondary">S&amp;P 500: <strong class="txt-primary">—</strong></span><span>&bull;</span><span id="us-subprice">—</span></div>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 max-w-full"><span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span id="us-range-label" class="uppercase font-semibold">Day</span><span id="us-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-12 sm:w-14 align-middle"><span id="us-day-pin" class="yf-range-pin"></span></span></span><span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="uppercase font-semibold">52W</span><span id="us-52w-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-12 sm:w-14 align-middle"><span id="us-52w-pin" class="yf-range-pin"></span></span></span></div>
             </div>
-          </div>
-          <div class="terminal-card rounded-xl overflow-hidden">
+            </div>
             <div class="chart-box">
               <div id="us-chart-container" class="w-full h-[320px] sm:h-[400px] xl:h-[465px] relative"></div>
             </div>
