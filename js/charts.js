@@ -745,6 +745,14 @@ function buildChartShell(container, st) {
     return Math.max(0, Math.min(lay.visCount - 1, Math.floor(rel * lay.visCount)));
   };
 
+  const scheduleDraw = (targetSt) => {
+    if (targetSt._drawRaf) return;
+    targetSt._drawRaf = requestAnimationFrame(() => {
+      targetSt._drawRaf = 0;
+      drawChart(targetSt);
+    });
+  };
+
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -754,7 +762,7 @@ function buildChartShell(container, st) {
       // Drag down on price axis compresses (zooms out Y); drag up stretches (zooms in Y)
       const factor = Math.exp(Math.max(-2.2, Math.min(2.2, dy * 0.008)));
       st.yScale = Math.max(0.2, Math.min(6, st.yDrag.startScale * factor));
-      drawChart(st);
+      scheduleDraw(st);
       return;
     }
     if (st.drag) {
@@ -763,21 +771,20 @@ function buildChartShell(container, st) {
       const lay = st.lastLayout;
       if (lay && lay.barStep > 0) {
         const total = st.aggCandles.length;
-        const win = Math.min(total, st.viewCount || total);
-        const shift = Math.round(dx / lay.barStep);
-        // Strictly clamp horizontal bars within [win, total]
-        st.viewEnd = Math.max(win, Math.min(total, st.drag.startEnd - shift));
-        st._zoomF = win;
-        st._endF = st.viewEnd;
+        const winF = Math.min(total, Number.isFinite(st._zoomF) ? st._zoomF : (st.viewCount || total));
+        const nextEndF = Math.max(winF, Math.min(total, st.drag.startEndF - dx / lay.barStep));
+        st._zoomF = winF;
+        st._endF = nextEndF;
+        st.viewEnd = Math.max(Math.round(winF), Math.min(total, Math.round(nextEndF)));
         // Free vertical pan (drag up lifts chart, drag down lowers chart)
         if (lay.priceH > 0) {
           st.yOffset = st.drag.startYOffset + (dy / lay.priceH) * (st.drag.startSpan || 0);
         }
-        if (!st.customZoom && (shift !== 0 || Math.abs(dy) > 3)) {
+        if (!st.customZoom && (Math.abs(dx) > 2 || Math.abs(dy) > 3)) {
           st.customZoom = true;
           syncToolbar(st);
         }
-        drawChart(st);
+        scheduleDraw(st);
       }
       return;
     }
@@ -786,7 +793,7 @@ function buildChartShell(container, st) {
     if (!st.drawMode && lay && x > lay.padL + lay.plotW) canvas.style.cursor = 'ns-resize';
     else if (!st.drawMode) canvas.style.cursor = 'grab';
     st.hover = { x, y, idx: getIdxFromX(x) };
-    drawChart(st);
+    scheduleDraw(st);
   });
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -816,7 +823,8 @@ function buildChartShell(container, st) {
       return;
     }
     const curSpan = st.lastLayout?.span || 0;
-    st.drag = { startX: x, startY: y, startEnd: st.viewEnd ?? st.aggCandles.length, startYOffset: st.yOffset || 0, startSpan: curSpan };
+    const startEndF = Number.isFinite(st._endF) ? st._endF : (st.viewEnd ?? st.aggCandles.length);
+    st.drag = { startX: x, startY: y, startEndF, startYOffset: st.yOffset || 0, startSpan: curSpan };
     canvas.setPointerCapture?.(e.pointerId);
     canvas.style.cursor = 'grabbing';
   });
@@ -1098,7 +1106,9 @@ function drawChart(st) {
     : maxP - ((y - padT) / priceH) * span;
 
   const barStep = plotW / visCount;
-  const xOf = (i) => padL + (i + 0.5) * barStep;
+  // Sub-bar fractional shift for silky-smooth continuous TradingView-style panning
+  const fracEnd = Number.isFinite(st._endF) ? (st._endF - Math.round(st._endF)) : 0;
+  const xOf = (i) => padL + (i + 0.5 - fracEnd) * barStep;
   const bodyW = Math.max(1, Math.min(18, barStep * 0.68));
 
   st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY, span: useLog ? rawSpan : span };
@@ -1508,8 +1518,8 @@ function drawChart(st) {
     ctx.stroke();
   }
 
-  // Last price line + right pill
-  const lastBar = vis[visCount - 1];
+  // Last price line + right pill (ALWAYS use real raw close, never Heikin-Ashi averaged close!)
+  const lastBar = visRaw[visCount - 1];
   const lastCol = lastBar.close >= lastBar.open ? C.up : C.down;
   const lastY = Math.max(padT + 9, Math.min(padT + priceH - 9, yOf(lastBar.close)));
   ctx.save();

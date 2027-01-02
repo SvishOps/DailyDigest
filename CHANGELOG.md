@@ -2,6 +2,12 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.4-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Real closing price pill (`js/charts.js`):** Fixed the right-axis latest-price pill to use `visRaw` (actual close, e.g. `$723.41`) instead of Heikin-Ashi averaged close (`$724.90`).
+- **60fps continuous pan & hover (`js/charts.js`):** Coalesced all `pointermove` redraws via `requestAnimationFrame` (`scheduleDraw`), switched horizontal drag from jerky integer `Math.round` snapping to continuous floating-point sub-bar panning (`fracEnd`).
+
 ## [2.17.3-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed
