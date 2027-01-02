@@ -2,6 +2,15 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.16.2-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Actual mobile layout bugs caught via `390×844` screenshots (`cards/*.html`, `styles/main.css`):**
+  - Fixed `#us-ext-quote` mid-number wrap (`$722.4` / `7`) and clipped `52W` range on US/India/Commodities headers.
+  - Put US flag + inline search cleanly on one row on phones.
+  - Switched chart toolbar selector to `.dd-cc-toolbar` so it scrolls as a single crisp horizontal row instead of stacking 4 rows tall.
+  - Compacted Astrology mobile toggles and un-truncated sign element/ruler/nakshatra metadata.
+
 ## [2.16.1-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Changed

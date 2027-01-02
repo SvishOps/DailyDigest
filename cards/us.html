@@ -87,8 +87,9 @@
           <div class="terminal-card rounded-xl px-3.5 py-2 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2 min-w-0 w-full">
-                <img class="w-6 h-4 rounded-[2px] border border-black/15 shrink-0 block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23B22234'/%3E%3Crect width='24' height='2.28' y='2.28' fill='%23FFFFFF'/%3E%3Crect width='24' height='2.28' y='6.85' fill='%23FFFFFF'/%3E%3Crect width='24' height='2.28' y='11.42' fill='%23FFFFFF'/%3E%3Crect width='10.5' height='9.14' fill='%233C3B6E'/%3E%3C/svg%3E" alt="United States Flag" />
-                <div class="relative dd-inline-search shrink-0 w-56 sm:w-64" data-search-wrapper="us">
+                <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                  <img class="w-6 h-4 rounded-[2px] border border-black/15 shrink-0 block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23B22234'/%3E%3Crect width='24' height='2.28' y='2.28' fill='%23FFFFFF'/%3E%3Crect width='24' height='2.28' y='6.85' fill='%23FFFFFF'/%3E%3Crect width='24' height='2.28' y='11.42' fill='%23FFFFFF'/%3E%3Crect width='10.5' height='9.14' fill='%233C3B6E'/%3E%3C/svg%3E" alt="United States Flag" />
+                  <div class="relative dd-inline-search flex-1 sm:flex-none sm:w-64 min-w-0" data-search-wrapper="us">
                   <form id="us-search-form" class="relative flex items-center">
                     <img class="w-3.5 h-3.5 opacity-70 absolute left-2.5 pointer-events-none z-10" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%238b95a7' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z'/%3E%3C/svg%3E" alt="" aria-hidden="true" />
                     <h2 id="us-etf-name" class="dd-inline-search-title text-sm font-bold txt-primary leading-none truncate pointer-events-none">SPDR S&amp;P 500 ETF Trust</h2>
@@ -98,6 +99,7 @@
                     </button>
                   </form>
                   <div id="us-dropdown-menu" class="hidden dropdown-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-64 overflow-y-auto z-30 p-1.5 space-y-0.5"></div>
+                </div>
                 </div>
                 <span id="us-market-badge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase border"></span>
                 <span class="hidden sm:inline-block h-4 w-px bg-[var(--border-subtle)]"></span>
@@ -111,7 +113,7 @@
             </div>
             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1 border-t divider-line text-[11px] font-mono txt-muted tabular-nums">
               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0"><span id="us-chart-label" class="font-bold txt-primary tracking-tight">AMEX:SPY</span><span id="us-chart-ohlc" class="txt-muted">1Y · D</span><span>&bull;</span><span id="us-quote-label" class="uppercase">Last Regular Close</span><span>&bull;</span><span id="us-index-readout" class="txt-secondary">S&amp;P 500: <strong class="txt-primary">—</strong></span><span>&bull;</span><span id="us-subprice">—</span></div>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0"><span class="inline-flex items-center gap-1.5"><span id="us-range-label" class="uppercase font-semibold">Day</span><span id="us-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-14 align-middle"><span id="us-day-pin" class="yf-range-pin"></span></span></span><span class="inline-flex items-center gap-1.5"><span class="uppercase font-semibold">52W</span><span id="us-52w-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-14 align-middle"><span id="us-52w-pin" class="yf-range-pin"></span></span></span></div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 max-w-full"><span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span id="us-range-label" class="uppercase font-semibold">Day</span><span id="us-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-12 sm:w-14 align-middle"><span id="us-day-pin" class="yf-range-pin"></span></span></span><span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="uppercase font-semibold">52W</span><span id="us-52w-range" class="txt-primary font-semibold">—</span><span class="yf-range-track inline-block w-12 sm:w-14 align-middle"><span id="us-52w-pin" class="yf-range-pin"></span></span></span></div>
             </div>
           </div>
           <div class="terminal-card rounded-xl overflow-hidden">
