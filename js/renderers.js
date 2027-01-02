@@ -1050,9 +1050,9 @@ function renderUSCard(key) {
       const tStr = d.extTime
         ? new Date(d.extTime).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' EST'
         : '';
-      usExtEl.className = 'inline-flex items-baseline gap-1.5 pl-2.5 ml-0.5 border-l divider-line font-mono tabular-nums';
-      usExtEl.innerHTML = `<span class="dd-num text-lg sm:text-xl font-bold txt-primary leading-none">${formatTargetUsd(d.extPrice, 2)}</span><span class="dd-num px-1.5 py-0.5 rounded-md text-[11px] font-bold border ${eBg}">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span><span class="text-[10px] font-mono txt-muted uppercase whitespace-nowrap">${eLbl}${tStr ? ` · ${tStr}` : ''}</span>`;
-      usExtEl.title = `${eLbl} close vs regular close (${formatTargetUsd(regPx, 2)})`;
+      usExtEl.className = 'inline-flex items-center gap-1.5 pl-2 ml-0.5 border-l divider-line font-mono tabular-nums whitespace-nowrap shrink-0';
+      usExtEl.innerHTML = `<span class="dd-num text-lg sm:text-xl font-bold txt-primary leading-none">${formatTargetUsd(d.extPrice, 2)}</span><span class="dd-num px-1.5 py-0.5 rounded-md text-[11px] font-bold border ${eBg}">${eSgn}${formatTargetUsd(Math.abs(eChg), 2)} (${eChg >= 0 ? '+' : ''}${ePct.toFixed(2)}%)</span><span class="text-[10px] font-mono txt-muted uppercase whitespace-nowrap">${eLbl}</span>`;
+      usExtEl.title = `${eLbl}${tStr ? ` (${tStr})` : ''} vs regular close (${formatTargetUsd(regPx, 2)})`;
     } else {
       usExtEl.className = 'hidden';
       usExtEl.innerHTML = '';

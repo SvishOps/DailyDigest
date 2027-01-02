@@ -2,6 +2,11 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.6-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Single-line extended-hours quote (`js/renderers.js`, `cards/us.html`):** Removed the visible timestamp from `#us-ext-quote` (kept in hover tooltip), tightened spacing, and added `xl:flex-nowrap` with compact `sm:w-52` search box so regular + after-hours prices stay cleanly on one line.
+
 ## [2.17.5-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed
