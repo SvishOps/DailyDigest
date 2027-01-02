@@ -2,6 +2,13 @@
 
 All notable changes to DailyDigest follow [Semantic Versioning](https://semver.org/).
 
+## [2.17.5-yahoo] - 2027-01-02 (branch: `main`)
+
+### Fixed
+- **Free chart pan & zoom limits (`js/charts.js`):** Removed hard edge clamping at `0` and `total` so you can freely drag past the latest bar (future margin) or past the first bar even when viewing full `5Y`, and zoom cleanly between `3` bars and `1.4×` full range.
+- **Cockpit wider than pinned tickers (`index.html`):** Aligned Row 3 pinned tickers to `max-w-[1440px]` (matching the masthead double rule) and set `<main>` to `max-w-[1680px]` so the chart and side rails sit cleanly wider on desktop.
+- **Card internal alignment (`styles/main.css`):** Standardized `.yf-kv` row heights (`min-height: 29px; align-items: center`), symmetrical `315px` side rails on `xl` (`340px` on `2xl`), and consistent side-rail card header alignment.
+
 ## [2.17.4-yahoo] - 2027-01-02 (branch: `main`)
 
 ### Fixed

@@ -739,10 +739,10 @@ function buildChartShell(container, st) {
 
   const getIdxFromX = (x) => {
     const lay = st.lastLayout;
-    if (!lay || !lay.visCount) return -1;
-    const rel = (x - lay.padL) / lay.plotW;
-    if (rel < 0 || rel > 1) return -1;
-    return Math.max(0, Math.min(lay.visCount - 1, Math.floor(rel * lay.visCount)));
+    if (!lay || !lay.visCount || !lay.barStep) return -1;
+    const slot = Math.floor((x - lay.padL) / lay.barStep) - (lay.leftPadBars || 0);
+    if (slot < 0 || slot >= lay.visCount) return -1;
+    return slot;
   };
 
   const scheduleDraw = (targetSt) => {
@@ -772,10 +772,12 @@ function buildChartShell(container, st) {
       if (lay && lay.barStep > 0) {
         const total = st.aggCandles.length;
         const winF = Math.min(total, Number.isFinite(st._zoomF) ? st._zoomF : (st.viewCount || total));
-        const nextEndF = Math.max(winF, Math.min(total, st.drag.startEndF - dx / lay.barStep));
+        const minEndF = Math.max(Math.min(total, 5), winF * 0.25);
+        const maxEndF = total + winF * 0.7;
+        const nextEndF = Math.max(minEndF, Math.min(maxEndF, st.drag.startEndF - dx / lay.barStep));
         st._zoomF = winF;
         st._endF = nextEndF;
-        st.viewEnd = Math.max(Math.round(winF), Math.min(total, Math.round(nextEndF)));
+        st.viewEnd = Math.round(nextEndF);
         // Free vertical pan (drag up lifts chart, drag down lowers chart)
         if (lay.priceH > 0) {
           st.yOffset = st.drag.startYOffset + (dy / lay.priceH) * (st.drag.startSpan || 0);
@@ -863,14 +865,17 @@ function buildChartShell(container, st) {
     const anchorFrac = lay && lay.plotW > 0 ? Math.max(0, Math.min(1, (mx - lay.padL) / lay.plotW)) : 1;
     const anchorBar = curStartF + anchorFrac * curF;
 
-    const minBars = Math.min(total, 5);
-    const nextF = Math.max(minBars, Math.min(total, curF * Math.exp(dy * 0.0014)));
-    const nextEndF = Math.max(nextF, Math.min(total, anchorBar + (1 - anchorFrac) * nextF));
+    const minBars = Math.min(total, 3);
+    const maxBars = Math.max(total, Math.round(total * 1.4));
+    const nextF = Math.max(minBars, Math.min(maxBars, curF * Math.exp(dy * 0.0014)));
+    const minEndF = Math.max(Math.min(total, 5), nextF * 0.25);
+    const maxEndF = total + nextF * 0.7;
+    const nextEndF = Math.max(minEndF, Math.min(maxEndF, anchorBar + (1 - anchorFrac) * nextF));
 
     st._zoomF = nextF;
     st._endF = nextEndF;
-    st.viewCount = Math.max(minBars, Math.min(total, Math.round(nextF)));
-    st.viewEnd = Math.max(st.viewCount, Math.min(total, Math.round(nextEndF)));
+    st.viewCount = Math.max(minBars, Math.min(maxBars, Math.round(nextF)));
+    st.viewEnd = Math.max(Math.round(minEndF), Math.min(Math.round(maxEndF), Math.round(nextEndF)));
     const nextCustom = st.viewCount !== defWin || st.viewEnd !== total;
     if (nextCustom !== st.customZoom) {
       st.customZoom = nextCustom;
@@ -1031,14 +1036,23 @@ function drawChart(st) {
 
   const tfBars = is1D ? agg.length : getBarsForCalendarTf(rawAgg, st.tf);
   const winDefault = Math.max(1, Math.min(agg.length, tfBars));
-  const win = Math.max(1, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewCount) ? st.viewCount : winDefault));
-  const end = Math.max(win, Math.min(agg.length, st.customZoom && Number.isFinite(st.viewEnd) ? st.viewEnd : agg.length));
-  const start = Math.max(0, end - win);
+  const maxBarsView = Math.max(agg.length, Math.round(agg.length * 1.4));
+  const win = Math.max(1, Math.min(maxBarsView, st.customZoom && Number.isFinite(st.viewCount) ? st.viewCount : winDefault));
+  const minEnd = Math.max(Math.min(agg.length, 5), Math.round(win * 0.25));
+  const maxEnd = agg.length + Math.round(win * 0.7);
+  const rawEnd = st.customZoom && Number.isFinite(st.viewEnd) ? st.viewEnd : agg.length;
+  const end = Math.max(minEnd, Math.min(maxEnd, rawEnd));
+  const rawStart = end - win;
+  const sliceStart = Math.max(0, rawStart);
+  const sliceEnd = Math.min(agg.length, end);
+  const leftPadBars = sliceStart - rawStart;
+  const start = sliceStart;
   st.viewCount = win;
   st.viewEnd = end;
-  const vis = agg.slice(start, end);
-  const visRaw = rawAgg.slice(start, end);
+  const vis = agg.slice(sliceStart, sliceEnd);
+  const visRaw = rawAgg.slice(sliceStart, sliceEnd);
   const visCount = vis.length;
+  if (!visCount) return;
   const vwapVis = o.vwap ? calcAnchoredVWAP(visRaw) : null;
   if (ohlcEl) ohlcEl.textContent = `${st.customZoom ? 'Zoom' : st.tf} · ${ivLabel} · ${visCount} bars${o.log ? ' · LOG' : ''}`;
 
@@ -1105,13 +1119,13 @@ function drawChart(st) {
     ? Math.exp(Math.log(maxP) - ((y - padT) / priceH) * logSpan)
     : maxP - ((y - padT) / priceH) * span;
 
-  const barStep = plotW / visCount;
-  // Sub-bar fractional shift for silky-smooth continuous TradingView-style panning
+  const barStep = plotW / win;
+  // Sub-bar fractional shift + free past/future margin for true TradingView-style panning
   const fracEnd = Number.isFinite(st._endF) ? (st._endF - Math.round(st._endF)) : 0;
-  const xOf = (i) => padL + (i + 0.5 - fracEnd) * barStep;
+  const xOf = (i) => padL + (i + leftPadBars + 0.5 - fracEnd) * barStep;
   const bodyW = Math.max(1, Math.min(18, barStep * 0.68));
 
-  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, barStep, priceOfY, span: useLog ? rawSpan : span };
+  st.lastLayout = { padL, padR, padT, padB, plotW, plotH: totalH, priceH, visCount, win, leftPadBars, barStep, priceOfY, span: useLog ? rawSpan : span };
 
   // Price Grid + Right Y-Axis
   ctx.font = '600 12px "Source Serif 4", Georgia, serif';

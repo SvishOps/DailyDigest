@@ -267,9 +267,10 @@ html, body {
 /* Yahoo Finance Key-Value Stat Rows */
 .yf-kv {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-height: 29px;
   padding: 0.34rem 0;
   border-bottom: 1px dashed var(--border-subtle);
   font-size: 12px;
@@ -559,7 +560,7 @@ input.search-input:focus, select.custom-select:focus {
 /* Desktop: symmetrical 3-column cockpit */
 @media (min-width: 1280px) {
   .dd-cockpit {
-    grid-template-columns: 305px minmax(0, 1fr) 305px;
+    grid-template-columns: 315px minmax(0, 1fr) 315px;
   }
   .dd-cockpit-left { order: 1; }
   .dd-cockpit-center { order: 2; }
@@ -569,6 +570,15 @@ input.search-input:focus, select.custom-select:focus {
   .dd-cockpit {
     grid-template-columns: 340px minmax(0, 1fr) 340px;
   }
+}
+/* Consistent header alignment across all side-rail cards */
+.dd-cockpit-left > .terminal-card > div:first-child,
+.dd-cockpit-right > .terminal-card > div:first-child {
+  align-items: center;
+}
+.dd-cockpit-left h3,
+.dd-cockpit-right h3 {
+  line-height: 1.2;
 }
 
 /* Custom Native Canvas Chart Engine */
